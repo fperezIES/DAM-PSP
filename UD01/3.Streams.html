@@ -20,7 +20,7 @@
     
     
       
-        <title>⁠2. Managing Collections with Streams - Service and Process Programming</title>
+        <title>⁠3. Managing Collections with Streams - Service and Process Programming</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#2-managing-collections-with-streams" class="md-skip">
+        <a href="#3-managing-collections-with-streams" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ⁠2. Managing Collections with Streams
+              ⁠3. Managing Collections with Streams
             
           </span>
         </div>
@@ -388,7 +388,7 @@
   
   
   <span class="md-ellipsis">
-    ⁠2. Managing Collections with Streams
+    ⁠3. Managing Collections with Streams
     
   </span>
   
@@ -401,7 +401,7 @@
   
   
   <span class="md-ellipsis">
-    ⁠2. Managing Collections with Streams
+    ⁠3. Managing Collections with Streams
     
   </span>
   
@@ -424,13 +424,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#21-introduction-to-streams" class="md-nav__link">
+  <a href="#31-introduction-to-streams" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠2.1. Introduction to Streams
+      ⁠3.1. Introduction to Streams
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="⁠2.1. Introduction to Streams">
+    <nav class="md-nav" aria-label="⁠3.1. Introduction to Streams">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -457,13 +457,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#22-intermediary-lazy-operations" class="md-nav__link">
+  <a href="#32-intermediary-lazy-operations" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠2.2. Intermediary (Lazy) Operations
+      ⁠3.2. Intermediary (Lazy) Operations
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="⁠2.2. Intermediary (Lazy) Operations">
+    <nav class="md-nav" aria-label="⁠3.2. Intermediary (Lazy) Operations">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -499,13 +499,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#23-final-operations" class="md-nav__link">
+  <a href="#33-final-operations" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠2.3. Final Operations
+      ⁠3.3. Final Operations
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="⁠2.3. Final Operations">
+    <nav class="md-nav" aria-label="⁠3.3. Final Operations">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -541,13 +541,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#24-advanced-stream-concepts" class="md-nav__link">
+  <a href="#34-advanced-stream-concepts" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠2.4. Advanced Stream Concepts
+      ⁠3.4. Advanced Stream Concepts
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="⁠2.4. Advanced Stream Concepts">
+    <nav class="md-nav" aria-label="⁠3.4. Advanced Stream Concepts">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -623,9 +623,9 @@
 
 
 
-<h1 id="2-managing-collections-with-streams">⁠2. Managing Collections with Streams<a class="headerlink" href="#2-managing-collections-with-streams" title="Permanent link">&para;</a></h1>
+<h1 id="3-managing-collections-with-streams">⁠3. Managing Collections with Streams<a class="headerlink" href="#3-managing-collections-with-streams" title="Permanent link">&para;</a></h1>
 <p>In this document, we are going to introduce streams, a powerful tool that lets us manage Java collections from a functional point of view so that our code will be shorter, less error-prone, and more efficient.</p>
-<h2 id="21-introduction-to-streams">⁠2.1. Introduction to Streams<a class="headerlink" href="#21-introduction-to-streams" title="Permanent link">&para;</a></h2>
+<h2 id="31-introduction-to-streams">⁠3.1. Introduction to Streams<a class="headerlink" href="#31-introduction-to-streams" title="Permanent link">&para;</a></h2>
 <p>A stream is a concept designed to process large (or small) amounts of data using a higher level of abstraction. In combination with lambda expressions, streams can be easily parallelized to take advantage of all available CPU cores without requiring us to do it manually (like splitting the computation and creating new threads).</p>
 <p>A stream:</p>
 <ul>
@@ -663,7 +663,7 @@
 <p><strong>Final</strong> (or <em>terminal</em>) operations: They close the stream and produce a final result. This result can be a collection, a numeric value, a boolean, or just an action like printing to the console.</p>
 </li>
 </ul>
-<h2 id="22-intermediary-lazy-operations">⁠2.2. Intermediary (Lazy) Operations<a class="headerlink" href="#22-intermediary-lazy-operations" title="Permanent link">&para;</a></h2>
+<h2 id="32-intermediary-lazy-operations">⁠3.2. Intermediary (Lazy) Operations<a class="headerlink" href="#32-intermediary-lazy-operations" title="Permanent link">&para;</a></h2>
 <p>These operations return another stream, allowing us to chain as many of them as we want. The most typical intermediary operations are filters and mappings, but there are other useful ones as well.</p>
 <h3 id="filters">Filters<a class="headerlink" href="#filters" title="Permanent link">&para;</a></h3>
 <p>A filter operation takes a <code>Predicate</code> object as an argument, meaning it will accept data that matches the condition given by this predicate and reject data that doesn't. For instance, if we have a list of <code>Person</code> objects:</p>
@@ -704,7 +704,7 @@
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="p">.</span><span class="na">sorted</span><span class="p">((</span><span class="n">p1</span><span class="p">,</span><span class="w"> </span><span class="n">p2</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">compare</span><span class="p">(</span><span class="n">p1</span><span class="p">.</span><span class="na">getAge</span><span class="p">(),</span><span class="w"> </span><span class="n">p2</span><span class="p">.</span><span class="na">getAge</span><span class="p">()))</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="p">.</span><span class="na">limit</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
 </span></code></pre></div>
-<h2 id="23-final-operations">⁠2.3. Final Operations<a class="headerlink" href="#23-final-operations" title="Permanent link">&para;</a></h2>
+<h2 id="33-final-operations">⁠3.3. Final Operations<a class="headerlink" href="#33-final-operations" title="Permanent link">&para;</a></h2>
 <p>Final operations close the stream and produce a specific outcome, such as a final object (e.g., a Collection), a primitive value (e.g., an average or a max value), or a processed action (e.g., printing data).</p>
 <p><strong>Important:</strong> A stream can only have <em>one</em> final operation. Once a final operation is called, the stream is considered consumed and cannot be reused. If you need to process the data again, you must create a new stream.</p>
 <h3 id="reduction-operations">Reduction Operations<a class="headerlink" href="#reduction-operations" title="Permanent link">&para;</a></h3>
@@ -816,7 +816,7 @@
 <li>Create another static method called getAllSubjects(List list) that returns a Set. This method must create a stream from the student list and generate a unique set containing all subjects that appear in at least one student's profile, ordered alphabetically. Test it in your main method.</li>
 </ol>
 </div>
-<h2 id="24-advanced-stream-concepts">⁠2.4. Advanced Stream Concepts<a class="headerlink" href="#24-advanced-stream-concepts" title="Permanent link">&para;</a></h2>
+<h2 id="34-advanced-stream-concepts">⁠3.4. Advanced Stream Concepts<a class="headerlink" href="#34-advanced-stream-concepts" title="Permanent link">&para;</a></h2>
 <p>In this final section, we will cover some advanced concepts regarding functional interfaces and how streams integrate with I/O tasks.</p>
 <h3 id="chaining-functional-interfaces">Chaining Functional Interfaces<a class="headerlink" href="#chaining-functional-interfaces" title="Permanent link">&para;</a></h3>
 <p>Some functional interfaces, like <code>Consumer</code> or <code>Predicate</code>, provide default methods that allow us to chain them together.</p>
