@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/index.html</loc>
+         <lastmod>2026-09-15</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/index.slides.html</loc>
+         <lastmod>2026-09-15</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/UD01/Initial.IDE.setup.html</loc>
+         <lastmod>2026-09-15</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/UD01/Functional%20Programming/1.Functional.Programming.lambdas.html</loc>
+         <lastmod>2026-09-15</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/UD01/Functional%20Programming/2.Streams.html</loc>
+         <lastmod>2026-09-15</lastmod>
+    </url>
+</urlset>
