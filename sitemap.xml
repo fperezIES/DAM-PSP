@@ -2,22 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/index.html</loc>
-         <lastmod>2026-09-15</lastmod>
+         <lastmod>2026-09-22</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/index.slides.html</loc>
-         <lastmod>2026-09-15</lastmod>
+         <lastmod>2026-09-22</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/1.Initial.IDE.setup.html</loc>
-         <lastmod>2026-09-15</lastmod>
+         <lastmod>2026-09-22</lastmod>
     </url>
     <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD01/2.Functional.Programming.lambdas.html</loc>
-         <lastmod>2026-09-15</lastmod>
+         <loc>https://fperezies.github.com/DAM-PSP/UD01/2.Functional.Programming.Lambdas.html</loc>
+         <lastmod>2026-09-22</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/3.Streams.html</loc>
-         <lastmod>2026-09-15</lastmod>
+         <lastmod>2026-09-22</lastmod>
     </url>
 </urlset>
