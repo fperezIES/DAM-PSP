@@ -459,6 +459,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      References
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -492,9 +501,9 @@
 
 
 <h1 id="3-managing-collections-with-streams">⁠3. Managing Collections with Streams<a class="headerlink" href="#3-managing-collections-with-streams" title="Permanent link">&para;</a></h1>
-<p>In this document, we are going to introduce streams, a powerful tool that lets us manage Java collections from a functional point of view so that our code will be shorter, less error-prone, and more efficient.</p>
+<p>In this document, we are going to introduce <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html">streams</a>, a powerful tool that lets us manage Java collections from a functional point of view so that our code will be shorter, less error-prone, and more efficient.</p>
 <h2 id="31-introduction-to-streams">⁠3.1. Introduction to Streams<a class="headerlink" href="#31-introduction-to-streams" title="Permanent link">&para;</a></h2>
-<p>A stream is a concept designed to process large (or small) amounts of data using a higher level of abstraction. In combination with lambda expressions, streams can be easily parallelized to take advantage of all available CPU cores without requiring us to do it manually (like splitting the computation and creating new threads).</p>
+<p>A stream is a concept designed to process large (or small) amounts of data using a higher level of abstraction. In combination with lambda expressions, streams <strong>can be easily parallelized</strong> to take advantage of all available CPU cores without requiring us to do it manually (like splitting the computation and creating new threads).</p>
 <p>A stream:</p>
 <ul>
 <li>
@@ -534,7 +543,7 @@
 <h2 id="32-intermediary-lazy-operations">⁠3.2. Intermediary (Lazy) Operations<a class="headerlink" href="#32-intermediary-lazy-operations" title="Permanent link">&para;</a></h2>
 <p>These operations return another stream, allowing us to chain as many of them as we want. The most typical intermediary operations are filters and mappings, but there are other useful ones as well.</p>
 <h3 id="filters">Filters<a class="headerlink" href="#filters" title="Permanent link">&para;</a></h3>
-<p>A filter operation takes a <code>Predicate</code> object as an argument, meaning it will accept data that matches the condition given by this predicate and reject data that doesn't. For instance, if we have a list of <code>Person</code> objects:</p>
+<p>A filter operation takes a <a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/Predicate.html"><code>Predicate</code></a> object as an argument, meaning it will accept data that matches the condition given by this predicate and reject data that doesn't. For instance, if we have a list of <code>Person</code> objects:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">List</span><span class="o">&lt;</span><span class="n">Person</span><span class="o">&gt;</span><span class="w"> </span><span class="n">people</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">people</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Peter&quot;</span><span class="p">));</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">people</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Mary&quot;</span><span class="p">));</span>
@@ -551,14 +560,14 @@
 </span></code></pre></div>
 <p>The parameter we pass to the <code>filter</code> method is a <code>Predicate</code>, a functional interface provided by Java 8. It has a method called <code>test</code> that returns a boolean indicating whether a given test passes or fails. In our case, we use a lambda expression to implement this predicate: every person <code>p</code> must be at least 18 years old (<code>p.getAge() &gt;= 18</code>).</p>
 <h3 id="mappings">Mappings<a class="headerlink" href="#mappings" title="Permanent link">&para;</a></h3>
-<p>Mapping operations use a <code>Function</code> object (another functional interface), taking an item as input and returning a different output. We use mappings to extract specific information from complex objects or to transform an element into a different type. For example, we can extract just the ages of the people in our previous list:</p>
+<p>Mapping operations use a <a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/Function.html"><code>Function</code></a> object (another functional interface), taking an item as input and returning a different output. We use mappings to extract specific information from complex objects or to transform an element into a different type. For example, we can extract just the ages of the people in our previous list:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Stream</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">people</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="p">.</span><span class="na">filter</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">getAge</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="p">)</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">getAge</span><span class="p">());</span>
 </span></code></pre></div>
 <p>Notice how we can chain as many intermediary operations as we need. Here, we chain a filtering operation with a mapping operation, and the result is still a stream.</p>
 <h3 id="other-intermediary-operations">Other Intermediary Operations<a class="headerlink" href="#other-intermediary-operations" title="Permanent link">&para;</a></h3>
-<p>Apart from filters and maps, there are several other intermediary operations available in the <code>Stream</code> interface. For instance:</p>
+<p>Apart from filters and maps, there are several other intermediary operations available in the <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html"><code>Stream</code></a> interface. For instance:</p>
 <ul>
 <li><code>sorted</code> takes a <code>Comparator</code> as an argument to sort the stream elements. This example sorts people by age in ascending order:</li>
 </ul>
@@ -574,9 +583,12 @@
 </span></code></pre></div>
 <h2 id="33-final-operations">⁠3.3. Final Operations<a class="headerlink" href="#33-final-operations" title="Permanent link">&para;</a></h2>
 <p>Final operations close the stream and produce a specific outcome, such as a final object (e.g., a Collection), a primitive value (e.g., an average or a max value), or a processed action (e.g., printing data).</p>
-<p><strong>Important:</strong> A stream can only have <em>one</em> final operation. Once a final operation is called, the stream is considered consumed and cannot be reused. If you need to process the data again, you must create a new stream.</p>
+<div class="admonition warning">
+<p class="admonition-title"><strong>Warning:</strong></p>
+<p>A stream can <strong>only have <em>one</em> final operation</strong>. Once a final operation is called, the stream is considered consumed and cannot be reused. If you need to process the data again, you must create a new stream.</p>
+</div>
 <h3 id="reduction-operations">Reduction Operations<a class="headerlink" href="#reduction-operations" title="Permanent link">&para;</a></h3>
-<p>Reductions combine the stream elements into a single result. Sometimes, a reduction might not find a valid result (for example, looking for the maximum element in an empty list). To safely handle these situations, Java uses the <code>Optional</code> class to represent a value that might or might not be present.</p>
+<p>Reductions combine the stream elements into a single result. Sometimes, a reduction might not find a valid result (for example, looking for the maximum element in an empty list). To safely handle these situations, Java uses the <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html"><code>Optional</code></a> class to represent a value that might or might not be present.</p>
 <p>Types of reductions based on their return type:</p>
 <ul>
 <li>
@@ -599,7 +611,7 @@
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="p">.</span><span class="na">reduce</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
 </span></code></pre></div>
 <p>The first argument of <code>reduce</code> (<code>0</code>) is the identity or base case (the value returned if the stream is empty). Then, every age found in the stream is accumulated onto this base value.</p>
-<p>Operations like <code>max</code> do not take a base value, so they return an <code>Optional</code> in case the list is empty:</p>
+<p>Operations like <code>max</code> do not take a base value, so they return an <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html"><code>Optional</code></a> in case the list is empty:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">Optional</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">maxAge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">people</span><span class="p">.</span><span class="na">stream</span><span class="p">()</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="p">.</span><span class="na">filter</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">getAge</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">18</span><span class="p">)</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="na">getAge</span><span class="p">())</span>
@@ -842,7 +854,7 @@
 <p>Always rely on pure functions and reduction/collecting operations when working with parallel streams!</p>
 <div class="admonition question">
 <p class="admonition-title"><strong>Exercise 3</strong></p>
-<p>You will be provided with a sample file containing two Java files: a <code>Product</code> class (with attributes, constructors, getters, and setters) and a <code>Main</code> application that creates a list of <code>Product</code> objects. Set up these files in a new project. You will define several streams, lambda expressions, and functions to query this collection.</p>
+<p>You will be provided with a <a href="assets/ex3.ProductSampleFiles.zip">sample file</a> containing two Java files: a <code>Product</code> class (with attributes, constructors, getters, and setters) and a <code>Main</code> application that creates a list of <code>Product</code> objects. Set up these files in a new project. You will define several streams, lambda expressions, and functions to query this collection.</p>
 <ul>
 <li>
 <p>Define a <code>Comparator</code> using a lambda expression to sort the product list by category first, and then by name. Sort the list and print it to verify the order.</p>
@@ -861,16 +873,18 @@
 </li>
 </ul>
 </div>
-<!--
-# Part I Procesamiento de datos con streams
-https://www.oracle.com/latam/technical-resources/articles/java/processing-streams-java-se8.html
-
-https://www.oracle.com/technical-resources/articles/java/ma14-java-se-8-streams.html
-
-
-# Part 2: Processing Data with Java SE 8 Streams
-https://www.oracle.com/technical-resources/articles/java/architect-streams-pt2.html
--->
+<h2 id="references">References <!--skip--><a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><a href="https://www.oracle.com/latam/technical-resources/articles/java/processing-streams-java-se8.html">Part I Procesamiento de datos con streams</a></p>
+</li>
+<li>
+<p><a href="https://www.oracle.com/technical-resources/articles/java/architect-streams-pt2.html">Part 2: Processing Data with Java SE 8 Streams</a></p>
+</li>
+<li>
+<p><a href="https://dev.java/learn/api/streams/">Dev.java: Streams </a></p>
+</li>
+</ul>
 
 
 
