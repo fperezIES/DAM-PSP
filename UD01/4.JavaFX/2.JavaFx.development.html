@@ -1030,17 +1030,11 @@
 <ul>
 <li><strong>HBox</strong> and <strong>VBox</strong>: arrange controls horizontally and vertically (respectively). These two containers have some interesting properties in the right <em>Properties</em> tab, such as <em>Spacing</em> to automatically separate each control from the rest.</li>
 </ul>
-<figure>
 <p><img alt="" src="img/13_hboxvbox.png" width="90%" /></p>
-<figcaption></figcaption>
-</figure>
 <ul>
 <li><strong>FlowPane</strong>: arranges controls next to each other until there is no more space (vertically or horizontally). Then, it goes to next row (or column, depending on its configuration) to keep on arranging more controls. In a <em>FlowPane</em> we can control the space between elements horizontally (Hgap) and vertically (Vgap).</li>
 </ul>
-<figure>
 <p><img alt="" src="img/13_flowpane.png" width="90%" /></p>
-<figcaption></figcaption>
-</figure>
 <ul>
 <li><strong>BorderPane</strong>: this layout divides the pane into five regions: top, bottom, left, right and center, and we can add a control (or a container with some controls) in each region.</li>
 </ul>
@@ -1053,10 +1047,7 @@
 <ul>
 <li><strong>AnchorPane</strong>: this layout enables you to anchor nodes to the top, bottom, left side, right side, or center of the pane. As the window is resized, the nodes maintain their position relative to their anchor point. Nodes can be anchored to more than one position and more than one node can be anchored to the same position. </li>
 </ul>
-<figure>
 <p><img alt="" src="img/13_anchorpane.png" width="90%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>There are other layout panes, such as <em>GridPane</em> (it creates some kind of table in the pane to arrange the controls), <em>TilePane</em> (similar to FlowPane, but leaving the same space for each control), and <a href="http://docs.oracle.com/javase/8/javafx/layout-tutorial/builtin_layouts.htm">so on</a>.</p>
 <h3 id="javafx-controls">JavaFX controls<a class="headerlink" href="#javafx-controls" title="Permanent link">&para;</a></h3>
 <p>Once we have chosen the appropriate container(s) for our application, we need to place the controls inside it/them. It is important to assign an id (<em>fx:id</em> from the <em>Code</em> tab) to each control that needs to be accessed from the Java code, so that a variable will be created in the corresponding controller.</p>
@@ -1099,10 +1090,7 @@
 <p>If we want to put some complex objects (such as books, people and so on) in a list, we just need to override <code>toString</code> method of the affected class to show the appropriate information of each control in the corresponding list.</p>
 <h4 id="working-with-menus">Working with menus<a class="headerlink" href="#working-with-menus" title="Permanent link">&para;</a></h4>
 <p>As in many desktop applications, we can add a menu to our JavaFX application (this is not usual when we are developing a mobile application). The pattern that we usually follow is to put a menu bar (with default menus inside that we can edit), define the categories (Menu), and add menu items to the categories.</p>
-<figure>
 <p><img alt="" src="img/13_menus.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>As you can see, we need to use three different elements when working with menus:</p>
 <ul>
 <li><strong>MenuBar</strong> to define the bar where all menus and menu items will be placed</li>
@@ -1128,19 +1116,13 @@
 </blockquote>
 <h4 id="adding-elements-to-the-controller">Adding elements to the controller<a class="headerlink" href="#adding-elements-to-the-controller" title="Permanent link">&para;</a></h4>
 <p>As we add controls and containers to the application in SceneBuilder, they are automatically added to the FXML file but, in order to have them accessible from the controller Java code, we need to assign them an id (<em>fx:id</em> property in the <em>Code</em> tab of Scene Builder). </p>
-<figure>
 <p><img alt="" src="img/13_scenebuilder_fxid.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>This <em>id</em> will be automatically added to the FXML file, as a property of the corresponding control:</p>
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">&lt;Button</span><span class="w"> </span><span class="na">fx:id=</span><span class="s">&quot;btnClic&quot;</span><span class="w"> </span><span class="na">layoutX=</span><span class="s">&quot;131.0&quot;</span><span class="w"> </span><span class="na">layoutY=</span><span class="s">&quot;141.0&quot;</span><span class="w"> </span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="na">mnemonicParsing=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">text=</span><span class="s">&quot;Click me!&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </span></code></pre></div>
 <p>Then, we need to manually add this property to the controller class (as long as the controller is properly attached to the FXML file, as we have explained before). To do this, we can just move the mouse over the corresponding attribute in the FXML file, then go to the "bulb" that will be shown and choose <em>Create field XXX</em>, where XXX will be the <em>id</em> given to our control:</p>
-<figure>
 <p><img alt="" src="img/13_scenebuilder_fxid2.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>This is how our controller should look like after this change:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">HelloController</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">{</span>
@@ -1152,10 +1134,7 @@
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Button</span><span class="w"> </span><span class="n">btnClic</span><span class="p">;</span>
 </span></code></pre></div>
 <p>This last change will cause an error in our FXML file, since it can't access this private file. To solve it, we just move the mouse over the control name, go to the red bulb on the left margin and choose <em>Annotate field XXXXX as @FXML</em>.</p>
-<figure>
 <p><img alt="" src="img/13_intellij_annotate_fxml.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>These steps must be repeated for every control in the FXML file that needs to be accessed from the controller.</p>
 <h4 id="initializing-components">Initializing components<a class="headerlink" href="#initializing-components" title="Permanent link">&para;</a></h4>
 <p>Some components need to be initialized with some default values. For instance, lists may need to be populated with some values at the beginning. To do it, add a method called <code>initialize()</code> to the controller, annotated with <code>@FXML</code>:</p>
@@ -1187,10 +1166,7 @@
 <div class="admonition question">
 <p class="admonition-title">Exercise 1:</p>
 <p>Create a new JavaFX project called <strong>NotepadFX</strong> with the following appearance:</p>
-<figure>
 <p><img alt="" src="img/13_notepadfx.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>You must choose an appropriate container, and place a menu bar at the top, with the <em>File</em> menu containing the specified menu items (<em>Open</em>, <em>Save</em> and <em>Exit</em>). Then, place a <em>TextArea</em> in the center and a label at the bottom. Once you have finished placing the container(s) and controls, save your project. We will go on with it in later sections.</p>
 </div>
 <details class="success">
@@ -1231,10 +1207,7 @@
 <div class="admonition question">
 <p class="admonition-title">Exercise 2:</p>
 <p>Create a JavaFX project called <strong>ContactsFX</strong> with the following main window:</p>
-<figure>
 <p><img alt="" src="img/13_contactsfx.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>There is a list view on the left, and some labels, text fields and buttons on the right. Choose the appropriate containers and controls to get a similar appearance. Save your project when you are done, we will go on with it later.</p>
 </div>
 <details class="success">
@@ -1288,10 +1261,7 @@
 </ul>
 <h4 id="defining-handlers-through-scene-builder">Defining handlers through Scene Builder<a class="headerlink" href="#defining-handlers-through-scene-builder" title="Permanent link">&para;</a></h4>
 <p>Most common events (but not all) can be connected to an event handler with Scene Builder (FXML). In order to do that, we select the element and in the right (<em>Code</em> tab) we will see the different event types we can bind to a method in the controller.</p>
-<figure>
 <p><img alt="" src="img/13_scenebuilder_events.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>We need to type the handler name in the desired event, save the changes manually add the corresponding method to the controller (as we did for the <em>fx:ids</em> of the components before, going to the "bulb" and choosing <em>Create method...</em> option). Then, a new event handler will appear in the code:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">handleButton</span><span class="p">(</span><span class="n">ActionEvent</span><span class="w"> </span><span class="n">event</span><span class="p">)</span><span class="w"> </span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="p">{</span>
@@ -1392,10 +1362,7 @@
 <div class="admonition question">
 <p class="admonition-title">Exercise 4:</p>
 <p>Create a project called <strong>CurrencyConverter</strong> that allows us to convert between three different types of currencies: euro (EUR), dollar (USD) and british pound (GBP). There will be a menu to choose one of the six possible combinations, by using <em>RadioMenuItems</em>: EUR&gt;USD (default option), EUR&gt;GBP, USD&gt;EUR, USD&gt;GBP, GBP&gt;EUR and GBP&gt;USD. Below that, there will be a text field, and a label. Everytime we type anything in the text field, the program must convert the amount automatically to the given currency, and show the result in the label. For instance, if we have chosen EUR&gt;GBP, and we know that 1 EUR = 0.8 GBP, then when we type "12" in the text field, the program should look like this:</p>
-<figure>
 <p><img alt="" src="img/13_currency_converter.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>To complete the application, add an <em>ActionEvent</em> to each <em>RadioMenuItem</em> that clears the text in the text field and label, to start a new conversion with new currencies.</p>
 <p>In order to help you finish the program, assume that the currency exchanges are as follows:</p>
 <ul>
@@ -1746,10 +1713,7 @@
 </span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="n">dialog</span><span class="p">.</span><span class="na">setContentText</span><span class="p">(</span><span class="s">&quot;File &#39;data.txt&#39; not found&quot;</span><span class="p">);</span>
 </span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="n">dialog</span><span class="p">.</span><span class="na">showAndWait</span><span class="p">();</span>
 </span></code></pre></div>
-<figure>
 <p><img alt="" src="img/13_alert.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>We can change the parameter of the constructor (<code>AlertType.ERROR</code>) for any other constant from <code>AlertType</code> class, such as <code>CONFIRMATION</code>, <code>WARNING</code>, <code>INFORMATION</code>... If we use a <code>CONFIRMATION</code> dialog, then two buttons will be shown:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">Alert</span><span class="w"> </span><span class="n">dialog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alert</span><span class="p">(</span><span class="n">AlertType</span><span class="p">.</span><span class="na">CONFIRMATION</span><span class="p">);</span>
 </span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="n">dialog</span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">&quot;Confirmation&quot;</span><span class="p">);</span>
@@ -1763,10 +1727,7 @@
 </span><span id="__span-32-10"><a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="w">    </span><span class="c1">// Code for &quot;Cancel&quot;</span>
 </span><span id="__span-32-11"><a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a><span class="p">}</span>
 </span></code></pre></div>
-<figure>
 <p><img alt="" src="img/13_alert2.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p><code>showAndWait()</code> returns the button that the user clicked, inside an <code>Optional</code>. If we click on <em>OK</em>, it contains <code>ButtonType.OK</code>. If we click on <em>Cancel</em> or close the dialog, it contains <code>ButtonType.CANCEL</code>. The <code>Optional</code> can only be empty in special cases (for example, if the dialog has no cancel button and it is closed in another way), so we check <code>isPresent()</code> before calling <code>get()</code>.</p>
 <h4 id="dialogs-for-file-choosing">Dialogs for file choosing<a class="headerlink" href="#dialogs-for-file-choosing" title="Permanent link">&para;</a></h4>
 <p>Another built-in dialog since JavaFX 2.0 is the <code>FileChooser</code> dialog. We use it to display a dialog box to make the user choose a file to open/save data from/into. To use this dialog, we can just add these lines to our code:</p>
@@ -1896,10 +1857,7 @@
 <p>Each stage can switch multiple scenes.</p>
 <p>Scenes contain nodes - layouts and regular components.</p>
 <p>You can visualize the hierarchy like this:</p>
-<figure>
 <p><img alt="" src="img/13_javaFX_hierarchy.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>The following code shows how to switch a scene from an action event.</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javafx.fxml.FXMLLoader</span><span class="p">;</span>
 </span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javafx.scene.Node</span><span class="p">;</span>

@@ -630,6 +630,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      References
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1523,7 +1532,7 @@ The Wrong Way (Compilation Error)  </p>
 <p>An empty <code>catch</code> hides the error, and the program continues as if nothing had happened. Show the error, log it, or throw another exception.</p>
 </div>
 <h2 id="24-advanced-comparator-methods">⁠2.4. Advanced Comparator Methods<a class="headerlink" href="#24-advanced-comparator-methods" title="Permanent link">&para;</a></h2>
-<p>Since Java 8, the <a href="https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html">Comparator interface</a> has been heavily enhanced with several static and default methods. These methods allow developers to chain sorting criteria and make the code incredibly concise and readable, especially when combined with method references.</p>
+<p>Since Java 8, the <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html">Comparator interface</a> has been heavily enhanced with several static and default methods. These methods allow developers to chain sorting criteria and make the code incredibly concise and readable, especially when combined with method references.</p>
 <p>Instead of writing a full lambda expression comparing two objects, you can define your sorting logic in a highly declarative way.</p>
 <h4 id="comparatorcomparing">Comparator.comparing()<a class="headerlink" href="#comparatorcomparing" title="Permanent link">&para;</a></h4>
 <p>This static method accepts a function (often a method reference) that extracts a sort key from the object. For instance, if you want to sort a list of Person objects by their age:</p>
@@ -1932,6 +1941,33 @@ The Wrong Way (Compilation Error)  </p>
 </span></code></pre></div>
 <p>The record generates the constructor, <code>title()</code>, <code>price()</code>, <code>format()</code> and <code>toString()</code>. The compact constructor runs before the attributes get their values, so an invalid book is never created. The switch expression has no <code>default</code>: it lists all the values of the <code>enum</code>, and if somebody adds a new format, the code does not compile until the new case is added.</p>
 </details>
+<h2 id="references">References <!--skip--><a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p><strong>Official API documentation (Java 25)</strong></p>
+<ul>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html">Package <code>java.util.function</code></a>: all the ready-made functional interfaces.</li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html"><code>Comparator</code></a>: <code>comparing()</code>, <code>thenComparing()</code>, <code>reversed()</code> and the other methods to build comparators.</li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html"><code>Record</code></a>: the base class of all records.</li>
+</ul>
+<p><strong>Tutorials on Dev.java</strong> (the official Java learning site, kept up to date with the current Java versions)</p>
+<ul>
+<li><a href="https://dev.java/learn/language/fp/lambdas/">Lambda Expressions</a>: index of the tutorial.</li>
+<li><a href="https://dev.java/learn/language/fp/lambdas/first-lambdas/">Writing Your First Lambda Expression</a></li>
+<li><a href="https://dev.java/learn/language/fp/lambdas/functional-interfaces/">Using Lambda Expressions in Your Application</a>: the interfaces of <code>java.util.function</code>.</li>
+<li><a href="https://dev.java/learn/language/fp/lambdas/method-references/">Writing Lambda Expressions as Method References</a></li>
+<li><a href="https://dev.java/learn/language/fp/lambdas/writing-comparators/">Writing and Combining Comparators</a></li>
+<li><a href="https://dev.java/learn/language/oop/records/">Using Records to Model Immutable Data</a></li>
+<li><a href="https://dev.java/learn/language/constructs/basics/using-var/">Using the Var Type Identifier</a></li>
+<li><a href="https://dev.java/learn/language/constructs/basics/switch-expression/">Branching with Switch Expressions</a></li>
+<li><a href="https://dev.java/learn/language/fp/pattern-matching/">Using Pattern Matching</a></li>
+</ul>
+<p><strong>Java Language Updates (Oracle)</strong></p>
+<ul>
+<li><a href="https://docs.oracle.com/en/java/javase/25/language/records.html">Record Classes</a>, <a href="https://docs.oracle.com/en/java/javase/25/language/pattern-matching-instanceof.html">Pattern Matching with <code>instanceof</code></a> and <a href="https://docs.oracle.com/en/java/javase/25/language/local-variable-type-inference.html">Local Variable Type Inference</a>: short guides with examples and the rules of each feature.</li>
+</ul>
+<p><strong>Background reading</strong></p>
+<ul>
+<li>The proposals that added these features to Java explain why they were designed this way: <a href="https://openjdk.org/jeps/395">JEP 395: Records</a>, <a href="https://openjdk.org/jeps/361">JEP 361: Switch Expressions</a>, <a href="https://openjdk.org/jeps/394">JEP 394: Pattern Matching for <code>instanceof</code></a> and <a href="https://openjdk.org/jeps/286">JEP 286: Local-Variable Type Inference</a>.</li>
+</ul>
 
 
 

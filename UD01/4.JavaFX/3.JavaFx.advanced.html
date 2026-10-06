@@ -1020,10 +1020,7 @@
 </span></code></pre></div>
 <p>Then, if we want to apply these styles to some selected controls, we need to assign them the corresponding class or id, from Scene Builder. We can also aggregate individual CSS properties there, or even attach a CSS style sheet file to an element an its descendants. All of this can be found inside the <em>Properties</em> panel in the right side, inside a CSS section.</p>
 <p>Once we have our CSS file created, we can add it to a scene by adding it to the main (root) container of the application (the style sheet is also applied to elements inside it).</p>
-<figure>
 <p><img alt="" src="img/13_css.png" width="60%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>Alternatively, we can also attach the CSS file to the scene with this line of code in the main application class’ <code>start</code> method (the path to the CSS file is relative to the main class package):</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Scene</span><span class="w"> </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scene</span><span class="p">(</span><span class="n">root</span><span class="p">);</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">scene</span><span class="p">.</span><span class="na">getStylesheets</span><span class="p">().</span><span class="na">add</span><span class="p">(</span>
@@ -1033,10 +1030,7 @@
 <div class="admonition question">
 <p class="admonition-title">Exercise 1</p>
 <p>Create a project called <strong>CalculatorCSS</strong>, that will be a copy of project <em>Calculator</em> from previous document. Change its default style by using a CSS file that sets the background color of the whole application to black, the labels' text color to white, and the font family to Courier New. At the end, your application should look like this:</p>
-<figure>
 <p><img alt="" src="img/13_calculator_css.png" width="40%" /></p>
-<figcaption></figcaption>
-</figure>
 </div>
 <details class="success">
 <summary>Solution: Exercise 1</summary>
@@ -1059,15 +1053,9 @@
 </details>
 <h2 id="32-applications-with-multiple-views">⁠3.2. Applications with multiple views<a class="headerlink" href="#32-applications-with-multiple-views" title="Permanent link">&para;</a></h2>
 <p>It is also useful to create applications with multiple views that can be easily swapped. For instance, an application with a login screen and a main screen. Let's see how it works with an example: create a new JavaFX project called <em>MultipleViews</em>. Rename default FXML file to <em>main.fxml</em> and create a view like this. </p>
-<figure>
 <p><img alt="" src="img/13_multiview1.png" width="40%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>We'll have two other views that will be loaded from this one. We must create a new FXML file to each new screen (call them <em>view1.fxml</em> and <em>view2.fxml</em>). Each FXML file is associated to a Controller class, that you have to create. The other two views will look like this:</p>
-<figure>
 <p><img alt="" src="img/13_multiview2.png" width="40%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>In the “Go View 1” button's action event method from main scene, we'll just need to load the FXML of the view we want to load, and replace what is shown in the main window with that.</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">goToView1</span><span class="p">(</span><span class="n">ActionEvent</span><span class="w"> </span><span class="n">event</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="p">{</span>
@@ -1200,16 +1188,10 @@
 <p>Charts are not needed in the rest of the course. Read this section if you are interested, or if you need them for a project.</p>
 </div>
 <p>Charts let us represent the information in a graphical, summarized way that is often much more understandable than just reading a table of data. You can find some different chart types in the chart list of Scene Builder.</p>
-<figure>
 <p><img alt="" src="img/13_charts.png" width="40%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>To use any of them, we just drag and drop it to the scene, like we do with any other common control. Depending on the chart type, it has some specific attributes and methods to provide the data. <a href="https://docs.oracle.com/javase/8/javafx/user-interface-tutorial/charts.htm">Here</a> you can have a look at some tutorials.</p>
 <p>For instance, if we are working with a <code>BarChart</code>, we need to clarify the data type for the X axis (categories) and for the Y axis (values). If we want to represent something like this:</p>
-<figure>
 <p><img alt="" src="img/13_charts2.png" width="40%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>Then we need to associate this BarChart element to our controller, and set an appropriate name for it (for instance, <code>chart</code>). After doing this, in the controller, we need to specify the data type of the X axis (categories) and the Y axis (numbers):</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nd">@FXML</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kd">private</span><span class="w"> </span><span class="n">BarChart</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Number</span><span class="o">&gt;</span><span class="w"> </span><span class="n">chart</span><span class="p">;</span>
@@ -1268,10 +1250,7 @@
 </tbody>
 </table>
 <p>Create a new JavaFX FXML project called Temperatures and add a bar chart (<code>BarChart</code> control) to it to represent this array. At the end, you should see something like this when launching the application:</p>
-<figure>
 <p><img alt="" src="img/13_charts3.png" width="60%" /></p>
-<figcaption></figcaption>
-</figure>
 </div>
 <details class="success">
 <summary>Solution: Exercise 3</summary>
@@ -1319,10 +1298,7 @@
 <h3 id="working-with-tables">Working with tables<a class="headerlink" href="#working-with-tables" title="Permanent link">&para;</a></h3>
 <p>There is a very useful control that we can use when we work with large amounts of data, or with some structured data that we need to keep visible at the same time: tables. This control lets us arrange the information so that we can show different registers in different rows, and different information about the same register in different columns.</p>
 <p>To deal with tables, we will use the <code>TableView</code> control. We can define the column headers with the <code>TableColumn</code> class. For instance, if we want to manage a list of books with their ISBN, title and author, we would create a table like this one:</p>
-<figure>
 <p><img alt="" src="img/13_tableview.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>Once we have our table created, we may need to fill it with some data that we have previously stored. It is recommended to create a class (a public class) that stores every object of the table (every row), and associate each column to an attribute of this class. In our previous example, if we want to work with books, we can create a <code>Book</code> class with three attributes (ISBN, title and author), and their corresponding getters and setters:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Book</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="p">{</span>
@@ -1436,24 +1412,15 @@
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>In <a href="https://youtu.be/YBZMYxBY6to">this video</a> you have a step by step tutorial about how to implement this application. You can follow it if you need some more help.</p>
-<figure>
 <p><iframe width="560" height="315" src="https://www.youtube.com/embed/YBZMYxBY6to?si=KZZTGQRxHGUwJlJU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
-<figcaption></figcaption>
-</figure>
 </div>
 <h3 id="layout-for-the-main-view">Layout for the main view<a class="headerlink" href="#layout-for-the-main-view" title="Permanent link">&para;</a></h3>
 <p>The main FXML view will have the following appearance:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu1.png" width="60%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>To get this appearance, we can, for instance, set a vertical <code>SplitPane</code> as the main layout. By default, it will have two <code>AnchorPanes</code> as layout managers for its two halves. That's ok for us, although we can change them anyway.</p>
 <p><strong>Defining the table</strong></p>
 <p>At the top half of the split pane, let's add a <code>TableView</code>. In order to make it fit the total size of the <code>AnchorPane</code>, right click on the table view and choose <em>Fit to Parent</em> option...</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu2.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>The table will have four columns:</p>
 <ul>
 <li>The name of a food that we have eaten. For instance, "Tomatoes", or "Milk".</li>
@@ -1462,25 +1429,13 @@
 <li>The amount of food in ounces (oz), that will be automatically calculated from previous column.</li>
 </ul>
 <p>In order to set the header of these four columns, we just need to add as many <code>TableColumn</code> elements to the table as we need:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu3.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>Then, we click on each <code>TableColumn</code> in the left panel, and change its properties in the right panel. For instance, for the first column, we change its <em>Text</em> property to "Food name"...</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu4.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>... and its fx:id property to reference it from our code:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu5.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>After changing these properties for the four columns, you'll get this table:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu6.png" width="90%" /></p>
-<figcaption></figcaption>
-</figure>
 <p><strong>Defining the bottom form</strong></p>
 <p>The bottom form will let us add food to the upper table. We will need the following form fields:</p>
 <ul>
@@ -1490,10 +1445,7 @@
 <li>A button to add the data to the table</li>
 </ul>
 <p>Let's start by adding each pair of label and associated field. For the first pair (food name), we start by adding the label, and then the text field next to it. As you can see when you move an item near others or near the borders of a container, there are some auxiliary lines that will help you align that item with the same margin as others or put some items in line. At the end, you should get something like this:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu7.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>For this example, we have associated the food name text field, weight text field, choice box and button with these <em>fx:ids</em>, respectively: <code>txtName</code>, <code>choiceCategory</code>, <code>txtWeight</code> and <code>btnAdd</code>. Associate each control an appropriate fx:id and update the controller.</p>
 <p>Now, we need to fill the choice box with the pre-defined list of possible values. First of all, specify the data type of the choice box in the controller:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kd">private</span><span class="w"> </span><span class="n">ChoiceBox</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">choiceCategory</span><span class="p">;</span>
@@ -1504,40 +1456,19 @@
 </span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="s">&quot;Milk derivatives&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Other&quot;</span><span class="p">));</span>
 </span></code></pre></div>
 <p>To help the form resize with the window, first we'll have to tell the controls how to resize. It can be helpful to wrap some controls in a <em>HBox</em> or <em>VBox</em> layout manager, in order to treat them as a whole. For instance, we wrap the Food name label, its associated text field and the Add button in a <em>HBox</em>. To group them inside an HBox, select all the controls involved (click them while pressing <em>shift</em> key), and in the menu select <em>Arrange</em> → <em>Wrap in</em> → <em>HBox</em>. You can also activate this menu by right-clicking on the selection itself.</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu8.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>After that, select the space (margin) that will separate the elements inside the HBox from each other (in pixels).</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu9.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>We repeat these same steps for the Food category row and for the Weight row. Then, we will have three HBox layout managers inside our AnchorPane:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu10.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>We can now wrap these HBoxes inside a VBox to treat the whole form at once. Select the three HBox containers and wrap them in a VBox, as we did before for the form controls. We can also set the vertical spacing for this VBox.</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu11.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>Finally, in order to let the form grow or shrink as we resize the window, select the VBox and anchor it to its left and right borders:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu12.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>If you try to resize the window now, you'll notice that labels may hide their content if they shrink too much. To avoid this, we can set a minimum width for them:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu13.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>We can also tell the input fields to grow as much as possible if we increase window width. This can be set with these two properties:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu14.png" width="60%" /></p>
-<figcaption></figcaption>
-</figure>
 <h3 id="loading-data-into-the-table">Loading data into the table<a class="headerlink" href="#loading-data-into-the-table" title="Permanent link">&para;</a></h3>
 <p>It's time to fill our food table with some data. In order to do so, we are going to create a class called <code>Food</code> in a package called <code>healthymenu.model</code>.</p>
 <p>This class will have the following attributes:</p>
@@ -1634,10 +1565,7 @@
 </span><span id="__span-35-6"><a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a><span class="n">tableFood</span><span class="p">.</span><span class="na">setItems</span><span class="p">(</span><span class="n">food</span><span class="p">);</span>
 </span></code></pre></div>
 <p>After these steps, we should see the table this way when we launch the application:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu15.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>Notice that we have associated each table column with a getter method of <code>Food</code> class by its name (without the <em>get</em> prefix). We can still improve the appearance of the table by formatting the weight in ounces with 2 decimal numbers. To do this, we can just return a formatted <em>String</em> in the corresponding getter (<code>Food</code> class), instead of returning just a float:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getWeightInOz</span><span class="p">()</span>
 </span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="p">{</span>
@@ -1700,20 +1628,11 @@
 </div>
 <p>Let's create now our secondary view. It will be a view with a pie chart and a button to go back to the main view. Create a new FXML file in the <em>resources</em> folder, in the same package than the primary FXML file. Call it <code>chart.fxml</code>, and create a new controller associated to it, in the same package than <code>MainController</code> class, called <code>ChartController</code>.</p>
 <p>Then, we edit FXML file in Scene Builder. We can use a vertical <code>SplitPane</code> as the main layout manager, with the top pane greater than the bottom pane:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu16.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>Add a PieChart at the top pane (and fit it to parent), and a button in the middle of the bottom pane. You should get something like this:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu17.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>In order to show this view from the main one, we need to add a new button in that main view. We can do it under the Add button:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu18.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <h3 id="adding-events">Adding events<a class="headerlink" href="#adding-events" title="Permanent link">&para;</a></h3>
 <p>To finish the main behaviour of our application, we need to add three events:</p>
 <ul>
@@ -1723,10 +1642,7 @@
 </ul>
 <p><strong>Adding new food to the table</strong></p>
 <p>To add new food to the table when we click on the Add button, we firstly specify the event name to be fired when we click on the button:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu19.png" width="70%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>Then we make the controller, and fill the code of this event handler:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">addFood</span><span class="p">(</span><span class="n">ActionEvent</span><span class="w"> </span><span class="n">event</span><span class="p">)</span>
 </span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="p">{</span>
@@ -1789,10 +1705,7 @@
 </span><span id="__span-44-19"><a id="__codelineno-44-19" name="__codelineno-44-19" href="#__codelineno-44-19"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Note how the main controller gives the food list to the chart controller, and how we (again) use functional programming to easily produce a map with the categories and the sum of their corresponding weights. This is what we reflect on the pie chart.</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu20.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p><strong>Changing view to main view</strong></p>
 <p>Finally, we need to add an event to the <em>Back to Main View</em> button in the <code>ChartController</code> to go back to the main view.</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">back</span><span class="p">(</span><span class="n">ActionEvent</span><span class="w"> </span><span class="n">event</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span>
@@ -1825,10 +1738,7 @@
 <div class="admonition question">
 <p class="admonition-title">Exercise 4</p>
 <p>Update the <strong>HealthyMenu</strong> project by adding a <em>Delete</em> button at the bottom form, with this appearance:</p>
-<figure>
 <p><img alt="" src="img/13_healthymenu21.png" width="80%" /></p>
-<figcaption></figcaption>
-</figure>
 <p>When that button is clicked, it will delete currently selected row from the table (and from the associated list and text file as well). Before deleting the row, a confirmation dialog will be shown to ask the user if he really wants to delete the selected row.</p>
 </div>
 <details class="success">
@@ -1908,10 +1818,7 @@
 <div class="admonition question">
 <p class="admonition-title">Exercise 5:</p>
 <p>Create a project named <strong>AnimationCredits</strong>. The window will have a black <code>FlowPane</code> at its bottom (use a <code>BorderPane</code> as main container), and inside this <code>FlowPane</code> there will be a label with white text with your name. This text must be continuously coming from the left side of the window and hiding at the right side, like a ticker.</p>
-<figure>
 <p><img alt="" src="img/13_animationcredits.png" width="50%" /></p>
-<figcaption></figcaption>
-</figure>
 </div>
 <details class="success">
 <summary>Solution: Exercise 5</summary>
