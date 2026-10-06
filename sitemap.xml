@@ -2,38 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/index.html</loc>
-         <lastmod>2026-09-30</lastmod>
+         <lastmod>2026-10-06</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/index.slides.html</loc>
-         <lastmod>2026-09-30</lastmod>
+         <lastmod>2026-10-06</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/UD01/index.html</loc>
+         <lastmod>2026-10-06</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/1.Initial.IDE.setup.html</loc>
-         <lastmod>2026-09-30</lastmod>
+         <lastmod>2026-10-06</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/2.Functional.Programming.Lambdas.html</loc>
-         <lastmod>2026-09-30</lastmod>
+         <lastmod>2026-10-06</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/3.Streams.html</loc>
-         <lastmod>2026-09-30</lastmod>
+         <lastmod>2026-10-06</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/4.JavaFX/index.html</loc>
-         <lastmod>2026-09-30</lastmod>
+         <lastmod>2026-10-06</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/4.JavaFX/1.JavaFX.introduction.html</loc>
-         <lastmod>2026-09-30</lastmod>
+         <lastmod>2026-10-06</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/4.JavaFX/2.JavaFx.development.html</loc>
-         <lastmod>2026-09-30</lastmod>
+         <lastmod>2026-10-06</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/4.JavaFX/3.JavaFx.advanced.html</loc>
-         <lastmod>2026-09-30</lastmod>
+         <lastmod>2026-10-06</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/UD02/index.html</loc>
+         <lastmod>2026-10-06</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/UD02/1.introduction.to.concurrency.html</loc>
+         <lastmod>2026-10-06</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/UD02/2.process.management.java.html</loc>
+         <lastmod>2026-10-06</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.2.T1.task.manager.html</loc>
+         <lastmod>2026-10-06</lastmod>
     </url>
 </urlset>

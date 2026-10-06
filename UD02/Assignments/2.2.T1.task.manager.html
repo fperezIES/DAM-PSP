@@ -1,0 +1,1013 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.2.T1.task.manager.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>⁠Assignment 2.2.T1: Mini Task Manager - Service and Process Programming</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#assignment-22t1-mini-task-manager" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Service and Process Programming" class="md-header__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Service and Process Programming
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠Assignment 2.2.T1: Mini Task Manager
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Service and Process Programming" class="md-nav__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Service and Process Programming
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DAM - Service and Process Programming
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Module Presentation Slides
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD01
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Initial Setup: Preparing Your Development Environment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Functional Programming in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Managing Collections with Streams
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    4.JavaFX
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            4.JavaFX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. First steps with JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. JavaFX application development
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Building complex JavaFX applications
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="assignment-22t1-mini-task-manager">⁠Assignment 2.2.T1: Mini Task Manager<a class="headerlink" href="#assignment-22t1-mini-task-manager" title="Permanent link">&para;</a></h1>
+<p>In this assignment you will complete a desktop application that launches and controls operating system processes. You will practise everything from <em>Process Management in Java</em>: launching processes, redirecting their output, checking their state and stopping them.</p>
+<p>The user interface is already built with JavaFX. Your job is to complete the <strong>controller</strong>.</p>
+<p><img alt="Main window: command field, process table, control buttons and log area" src="assets/task-manager/img/main-window.svg" /></p>
+<h2 id="1-learning-goals">⁠1. Learning Goals<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
+<p>When you finish this assignment you will be able to:</p>
+<ul>
+<li>Launch processes with <code>ProcessBuilder</code>, passing the program and its arguments correctly.</li>
+<li>Redirect the output of a process to a file.</li>
+<li>Check whether a process is alive and get its exit code.</li>
+<li>Stop a process in a normal way and in a forced way, and explain the difference.</li>
+<li>Get information about the processes of the system with <code>ProcessHandle</code> (optional part).</li>
+<li>Test and document an application that uses processes.</li>
+</ul>
+<h2 id="2-starting-point">⁠2. Starting Point<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
+<h3 id="21-download-and-run-the-project">⁠2.1. Download and run the project<a class="headerlink" href="#21-download-and-run-the-project" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Download the <a href="assets/task-manager/task-manager-skeleton.zip">starter project</a> and unzip it.</li>
+<li>In IntelliJ IDEA, choose <strong>File → Open</strong>, select the <strong><code>pom.xml</code></strong> file inside the <code>task-manager</code> folder and choose <strong>Open as Project</strong>.</li>
+<li>
+<p>Run <code>TaskManagerApp</code>, or use the Maven panel: <strong>Plugins → javafx → javafx:run</strong>. From a terminal:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn<span class="w"> </span>javafx:run
+</span></code></pre></div>
+</li>
+</ol>
+<p>The window opens, but the buttons do nothing yet.</p>
+<div class="admonition warning">
+<p class="admonition-title">Open the <code>pom.xml</code>, not the folder</p>
+<p>If you open the folder instead of the <code>pom.xml</code> file, IntelliJ may not configure the project completely. It compiles the Java classes but it does not copy <code>task-manager.fxml</code>, and the application stops with the message <em>task-manager.fxml not found in target/classes</em>.</p>
+<p>To fix it, close the project and open it again through its <code>pom.xml</code>. Then use <strong>Build → Rebuild Project</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Requirements</p>
+<p>The project uses Java 21 or later and JavaFX 21. Maven downloads JavaFX automatically.</p>
+</div>
+<h3 id="22-files-of-the-project">⁠2.2. Files of the project<a class="headerlink" href="#22-files-of-the-project" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Content</th>
+<th style="text-align: left;">Do you change it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>task-manager.fxml</code></td>
+<td style="text-align: left;">The window: two tabs, tables, buttons and log area.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TaskManagerApp.java</code></td>
+<td style="text-align: left;">Loads the window. When it is closed, calls <code>controller.shutdown()</code>.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ManagedProcess.java</code></td>
+<td style="text-align: left;">One row of the table: the <code>Process</code>, the command, the start time, the log file, the status and the exit code.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CommandLine.java</code></td>
+<td style="text-align: left;"><code>CommandLine.split(text)</code> turns <code>ping -c 3 localhost</code> into <code>[ping, -c, 3, localhost]</code>. Text between double quotes is kept as one argument.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TaskManagerController.java</code></td>
+<td style="text-align: left;">Event handlers of the buttons, with <code>TODO</code> comments.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Read <code>ManagedProcess</code> before you start. You will use these methods:</p>
+<ul>
+<li><code>getProcess()</code>: the <code>Process</code> object.</li>
+<li><code>getLogFile()</code>: the path of the log file of the process.</li>
+<li><code>markFinished(int code)</code>: changes the status to <code>FINISHED</code> and stores the exit code. The table updates itself.</li>
+<li><code>isFinished()</code>: <code>true</code> if <code>markFinished()</code> was already called.</li>
+</ul>
+<h3 id="23-how-the-application-works">⁠2.3. How the application works<a class="headerlink" href="#23-how-the-application-works" title="Permanent link">&para;</a></h3>
+<p>Each process writes its output into its <strong>own log file</strong>, inside a <code>logs</code> folder. The application does not read the output while the process runs. It reads the file when the user presses <strong>Show log</strong>.</p>
+<pre class="mermaid"><code>flowchart LR
+    U(["User"]) -- "Launch" --&gt; C["TaskManagerController"]
+    C -- "start()" --&gt; P["Child process"]
+    P -- "stdout + stderr" --&gt; L[("logs/process-XXXX.log")]
+    U -- "Show log" --&gt; C
+    C -- "reads" --&gt; L
+    U -- "Stop / Force kill" --&gt; C
+    C -- "destroy() / destroyForcibly()" --&gt; P
+    U -- "Refresh status" --&gt; C
+    C -- "isAlive() / exitValue()" --&gt; P</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">Never call <code>waitFor()</code> in the controller</p>
+<p>The controller runs in the <strong>JavaFX thread</strong>, the one that draws the window. If it blocks in <code>waitFor()</code>, or reads the output of a process that never ends, the window <strong>freezes</strong> until the process finishes. This is why we redirect the output to a file and check the state with the <strong>Refresh status</strong> button. In the next sections of the unit you will learn to use threads to solve this in a better way.</p>
+</div>
+<h2 id="3-tasks">⁠3. Tasks<a class="headerlink" href="#3-tasks" title="Permanent link">&para;</a></h2>
+<p>Complete the methods of <code>TaskManagerController</code> in order. Each <code>TODO</code> in the code has the same number as the steps below.</p>
+<h3 id="31-level-1-launch-processes">⁠3.1. Level 1: Launch processes<a class="headerlink" href="#31-level-1-launch-processes" title="Permanent link">&para;</a></h3>
+<p>Method <code>onLaunch()</code>:</p>
+<ol>
+<li>Read the command. If it is empty, show a warning (<code>showWarning()</code>) and stop.</li>
+<li>
+<p>Create the <code>logs</code> folder and a new log file inside it:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Files</span><span class="p">.</span><span class="na">createDirectories</span><span class="p">(</span><span class="n">LOG_DIR</span><span class="p">);</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">Path</span><span class="w"> </span><span class="n">logFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">createTempFile</span><span class="p">(</span><span class="n">LOG_DIR</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;process-&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.log&quot;</span><span class="p">);</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Create a <code>ProcessBuilder</code> with <code>CommandLine.split(text)</code>. Redirect stdout to the log file and merge stderr into stdout.</p>
+</li>
+<li>Start the process, create a <code>ManagedProcess</code>, add it to the <code>processes</code> list and select the new row. Clear the command field.</li>
+<li>If the process cannot be started, show an error (<code>showError()</code>) with the message of the exception.</li>
+</ol>
+<p><strong>Check:</strong> launch <code>ping localhost</code> (or <code>ping -t localhost</code> on Windows). A new row appears with its PID and status <code>RUNNING</code>. Find the same PID with the Task Manager or with <code>ps</code>. Then launch <code>abc123</code>: an error message appears.</p>
+<h3 id="32-level-2-control-processes">⁠3.2. Level 2: Control processes<a class="headerlink" href="#32-level-2-control-processes" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>onStop()</code>: stop the selected process with <code>destroy()</code>. If there is no selection, or the process is not alive, show a warning.</li>
+<li><code>onForceKill()</code>: the same with <code>destroyForcibly()</code>. Avoid repeating code: write a private method that returns the selected process only if it is alive.</li>
+<li><code>onRefresh()</code>: for each process not marked as finished, if it is not alive, call <code>markFinished()</code> with its exit code.</li>
+<li><code>onShowLog()</code>: read the log file of the selected process and show it in <code>logArea</code>. Update <code>logLabel</code> with the PID and the path of the file.</li>
+<li><code>onRemoveFinished()</code>: refresh the status and remove the finished processes from the table.</li>
+<li><code>shutdown()</code>: if there are processes alive when the window closes, ask the user (an <code>Alert</code> of type <code>CONFIRMATION</code> with the buttons <code>YES</code> and <code>NO</code>) whether to stop them.</li>
+</ol>
+<p><strong>Check:</strong> launch a long <code>ping</code>, press <strong>Show log</strong> several times and see how the log grows. Stop it, press <strong>Refresh status</strong> and look at the exit code. Repeat with <strong>Force kill</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Reading a file that may contain strange characters</p>
+<p><code>Files.readString()</code> throws an exception if the file has characters that are not valid in the charset. This version replaces them instead:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">String</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">Files</span><span class="p">.</span><span class="na">readAllBytes</span><span class="p">(</span><span class="n">path</span><span class="p">),</span><span class="w"> </span><span class="n">Charset</span><span class="p">.</span><span class="na">defaultCharset</span><span class="p">());</span>
+</span></code></pre></div>
+</div>
+<h3 id="33-level-3-optional-automatic-status">⁠3.3. Level 3 (optional): Automatic status<a class="headerlink" href="#33-level-3-optional-automatic-status" title="Permanent link">&para;</a></h3>
+<p>Pressing <strong>Refresh status</strong> is not very comfortable. <code>Process.onExit()</code> lets you run an action when the process ends. Add this to <code>onLaunch()</code>, after creating <code>item</code>:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">process</span><span class="p">.</span><span class="na">onExit</span><span class="p">().</span><span class="na">thenAccept</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">        </span><span class="n">Platform</span><span class="p">.</span><span class="na">runLater</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">item</span><span class="p">.</span><span class="na">markFinished</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">exitValue</span><span class="p">())));</span>
+</span></code></pre></div>
+<p>The action of <code>onExit()</code> runs in a different thread, and only the JavaFX thread can modify the window. <code>Platform.runLater()</code> sends the change to the JavaFX thread. For now, use it as a recipe. You will understand it completely when you study threads.</p>
+<h3 id="34-level-4-optional-system-processes">⁠3.4. Level 4 (optional): System processes<a class="headerlink" href="#34-level-4-optional-system-processes" title="Permanent link">&para;</a></h3>
+<p>Complete the second tab using <code>ProcessHandle</code>:</p>
+<ol>
+<li><code>onRefreshSystem()</code>: use <code>ProcessHandle.allProcesses()</code> and Streams to show the processes whose command contains the text of the filter (ignoring case), sorted by PID. Show how many processes were found in <code>systemInfoLabel</code>.</li>
+<li><code>onKillSystem()</code>: kill the selected process with <code>destroy()</code>, after asking for confirmation. Do not allow killing the task manager itself (<code>ProcessHandle.current()</code>). If <code>destroy()</code> returns <code>false</code>, show an error.</li>
+</ol>
+<p><strong>Check:</strong> filter by <code>java</code>. Your task manager appears in the list. Launch a <code>ping</code> in the first tab, find it in the second tab and look at its <em>Parent PID</em>: whose PID is it?</p>
+<h2 id="4-commands-to-test-the-application">⁠4. Commands to Test the Application<a class="headerlink" href="#4-commands-to-test-the-application" title="Permanent link">&para;</a></h2>
+<h3 id="41-console-commands">⁠4.1. Console commands<a class="headerlink" href="#41-console-commands" title="Permanent link">&para;</a></h3>
+<p>Start with console commands. They are easy to control and they write output to the log.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">Linux / macOS</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ping -t localhost</code></td>
+<td style="text-align: left;">Runs until you stop it.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ping -n 5 localhost</code></td>
+<td style="text-align: left;">Ends after about 5 seconds with exit code 0.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>java -version</code></td>
+<td style="text-align: left;">Ends immediately. It writes to stderr.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ping -n 1 nonexistent.invalid</code></td>
+<td style="text-align: left;">Ends with an exit code different from 0.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cmd /c dir C:\Windows</code></td>
+<td style="text-align: left;">Needs a shell, because <code>dir</code> is not a program.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ping localhost</code></td>
+<td style="text-align: left;">Runs until you stop it.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ping -c 5 localhost</code></td>
+<td style="text-align: left;">Ends after about 5 seconds with exit code 0.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>java -version</code></td>
+<td style="text-align: left;">Ends immediately. It writes to stderr.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ping -c 1 nonexistent.invalid</code></td>
+<td style="text-align: left;">Ends with an exit code different from 0.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sh -c "echo Hello $USER"</code></td>
+<td style="text-align: left;">Needs a shell, because of the variable <code>$USER</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<h3 id="42-graphical-applications">⁠4.2. Graphical applications<a class="headerlink" href="#42-graphical-applications" title="Permanent link">&para;</a></h3>
+<p>With graphical applications you can <em>see</em> that your task manager really launches and stops programs. But be careful: some commands start a small <strong>launcher</strong> process that opens the real application and ends. In that case, the process in your table is not the window you see.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">Linux</label><label for="__tabbed_2_3">macOS</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Behaviour in the task manager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>charmap.exe</code></td>
+<td style="text-align: left;">Opens the Character Map. <strong>Stop</strong> closes the window.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>msinfo32.exe</code></td>
+<td style="text-align: left;">Opens System Information. <strong>Stop</strong> closes the window.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>jconsole</code></td>
+<td style="text-align: left;">Java monitoring tool included in the JDK. <strong>Stop</strong> closes the window. See the tip below.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>calc.exe</code></td>
+<td style="text-align: left;"><strong>Launcher.</strong> The calculator opens, but the process ends immediately (<code>FINISHED</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>notepad.exe</code></td>
+<td style="text-align: left;">On Windows 11 it may behave like <code>calc.exe</code>. On Windows 10 <strong>Stop</strong> closes the window.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Behaviour in the task manager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>xeyes</code> or <code>xclock</code></td>
+<td style="text-align: left;">Small classic X11 programs (package <code>x11-apps</code>). <strong>Stop</strong> closes the window.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gnome-calculator</code></td>
+<td style="text-align: left;"><strong>Stop</strong> closes the window. If the calculator is already open, the new process gives the order to the open one and ends.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gnome-text-editor</code> or <code>gedit</code></td>
+<td style="text-align: left;">Same as <code>gnome-calculator</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>jconsole</code></td>
+<td style="text-align: left;">Java monitoring tool included in the JDK. <strong>Stop</strong> closes the window.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Behaviour in the task manager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>jconsole</code></td>
+<td style="text-align: left;">Java monitoring tool included in the JDK. <strong>Stop</strong> closes the window.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>open -a Calculator</code></td>
+<td style="text-align: left;"><strong>Launcher.</strong> The calculator opens, but <code>open</code> ends immediately (<code>FINISHED</code>, exit code 0).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>open -W -a Chess</code></td>
+<td style="text-align: left;"><code>-W</code> makes <code>open</code> <strong>wait</strong> until you quit Chess, so it stays <code>RUNNING</code>. Quit Chess and refresh: now it is <code>FINISHED</code>. But if you press <strong>Stop</strong>, you stop <code>open</code>, not Chess: the window stays open.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>open -a TextEdit</code></td>
+<td style="text-align: left;">Same as <code>open -a Calculator</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>On macOS, graphical applications are started through <code>open</code>. If you try to run the program inside the application bundle directly (for example <code>/System/Applications/Calculator.app/Contents/MacOS/Calculator</code>), macOS kills it immediately (exit code <code>137</code>) because system applications can only be started by the system.</p>
+</div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title"><code>jconsole</code> works on every system</p>
+<p><code>jconsole</code> is in the <code>bin</code> folder of the JDK. If it is not in your <code>PATH</code>, write the full path between double quotes, for example:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>&quot;C:\Program Files\Eclipse Adoptium\jdk-25.0.3+9\bin\jconsole.exe&quot;
+</span></code></pre></div>
+<p><code>jconsole</code> lists the Java processes of your computer. Look for your task manager in its list!</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Launchers are not a bug in your code</p>
+<p>When your table shows <code>FINISHED</code> but the window is still open, the process you launched really finished: it was a launcher. Your code is correct. You can check it in the <strong>System processes</strong> tab or with the Task Manager of your system: the window belongs to a different process, with a different PID. Use this case in your documentation (see section 5).</p>
+</div>
+<h2 id="5-documentation">⁠5. Documentation<a class="headerlink" href="#5-documentation" title="Permanent link">&para;</a></h2>
+<p>Add a <code>README.md</code> file to the root of the project with:</p>
+<ol>
+<li>Your name and the operating system and Java version you used.</li>
+<li>Screenshots of the application with several processes, at least one <code>RUNNING</code> and one <code>FINISHED</code>.</li>
+<li>A table with the tests you have done: command, action (launch, stop, force kill...), expected result and real result.</li>
+<li>Short answers to these questions:<ol>
+<li>Which exit code do you get when you stop a <code>ping</code> with <strong>Stop</strong>? And with <strong>Force kill</strong>? Why are they different? (If you use Windows, explain why they are the same.)</li>
+<li>What happens if you write the whole command as one string, <code>new ProcessBuilder("ping localhost")</code>? Why?</li>
+<li>Launch <code>calc.exe</code> (Windows), <code>open -a Calculator</code> (macOS) or <code>gnome-calculator</code> twice (Linux) and look at its status. What has happened? On macOS, also launch <code>open -W -a Chess</code> and press <strong>Stop</strong>: why does the window stay open?</li>
+<li>Why do we redirect the output to a file instead of reading it with <code>inputReader()</code> in the controller?</li>
+<li>Close the application with a process running and answer <strong>No</strong> to the question. Is the process still running? How can you check it?</li>
+</ol>
+</li>
+</ol>
+<h2 id="6-submission-and-evaluation">⁠6. Submission and Evaluation<a class="headerlink" href="#6-submission-and-evaluation" title="Permanent link">&para;</a></h2>
+<p>Submit a <code>.zip</code> file with the project folder, <strong>without</strong> the <code>target</code> and <code>logs</code> folders.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criteria</th>
+<th style="text-align: left;">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Level 1:</strong> launches processes correctly, with log file and error handling.</td>
+<td style="text-align: left;">30%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 2:</strong> stop, force kill, refresh, show log, remove finished and shutdown work correctly.</td>
+<td style="text-align: left;">40%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Documentation:</strong> README with tests, screenshots and answers.</td>
+<td style="text-align: left;">20%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Code quality:</strong> clear names, no repeated code, no warnings ignored without reason.</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Optional levels 3 and 4</strong></td>
+<td style="text-align: left;">up to +10%</td>
+</tr>
+</tbody>
+</table>
+<p>The application must not freeze in any situation. An application that freezes in a normal use case cannot get more than 50% in Level 2.</p>
+<h2 id="7-references">⁠7. References<a class="headerlink" href="#7-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../2.process.management.java.html">Process Management in Java</a> (unit notes)</li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ProcessBuilder.html">Java 25 API: <code>ProcessBuilder</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Process.html">Java 25 API: <code>Process</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ProcessHandle.html">Java 25 API: <code>ProcessHandle</code></a></li>
+<li><a href="https://openjfx.io/javadoc/21/javafx.controls/javafx/scene/control/TableView.html">JavaFX 21 API: <code>TableView</code></a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

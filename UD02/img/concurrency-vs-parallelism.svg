@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Concurrency versus parallelism timeline">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#607d8b"/></marker></defs>
+<rect x="0" y="0" width="740" height="310" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" text-anchor="start" fill="#263238">Concurrency: 3 processes, 1 core (time slicing)</text>
+<text x="20" y="68" font-size="14" font-weight="bold" text-anchor="start" fill="#263238">Core 0</text>
+<rect x="110" y="45" width="66" height="36" rx="4" fill="#1e88e5"/>
+<text x="143.0" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text>
+<rect x="176" y="45" width="4" height="36" fill="#455a64"/>
+<rect x="180" y="45" width="66" height="36" rx="4" fill="#fb8c00"/>
+<text x="213.0" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">B</text>
+<rect x="246" y="45" width="4" height="36" fill="#455a64"/>
+<rect x="250" y="45" width="66" height="36" rx="4" fill="#1e88e5"/>
+<text x="283.0" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text>
+<rect x="316" y="45" width="4" height="36" fill="#455a64"/>
+<rect x="320" y="45" width="66" height="36" rx="4" fill="#43a047"/>
+<text x="353.0" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">C</text>
+<rect x="386" y="45" width="4" height="36" fill="#455a64"/>
+<rect x="390" y="45" width="66" height="36" rx="4" fill="#fb8c00"/>
+<text x="423.0" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">B</text>
+<rect x="456" y="45" width="4" height="36" fill="#455a64"/>
+<rect x="460" y="45" width="66" height="36" rx="4" fill="#1e88e5"/>
+<text x="493.0" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text>
+<rect x="526" y="45" width="4" height="36" fill="#455a64"/>
+<rect x="530" y="45" width="66" height="36" rx="4" fill="#43a047"/>
+<text x="563.0" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">C</text>
+<rect x="596" y="45" width="4" height="36" fill="#455a64"/>
+<rect x="600" y="45" width="66" height="36" rx="4" fill="#fb8c00"/>
+<text x="633.0" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">B</text>
+<rect x="666" y="45" width="4" height="36" fill="#455a64"/>
+<line x1="110" y1="100" x2="680" y2="100" stroke="#607d8b" stroke-width="2" marker-end="url(#arr)"/>
+<text x="688" y="105" font-size="13" font-weight="normal" text-anchor="start" fill="#607d8b">time</text>
+<text x="20" y="145" font-size="16" font-weight="bold" text-anchor="start" fill="#263238">Parallelism: 3 processes, 2 cores</text>
+<text x="20" y="183" font-size="14" font-weight="bold" text-anchor="start" fill="#263238">Core 0</text>
+<rect x="110" y="160" width="136" height="36" rx="4" fill="#1e88e5"/>
+<text x="178.0" y="183" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text>
+<rect x="246" y="160" width="4" height="36" fill="#455a64"/>
+<rect x="250" y="160" width="136" height="36" rx="4" fill="#43a047"/>
+<text x="318.0" y="183" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">C</text>
+<rect x="386" y="160" width="4" height="36" fill="#455a64"/>
+<rect x="390" y="160" width="136" height="36" rx="4" fill="#1e88e5"/>
+<text x="458.0" y="183" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text>
+<rect x="526" y="160" width="4" height="36" fill="#455a64"/>
+<rect x="530" y="160" width="136" height="36" rx="4" fill="#43a047"/>
+<text x="598.0" y="183" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">C</text>
+<rect x="666" y="160" width="4" height="36" fill="#455a64"/>
+<text x="20" y="227" font-size="14" font-weight="bold" text-anchor="start" fill="#263238">Core 1</text>
+<rect x="110" y="204" width="560" height="36" rx="4" fill="#fb8c00"/>
+<text x="390.0" y="227" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">B</text>
+<line x1="110" y1="259" x2="680" y2="259" stroke="#607d8b" stroke-width="2" marker-end="url(#arr)"/>
+<text x="688" y="264" font-size="13" font-weight="normal" text-anchor="start" fill="#607d8b">time</text>
+<rect x="20" y="280" width="16" height="16" rx="3" fill="#1e88e5"/>
+<text x="42" y="293" font-size="13" font-weight="normal" text-anchor="start" fill="#263238">Process A</text>
+<rect x="130" y="280" width="16" height="16" rx="3" fill="#fb8c00"/>
+<text x="152" y="293" font-size="13" font-weight="normal" text-anchor="start" fill="#263238">Process B</text>
+<rect x="240" y="280" width="16" height="16" rx="3" fill="#43a047"/>
+<text x="262" y="293" font-size="13" font-weight="normal" text-anchor="start" fill="#263238">Process C</text>
+<rect x="350" y="280" width="6" height="16" fill="#455a64"/>
+<text x="362" y="293" font-size="13" font-weight="normal" text-anchor="start" fill="#263238">Context switch (the CPU does no useful work)</text>
+</svg>
