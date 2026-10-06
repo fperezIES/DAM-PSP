@@ -1,0 +1,10 @@
+/* Whole application: black background and Courier New font */
+.root {
+    -fx-background-color: black;
+    -fx-font-family: "Courier New";
+}
+
+/* Text of the labels in white */
+.label {
+    -fx-text-fill: white;
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="300.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.animationcredits.HelloController">
+    <bottom>
+        <FlowPane fx:id="flowPane" style="-fx-background-color: black;">
+            <padding>
+                <Insets bottom="10.0" top="10.0"/>
+            </padding>
+            <Label fx:id="lblName" text="Your Name" textFill="WHITE">
+                <font>
+                    <Font size="20.0"/>
+                </font>
+            </Label>
+        </FlowPane>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,1164 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.4.T1.concurrent.kitchen.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>⁠Assignment 2.4.T1: Concurrent Kitchen - Service and Process Programming</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#assignment-24t1-concurrent-kitchen" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Service and Process Programming" class="md-header__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Service and Process Programming
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠Assignment 2.4.T1: Concurrent Kitchen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Service and Process Programming" class="md-nav__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Service and Process Programming
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DAM - Service and Process Programming
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Module Presentation Slides
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD01
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Initial Setup: Preparing Your Development Environment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Functional Programming in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Managing Collections with Streams
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    4.JavaFX
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            4.JavaFX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. First steps with JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. JavaFX application development
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Building complex JavaFX applications
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD02
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introduction to Concurrent Programming
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Process Management in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Threads in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Thread Synchronization
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Modern Concurrency in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Concurrency in JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="assignment-24t1-concurrent-kitchen">⁠Assignment 2.4.T1: Concurrent Kitchen<a class="headerlink" href="#assignment-24t1-concurrent-kitchen" title="Permanent link">&para;</a></h1>
+<p>In this assignment you will simulate the kitchen of a fast-food restaurant. <strong>Cooks</strong> prepare orders and leave them on a <strong>counter</strong>. <strong>Customers</strong> come to the counter and pick them up. Each cook and each customer is a thread, and the counter is the resource that all of them share.</p>
+<p>This is the <strong>producer-consumer</strong> problem: some threads produce data and others consume it, through a buffer with limited space. You will find it everywhere in real software: print queues, message queues, the requests that arrive to a web server, the frames of a video player...</p>
+<p>You will practise the contents of <em>Threads in Java</em> and <em>Thread Synchronization</em>: creating, starting and stopping threads, thread states, race conditions, <code>synchronized</code>, <code>wait()</code> and <code>notifyAll()</code>.</p>
+<pre class="mermaid"><code>flowchart LR
+    C1["Cook-1"] -- "placeOrder()" --&gt; K[("Counter&lt;br/&gt;max. 5 orders")]
+    C2["Cook-2"] -- "placeOrder()" --&gt; K
+    K -- "pickUpOrder()" --&gt; U1["Customer-1"]
+    K -- "pickUpOrder()" --&gt; U2["Customer-2"]
+    K -- "pickUpOrder()" --&gt; U3["Customer-3"]</code></pre>
+<h2 id="1-learning-goals">⁠1. Learning Goals<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
+<p>When you finish this assignment you will be able to:</p>
+<ul>
+<li>Create threads from a <code>Runnable</code>, give them a name and start them.</li>
+<li>Stop threads in an orderly way with <code>interrupt()</code> and wait for them with <code>join()</code>.</li>
+<li>Recognise the states of a thread (<code>RUNNABLE</code>, <code>TIMED_WAITING</code>, <code>WAITING</code>, <code>BLOCKED</code>, <code>TERMINATED</code>) and explain why a thread is in each one.</li>
+<li>Detect a race condition and fix it with atomic variables.</li>
+<li>Write a monitor with <code>synchronized</code>, <code>wait()</code> and <code>notifyAll()</code>.</li>
+<li>Debug and document a multithreaded program with logs and thread dumps.</li>
+</ul>
+<h2 id="2-starting-point">⁠2. Starting Point<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
+<h3 id="21-download-and-run-the-project">⁠2.1. Download and run the project<a class="headerlink" href="#21-download-and-run-the-project" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Download the <a href="assets/concurrent-kitchen/concurrent-kitchen-skeleton.zip">starter project</a> and unzip it.</li>
+<li>In IntelliJ IDEA, choose <strong>File → Open</strong>, select the <strong><code>pom.xml</code></strong> file inside the <code>concurrent-kitchen</code> folder and choose <strong>Open as Project</strong>.</li>
+<li>
+<p>Run the class <code>Restaurant</code>. From a terminal:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java
+</span></code></pre></div>
+<p>To run another class with <code>main()</code>, for example <code>StatsRaceTest</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.kitchen.StatsRaceTest
+</span></code></pre></div>
+</li>
+</ol>
+<p>At the beginning, <code>Restaurant</code> finishes immediately: its <code>main()</code> method is empty.</p>
+<div class="admonition note">
+<p class="admonition-title">Requirements</p>
+<p>The project uses Java 21 or later. It does not need any external library.</p>
+</div>
+<h3 id="22-files-of-the-project">⁠2.2. Files of the project<a class="headerlink" href="#22-files-of-the-project" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Content</th>
+<th style="text-align: left;">Do you change it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Order.java</code></td>
+<td style="text-align: left;">A <code>record</code> with the number of the order, the dish and the name of the cook. Its <code>toString()</code> returns <code>#5 Burger</code>.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Log.java</code></td>
+<td style="text-align: left;"><code>Log.print(message)</code> prints the time, the name of the current thread and the message.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Counter.java</code></td>
+<td style="text-align: left;">The interface of a counter: <code>placeOrder()</code>, <code>pickUpOrder()</code> and <code>size()</code>.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>UnsafeCounter.java</code></td>
+<td style="text-align: left;">A counter <strong>without synchronization</strong>. It never waits. Use it in level 1 to see what goes wrong.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>StatsRaceTest.java</code></td>
+<td style="text-align: left;">A program that checks if <code>Stats</code> works with several threads.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Stats.java</code></td>
+<td style="text-align: left;">The next order number and the totals. It is <strong>not thread-safe</strong>.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Cook.java</code></td>
+<td style="text-align: left;">The producer.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Customer.java</code></td>
+<td style="text-align: left;">The consumer.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SyncCounter.java</code></td>
+<td style="text-align: left;">The thread-safe counter.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Restaurant.java</code></td>
+<td style="text-align: left;">The <code>main()</code> method: opens the restaurant, closes it and shows a summary.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>TODO</code> in the code has the same number as the steps below.</p>
+<h3 id="23-rules-of-the-restaurant">⁠2.3. Rules of the restaurant<a class="headerlink" href="#23-rules-of-the-restaurant" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The counter holds at most <code>CAPACITY</code> orders (5). Orders are picked up in the same order they were placed.</li>
+<li>A cook who finds the counter <strong>full</strong> waits until there is space.</li>
+<li>A customer who finds the counter <strong>empty</strong> waits until there is an order.</li>
+<li>After <code>OPEN_SECONDS</code> seconds the restaurant closes. Everybody stops what they are doing and goes home, even if they are waiting at the counter.</li>
+</ul>
+<p>When the restaurant closes, <code>printSummary()</code> checks that no order has been lost or duplicated:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>orders placed on the counter = orders served + orders left on the counter
+</span></code></pre></div>
+<h2 id="3-tasks">⁠3. Tasks<a class="headerlink" href="#3-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="31-level-1-cooks-and-customers">⁠3.1. Level 1: Cooks and customers<a class="headerlink" href="#31-level-1-cooks-and-customers" title="Permanent link">&para;</a></h3>
+<p>In this level you create the threads. They share the <code>UnsafeCounter</code>, so the program will <strong>not</strong> work well yet. That is expected.</p>
+<ol>
+<li>
+<p><strong><code>Cook.run()</code></strong>: repeat until the thread is interrupted:</p>
+<ol>
+<li>Prepare the dish: sleep a random time between 500 and 2000 ms (<code>random.nextInt(500, 2001)</code>).</li>
+<li>Create an <code>Order</code> with a new number (<code>stats.nextOrderId()</code>), a random dish of <code>MENU</code> and the name of the current thread. Print <code>prepared #5 Burger</code>.</li>
+<li>Leave the order on the counter (<code>counter.placeOrder()</code>) and then call <code>stats.orderPlaced()</code>.</li>
+</ol>
+<p>When the thread is interrupted, print <code>the kitchen is closed, going home</code> and finish.</p>
+</li>
+<li>
+<p><strong><code>Customer.run()</code></strong>: repeat until the thread is interrupted:</p>
+<ol>
+<li>Walk to the counter: sleep a random time between 1000 and 3000 ms.</li>
+<li>Print <code>arrives at the counter</code> and pick up an order (<code>counter.pickUpOrder()</code>).</li>
+<li>Add 1 to <code>ordersPickedUp</code> and call <code>stats.orderServed()</code>.</li>
+<li>Print <code>eats #5 Burger (cooked by Cook-1)</code>.</li>
+</ol>
+<p>When the thread is interrupted, print <code>the restaurant is closed, leaving</code> and finish.</p>
+</li>
+<li>
+<p><strong><code>Restaurant.main()</code></strong>: create <code>COOKS</code> threads named <code>Cook-1</code>, <code>Cook-2</code>... and <code>CUSTOMERS</code> threads named <code>Customer-1</code>, <code>Customer-2</code>... All of them receive the <strong>same</strong> <code>counter</code> and <code>stats</code> objects. Keep the threads in the list <code>threads</code> and the <code>Customer</code> objects in the list <code>customers</code>. Print <code>opening the restaurant for 20 seconds</code> and start all the threads.</p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Do not swallow <code>InterruptedException</code></p>
+<p><code>sleep()</code>, <code>wait()</code> and the methods of <code>Counter</code> throw <code>InterruptedException</code> when somebody interrupts the thread. The exception is the signal to finish. Put the <strong>whole loop</strong> inside the <code>try</code>, and leave the loop in the <code>catch</code>. An empty <code>catch</code> inside the loop loses the request, and the thread never stops. Review <a href="../3.threads.in.java.html#36-stopping-a-thread">Stopping a Thread</a>.</p>
+</div>
+<p><strong>Check:</strong> run <code>Restaurant</code>. Messages from all the threads appear mixed, each one with its thread name. The program does not stop yet: stop it with the red square button of IntelliJ (or <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> in the terminal).</p>
+<p>Now break the restaurant on purpose. Change the constants and run it again:</p>
+<ul>
+<li><strong>1 cook and 5 customers.</strong> Soon a customer picks up <code>null</code> and its thread dies with a <code>NullPointerException</code>.</li>
+<li><strong>5 cooks and 1 customer.</strong> The counter shows <code>(12/5)</code>: there are more orders than space.</li>
+</ul>
+<p>Save some of these lines for the documentation. Then restore the values (2 cooks and 3 customers).</p>
+<h3 id="32-level-2-synchronization">⁠3.2. Level 2: Synchronization<a class="headerlink" href="#32-level-2-synchronization" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Fix <code>Stats</code>.</strong> Run <code>StatsRaceTest</code>. Four threads use the same <code>Stats</code> object at the same time, and some order numbers are repeated and some increments are lost:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Different order numbers: 284,596 (expected 400,000)
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Placed orders:           284,456 (expected 400,000)
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ERROR: Stats is NOT thread-safe
+</span></code></pre></div>
+<p>Make <code>Stats</code> thread-safe with <strong>atomic variables</strong> (<code>AtomicInteger</code>) and run the test again until it shows <code>OK</code>. Review <a href="../4.thread.synchronization.html#42-race-conditions">Race Conditions</a> and <a href="../4.thread.synchronization.html#atomic-variables">Atomic variables</a>.</p>
+</li>
+<li>
+<p><strong>Write <code>SyncCounter</code>.</strong> It is a <strong>monitor</strong>: an object whose methods are <code>synchronized</code> and where threads wait for a condition with <code>wait()</code>.</p>
+<ul>
+<li><code>placeOrder()</code>: <strong>while</strong> the counter is full, print <code>counter FULL, waiting...</code> and call <code>wait()</code>. Then add the order at the end, print <code>placed #5 Burger -&gt; (3/5) [#3 Salad, #4 Pizza, #5 Burger]</code> (use <code>toString()</code>) and call <code>notifyAll()</code>.</li>
+<li><code>pickUpOrder()</code>: <strong>while</strong> the counter is empty, print <code>counter EMPTY, waiting...</code> and call <code>wait()</code>. Then remove the first order, print <code>picked up #3 Salad -&gt; (2/5) [#4 Pizza, #5 Burger]</code>, call <code>notifyAll()</code> and return the order.</li>
+<li><code>size()</code>: the number of orders. It must be <code>synchronized</code> too.</li>
+</ul>
+<p>Review <a href="../4.thread.synchronization.html#45-coordinating-threads-wait-and-notify">Coordinating Threads: <code>wait()</code> and <code>notify()</code></a>.</p>
+</li>
+<li>
+<p><strong>Use it.</strong> In <code>Restaurant</code>, change <code>UnsafeCounter</code> to <code>SyncCounter</code>.</p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Do not sleep inside the counter</p>
+<p>The time to prepare a dish or to walk to the counter goes in <code>Cook</code> and <code>Customer</code>, <strong>outside</strong> the counter. If a thread calls <code>sleep()</code> inside a <code>synchronized</code> method, it keeps the lock while it sleeps, and all the other threads have to wait for it.</p>
+</div>
+<p><strong>Check:</strong> repeat the two experiments of level 1. Now there are no <code>null</code> orders and the counter never has more than 5 orders. You see the messages <code>counter EMPTY, waiting...</code> (1 cook, 5 customers) or <code>counter FULL, waiting...</code> (5 cooks, 1 customer).</p>
+<h3 id="33-level-3-closing-the-restaurant">⁠3.3. Level 3: Closing the restaurant<a class="headerlink" href="#33-level-3-closing-the-restaurant" title="Permanent link">&para;</a></h3>
+<p>Complete <code>Restaurant.main()</code> and <code>printStates()</code>:</p>
+<ol>
+<li>Keep the restaurant open: the main thread sleeps <code>OPEN_SECONDS</code> seconds.</li>
+<li>Print <code>closing time</code> and the state of each thread (<code>getState()</code>) with <code>printStates()</code>.</li>
+<li>Ask all the threads to stop with <code>interrupt()</code>.</li>
+<li>Wait for all of them with <code>join()</code>.</li>
+<li>Print the states again and call <code>printSummary()</code>.</li>
+</ol>
+<p><strong>Check:</strong> the program ends by itself after 20 seconds, and the summary says <code>OK</code>. The end of the output is similar to this one:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>17:45:20.325 [main      ] closing time
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>17:45:20.326 [main      ] Cook-1 is TIMED_WAITING
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>17:45:20.326 [main      ] Cook-2 is TIMED_WAITING
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>17:45:20.326 [main      ] Customer-1 is TIMED_WAITING
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>17:45:20.327 [main      ] Customer-2 is TIMED_WAITING
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>17:45:20.327 [main      ] Customer-3 is TIMED_WAITING
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>17:45:20.329 [Customer-3] the restaurant is closed, leaving
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>17:45:20.329 [Customer-2] the restaurant is closed, leaving
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>17:45:20.329 [Cook-1    ] the kitchen is closed, going home
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>17:45:20.329 [Cook-2    ] the kitchen is closed, going home
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>17:45:20.329 [Customer-1] the restaurant is closed, leaving
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>17:45:20.330 [main      ] Cook-1 is TERMINATED
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>...
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>=== Restaurant closed ===
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>Orders placed on the counter: 34
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>Orders served:                30
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>Orders left on the counter:   4
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>Check: 34 = 30 + 4 -&gt; OK
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>Customer-1 picked up 10 orders
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>Customer-2 picked up 10 orders
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>Customer-3 picked up 10 orders
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Why is it safe to read <code>ordersPickedUp</code> without synchronization?</p>
+<p>Each customer changes its own counter, and <code>main</code> reads it only <strong>after</strong> <code>join()</code>. <code>join()</code> guarantees that <code>main</code> sees all the changes made by the thread that has finished.</p>
+</div>
+<h3 id="34-level-4-optional-high-level-tools">⁠3.4. Level 4 (optional): High-level tools<a class="headerlink" href="#34-level-4-optional-high-level-tools" title="Permanent link">&para;</a></h3>
+<p>The classes of <code>java.util.concurrent</code> already solve this problem. Review <a href="../4.thread.synchronization.html#blockingqueue-producer-consumer-in-a-few-lines"><code>BlockingQueue</code></a> and <a href="../5.modern.concurrency.html#51-executors-and-thread-pools">Executors</a>.</p>
+<ol>
+<li>Write a class <code>BlockingCounter</code> that implements <code>Counter</code> with an <code>ArrayBlockingQueue</code>. It must not use <code>synchronized</code>, <code>wait()</code> or <code>notifyAll()</code>.</li>
+<li>Write a class <code>RestaurantWithExecutors</code> that runs the cooks and the customers in two thread pools (<code>Executors.newFixedThreadPool()</code>) instead of creating the threads by hand. Close the restaurant with <code>shutdownNow()</code> and <code>awaitTermination()</code>.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Names for the threads of a pool</p>
+<p>The threads of a pool are called <code>pool-1-thread-1</code>... To keep the names <code>Cook-1</code>, <code>Cook-2</code>..., pass a thread factory to the pool:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ExecutorService</span><span class="w"> </span><span class="n">cooks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Executors</span><span class="p">.</span><span class="na">newFixedThreadPool</span><span class="p">(</span><span class="n">COOKS</span><span class="p">,</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">        </span><span class="n">Thread</span><span class="p">.</span><span class="na">ofPlatform</span><span class="p">().</span><span class="na">name</span><span class="p">(</span><span class="s">&quot;Cook-&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">).</span><span class="na">factory</span><span class="p">());</span>
+</span></code></pre></div>
+</div>
+<h2 id="4-experiments">⁠4. Experiments<a class="headerlink" href="#4-experiments" title="Permanent link">&para;</a></h2>
+<p>Do these experiments with the finished program (level 3). You need the results for the documentation.</p>
+<ol>
+<li><strong>Unbalanced restaurant.</strong> Run it with 1 cook and 5 customers, and then with 5 cooks and 1 customer. Look at the states printed at closing time. Which threads are in <code>WAITING</code>, and which ones in <code>TIMED_WAITING</code>? Why?</li>
+<li>
+<p><strong>Thread dump.</strong> A <strong>thread dump</strong> is a list of all the threads of a JVM with their state and the line of code that each one is running. Set <code>OPEN_SECONDS</code> to 120 and run the program with 1 cook and 5 customers. While it runs, get a thread dump:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">IntelliJ IDEA</label><label for="__tabbed_1_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>In the <strong>Run</strong> window, click <strong>Dump Threads</strong> (the camera icon; in the new UI it may be inside the <strong>⋮</strong> menu). If you run the program with the debugger, the button is called <strong>Get Thread Dump</strong>.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>jps<span class="w"> </span>-l<span class="w">                    </span><span class="c1"># find the PID of psp.kitchen.Restaurant (or of Maven)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>jcmd<span class="w"> </span><span class="m">12345</span><span class="w"> </span>Thread.print<span class="w">   </span><span class="c1"># replace 12345 with that PID</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Find one customer in <code>WAITING</code> and the cook in <code>TIMED_WAITING</code>. In which method and line is each one?</p>
+</li>
+<li>
+<p><strong>Priorities.</strong> Run it for 60 seconds with 1 cook and 5 customers. Before starting the threads, give <code>Customer-1</code> the maximum priority (<code>Thread.MAX_PRIORITY</code>) and the other customers the minimum one (<code>Thread.MIN_PRIORITY</code>). Does <code>Customer-1</code> pick up more orders than the rest? Repeat it two or three times. Review <a href="../3.threads.in.java.html#38-thread-priorities">Thread Priorities</a>.</p>
+</li>
+</ol>
+<h2 id="5-documentation">⁠5. Documentation<a class="headerlink" href="#5-documentation" title="Permanent link">&para;</a></h2>
+<p>Add a <code>README.md</code> file to the root of the project with:</p>
+<ol>
+<li>Your name, and the operating system and Java version you used.</li>
+<li>The output of a complete run (level 3), with 2 cooks and 3 customers.</li>
+<li>A table with the tests you have done: configuration (cooks, customers, capacity, counter), expected result and real result. Include the experiments of level 1.</li>
+<li>The relevant part of your thread dump (experiment 2), with an explanation of the state of two threads.</li>
+<li>Short answers to these questions:<ol>
+<li>What went wrong with <code>UnsafeCounter</code> in level 1? Copy the lines that show each problem. Which rules of the restaurant does it break?</li>
+<li>Copy the output of <code>StatsRaceTest</code> before and after your changes. Why does <code>placed++</code> lose increments when several threads run it at the same time?</li>
+<li>Why do you call <code>wait()</code> inside a <code>while</code> and not inside an <code>if</code>? Why <code>notifyAll()</code> and not <code>notify()</code>? (Think about a cook that wakes up another cook when the counter is still full.)</li>
+<li>Explain the states that you observed in experiment 1.</li>
+<li>What happened in the priorities experiment (experiment 3)? Why?</li>
+</ol>
+</li>
+</ol>
+<h2 id="6-submission-and-evaluation">⁠6. Submission and Evaluation<a class="headerlink" href="#6-submission-and-evaluation" title="Permanent link">&para;</a></h2>
+<p>Submit a <code>.zip</code> file with the project folder, <strong>without</strong> the <code>target</code> folder.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criteria</th>
+<th style="text-align: left;">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Level 1:</strong> cooks and customers run as named threads that share the same counter and stats.</td>
+<td style="text-align: left;">25%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 2:</strong> <code>Stats</code> is thread-safe; <code>SyncCounter</code> uses <code>synchronized</code>, <code>wait()</code> and <code>notifyAll()</code> correctly.</td>
+<td style="text-align: left;">30%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 3:</strong> the restaurant closes with <code>interrupt()</code> and <code>join()</code>, shows the states and the summary.</td>
+<td style="text-align: left;">15%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Documentation:</strong> README with the output, the tests, the thread dump and the answers.</td>
+<td style="text-align: left;">20%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Code quality:</strong> clear names, no repeated code, no empty <code>catch</code> blocks.</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Optional level 4</strong></td>
+<td style="text-align: left;">up to +10%</td>
+</tr>
+</tbody>
+</table>
+<p>The program must finish by itself and the summary must say <code>OK</code> in every configuration. If it hangs at closing time or the check shows <code>ERROR</code>, levels 2 and 3 cannot get more than 50%.</p>
+<h2 id="7-references">⁠7. References<a class="headerlink" href="#7-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../3.threads.in.java.html">Threads in Java</a> and <a href="../4.thread.synchronization.html">Thread Synchronization</a> (unit notes)</li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html">Java 25 API: <code>Thread</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html">Java 25 API: <code>Object</code> (<code>wait()</code>, <code>notify()</code>, <code>notifyAll()</code>)</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html">Java 25 API: <code>AtomicInteger</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html">Java 25 API: <code>ArrayBlockingQueue</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html">Java 25 API: <code>ExecutorService</code></a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/essential/concurrency/guardmeth.html">The Java Tutorials: Guarded Blocks</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html"><code>jcmd</code> command</a></li>
+<li><a href="https://www.jetbrains.com/help/idea/thread-dumps.html">IntelliJ IDEA: Thread dumps</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

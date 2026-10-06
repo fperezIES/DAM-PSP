@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+
+<SplitPane dividerPositions="0.5" orientation="VERTICAL" prefHeight="420.0" prefWidth="720.0"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="healthymenu.MainController">
+    <AnchorPane>
+        <TableView fx:id="tableFood" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                   AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <columns>
+                <TableColumn fx:id="colFoodName" prefWidth="240.0" text="Food name"/>
+                <TableColumn fx:id="colFoodCategory" prefWidth="240.0" text="Food category"/>
+                <TableColumn fx:id="colWeightG" prefWidth="110.0" text="Weight (g)"/>
+                <TableColumn fx:id="colWeightOz" prefWidth="110.0" text="Weight (oz)"/>
+            </columns>
+        </TableView>
+    </AnchorPane>
+    <AnchorPane>
+        <GridPane hgap="20.0" vgap="10.0" AnchorPane.leftAnchor="80.0" AnchorPane.rightAnchor="60.0"
+                  AnchorPane.topAnchor="30.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="90.0"/>
+            </columnConstraints>
+            <Label text="Food name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtName" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Button fx:id="btnAdd" maxWidth="Infinity" onAction="#addFood" text="Add"
+                    GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+            <Label text="Food category:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="choiceCategory" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Button maxWidth="Infinity" onAction="#goToChartView" text="Chart &gt;"
+                    GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <Label text="Weight (g):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtWeight" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <!-- Exercise 4: new Delete button -->
+            <Button fx:id="btnDelete" maxWidth="Infinity" onAction="#deleteFood" text="Delete"
+                    style="-fx-background-color: #d50000; -fx-text-fill: white;"
+                    GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        </GridPane>
+    </AnchorPane>
+</SplitPane>

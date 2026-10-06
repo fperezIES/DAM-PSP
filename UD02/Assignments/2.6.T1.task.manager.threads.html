@@ -1,0 +1,1087 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.6.T1.task.manager.threads.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>⁠Assignment 2.6.T1: Task Manager with Threads - Service and Process Programming</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#assignment-26t1-task-manager-with-threads" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Service and Process Programming" class="md-header__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Service and Process Programming
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠Assignment 2.6.T1: Task Manager with Threads
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Service and Process Programming" class="md-nav__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Service and Process Programming
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DAM - Service and Process Programming
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.slides.html" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    Module Presentation Slides
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD01
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Initial Setup: Preparing Your Development Environment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Functional Programming in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Managing Collections with Streams
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    4.JavaFX
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            4.JavaFX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. First steps with JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. JavaFX application development
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Building complex JavaFX applications
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD02
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introduction to Concurrent Programming
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Process Management in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Threads in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Thread Synchronization
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Modern Concurrency in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Concurrency in JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="assignment-26t1-task-manager-with-threads">⁠Assignment 2.6.T1: Task Manager with Threads<a class="headerlink" href="#assignment-26t1-task-manager-with-threads" title="Permanent link">&para;</a></h1>
+<p>In <a href="2.2.T1.task.manager.html">assignment 2.2.T1</a> you built a Mini Task Manager with <code>ProcessBuilder</code>, <code>Process</code> and <code>ProcessHandle</code>. At that moment you did not know threads, so some parts were simple:</p>
+<ul>
+<li>The <strong>System processes</strong> tab asks the operating system for all its processes <strong>in the JavaFX Application Thread</strong> (the <em>FX thread</em>, the thread that runs the event handlers and draws the window). While it waits, the window cannot react. Even worse, the table calls <code>info()</code> every time it draws a cell, also in the FX thread.</li>
+<li>The <strong>log</strong> of a process is only shown when you press <strong>Show log</strong>. To follow a command like <code>ping</code>, you must press the button again and again.</li>
+</ul>
+<p>In this assignment you will fix these two problems with the tools of <em>Concurrency in JavaFX</em>: <code>Task</code>, <code>ScheduledService</code> and background threads. An optional part improves the way the application closes.</p>
+<h2 id="1-learning-goals">⁠1. Learning Goals<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
+<p>When you finish this assignment you will be able to:</p>
+<ul>
+<li>Move slow work out of the FX thread with a <code>Task</code>.</li>
+<li>Repeat a background task periodically with a <code>ScheduledService</code>.</li>
+<li>Decide which data a background thread can use, and which data only the FX thread can touch.</li>
+<li>Keep the state of a service correct without <code>synchronized</code>, because only one thread uses it.</li>
+<li>Test and document a graphical application that uses threads.</li>
+</ul>
+<h2 id="2-starting-point">⁠2. Starting Point<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
+<h3 id="21-download-and-run-the-project">⁠2.1. Download and run the project<a class="headerlink" href="#21-download-and-run-the-project" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Download the <a href="assets/task-manager-threads/task-manager-threads-skeleton.zip">starter project</a> and unzip it. It is the official solution of 2.2.T1 with some new files.</li>
+<li>In IntelliJ IDEA, choose <strong>File → Open</strong>, select the <strong><code>pom.xml</code></strong> file inside the <code>task-manager-threads</code> folder and choose <strong>Open as Project</strong>.</li>
+<li>
+<p>Run <code>TaskManagerApp</code>, or use the Maven panel: <strong>Plugins → javafx → javafx:run</strong>. From a terminal:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn<span class="w"> </span>javafx:run
+</span></code></pre></div>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Open the <code>pom.xml</code>, not the folder</p>
+<p>As in 2.2.T1: if you open the folder, IntelliJ may not copy <code>task-manager.fxml</code> to <code>target/classes</code>, and the application stops with the message <em>task-manager.fxml not found</em>. Open the project again through its <code>pom.xml</code> and use <strong>Build → Rebuild Project</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Requirements</p>
+<p>The project uses Java 21 or later and JavaFX 21, like 2.2.T1. Maven downloads JavaFX automatically.</p>
+</div>
+<h3 id="22-files-of-the-project">⁠2.2. Files of the project<a class="headerlink" href="#22-files-of-the-project" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Content</th>
+<th style="text-align: left;">Do you change it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ManagedProcess.java</code>, <code>CommandLine.java</code></td>
+<td style="text-align: left;">The same as in 2.2.T1.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SystemProcess.java</code></td>
+<td style="text-align: left;"><strong>New.</strong> A <code>record</code> with the data of one system process: PID, parent PID, user and command. <code>SystemProcess.snapshot(filter)</code> returns the processes whose command contains the filter, sorted by PID. It is slow: call it from a background thread.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LogChunk.java</code></td>
+<td style="text-align: left;"><strong>New.</strong> <code>LogChunk.read(file, position)</code> reads only the text added to a file after <code>position</code> (64 KB at most) and returns that text and the position where the next read must start.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TaskManagerApp.java</code></td>
+<td style="text-align: left;">When the user closes the window, it calls <code>controller.onCloseRequest()</code>. When the application ends, it calls <code>controller.dispose()</code>.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>task-manager.fxml</code></td>
+<td style="text-align: left;">The window. It has a new <strong>Auto refresh (2 s)</strong> check box in the second tab.</td>
+<td style="text-align: left;">Only in step 2.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LogTailService.java</code></td>
+<td style="text-align: left;"><strong>New.</strong> The service that follows a log file, with <code>TODO</code> comments.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TaskManagerController.java</code></td>
+<td style="text-align: left;">The controller of 2.2.T1, with new <code>TODO</code> comments.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>TODO</code> in the code has the same number as the steps below.</p>
+<h3 id="23-find-the-problems-first">⁠2.3. Find the problems first<a class="headerlink" href="#23-find-the-problems-first" title="Permanent link">&para;</a></h3>
+<p>Before you change anything, see the problems with your own eyes:</p>
+<ol>
+<li>
+<p><strong>System processes.</strong> In the second tab, press <strong>Refresh</strong> several times, and scroll the table quickly. Then measure how long the snapshot takes on your computer. Write this in <code>onRefreshSystem()</code>, run it several times and write down the numbers:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">long</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">();</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">// ... the code that reads the processes ...</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Snapshot: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1_000_000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; ms&quot;</span><span class="p">);</span>
+</span></code></pre></div>
+<p>The time depends a lot on the operating system and the number of processes: from a few milliseconds to more than a second. While it runs, the window is frozen.</p>
+</li>
+<li>
+<p><strong>Log.</strong> Launch <code>ping localhost</code> (Linux/macOS) or <code>ping -t localhost</code> (Windows), select it and press <strong>Show log</strong>. Does the log update itself?</p>
+</li>
+</ol>
+<h2 id="3-tasks">⁠3. Tasks<a class="headerlink" href="#3-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="31-part-1-system-processes-in-the-background">⁠3.1. Part 1: System processes in the background<a class="headerlink" href="#31-part-1-system-processes-in-the-background" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant FX as FX thread
+    participant BG as Background thread
+    participant OS as Operating system
+    FX-&gt;&gt;FX: read the filter, show "Loading..."
+    FX-&gt;&gt;BG: start the Task
+    BG-&gt;&gt;OS: allProcesses() and info()
+    OS--&gt;&gt;BG: data of the processes
+    BG--&gt;&gt;FX: onSucceeded (list of SystemProcess)
+    FX-&gt;&gt;FX: setAll() in the table, keep the selection</code></pre>
+<ol>
+<li><strong>The table shows snapshots.</strong> Change the type of the system table, its columns and its list from <code>ProcessHandle</code> to <code>SystemProcess</code>. The cell value factories only read the fields of the record: they never call <code>info()</code>.</li>
+<li>
+<p><strong>The snapshot runs in a <code>Task</code>.</strong> Write a method <code>createSnapshotTask()</code> that reads the text of the filter and returns a <code>Task&lt;List&lt;SystemProcess&gt;&gt;</code> whose <code>call()</code> returns <code>SystemProcess.snapshot(filter)</code>. In <code>onRefreshSystem()</code>, start the task in a new background thread.</p>
+<p>The filter is read <strong>in the FX thread</strong>, before the task starts. The background thread must never read or change controls of the window.</p>
+</li>
+<li>
+<p><strong>Feedback.</strong> While the task runs, <code>systemInfoLabel</code> shows <code>Loading...</code>. If the task fails, show an error with the message of the exception.</p>
+</li>
+<li><strong>Show the result.</strong> When the task succeeds, replace all the rows of the table at once (<code>setAll()</code>) and show <code>N processes found. Updated at HH:mm:ss.</code> If a process was selected and it is still in the new snapshot, select it again.</li>
+<li><strong>Auto refresh.</strong> Create a <code>ScheduledService&lt;List&lt;SystemProcess&gt;&gt;</code> whose <code>createTask()</code> calls your <code>createSnapshotTask()</code>, with a period of 2 seconds. When <strong>Auto refresh (2 s)</strong> is selected, (re)start the service. When it is unselected, cancel it. Use the same method as in step 4 to show the result.</li>
+<li><strong>Kill safely.</strong> The table shows a snapshot, which may be some seconds old. In <code>onKillSystem()</code>, before killing, get the process again with <code>ProcessHandle.of(pid)</code> and check that it still exists <strong>and</strong> has the same command. If not, show a warning and refresh.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">One method, two uses</p>
+<p><code>createTask()</code> of a <code>Service</code> runs in the FX thread, each time the service starts a new execution. So <code>createSnapshotTask()</code> reads the current filter both when you press <strong>Refresh</strong> and in each automatic refresh.</p>
+</div>
+<p>Review <a href="../6.concurrency.javafx.html#63-the-task-class">The <code>Task</code> Class</a> and <a href="../6.concurrency.javafx.html#64-service-and-scheduledservice"><code>Service</code> and <code>ScheduledService</code></a>.</p>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Simulate a slow operating system: add <code>Thread.sleep(2000);</code> at the beginning of <code>call()</code> (only for this test). Press <strong>Refresh</strong>: <code>Loading...</code> appears, and during those 2 seconds you can move and resize the window and use the first tab. Remove the <code>sleep()</code> after the test.</li>
+<li>With <strong>Auto refresh</strong> selected, open a program (for example, a text editor): it appears in the table in 2 seconds at most. Close it: it disappears.</li>
+<li>Select a row and wait for several refreshes: it stays selected.</li>
+<li>Write <code>java</code> in the filter: the next automatic refreshes use the filter.</li>
+</ul>
+<h3 id="32-part-2-live-log">⁠3.2. Part 2: Live log<a class="headerlink" href="#32-part-2-live-log" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Remove the Show log button</strong> from <code>task-manager.fxml</code> and the method <code>onShowLog()</code> from the controller. From now on, the log area always shows the log of the <strong>selected process</strong> and updates itself.</li>
+<li><strong><code>LogTailService</code>.</strong> Complete <code>follow(Path file)</code>, which starts following a new file from position 0 (<code>restart()</code> the service), and <code>createTask()</code>, which returns a task that reads the new text with <code>LogChunk.read()</code>. The service runs every 500 ms.</li>
+<li><strong>The position.</strong> After each successful read, the next one must start at <code>nextPosition()</code> of the chunk that has just been read. Decide where you update the field <code>position</code>. See the warning below.</li>
+<li><strong>The controller.</strong> Create a <code>LogTailService</code>. When the selected process changes, clear the log area, update <code>logLabel</code> and call <code>follow()</code> with the log file of the new process. If nothing is selected, cancel the service. When the service reads new text, add it at the end of the log area (<code>appendText()</code>).</li>
+<li><strong>Clean up.</strong> Complete <code>dispose()</code>: cancel all the services. <code>TaskManagerApp</code> calls it when the application ends.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">When to update the position</p>
+<p>The position is the state of the service: where the next read must start. If you update it at the wrong moment, the service reads some text twice and <strong>lines appear repeated</strong> in the log.</p>
+<p>Test it with a command that writes slowly, like <code>ping</code>, and check that no line is repeated. If you see repeated lines, find out in which order <code>ScheduledService</code> calls <code>createTask()</code> and the handlers of the task and of the service: print a message with <code>System.out.println()</code> in each method.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">No <code>synchronized</code> needed</p>
+<p>The fields <code>file</code> and <code>position</code> are used by <code>follow()</code>, <code>createTask()</code> and the event handlers. All of them run in the FX thread. The background task receives <strong>copies</strong> of the values, which it never changes. When only one thread uses a variable, there is no race condition.</p>
+</div>
+<p><strong>Check:</strong></p>
+<ul>
+<li>Launch <code>ping localhost</code>: new lines appear in the log every second, without pressing any button, and no line is repeated.</li>
+<li>Launch two pings and change the selection: the log changes to the other process and shows it from the beginning.</li>
+<li>Select a finished process and press <strong>Remove finished</strong>: the log area is cleared.</li>
+</ul>
+<h3 id="33-part-3-optional-orderly-shutdown">⁠3.3. Part 3 (optional): Orderly shutdown<a class="headerlink" href="#33-part-3-optional-orderly-shutdown" title="Permanent link">&para;</a></h3>
+<p>Now, when you close the window, the application calls <code>destroy()</code> on the running processes and ends immediately. It does not check if they really finish. On Linux and macOS, this command ignores the request to finish:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;trap &#39;&#39; TERM; sleep 300&quot;</span>
+</span></code></pre></div>
+<p>Launch it, close the window and answer <em>Yes</em>. Then look for the <code>sleep</code> process with <code>ps aux | grep sleep</code>: it is still running.</p>
+<ol>
+<li>In <code>onCloseRequest()</code>, when there are running processes, show a dialog with three buttons: <strong>Stop them</strong>, <strong>Leave them running</strong> and <strong>Cancel</strong>. To keep the window open, call <code>event.consume()</code>.</li>
+<li>Create a class <code>ShutdownTask extends Task&lt;Integer&gt;</code> that receives the list of processes and a time limit of 5 seconds. It must:<ol>
+<li>Call <code>destroy()</code> on all the processes at once.</li>
+<li>Wait for each process with a <strong>common</strong> time limit: all the waits together must take 5 seconds at most. Calculate a <em>deadline</em> before the loop (<code>System.nanoTime() + timeout</code>), and use <code>waitFor(timeLeft, TimeUnit.NANOSECONDS)</code> for each process.</li>
+<li>Call <code>destroyForcibly()</code> on the processes that are still alive after the limit.</li>
+<li>Update the progress (processes checked / total) and the message (<code>Waiting for PID 1234...</code>, <code>Killing PID 1234...</code>).</li>
+<li>Return the number of processes killed by force.</li>
+</ol>
+</li>
+<li>With <strong>Stop them</strong>, run the task in a background thread and show a small <strong>modal</strong> window with the message and a progress bar. The user cannot close it (<code>setOnCloseRequest(Event::consume)</code>). When the task finishes, close the main window with <code>stage.close()</code>.</li>
+</ol>
+<p><strong>Check:</strong> launch <code>ping localhost</code> and the <code>trap</code> command. Close the window and choose <strong>Stop them</strong>: the progress window appears for about 5 seconds and the application closes. Check with <code>ps</code> that neither <code>ping</code> nor <code>sleep</code> is running.</p>
+<div class="admonition note">
+<p class="admonition-title">Windows</p>
+<p>On Windows, <code>destroy()</code> already kills the process by force, because there is no polite way to ask a process to finish. All the processes end immediately. <code>process.supportsNormalTermination()</code> returns <code>false</code> on Windows.</p>
+</div>
+<h2 id="4-documentation">⁠4. Documentation<a class="headerlink" href="#4-documentation" title="Permanent link">&para;</a></h2>
+<p>Add a <code>README.md</code> file to the root of the project with:</p>
+<ol>
+<li>Your name, and the operating system and Java version you used.</li>
+<li>The times you measured in section 2.3, and how many processes your system had.</li>
+<li>Screenshots: the second tab with <strong>Auto refresh</strong> selected, and the first tab with the log of a <code>ping</code> updating itself.</li>
+<li>A table with the tests you have done: action, expected result and real result. Include the checks of each part.</li>
+<li>Short answers to these questions:<ol>
+<li>Why must the cell value factories of the system table not call <code>info()</code>?</li>
+<li>Why is the filter read in <code>createSnapshotTask()</code> and not inside <code>call()</code>?</li>
+<li>Why can <code>onKillSystem()</code> not trust the PID of the table? What does the operating system do with the PIDs of finished processes?</li>
+<li>Where did you update the position of <code>LogTailService</code>, and why there? What happened when you tried other places?</li>
+<li>The fields of <code>LogTailService</code> do not need <code>synchronized</code> or <code>volatile</code>. Why?</li>
+<li>(Only if you did part 3.) Why does <code>ShutdownTask</code> use a common deadline instead of waiting 5 seconds for each process? How long could the closing take with 10 processes that ignore <code>destroy()</code> in each case? What would happen if <code>ShutdownTask</code> ran in the FX thread?</li>
+</ol>
+</li>
+</ol>
+<p>For the tests, you can use the commands of <a href="2.2.T1.task.manager.html#4-commands-to-test-the-application">section 4 of 2.2.T1</a>.</p>
+<h2 id="5-submission-and-evaluation">⁠5. Submission and Evaluation<a class="headerlink" href="#5-submission-and-evaluation" title="Permanent link">&para;</a></h2>
+<p>Submit a <code>.zip</code> file with the project folder, <strong>without</strong> the <code>target</code> and <code>logs</code> folders.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criteria</th>
+<th style="text-align: left;">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Part 1:</strong> snapshot in a <code>Task</code>, auto refresh with <code>ScheduledService</code>, selection kept, safe kill.</td>
+<td style="text-align: left;">40%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Part 2:</strong> live log with <code>LogTailService</code>, without repeated lines; services stopped in <code>dispose()</code>.</td>
+<td style="text-align: left;">30%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Documentation:</strong> README with times, screenshots, tests and answers.</td>
+<td style="text-align: left;">20%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Code quality:</strong> clear names, no repeated code, no controls used from background threads.</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Optional part 3</strong></td>
+<td style="text-align: left;">up to +10%</td>
+</tr>
+</tbody>
+</table>
+<p>The window must never freeze. If any action freezes it, or a background thread changes the window, parts 1 and 2 cannot get more than 50%.</p>
+<h2 id="6-references">⁠6. References<a class="headerlink" href="#6-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../6.concurrency.javafx.html">Concurrency in JavaFX</a> (unit notes), especially <a href="../6.concurrency.javafx.html#66-common-errors">Common Errors</a></li>
+<li><a href="https://openjfx.io/javadoc/21/javafx.graphics/javafx/concurrent/Task.html">JavaFX 21 API: <code>Task</code></a></li>
+<li><a href="https://openjfx.io/javadoc/21/javafx.graphics/javafx/concurrent/ScheduledService.html">JavaFX 21 API: <code>ScheduledService</code></a></li>
+<li><a href="https://openjfx.io/javadoc/21/javafx.graphics/javafx/stage/WindowEvent.html">JavaFX 21 API: <code>WindowEvent</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ProcessHandle.html">Java 25 API: <code>ProcessHandle</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Process.html">Java 25 API: <code>Process</code></a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
