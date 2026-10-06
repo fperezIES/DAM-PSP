@@ -1185,8 +1185,8 @@
 <p>You can also use the <strong>Task Manager</strong> on Windows (<code>Ctrl+Shift+Esc</code>), the <strong>Activity Monitor</strong> on macOS or <strong>System Monitor</strong> on Linux. For Java processes, the JDK includes <code>jps</code>, which lists only the running JVMs.</p>
 </div>
 <h2 id="16-exercises">⁠1.6. Exercises<a class="headerlink" href="#16-exercises" title="Permanent link">&para;</a></h2>
-<details class="question">
-<summary>Exercise 1: Concepts</summary>
+<div class="admonition question">
+<p class="admonition-title">Exercise 1: Concepts</p>
 <p>Answer these questions with your own words:</p>
 <ol>
 <li>What is the difference between a program and a process?</li>
@@ -1194,7 +1194,9 @@
 <li>A process is reading a big file from disk. In which state is it? Which state does it go to when the reading finishes?</li>
 <li>Why is a context switch between threads faster than between processes?</li>
 </ol>
-<p><strong>Solution</strong></p>
+</div>
+<details class="success">
+<summary>Solution: Exercise 1</summary>
 <ol>
 <li>A program is a static file on disk. A process is a program in execution, with its own memory and state.</li>
 <li>Concurrently, yes: the OS alternates the processes using time slicing. In parallel, no: parallelism needs several cores.</li>
@@ -1202,15 +1204,17 @@
 <li>Threads of the same process share the memory space, so the OS does not need to change it. It only saves and restores the registers and the stack pointer.</li>
 </ol>
 </details>
-<details class="question">
-<summary>Exercise 2: Classify the scenario</summary>
+<div class="admonition question">
+<p class="admonition-title">Exercise 2: Classify the scenario</p>
 <p>For each scenario, say whether it uses concurrency on one core, parallelism or distributed programming:</p>
 <ol>
 <li>An online shop where the server runs in a data center and the clients use their browsers.</li>
 <li>A video editor that exports a video using the 8 cores of the computer.</li>
 <li>An old single-core computer that plays music while you write a document.</li>
 </ol>
-<p><strong>Solution</strong></p>
+</div>
+<details class="success">
+<summary>Solution: Exercise 2</summary>
 <ol>
 <li>Distributed programming: the tasks run on different computers connected by a network.</li>
 <li>Parallelism: several cores work at the same instant.</li>

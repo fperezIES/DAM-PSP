@@ -1734,10 +1734,12 @@
 <p>Use the fully qualified name of the class, for example <code>"es.ies.psp.PrimeWorker"</code>, or <code>PrimeWorker.class.getName()</code>, which returns it automatically.</p>
 </div>
 <h2 id="210-exercises">⁠2.10. Exercises<a class="headerlink" href="#210-exercises" title="Permanent link">&para;</a></h2>
-<details class="question">
-<summary>Exercise 1: TimedEditor</summary>
+<div class="admonition question">
+<p class="admonition-title">Exercise 1: TimedEditor</p>
 <p>Write a program that opens the text editor of your system. The program waits at most 10 seconds for the user to close it. If the editor is still open after that time, the program closes it and shows a message. Finally, it prints whether the editor was closed by the user or by the program.</p>
-<p><strong>Solution</strong></p>
+</div>
+<details class="success">
+<summary>Solution: Exercise 1</summary>
 <div class="language-java highlight"><span class="filename">TimedEditor.java</span><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
 </span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.TimeUnit</span><span class="p">;</span>
 </span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
@@ -1760,7 +1762,7 @@
 </span><span id="__span-28-20"><a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-28-21"><a id="__codelineno-28-21" name="__codelineno-28-21" href="#__codelineno-28-21"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>On macOS, <code>open -a TextEdit</code> launches the editor and ends immediately, so the program cannot control it. Use another editor or a long command, like <code>ping localhost</code>, to test it.</p>
+<p>Some commands only start a <strong>launcher</strong>: a small process that opens the real application and ends immediately. This happens with <code>open -a TextEdit</code> on macOS and may happen with <code>notepad.exe</code> on Windows 11. In that case the program cannot control the window. To test it, use <code>jconsole</code> (included in the JDK) or a long command like <code>ping localhost</code>.</p>
 </details>
 <div class="admonition question">
 <p class="admonition-title">Exercise 2: PingInspector</p>
