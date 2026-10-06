@@ -1013,10 +1013,10 @@
 
 <h1 id="6-concurrency-in-javafx">⁠6. Concurrency in JavaFX<a class="headerlink" href="#6-concurrency-in-javafx" title="Permanent link">&para;</a></h1>
 <p>In unit 1 you built graphical applications with JavaFX. Most of the time, the code of an event handler was fast: read a text field, update a label, add a row to a table... But what happens if a button must download a file, query a database or do a long calculation?</p>
-<p>In assignment 2.2.T1 you used <code>Platform.runLater()</code> "as a recipe" to update the table when a process finished. In this section you will understand why it was necessary, and you will learn the tools that JavaFX offers to run long tasks without freezing the window.</p>
+<p>In assignment 2.T1 you used <code>Platform.runLater()</code> "as a recipe" to update the table when a process finished. In this section you will understand why it was necessary, and you will learn the tools that JavaFX offers to run long tasks without freezing the window.</p>
 <div class="admonition note">
 <p class="admonition-title">About the examples</p>
-<p>To keep them short and easy to try, the examples of this section create the interface in Java code, in one class. In a project with FXML, like the ones of unit 1, the code of the event handlers goes in the <strong>controller</strong>, and the code that closes threads goes in a method of the controller that the <code>Application</code> calls when the window closes, as in the <code>shutdown()</code> method of assignment 2.2.T1.</p>
+<p>To keep them short and easy to try, the examples of this section create the interface in Java code, in one class. In a project with FXML, like the ones of unit 1, the code of the event handlers goes in the <strong>controller</strong>, and the code that closes threads goes in a method of the controller that the <code>Application</code> calls when the window closes, as in the <code>shutdown()</code> method of assignment 2.T1.</p>
 </div>
 <h2 id="61-the-javafx-application-thread">⁠6.1. The JavaFX Application Thread<a class="headerlink" href="#61-the-javafx-application-thread" title="Permanent link">&para;</a></h2>
 <p>When a JavaFX application starts, JavaFX creates a special thread: the <strong>JavaFX Application Thread</strong> (FX thread, for short). This thread does almost everything in the application:</p>
@@ -1166,7 +1166,7 @@
 <li><code>percent</code> is a new variable in each iteration, so the lambda can use it (it must be effectively final, section 3.4). The lambda cannot use <code>i</code>, because <code>i</code> changes.</li>
 <li>The worker is a <strong>daemon</strong> thread. If the user closes the window during the copy, the application ends. With a normal thread, the window would close, but the JVM would keep running until the copy finished.</li>
 </ul>
-<p>This is exactly what you did in assignment 2.2.T1:</p>
+<p>This is exactly what you did in assignment 2.T1:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">process</span><span class="p">.</span><span class="na">onExit</span><span class="p">().</span><span class="na">thenAccept</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">        </span><span class="n">Platform</span><span class="p">.</span><span class="na">runLater</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">item</span><span class="p">.</span><span class="na">markFinished</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">exitValue</span><span class="p">())));</span>
 </span></code></pre></div>

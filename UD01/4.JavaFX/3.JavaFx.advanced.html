@@ -1429,11 +1429,11 @@
 <li>The amount of food in ounces (oz), that will be automatically calculated from previous column.</li>
 </ul>
 <p>In order to set the header of these four columns, we just need to add as many <code>TableColumn</code> elements to the table as we need:</p>
-<p><img alt="" src="img/13_healthymenu3.png" width="70%" /></p>
+<p><img alt="" src="img/13_healthymenu3.png" width="382" /></p>
 <p>Then, we click on each <code>TableColumn</code> in the left panel, and change its properties in the right panel. For instance, for the first column, we change its <em>Text</em> property to "Food name"...</p>
-<p><img alt="" src="img/13_healthymenu4.png" width="70%" /></p>
+<p><img alt="" src="img/13_healthymenu4.png" width="424" /></p>
 <p>... and its fx:id property to reference it from our code:</p>
-<p><img alt="" src="img/13_healthymenu5.png" width="70%" /></p>
+<p><img alt="" src="img/13_healthymenu5.png" width="430" /></p>
 <p>After changing these properties for the four columns, you'll get this table:</p>
 <p><img alt="" src="img/13_healthymenu6.png" width="90%" /></p>
 <p><strong>Defining the bottom form</strong></p>
@@ -1460,13 +1460,13 @@
 <p>After that, select the space (margin) that will separate the elements inside the HBox from each other (in pixels).</p>
 <p><img alt="" src="img/13_healthymenu9.png" width="70%" /></p>
 <p>We repeat these same steps for the Food category row and for the Weight row. Then, we will have three HBox layout managers inside our AnchorPane:</p>
-<p><img alt="" src="img/13_healthymenu10.png" width="70%" /></p>
+<p><img alt="" src="img/13_healthymenu10.png" width="414" /></p>
 <p>We can now wrap these HBoxes inside a VBox to treat the whole form at once. Select the three HBox containers and wrap them in a VBox, as we did before for the form controls. We can also set the vertical spacing for this VBox.</p>
 <p><img alt="" src="img/13_healthymenu11.png" width="80%" /></p>
 <p>Finally, in order to let the form grow or shrink as we resize the window, select the VBox and anchor it to its left and right borders:</p>
-<p><img alt="" src="img/13_healthymenu12.png" width="70%" /></p>
+<p><img alt="" src="img/13_healthymenu12.png" width="345" /></p>
 <p>If you try to resize the window now, you'll notice that labels may hide their content if they shrink too much. To avoid this, we can set a minimum width for them:</p>
-<p><img alt="" src="img/13_healthymenu13.png" width="70%" /></p>
+<p><img alt="" src="img/13_healthymenu13.png" width="521" /></p>
 <p>We can also tell the input fields to grow as much as possible if we increase window width. This can be set with these two properties:</p>
 <p><img alt="" src="img/13_healthymenu14.png" width="60%" /></p>
 <h3 id="loading-data-into-the-table">Loading data into the table<a class="headerlink" href="#loading-data-into-the-table" title="Permanent link">&para;</a></h3>
@@ -1642,7 +1642,7 @@
 </ul>
 <p><strong>Adding new food to the table</strong></p>
 <p>To add new food to the table when we click on the Add button, we firstly specify the event name to be fired when we click on the button:</p>
-<p><img alt="" src="img/13_healthymenu19.png" width="70%" /></p>
+<p><img alt="" src="img/13_healthymenu19.png" width="373" /></p>
 <p>Then we make the controller, and fill the code of this event handler:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">addFood</span><span class="p">(</span><span class="n">ActionEvent</span><span class="w"> </span><span class="n">event</span><span class="p">)</span>
 </span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="p">{</span>

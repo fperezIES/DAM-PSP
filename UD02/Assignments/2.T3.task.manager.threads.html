@@ -8,7 +8,7 @@
       
       
       
-        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.6.T1.task.manager.threads.html">
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.T3.task.manager.threads.html">
       
       
       
@@ -18,7 +18,7 @@
     
     
       
-        <title>⁠Assignment 2.6.T1: Task Manager with Threads - Service and Process Programming</title>
+        <title>⁠Assignment 2.T3: Task Manager with Threads - Service and Process Programming</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#assignment-26t1-task-manager-with-threads" class="md-skip">
+        <a href="#assignment-2t3-task-manager-with-threads" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ⁠Assignment 2.6.T1: Task Manager with Threads
+              ⁠Assignment 2.T3: Task Manager with Threads
             
           </span>
         </div>
@@ -770,8 +770,8 @@
 
 
 
-<h1 id="assignment-26t1-task-manager-with-threads">⁠Assignment 2.6.T1: Task Manager with Threads<a class="headerlink" href="#assignment-26t1-task-manager-with-threads" title="Permanent link">&para;</a></h1>
-<p>In <a href="2.2.T1.task.manager.html">assignment 2.2.T1</a> you built a Mini Task Manager with <code>ProcessBuilder</code>, <code>Process</code> and <code>ProcessHandle</code>. At that moment you did not know threads, so some parts were simple:</p>
+<h1 id="assignment-2t3-task-manager-with-threads">⁠Assignment 2.T3: Task Manager with Threads<a class="headerlink" href="#assignment-2t3-task-manager-with-threads" title="Permanent link">&para;</a></h1>
+<p>In <a href="2.T1.task.manager.html">assignment 2.T1</a> you built a Mini Task Manager with <code>ProcessBuilder</code>, <code>Process</code> and <code>ProcessHandle</code>. At that moment you did not know threads, so some parts were simple:</p>
 <ul>
 <li>The <strong>System processes</strong> tab asks the operating system for all its processes <strong>in the JavaFX Application Thread</strong> (the <em>FX thread</em>, the thread that runs the event handlers and draws the window). While it waits, the window cannot react. Even worse, the table calls <code>info()</code> every time it draws a cell, also in the FX thread.</li>
 <li>The <strong>log</strong> of a process is only shown when you press <strong>Show log</strong>. To follow a command like <code>ping</code>, you must press the button again and again.</li>
@@ -789,7 +789,7 @@
 <h2 id="2-starting-point">⁠2. Starting Point<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
 <h3 id="21-download-and-run-the-project">⁠2.1. Download and run the project<a class="headerlink" href="#21-download-and-run-the-project" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Download the <a href="assets/task-manager-threads/task-manager-threads-skeleton.zip">starter project</a> and unzip it. It is the official solution of 2.2.T1 with some new files.</li>
+<li>Download the <a href="assets/task-manager-threads/task-manager-threads-skeleton.zip">starter project</a> and unzip it. It is the official solution of 2.T1 with some new files.</li>
 <li>In IntelliJ IDEA, choose <strong>File → Open</strong>, select the <strong><code>pom.xml</code></strong> file inside the <code>task-manager-threads</code> folder and choose <strong>Open as Project</strong>.</li>
 <li>
 <p>Run <code>TaskManagerApp</code>, or use the Maven panel: <strong>Plugins → javafx → javafx:run</strong>. From a terminal:</p>
@@ -799,11 +799,11 @@
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Open the <code>pom.xml</code>, not the folder</p>
-<p>As in 2.2.T1: if you open the folder, IntelliJ may not copy <code>task-manager.fxml</code> to <code>target/classes</code>, and the application stops with the message <em>task-manager.fxml not found</em>. Open the project again through its <code>pom.xml</code> and use <strong>Build → Rebuild Project</strong>.</p>
+<p>As in 2.T1: if you open the folder, IntelliJ may not copy <code>task-manager.fxml</code> to <code>target/classes</code>, and the application stops with the message <em>task-manager.fxml not found</em>. Open the project again through its <code>pom.xml</code> and use <strong>Build → Rebuild Project</strong>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Requirements</p>
-<p>The project uses Java 21 or later and JavaFX 21, like 2.2.T1. Maven downloads JavaFX automatically.</p>
+<p>The project uses Java 21 or later and JavaFX 21, like 2.T1. Maven downloads JavaFX automatically.</p>
 </div>
 <h3 id="22-files-of-the-project">⁠2.2. Files of the project<a class="headerlink" href="#22-files-of-the-project" title="Permanent link">&para;</a></h3>
 <table>
@@ -817,7 +817,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>ManagedProcess.java</code>, <code>CommandLine.java</code></td>
-<td style="text-align: left;">The same as in 2.2.T1.</td>
+<td style="text-align: left;">The same as in 2.T1.</td>
 <td style="text-align: left;">No</td>
 </tr>
 <tr>
@@ -847,7 +847,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><code>TaskManagerController.java</code></td>
-<td style="text-align: left;">The controller of 2.2.T1, with new <code>TODO</code> comments.</td>
+<td style="text-align: left;">The controller of 2.T1, with new <code>TODO</code> comments.</td>
 <td style="text-align: left;"><strong>Yes</strong></td>
 </tr>
 </tbody>
@@ -967,7 +967,7 @@
 </ol>
 </li>
 </ol>
-<p>For the tests, you can use the commands of <a href="2.2.T1.task.manager.html#4-commands-to-test-the-application">section 4 of 2.2.T1</a>.</p>
+<p>For the tests, you can use the commands of <a href="2.T1.task.manager.html#4-commands-to-test-the-application">section 4 of 2.T1</a>.</p>
 <h2 id="5-submission-and-evaluation">⁠5. Submission and Evaluation<a class="headerlink" href="#5-submission-and-evaluation" title="Permanent link">&para;</a></h2>
 <p>Submit a <code>.zip</code> file with the project folder, <strong>without</strong> the <code>target</code> and <code>logs</code> folders.</p>
 <table>
