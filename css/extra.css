@@ -103,3 +103,16 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     justify-content: center;
 }
+
+/* Centrar las tablas. Material envuelve cada tabla en un bloque inline-block
+   (.md-typeset__table) dentro de .md-typeset__scrollwrap, así que se centra
+   desde el contenedor y se devuelve la alineación a la izquierda al contenido.
+   Si la tabla es más ancha que la página, se alinea a la izquierda y mantiene
+   el scroll horizontal */
+.md-typeset__scrollwrap {
+    text-align: center;
+}
+
+.md-typeset__table {
+    text-align: left;
+}
