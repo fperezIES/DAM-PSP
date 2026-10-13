@@ -1040,16 +1040,7 @@
 <p>It also has a cost. Concurrent programs are harder to design, test and debug. Tasks that share data can interfere with each other and produce wrong results. You will learn how to avoid these problems later in this unit.</p>
 <h2 id="13-process-states">⁠1.3. Process States<a class="headerlink" href="#13-process-states" title="Permanent link">&para;</a></h2>
 <p>During its life, a process goes through different <strong>states</strong>:</p>
-<pre class="mermaid"><code>stateDiagram-v2
-    direction LR
-    [*] --&gt; New
-    New --&gt; Ready : admitted by the OS
-    Ready --&gt; Running : selected by the scheduler
-    Running --&gt; Ready : quantum expired
-    Running --&gt; Blocked : waits for I/O or an event
-    Blocked --&gt; Ready : I/O or event completed
-    Running --&gt; Terminated : finishes or is killed
-    Terminated --&gt; [*]</code></pre>
+<p><img alt="Process states and the transitions between them" src="img/process-states.svg" /></p>
 <ul>
 <li><strong>New:</strong> the OS is creating the process and loading it into memory.</li>
 <li><strong>Ready:</strong> the process can run, but it is waiting in a queue until the scheduler gives it a core.</li>

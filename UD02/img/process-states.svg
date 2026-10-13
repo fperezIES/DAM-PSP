@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 340" width="740" height="340" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Process states: New, Ready, Running, Blocked and Terminated, with the transitions between them">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#607d8b"/></marker></defs>
+<rect x="0" y="0" width="740" height="340" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" text-anchor="start" fill="#263238">Life cycle of a process</text>
+
+<!-- Transitions -->
+<g stroke="#607d8b" stroke-width="2" fill="none">
+  <line x1="130" y1="165" x2="218" y2="165" marker-end="url(#arr)"/>
+  <path d="M 285 140 C 320 70, 440 70, 475 138" marker-end="url(#arr)"/>
+  <line x1="430" y1="176" x2="332" y2="176" marker-end="url(#arr)"/>
+  <line x1="540" y1="165" x2="618" y2="165" marker-end="url(#arr)"/>
+  <line x1="500" y1="190" x2="422" y2="268" marker-end="url(#arr)"/>
+  <line x1="340" y1="270" x2="262" y2="192" marker-end="url(#arr)"/>
+</g>
+
+<!-- Transition labels -->
+<g font-size="12" fill="#455a64">
+  <text x="175" y="138" text-anchor="middle">admitted</text>
+  <text x="175" y="152" text-anchor="middle">by the OS</text>
+  <text x="380" y="72" text-anchor="middle">selected by the scheduler</text>
+  <text x="380" y="164" text-anchor="middle">quantum expired</text>
+  <text x="579" y="143" text-anchor="middle">finishes or</text>
+  <text x="579" y="157" text-anchor="middle">is killed</text>
+  <text x="472" y="236" text-anchor="start">waits for I/O</text>
+  <text x="472" y="250" text-anchor="start">or an event</text>
+  <text x="290" y="236" text-anchor="end">I/O or event</text>
+  <text x="290" y="250" text-anchor="end">completed</text>
+</g>
+
+<!-- States -->
+<rect x="20" y="140" width="110" height="50" rx="25" fill="#78909c"/>
+<text x="75" y="170" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">New</text>
+<rect x="220" y="140" width="110" height="50" rx="25" fill="#fb8c00"/>
+<text x="275" y="170" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Ready</text>
+<rect x="430" y="140" width="110" height="50" rx="25" fill="#43a047"/>
+<text x="485" y="170" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Running</text>
+<rect x="620" y="140" width="100" height="50" rx="25" fill="#455a64"/>
+<text x="670" y="170" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Terminated</text>
+<rect x="325" y="270" width="110" height="50" rx="25" fill="#e53935"/>
+<text x="380" y="300" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Blocked</text>
+</svg>
