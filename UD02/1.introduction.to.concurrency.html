@@ -1060,20 +1060,7 @@
 <p>A process often needs to do several things at the same time. For example, a browser tab draws the page while it runs JavaScript and downloads images. Creating a new process for each task would be expensive, so processes can use threads.</p>
 <p>A <strong>thread</strong> is a sequence of instructions that runs inside a process. Every process has at least one thread (in Java, the <code>main</code> thread). A process can create more threads, and all of them run concurrently.</p>
 <p>The threads of the same process <strong>share the memory of the process</strong> (heap, code and open files), but each thread has its <strong>own stack and program counter</strong>.</p>
-<pre class="mermaid"><code>flowchart LR
-    subgraph P1["Process A (PID 1200)"]
-        direction TB
-        M1[("Shared memory&lt;br&gt;code · heap · open files")]
-        T1["Thread main&lt;br&gt;own stack + PC"] --- M1
-        T2["Thread 2&lt;br&gt;own stack + PC"] --- M1
-        T3["Thread 3&lt;br&gt;own stack + PC"] --- M1
-    end
-    subgraph P2["Process B (PID 1350)"]
-        direction TB
-        M2[("Memory of B")]
-        T4["Thread main&lt;br&gt;own stack + PC"] --- M2
-    end
-    P1 &lt;-. "IPC: pipes, sockets, files" .-&gt; P2</code></pre>
+<p><img alt="Process A has three threads that share its memory, each with its own stack and program counter; process B has its own memory, and both processes communicate through IPC" src="img/processes-and-threads.svg" /></p>
 <table>
 <thead>
 <tr>
@@ -1124,12 +1111,7 @@
 <li><strong>PPID (Parent Process ID):</strong> the PID of its parent.</li>
 </ul>
 <p>On Linux, the first process of the system has <strong>PID 1</strong> (usually <code>systemd</code>). It is the ancestor of all the other processes. This could be part of the tree when you run a Java program from a terminal:</p>
-<pre class="mermaid"><code>flowchart TD
-    A["systemd&lt;br&gt;PID 1"] --&gt; B["gnome-terminal&lt;br&gt;PID 2310"]
-    A --&gt; C["sshd&lt;br&gt;PID 845"]
-    B --&gt; D["bash&lt;br&gt;PID 2321"]
-    D --&gt; E["java&lt;br&gt;PID 4150"]
-    E --&gt; F["ping&lt;br&gt;PID 4163"]</code></pre>
+<p><img alt="Process tree: systemd (PID 1) is the parent of gnome-terminal and sshd; gnome-terminal is the parent of bash, bash of java and java of ping" src="img/process-tree.svg" /></p>
 <p>A child process <strong>inherits</strong> some things from its parent, such as the environment variables and the working directory. But it has its own memory and its own PID.</p>
 <div class="admonition note">
 <p class="admonition-title">What happens when a parent dies?</p>

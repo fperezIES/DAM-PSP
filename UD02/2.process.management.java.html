@@ -1044,9 +1044,7 @@
 <li><strong><code>Process</code>:</strong> represents a child process that we launched. We use it to wait for it, talk to it or stop it.</li>
 <li><strong><code>ProcessHandle</code>:</strong> gives information about <strong>any</strong> process of the system (Java 9+).</li>
 </ul>
-<pre class="mermaid"><code>flowchart LR
-    PB["ProcessBuilder&lt;br&gt;command, directory,&lt;br&gt;environment, redirections"] -- "start()" --&gt; P["Process&lt;br&gt;waitFor(), streams,&lt;br&gt;destroy()"]
-    P -- "toHandle()" --&gt; PH["ProcessHandle&lt;br&gt;pid(), info(),&lt;br&gt;parent(), children()"]</code></pre>
+<p><img alt="ProcessBuilder launches a Process with start(), and toHandle() gives its ProcessHandle" src="img/process-api-classes.svg" /></p>
 <div class="admonition note">
 <p class="admonition-title">What about <code>Runtime.exec()</code>?</p>
 <p>In old code you will find <code>Runtime.getRuntime().exec("command")</code>. It is the legacy way to create processes. It has fewer options than <code>ProcessBuilder</code>, and the version that receives a single <code>String</code> is <strong>deprecated since Java 18</strong>. Always use <code>ProcessBuilder</code> in new code.</p>
@@ -1272,22 +1270,7 @@
 <li><strong>Standard error (stderr):</strong> where the process writes error messages. Usually the console too.</li>
 </ul>
 <p>By default, Java connects the three streams of the child to the parent through <strong>pipes</strong> (one-way communication channels between two processes). This is the simplest form of <strong>IPC</strong>:</p>
-<pre class="mermaid"><code>flowchart LR
-    subgraph Parent["Java program (parent)"]
-        direction TB
-        W["outputWriter()&lt;br&gt;getOutputStream()"]
-        R["inputReader()&lt;br&gt;getInputStream()"]
-        E["errorReader()&lt;br&gt;getErrorStream()"]
-    end
-    subgraph Child["Child process"]
-        direction TB
-        IN["stdin"]
-        OUT["stdout"]
-        ERR["stderr"]
-    end
-    W -- "data for the child" --&gt; IN
-    OUT -- "results" --&gt; R
-    ERR -- "errors" --&gt; E</code></pre>
+<p><img alt="The parent writes into the stdin of the child with outputWriter(), and reads its stdout with inputReader() and its stderr with errorReader()" src="img/process-streams.svg" /></p>
 <div class="admonition warning">
 <p class="admonition-title">The names are from the parent's point of view</p>
 <ul>

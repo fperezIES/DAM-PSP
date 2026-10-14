@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The parent writes into the stdin of the child with outputWriter(), reads its stdout with inputReader() and its stderr with errorReader()">
+<rect x="0" y="0" width="900" height="370" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Streams between the parent and the child process</text>
+
+<!-- Pipes (drawn first, behind the boxes) -->
+<rect x="300" y="129" width="330" height="22" rx="11" fill="#bbdefb" stroke="#1e88e5" stroke-width="2"/>
+<rect x="300" y="209" width="330" height="22" rx="11" fill="#c8e6c9" stroke="#43a047" stroke-width="2"/>
+<rect x="300" y="289" width="330" height="22" rx="11" fill="#ffcdd2" stroke="#e53935" stroke-width="2"/>
+<g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 375 134 L 384 140 L 375 146 M 420 134 L 429 140 L 420 146 M 465 134 L 474 140 L 465 146 M 510 134 L 519 140 L 510 146 M 555 134 L 564 140 L 555 146" stroke="#1565c0"/>
+  <path d="M 384 214 L 375 220 L 384 226 M 429 214 L 420 220 L 429 226 M 474 214 L 465 220 L 474 226 M 519 214 L 510 220 L 519 226 M 564 214 L 555 220 L 564 226" stroke="#2e7d32"/>
+  <path d="M 384 294 L 375 300 L 384 306 M 429 294 L 420 300 L 429 306 M 474 294 L 465 300 L 474 306 M 519 294 L 510 300 L 519 306 M 564 294 L 555 300 L 564 306" stroke="#c62828"/>
+</g>
+<g font-size="13" font-weight="bold" text-anchor="middle">
+  <text x="470" y="118" fill="#1565c0">data for the child →</text>
+  <text x="470" y="198" fill="#2e7d32">← results</text>
+  <text x="470" y="278" fill="#c62828">← errors</text>
+</g>
+
+<!-- Parent: Java program -->
+<rect x="20" y="55" width="290" height="295" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 20 65 Q 20 55 30 55 L 300 55 Q 310 55 310 65 L 310 95 L 20 95 Z" fill="#455a64"/>
+<!-- Java cup icon -->
+<path d="M 38 70 L 56 70 L 54 86 Q 47 89 40 86 Z" fill="#ffffff"/>
+<path d="M 56 73 Q 63 73 62 78 Q 61 82 55 82" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M 43 66 Q 41 63 43 60 M 49 66 Q 47 63 49 60" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+<text x="72" y="81" font-size="15" font-weight="bold" fill="#ffffff">Java program (parent)</text>
+
+<g font-family="Consolas, Menlo, monospace">
+  <rect x="35" y="112" width="260" height="56" rx="8" fill="#ffffff" stroke="#1e88e5" stroke-width="2"/>
+  <text x="50" y="136" font-size="14" font-weight="bold" fill="#263238">outputWriter()</text>
+  <text x="50" y="156" font-size="12" fill="#546e7a">getOutputStream()</text>
+  <rect x="35" y="192" width="260" height="56" rx="8" fill="#ffffff" stroke="#43a047" stroke-width="2"/>
+  <text x="50" y="216" font-size="14" font-weight="bold" fill="#263238">inputReader()</text>
+  <text x="50" y="236" font-size="12" fill="#546e7a">getInputStream()</text>
+  <rect x="35" y="272" width="260" height="56" rx="8" fill="#ffffff" stroke="#e53935" stroke-width="2"/>
+  <text x="50" y="296" font-size="14" font-weight="bold" fill="#263238">errorReader()</text>
+  <text x="50" y="316" font-size="12" fill="#546e7a">getErrorStream()</text>
+</g>
+<g font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">
+  <rect x="227" y="128" width="56" height="24" rx="12" fill="#1e88e5"/>
+  <text x="255" y="144">writes</text>
+  <rect x="227" y="208" width="56" height="24" rx="12" fill="#43a047"/>
+  <text x="255" y="224">reads</text>
+  <rect x="227" y="288" width="56" height="24" rx="12" fill="#e53935"/>
+  <text x="255" y="304">reads</text>
+</g>
+
+<!-- Child process (terminal) -->
+<rect x="620" y="55" width="260" height="295" rx="10" fill="#263238"/>
+<path d="M 620 65 Q 620 55 630 55 L 870 55 Q 880 55 880 65 L 880 95 L 620 95 Z" fill="#455a64"/>
+<text x="750" y="81" font-size="15" font-weight="bold" text-anchor="middle" fill="#ffffff">Child process</text>
+
+<rect x="635" y="112" width="230" height="56" rx="8" fill="#37474f" stroke="#1e88e5" stroke-width="2"/>
+<text x="655" y="137" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#90caf9">stdin</text>
+<text x="655" y="156" font-size="12" fill="#cfd8dc">standard input</text>
+<rect x="635" y="192" width="230" height="56" rx="8" fill="#37474f" stroke="#43a047" stroke-width="2"/>
+<text x="655" y="217" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#a5d6a7">stdout</text>
+<text x="655" y="236" font-size="12" fill="#cfd8dc">standard output</text>
+<rect x="635" y="272" width="230" height="56" rx="8" fill="#37474f" stroke="#e53935" stroke-width="2"/>
+<text x="655" y="297" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#ef9a9a">stderr</text>
+<text x="655" y="316" font-size="12" fill="#cfd8dc">standard error</text>
+</svg>

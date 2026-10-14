@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Process tree: systemd (PID 1) is the parent of gnome-terminal and sshd; gnome-terminal is the parent of bash, bash of java and java of ping">
+<defs><marker id="trArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#607d8b"/></marker></defs>
+<rect x="0" y="0" width="900" height="330" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">A branch of the process tree</text>
+
+<!-- Parent to child links -->
+<g stroke="#607d8b" stroke-width="2.5" fill="none">
+  <path d="M 170 190 C 181.5 190, 181.5 120, 193 120" marker-end="url(#trArr)"/>
+  <path d="M 170 190 C 181.5 190, 181.5 260, 193 260" marker-end="url(#trArr)"/>
+  <line x1="345" y1="120" x2="368" y2="120" marker-end="url(#trArr)"/>
+  <line x1="520" y1="120" x2="543" y2="120" marker-end="url(#trArr)"/>
+  <line x1="695" y1="120" x2="718" y2="120" marker-end="url(#trArr)"/>
+</g>
+
+<!-- Our program and its child -->
+<text x="620" y="78" font-size="12" font-weight="bold" text-anchor="middle" fill="#e65100">your Java program</text>
+<text x="795" y="78" font-size="12" font-weight="bold" text-anchor="middle" fill="#2e7d32">launched by Java</text>
+
+<!-- systemd -->
+<g transform="translate(20,158)">
+  <rect x="0" y="0" width="150" height="64" rx="8" fill="#ffffff" stroke="#455a64" stroke-width="2"/>
+  <path d="M 8 0 L 36 0 L 36 64 L 8 64 Q 0 64 0 56 L 0 8 Q 0 0 8 0 Z" fill="#455a64"/>
+  <circle cx="18" cy="32" r="9" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="3.5 3.57"/><circle cx="18" cy="32" r="7" fill="#ffffff"/><circle cx="18" cy="32" r="3" fill="#455a64"/>
+  <text x="46" y="22" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">systemd</text>
+  <text x="46" y="41" font-size="12" font-weight="bold" fill="#455a64">PID 1</text>
+  <text x="46" y="56" font-size="11" fill="#546e7a">PPID 0</text>
+</g>
+
+<!-- gnome-terminal -->
+<g transform="translate(195,88)">
+  <rect x="0" y="0" width="150" height="64" rx="8" fill="#ffffff" stroke="#1e88e5" stroke-width="2"/>
+  <path d="M 8 0 L 36 0 L 36 64 L 8 64 Q 0 64 0 56 L 0 8 Q 0 0 8 0 Z" fill="#1e88e5"/>
+  <rect x="6" y="23" width="24" height="18" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M 10 28 L 14 32 L 10 36" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="16" y1="37" x2="23" y2="37" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <text x="46" y="22" font-size="11.5" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">gnome-terminal</text>
+  <text x="46" y="41" font-size="12" font-weight="bold" fill="#1e88e5">PID 2310</text>
+  <text x="46" y="56" font-size="11" fill="#546e7a">PPID 1</text>
+</g>
+
+<!-- sshd -->
+<g transform="translate(195,228)">
+  <rect x="0" y="0" width="150" height="64" rx="8" fill="#ffffff" stroke="#78909c" stroke-width="2"/>
+  <path d="M 8 0 L 36 0 L 36 64 L 8 64 Q 0 64 0 56 L 0 8 Q 0 0 8 0 Z" fill="#78909c"/>
+  <path d="M 12 30 L 12 25 Q 12 19 18 19 Q 24 19 24 25 L 24 30" fill="none" stroke="#ffffff" stroke-width="2.5"/><rect x="9" y="29" width="18" height="15" rx="2" fill="#ffffff"/><circle cx="18" cy="36" r="2.5" fill="#78909c"/>
+  <text x="46" y="22" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">sshd</text>
+  <text x="46" y="41" font-size="12" font-weight="bold" fill="#78909c">PID 845</text>
+  <text x="46" y="56" font-size="11" fill="#546e7a">PPID 1</text>
+</g>
+
+<!-- bash -->
+<g transform="translate(370,88)">
+  <rect x="0" y="0" width="150" height="64" rx="8" fill="#ffffff" stroke="#1e88e5" stroke-width="2"/>
+  <path d="M 8 0 L 36 0 L 36 64 L 8 64 Q 0 64 0 56 L 0 8 Q 0 0 8 0 Z" fill="#1e88e5"/>
+  <text x="18" y="40" font-size="22" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">$</text>
+  <text x="46" y="22" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">bash</text>
+  <text x="46" y="41" font-size="12" font-weight="bold" fill="#1e88e5">PID 2321</text>
+  <text x="46" y="56" font-size="11" fill="#546e7a">PPID 2310</text>
+</g>
+
+<!-- java -->
+<g transform="translate(545,88)">
+  <rect x="0" y="0" width="150" height="64" rx="8" fill="#ffffff" stroke="#fb8c00" stroke-width="2"/>
+  <path d="M 8 0 L 36 0 L 36 64 L 8 64 Q 0 64 0 56 L 0 8 Q 0 0 8 0 Z" fill="#fb8c00"/>
+  <path d="M 9 26 L 25 26 L 23 41 Q 17 44 11 41 Z" fill="#ffffff"/><path d="M 25 29 Q 31 29 30 33 Q 29 37 24 37" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M 14 23 Q 12 20 14 17 M 20 23 Q 18 20 20 17" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="46" y="22" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">java</text>
+  <text x="46" y="41" font-size="12" font-weight="bold" fill="#fb8c00">PID 4150</text>
+  <text x="46" y="56" font-size="11" fill="#546e7a">PPID 2321</text>
+</g>
+
+<!-- ping -->
+<g transform="translate(720,88)">
+  <rect x="0" y="0" width="150" height="64" rx="8" fill="#ffffff" stroke="#43a047" stroke-width="2"/>
+  <path d="M 8 0 L 36 0 L 36 64 L 8 64 Q 0 64 0 56 L 0 8 Q 0 0 8 0 Z" fill="#43a047"/>
+  <circle cx="12" cy="32" r="3" fill="#ffffff"/><path d="M 17 26 Q 21 32 17 38 M 21 22 Q 28 32 21 42" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="46" y="22" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">ping</text>
+  <text x="46" y="41" font-size="12" font-weight="bold" fill="#43a047">PID 4163</text>
+  <text x="46" y="56" font-size="11" fill="#546e7a">PPID 4150</text>
+</g>
+
+<!-- Legend -->
+<text x="880" y="312" font-size="12" text-anchor="end" fill="#455a64"><tspan font-weight="bold">PPID</tspan> = PID of the parent · the arrow goes from parent to child</text>
+</svg>

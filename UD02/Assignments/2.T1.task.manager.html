@@ -853,16 +853,7 @@
 </ul>
 <h3 id="23-how-the-application-works">⁠2.3. How the application works<a class="headerlink" href="#23-how-the-application-works" title="Permanent link">&para;</a></h3>
 <p>Each process writes its output into its <strong>own log file</strong>, inside a <code>logs</code> folder. The application does not read the output while the process runs. It reads the file when the user presses <strong>Show log</strong>.</p>
-<pre class="mermaid"><code>flowchart LR
-    U(["User"]) -- "Launch" --&gt; C["TaskManagerController"]
-    C -- "start()" --&gt; P["Child process"]
-    P -- "stdout + stderr" --&gt; L[("logs/process-XXXX.log")]
-    U -- "Show log" --&gt; C
-    C -- "reads" --&gt; L
-    U -- "Stop / Force kill" --&gt; C
-    C -- "destroy() / destroyForcibly()" --&gt; P
-    U -- "Refresh status" --&gt; C
-    C -- "isAlive() / exitValue()" --&gt; P</code></pre>
+<p><img alt="Each button calls a method of the controller, which acts on the child process or reads its log file" src="../img/task-manager-flow.svg" /></p>
 <div class="admonition warning">
 <p class="admonition-title">Never call <code>waitFor()</code> in the controller</p>
 <p>The controller runs in the <strong>JavaFX thread</strong>, the one that draws the window. If it blocks in <code>waitFor()</code>, or reads the output of a process that never ends, the window <strong>freezes</strong> until the process finishes. This is why we redirect the output to a file and check the state with the <strong>Refresh status</strong> button. In the next sections of the unit you will learn to use threads to solve this in a better way.</p>
