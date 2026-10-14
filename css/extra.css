@@ -116,3 +116,18 @@ h1, h2, h3, h4, h5, h6 {
 .md-typeset__table {
     text-align: left;
 }
+
+/* Marcar los límites del contenido con pestañas (=== "Linux" / === "Windows")
+   con un borde del color principal del tema (claro y oscuro) */
+.md-typeset .tabbed-set {
+    border: 0.05rem solid var(--md-primary-fg-color);
+    border-radius: 0.2rem;
+}
+
+.md-typeset .tabbed-labels {
+    padding: 0 0.6rem;
+}
+
+.md-typeset .tabbed-content {
+    padding: 0 0.8rem;
+}
