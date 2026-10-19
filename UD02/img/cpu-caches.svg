@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 385" width="900" height="385" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The worker thread runs on core 1 and reads running from the cache of its core, where it is still true. The main thread runs on core 2 and writes running = false, which reaches main memory. The worker never reads main memory again. With volatile, every read and write goes to main memory.">
+<defs>
+  <marker id="ccGreen" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#43a047"/></marker>
+  <marker id="ccGrey" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#90a4ae"/></marker>
+  <!-- chip icon -->
+  <g id="ccChip">
+    <rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <path d="M 7 0 V 3 M 13 0 V 3 M 7 17 V 20 M 13 17 V 20 M 0 7 H 3 M 0 13 H 3 M 17 7 H 20 M 17 13 H 20" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <g id="ccBadge">
+    <rect x="0" y="0" width="120" height="32" rx="16" fill="#fb8c00"/>
+    <path d="M 12 16 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="385" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Without volatile, each core can work with its own copy</text>
+
+<!-- ===== Core 1 ===== -->
+<rect x="20" y="45" width="410" height="165" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 20 55 Q 20 45 30 45 L 420 45 Q 430 45 430 55 L 430 77 L 20 77 Z" fill="#455a64"/>
+<use href="#ccChip" x="34" y="51"/>
+<text x="64" y="67" font-size="14" font-weight="bold" fill="#ffffff">Core 1</text>
+<use href="#ccBadge" x="40" y="92"/>
+<text x="74" y="113" font-size="14" font-weight="bold" fill="#ffffff">worker</text>
+<text x="180" y="113" font-size="14" font-family="Consolas, Menlo, monospace" fill="#263238">while (running) { … }</text>
+<rect x="40" y="140" width="370" height="52" rx="8" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+<text x="55" y="171" font-size="12" font-weight="bold" fill="#e65100">cache</text>
+<text x="105" y="172" font-size="16" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">running = true</text>
+<rect x="305" y="155" width="92" height="22" rx="11" fill="#e53935"/>
+<text x="351" y="170" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">old value</text>
+
+<!-- ===== Core 2 ===== -->
+<rect x="470" y="45" width="410" height="165" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 470 55 Q 470 45 480 45 L 870 45 Q 880 45 880 55 L 880 77 L 470 77 Z" fill="#455a64"/>
+<use href="#ccChip" x="484" y="51"/>
+<text x="514" y="67" font-size="14" font-weight="bold" fill="#ffffff">Core 2</text>
+<use href="#ccBadge" x="490" y="92"/>
+<text x="524" y="113" font-size="14" font-weight="bold" fill="#ffffff">main</text>
+<text x="630" y="113" font-size="14" font-family="Consolas, Menlo, monospace" fill="#263238">running = false;</text>
+<rect x="490" y="140" width="370" height="52" rx="8" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+<text x="505" y="171" font-size="12" font-weight="bold" fill="#e65100">cache</text>
+<text x="555" y="172" font-size="16" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">running = false</text>
+<rect x="755" y="155" width="92" height="22" rx="11" fill="#43a047"/>
+<text x="801" y="170" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">new value</text>
+
+<!-- ===== Main memory ===== -->
+<rect x="20" y="268" width="860" height="70" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<rect x="36" y="290" width="26" height="22" rx="3" fill="#1e88e5"/>
+<path d="M 40 286 V 290 M 46 286 V 290 M 52 286 V 290 M 58 286 V 290 M 40 312 V 316 M 46 312 V 316 M 52 312 V 316 M 58 312 V 316" stroke="#1e88e5" stroke-width="2"/>
+<text x="74" y="307" font-size="14" font-weight="bold" fill="#1565c0">Main memory (RAM)</text>
+<text x="675" y="309" font-size="16" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#263238">running = false</text>
+
+<!-- Movements -->
+<line x1="675" y1="194" x2="675" y2="265" stroke="#43a047" stroke-width="2.5" marker-end="url(#ccGreen)"/>
+<text x="688" y="234" font-size="12" font-weight="bold" fill="#2e7d32">writes</text>
+<line x1="225" y1="266" x2="225" y2="196" stroke="#90a4ae" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ccGrey)"/>
+<circle cx="225" cy="231" r="11" fill="#ffffff" stroke="#e53935" stroke-width="2"/>
+<path d="M 220 226 L 230 236 M 230 226 L 220 236" stroke="#e53935" stroke-width="2.5" stroke-linecap="round"/>
+<text x="245" y="235" font-size="12" font-weight="bold" fill="#c62828">never reads it again</text>
+
+<text x="450" y="365" font-size="13" font-weight="bold" text-anchor="middle" fill="#1565c0">With volatile, every read and write goes to main memory: all the threads see the same value</text>
+</svg>

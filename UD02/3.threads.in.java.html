@@ -1194,6 +1194,7 @@
 </span></code></pre></div>
 <p><code>run()</code> is a normal method. If you call it, the <strong>current thread</strong> runs the code, and the program waits until it ends. Only <code>start()</code> creates a new thread that runs <code>run()</code> concurrently.</p>
 </div>
+<p><img alt="With start() the main thread and the worker run at the same time; with run() there is no new thread and the main thread runs the task before its own loop" src="img/thread-start-vs-run.svg" /></p>
 <p>A thread can be started <strong>only once</strong>. If you call <code>start()</code> twice on the same object, Java throws an <code>IllegalThreadStateException</code>. To run the task again, create a new <code>Thread</code>.</p>
 <h2 id="32-thread-information">⁠3.2. Thread Information<a class="headerlink" href="#32-thread-information" title="Permanent link">&para;</a></h2>
 <h3 id="name-and-identifier">Name and identifier<a class="headerlink" href="#name-and-identifier" title="Permanent link">&para;</a></h3>
@@ -1323,6 +1324,7 @@
 <li><strong>Faster to start.</strong> Creating a thread takes microseconds. Starting a JVM takes much longer.</li>
 </ul>
 <p>The structure is the same: <strong>first</strong> start all the threads, <strong>then</strong> wait for them. If you called <code>join()</code> just after each <code>start()</code>, the threads would run one after another.</p>
+<p><img alt="The main thread starts four workers and waits in join(); each worker writes its result in its own cell of the array, and the main thread adds them when the last worker ends" src="img/thread-join.svg" /></p>
 <div class="admonition note">
 <p class="admonition-title">Why is the shared array safe here?</p>
 <p>Each thread writes only in <strong>its own cell</strong> (<code>results[id]</code>), and the main thread reads the cells <strong>after</strong> <code>join()</code>. Java guarantees that, after <code>join()</code> returns, the current thread sees all the changes made by the finished thread. If two threads wrote the same variable at the same time, the result could be wrong. You will learn to solve that in section 4.</p>
@@ -1478,17 +1480,7 @@
 </tr>
 </tbody>
 </table>
-<pre class="mermaid"><code>stateDiagram-v2
-    [*] --&gt; NEW : new Thread(...)
-    NEW --&gt; RUNNABLE : start()
-    RUNNABLE --&gt; TIMED_WAITING : sleep(ms), join(ms)
-    TIMED_WAITING --&gt; RUNNABLE : time over, interrupt()
-    RUNNABLE --&gt; WAITING : join(), wait()
-    WAITING --&gt; RUNNABLE : the other thread ends, notify(), interrupt()
-    RUNNABLE --&gt; BLOCKED : synchronized block in use
-    BLOCKED --&gt; RUNNABLE : block free
-    RUNNABLE --&gt; TERMINATED : run() ends
-    TERMINATED --&gt; [*]</code></pre>
+<p><img alt="Thread states: start() moves a thread from NEW to RUNNABLE; from RUNNABLE it can go to BLOCKED, WAITING or TIMED_WAITING and come back, and it is TERMINATED when run() ends" src="img/thread-states.svg" /></p>
 <div class="admonition note">
 <p class="admonition-title">Ready and running are one state in Java</p>
 <p>The operating system distinguishes between <em>ready</em> (waiting for a core) and <em>running</em> (using a core). Java joins both in <code>RUNNABLE</code>, because the JVM does not control which thread is on a core at each moment: the OS does.</p>
@@ -1545,6 +1537,7 @@
 <li>If the thread is blocked in <code>sleep()</code>, <code>join()</code> or <code>wait()</code>, it wakes up immediately with an <code>InterruptedException</code>.</li>
 </ul>
 <p>This is why so many methods throw <code>InterruptedException</code>: it is the way to tell a waiting thread that someone wants it to stop.</p>
+<p><img alt="If the worker is running, interrupt() sets its flag and the worker sees it with isInterrupted(); if it is sleeping or waiting, it wakes up with an InterruptedException and the flag is cleared" src="img/thread-interrupt.svg" /></p>
 <div class="language-java highlight"><span class="filename">InterruptExample.java</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InterruptExample</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
 </span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">InterruptedException</span><span class="w"> </span><span class="p">{</span>
@@ -1721,6 +1714,7 @@
 </span><span id="__span-28-23"><a id="__codelineno-28-23" name="__codelineno-28-23" href="#__codelineno-28-23"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>The monitor has an infinite loop, but the program ends after 1.6 seconds. Remove <code>setDaemon(true)</code> and the program will never end.</p>
+<p><img alt="With setDaemon(true) the JVM ends when main ends and the monitor is killed; without it, the monitor keeps the JVM alive forever" src="img/daemon-threads.svg" /></p>
 <p><code>setDaemon()</code> must be called <strong>before</strong> <code>start()</code>; otherwise it throws an <code>IllegalThreadStateException</code>. A new thread is daemon if the thread that creates it is daemon. The <code>main</code> thread is not daemon.</p>
 <div class="admonition question">
 <p class="admonition-title">Exercise 4: Cancellable download</p>

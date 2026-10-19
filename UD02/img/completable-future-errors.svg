@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="900" height="270" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Errors in a CompletableFuture pipeline. Without errors, the value goes through supplyAsync, thenApply and thenAccept, and exceptionally is skipped. If supplyAsync throws an exception, thenApply is skipped, exceptionally receives the exception and returns a default value, and thenAccept runs with that default value.">
+<defs>
+  <marker id="ceBlue" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <marker id="ceRed" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#e53935"/></marker>
+  <marker id="ceGreen" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#43a047"/></marker>
+  <g id="ceStep">
+    <rect x="0" y="0" width="170" height="40" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+  </g>
+  <g id="ceSkip">
+    <rect x="0" y="0" width="170" height="40" rx="8" fill="#ffffff" stroke="#b0bec5" stroke-dasharray="5 4"/>
+  </g>
+  <g id="ceCross">
+    <circle cx="9" cy="9" r="9" fill="#e53935"/>
+    <path d="M 5 5 L 13 13 M 13 5 L 5 13" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g id="ceCheck">
+    <circle cx="9" cy="9" r="9" fill="#43a047"/>
+    <path d="M 4.5 9.5 L 8 13 L 14 6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="270" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">An exception skips steps until a step that handles errors</text>
+
+<!-- Row 1: no error -->
+<text x="20" y="72" font-size="13" font-weight="bold" fill="#2e7d32">No error</text>
+<use href="#ceStep" x="140" y="52"/>
+<use href="#ceStep" x="320" y="52"/>
+<use href="#ceSkip" x="500" y="52"/>
+<use href="#ceStep" x="680" y="52"/>
+<g font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle">
+  <text x="225" y="77" fill="#263238">supplyAsync</text>
+  <text x="405" y="77" fill="#263238">thenApply</text>
+  <text x="585" y="77" fill="#90a4ae">exceptionally</text>
+  <text x="765" y="77" fill="#263238">thenAccept</text>
+</g>
+<g stroke="#1e88e5" stroke-width="2.5" fill="none" marker-end="url(#ceBlue)">
+  <line x1="312" y1="72" x2="316" y2="72"/>
+  <path d="M 490 72 C 520 30, 650 30, 676 66"/>
+</g>
+<line x1="310" y1="72" x2="318" y2="72" stroke="#1e88e5" stroke-width="2.5"/>
+<text x="585" y="108" font-size="11" font-style="italic" text-anchor="middle" fill="#546e7a">skipped</text>
+<use href="#ceCheck" x="841" y="63"/>
+
+<!-- Row 2: error -->
+<text x="20" y="162" font-size="13" font-weight="bold" fill="#c62828">With an error</text>
+<rect x="140" y="142" width="170" height="40" rx="8" fill="#ffcdd2" stroke="#e53935"/>
+<use href="#ceSkip" x="320" y="142"/>
+<rect x="500" y="142" width="170" height="40" rx="8" fill="#e8f5e9" stroke="#43a047"/>
+<use href="#ceStep" x="680" y="142"/>
+<g font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle">
+  <text x="225" y="167" fill="#c62828">supplyAsync</text>
+  <text x="405" y="167" fill="#90a4ae">thenApply</text>
+  <text x="585" y="167" fill="#2e7d32">exceptionally</text>
+  <text x="765" y="167" fill="#263238">thenAccept</text>
+</g>
+<use href="#ceCross" x="131" y="133"/>
+<path d="M 300 184 C 330 220, 470 220, 500 184" fill="none" stroke="#e53935" stroke-width="2.5" marker-end="url(#ceRed)"/>
+<line x1="672" y1="162" x2="676" y2="162" stroke="#43a047" stroke-width="2.5" marker-end="url(#ceGreen)"/>
+<line x1="670" y1="162" x2="678" y2="162" stroke="#43a047" stroke-width="2.5"/>
+<text x="405" y="135" font-size="11" font-style="italic" text-anchor="middle" fill="#546e7a">skipped</text>
+<use href="#ceCheck" x="841" y="153"/>
+
+<!-- Labels of the error row -->
+<g font-size="12" fill="#263238">
+  <text x="225" y="200" text-anchor="middle" fill="#c62828">throws an exception</text>
+  <text x="400" y="230" text-anchor="middle" fill="#c62828">the exception travels</text>
+  <text x="585" y="200" text-anchor="middle" fill="#2e7d32">returns a default value</text>
+  <text x="765" y="200" text-anchor="middle">runs with the default value</text>
+</g>
+<text x="20" y="255" font-size="12" font-style="italic" fill="#546e7a"><tspan font-family="Consolas, Menlo, monospace">handle()</tspan> works like <tspan font-family="Consolas, Menlo, monospace">exceptionally()</tspan>, but it always runs: it receives the value or the exception.</text>
+</svg>

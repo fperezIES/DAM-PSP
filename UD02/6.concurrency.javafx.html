@@ -995,12 +995,7 @@
 <li>It calculates the layout and <strong>draws the window</strong> on the screen, about 60 times per second. Each redraw is called a <strong>pulse</strong>.</li>
 </ul>
 <p>The FX thread works as an <strong>event loop</strong>: it takes the next event from a queue, runs its handler, draws the window if something changed, and takes the next event.</p>
-<pre class="mermaid"><code>flowchart LR
-    U["User&lt;br&gt;clicks, keys"] --&gt; Q[["Event queue"]]
-    R["Platform.runLater()"] --&gt; Q
-    Q --&gt; FX["FX thread&lt;br&gt;runs the handler"]
-    FX --&gt; D["Draws the window&lt;br&gt;(pulse)"]
-    D --&gt; Q</code></pre>
+<p><img alt="The user and Platform.runLater() put events in the event queue. The FX thread takes the next event, runs its handler, draws the window and takes the next event" src="img/fx-event-loop.svg" /></p>
 <p>JavaFX, like almost every graphical library (Swing, Android, the browser...), uses <strong>only one thread</strong> for the interface. The controls are not thread-safe: they have no synchronization, which makes them simpler and faster. The price is that you must follow two rules.</p>
 <h3 id="rule-1-never-block-the-fx-thread">Rule 1: never block the FX thread<a class="headerlink" href="#rule-1-never-block-the-fx-thread" title="Permanent link">&para;</a></h3>
 <p>While the FX thread runs a handler, it cannot do anything else: it cannot draw the window or attend other events. If the handler takes 5 seconds, the window is <strong>frozen</strong> for 5 seconds.</p>
@@ -1130,7 +1125,9 @@
 </span><span id="__span-2-52"><a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-2-53"><a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Now the window answers all the time, and the label shows the progress. Some details:</p>
+<p>Now the window answers all the time, and the label shows the progress.</p>
+<p><img alt="Above, the copy runs in the handler and blocks the FX thread for 5 seconds. Below, a worker thread does the copy and sends a short setText() to the FX thread every half second with runLater(), so the FX thread is free the rest of the time" src="img/fx-frozen-vs-runlater.svg" /></p>
+<p>Some details:</p>
 <ul>
 <li><code>percent</code> is a new variable in each iteration, so the lambda can use it (it must be effectively final, section 3.4). The lambda cannot use <code>i</code>, because <code>i</code> changes.</li>
 <li>The worker is a <strong>daemon</strong> thread. If the user closes the window during the copy, the application ends. With a normal thread, the window would close, but the JVM would keep running until the copy finished.</li>
@@ -1311,6 +1308,7 @@
 <li><strong>Bindings.</strong> A <strong>binding</strong> connects a property of a control with a property of the task: when the task property changes, the control changes automatically. For example, <code>progressBar.progressProperty().bind(task.progressProperty())</code>.</li>
 <li><strong>Event handlers.</strong> <code>setOnSucceeded()</code>, <code>setOnFailed()</code> and <code>setOnCancelled()</code> run code when the task finishes. These handlers <strong>run in the FX thread</strong>, so they can change the interface.</li>
 </ul>
+<p><img alt="In the background thread, call() calls updateProgress() and updateMessage() and returns the result. The task properties change in the FX thread, where the progress bar and the label are bound to them and onSucceeded shows the result" src="img/task-threads.svg" /></p>
 <div class="language-java highlight"><span class="filename">PrimeCounterApp.java</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javafx.application.Application</span><span class="p">;</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javafx.geometry.Insets</span><span class="p">;</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">javafx.scene.Scene</span><span class="p">;</span>
@@ -1395,18 +1393,7 @@
 </div>
 <h3 id="states-of-a-task">States of a <code>Task</code><a class="headerlink" href="#states-of-a-task" title="Permanent link">&para;</a></h3>
 <p>The property <code>state</code> of a task has the values of the enum <code>Worker.State</code>:</p>
-<pre class="mermaid"><code>stateDiagram-v2
-    [*] --&gt; READY : new Task
-    READY --&gt; SCHEDULED : the thread starts it
-    SCHEDULED --&gt; RUNNING : call() starts
-    RUNNING --&gt; SUCCEEDED : call() returns
-    RUNNING --&gt; FAILED : call() throws an exception
-    READY --&gt; CANCELLED : cancel()
-    SCHEDULED --&gt; CANCELLED : cancel()
-    RUNNING --&gt; CANCELLED : cancel()
-    SUCCEEDED --&gt; [*]
-    FAILED --&gt; [*]
-    CANCELLED --&gt; [*]</code></pre>
+<p><img alt="A new Task is READY, then SCHEDULED and RUNNING. It ends in SUCCEEDED if call() returns, FAILED if call() throws an exception, or CANCELLED if cancel() is called before it ends" src="img/task-states.svg" /></p>
 <p>A task that has finished (<code>SUCCEEDED</code>, <code>FAILED</code> or <code>CANCELLED</code>) cannot run again. To repeat the work, create a new task, as <code>startTask()</code> does, or use a <code>Service</code>.</p>
 <h3 id="cancelling-a-task">Cancelling a <code>Task</code><a class="headerlink" href="#cancelling-a-task" title="Permanent link">&para;</a></h3>
 <p><code>task.cancel()</code> changes the state to <code>CANCELLED</code> immediately and <strong>interrupts</strong> the thread that runs <code>call()</code>. As with any thread (section 3.6), cancellation is cooperative: <code>call()</code> must check <code>isCancelled()</code> regularly and finish. If the task sleeps or waits, the interruption throws <code>InterruptedException</code>:</p>
@@ -1708,6 +1695,7 @@
 <h2 id="64-service-and-scheduledservice">⁠6.4. <code>Service</code> and <code>ScheduledService</code><a class="headerlink" href="#64-service-and-scheduledservice" title="Permanent link">&para;</a></h2>
 <h3 id="service"><code>Service</code><a class="headerlink" href="#service" title="Permanent link">&para;</a></h3>
 <p>A <code>Task</code> runs only once. A <a href="https://openjfx.io/javadoc/21/javafx.graphics/javafx/concurrent/Service.html"><code>Service&lt;V&gt;</code></a> is a reusable worker: each time it starts, it creates a new <code>Task</code> with its method <code>createTask()</code> and runs it. It has the same properties and handlers as a task (<code>progress</code>, <code>message</code>, <code>value</code>, <code>onSucceeded</code>...), so you can bind the controls only once, when you create the window.</p>
+<p><img alt="Each time the Service starts it calls createTask(): Task 1 succeeded, Task 2 was cancelled by restart() and Task 3 is running. The progress bar is bound once to the service" src="img/service-tasks.svg" /></p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">Service</span><span class="o">&lt;</span><span class="n">Long</span><span class="o">&gt;</span><span class="w"> </span><span class="n">primeService</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Service</span><span class="o">&lt;&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="nd">@Override</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">Long</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">createTask</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>

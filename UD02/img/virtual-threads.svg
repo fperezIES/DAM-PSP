@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Virtual threads. The JVM manages many virtual threads: V1 and V2 are running, mounted on the carrier threads carrier-1 and carrier-2. V3 waits for the database and V4 waits for an HTTP answer; they are unmounted and use no carrier. V5 is ready and waits for a free carrier. Each carrier thread is a platform thread backed by one operating system thread, one per core. When a virtual thread blocks, the JVM unmounts it and mounts another one on the carrier.">
+<defs>
+  <marker id="vtGrey" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#607d8b"/></marker>
+  <marker id="vtGreen" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#43a047"/></marker>
+  <path id="vtWave" d="M 0 0 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <g id="vtDb">
+    <ellipse cx="7" cy="2" rx="7" ry="2.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+    <path d="M 0 2 V 13 a 7 2.5 0 0 0 14 0 V 2 M 0 7.5 a 7 2.5 0 0 0 14 0" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+  </g>
+  <g id="vtGlobe">
+    <circle cx="8" cy="8" r="7" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+    <path d="M 1 8 H 15 M 8 1 C 3 5, 3 11, 8 15 M 8 1 C 13 5, 13 11, 8 15" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+  </g>
+  <g id="vtChip">
+    <rect x="3" y="3" width="16" height="16" rx="2" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+    <rect x="7.5" y="7.5" width="7" height="7" fill="#ffffff"/>
+    <path d="M 7 0 V 3 M 11 0 V 3 M 15 0 V 3 M 7 19 V 22 M 11 19 V 22 M 15 19 V 22 M 0 7 H 3 M 0 11 H 3 M 0 15 H 3 M 19 7 H 22 M 19 11 H 22 M 19 15 H 22" stroke="#ffffff" stroke-width="1.4"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="400" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Many virtual threads share a few carrier threads</text>
+
+<!-- Layer 1: virtual threads -->
+<rect x="20" y="48" width="860" height="112" rx="10" fill="#fff8f0" stroke="#ffcc80"/>
+<text x="36" y="70" font-size="13" font-weight="bold" fill="#e65100">Virtual threads (managed by the JVM, can be millions)</text>
+<g font-size="13" font-weight="bold" fill="#ffffff">
+  <rect x="40" y="84" width="150" height="40" rx="20" fill="#fb8c00"/>
+  <use href="#vtWave" x="56" y="104"/>
+  <text x="82" y="109">V1 running</text>
+  <rect x="210" y="84" width="150" height="40" rx="20" fill="#fb8c00"/>
+  <use href="#vtWave" x="226" y="104"/>
+  <text x="252" y="109">V2 running</text>
+  <rect x="400" y="84" width="140" height="40" rx="20" fill="#78909c"/>
+  <use href="#vtDb" x="418" y="96"/>
+  <text x="442" y="109">V3 waits DB</text>
+  <rect x="555" y="84" width="150" height="40" rx="20" fill="#78909c"/>
+  <use href="#vtGlobe" x="571" y="96"/>
+  <text x="595" y="109">V4 waits HTTP</text>
+</g>
+<rect x="720" y="84" width="140" height="40" rx="20" fill="#ffffff" stroke="#fb8c00" stroke-width="2"/>
+<path d="M 736 104 q 4 -7 8 0 t 8 0" fill="none" stroke="#fb8c00" stroke-width="2" stroke-linecap="round"/>
+<text x="762" y="109" font-size="13" font-weight="bold" fill="#e65100">V5 ready</text>
+<g font-size="11" font-style="italic" text-anchor="middle" fill="#546e7a">
+  <text x="552" y="144">unmounted: they use no carrier while they wait</text>
+  <text x="790" y="144">waits for a free carrier</text>
+</g>
+
+<g font-size="12" font-weight="bold" fill="#2e7d32">
+  <text x="123" y="180">mounted</text>
+  <text x="293" y="180">mounted</text>
+</g>
+
+<!-- Layer 2: carrier threads -->
+<rect x="20" y="186" width="860" height="80" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<g font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#ffffff">
+  <rect x="40" y="200" width="150" height="40" rx="20" fill="#455a64"/>
+  <use href="#vtWave" x="56" y="220"/>
+  <text x="82" y="225">carrier-1</text>
+  <rect x="210" y="200" width="150" height="40" rx="20" fill="#455a64"/>
+  <use href="#vtWave" x="226" y="220"/>
+  <text x="252" y="225">carrier-2</text>
+</g>
+<text x="400" y="217" font-size="13" font-weight="bold" fill="#263238">Carrier threads</text>
+<text x="400" y="235" font-size="12" fill="#546e7a">platform threads of the JVM, one per core by default</text>
+<text x="400" y="255" font-size="12" fill="#546e7a">When V1 blocks, the JVM unmounts it and mounts V5 on carrier-1.</text>
+
+<!-- Layer 3: OS threads -->
+<rect x="20" y="290" width="860" height="70" rx="10" fill="#ffffff" stroke="#90a4ae"/>
+<g font-size="13" font-weight="bold" fill="#ffffff">
+  <rect x="40" y="305" width="150" height="40" rx="6" fill="#263238"/>
+  <use href="#vtChip" x="54" y="314"/>
+  <text x="86" y="330">OS thread</text>
+  <rect x="210" y="305" width="150" height="40" rx="6" fill="#263238"/>
+  <use href="#vtChip" x="224" y="314"/>
+  <text x="256" y="330">OS thread</text>
+</g>
+<text x="400" y="322" font-size="13" font-weight="bold" fill="#263238">Operating system threads</text>
+<text x="400" y="340" font-size="12" fill="#546e7a">expensive: a computer can only have a few thousand of them</text>
+
+<!-- Mount arrows -->
+<g stroke="#43a047" stroke-width="2.5" marker-end="url(#vtGreen)">
+  <line x1="115" y1="126" x2="115" y2="198"/>
+  <line x1="285" y1="126" x2="285" y2="198"/>
+</g>
+<g stroke="#607d8b" stroke-width="2" marker-end="url(#vtGrey)">
+  <line x1="115" y1="242" x2="115" y2="303"/>
+  <line x1="285" y1="242" x2="285" y2="303"/>
+</g>
+<text x="20" y="385" font-size="12" font-style="italic" fill="#546e7a">Your code does not change: a virtual thread is a normal <tspan font-family="Consolas, Menlo, monospace">Thread</tspan> and can use <tspan font-family="Consolas, Menlo, monospace">sleep()</tspan>, <tspan font-family="Consolas, Menlo, monospace">join()</tspan>, <tspan font-family="Consolas, Menlo, monospace">BlockingQueue</tspan>…</text>
+</svg>

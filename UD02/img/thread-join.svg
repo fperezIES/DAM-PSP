@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 325" width="900" height="325" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The main thread starts four workers and then waits in join(). Each worker counts the primes of one block and writes its result in its own cell of the array. When the last worker ends, the main thread adds the results.">
+<defs>
+  <marker id="jnBlue" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e88e5"/></marker>
+  <marker id="jnGreen" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#43a047"/></marker>
+  <marker id="jnTime" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#607d8b"/></marker>
+</defs>
+<rect x="0" y="0" width="900" height="325" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">First start() all the workers, then join() them</text>
+
+<!-- Lane labels -->
+<g font-size="13" font-weight="bold" fill="#263238">
+  <text x="20" y="70">main</text>
+  <text x="20" y="119">worker-0</text>
+  <text x="20" y="159">worker-1</text>
+  <text x="20" y="199">worker-2</text>
+  <text x="20" y="239">worker-3</text>
+</g>
+
+<!-- Fork: start() of the four workers -->
+<g stroke="#1e88e5" stroke-width="2">
+  <line x1="150" y1="80" x2="150" y2="234"/>
+  <line x1="150" y1="114" x2="170" y2="114" marker-end="url(#jnBlue)"/>
+  <line x1="150" y1="154" x2="170" y2="154" marker-end="url(#jnBlue)"/>
+  <line x1="150" y1="194" x2="170" y2="194" marker-end="url(#jnBlue)"/>
+  <line x1="150" y1="234" x2="170" y2="234" marker-end="url(#jnBlue)"/>
+</g>
+
+<!-- Join: each worker ends and the main thread notices it -->
+<g stroke="#43a047" stroke-width="2" stroke-dasharray="4 3">
+  <line x1="520" y1="100" x2="520" y2="83" marker-end="url(#jnGreen)"/>
+  <line x1="560" y1="140" x2="560" y2="83" marker-end="url(#jnGreen)"/>
+  <line x1="600" y1="180" x2="600" y2="83" marker-end="url(#jnGreen)"/>
+  <line x1="640" y1="220" x2="640" y2="83" marker-end="url(#jnGreen)"/>
+</g>
+
+<!-- Main thread -->
+<rect x="130" y="50" width="80" height="30" rx="4" fill="#fb8c00"/>
+<text x="170" y="70" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">start() ×4</text>
+<rect x="212" y="50" width="428" height="30" rx="4" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="5 3"/>
+<rect x="352" y="57" width="5" height="16" rx="1" fill="#546e7a"/>
+<rect x="361" y="57" width="5" height="16" rx="1" fill="#546e7a"/>
+<text x="374" y="70" font-size="13" font-weight="bold" fill="#546e7a">WAITING in join()</text>
+<rect x="642" y="50" width="160" height="30" rx="4" fill="#43a047"/>
+<text x="722" y="70" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">total += results[i]</text>
+
+<!-- Workers -->
+<g font-size="12" font-weight="bold" fill="#ffffff">
+  <rect x="172" y="100" width="348" height="28" rx="4" fill="#1e88e5"/>
+  <text x="185" y="119">countPrimes(0, 5M)</text>
+  <rect x="172" y="140" width="388" height="28" rx="4" fill="#1e88e5"/>
+  <text x="185" y="159">countPrimes(5M, 10M)</text>
+  <rect x="172" y="180" width="428" height="28" rx="4" fill="#1e88e5"/>
+  <text x="185" y="199">countPrimes(10M, 15M)</text>
+  <rect x="172" y="220" width="468" height="28" rx="4" fill="#1e88e5"/>
+  <text x="185" y="239">countPrimes(15M, 20M)</text>
+</g>
+<g font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#1565c0">
+  <rect x="440" y="104" width="74" height="20" rx="3" fill="#ffffff"/>
+  <text x="477" y="118">results[0]</text>
+  <rect x="480" y="144" width="74" height="20" rx="3" fill="#ffffff"/>
+  <text x="517" y="158">results[1]</text>
+  <rect x="520" y="184" width="74" height="20" rx="3" fill="#ffffff"/>
+  <text x="557" y="198">results[2]</text>
+  <rect x="560" y="224" width="74" height="20" rx="3" fill="#ffffff"/>
+  <text x="597" y="238">results[3]</text>
+</g>
+<text x="655" y="150" font-size="12" font-style="italic" fill="#2e7d32">each join() returns</text>
+<text x="655" y="165" font-size="12" font-style="italic" fill="#2e7d32">when its worker ends</text>
+
+<!-- Time axis -->
+<line x1="130" y1="270" x2="860" y2="270" stroke="#607d8b" stroke-width="2" marker-end="url(#jnTime)"/>
+<text x="860" y="288" font-size="12" text-anchor="end" fill="#607d8b">time</text>
+
+<!-- Legend -->
+<g font-size="12" fill="#263238">
+  <rect x="130" y="297" width="14" height="14" rx="3" fill="#fb8c00"/>
+  <text x="150" y="309">main thread working</text>
+  <rect x="290" y="297" width="14" height="14" rx="3" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="3 2"/>
+  <text x="310" y="309">main thread waiting</text>
+  <rect x="450" y="297" width="14" height="14" rx="3" fill="#1e88e5"/>
+  <text x="470" y="309">worker threads (in parallel)</text>
+</g>
+</svg>

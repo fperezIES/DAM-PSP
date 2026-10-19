@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Five philosophers P0 to P4 sit around a round table with a bowl of spaghetti. There is one fork between each pair of philosophers, F0 to F4. Philosopher i needs fork i (left) and fork (i + 1) % 5 (right). Each philosopher is a thread and each fork is an object used as a lock.">
+<defs><marker id="dpRed" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#e53935"/></marker></defs>
+<rect x="0" y="0" width="900" height="430" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">The dining philosophers</text>
+<circle cx="250" cy="235" r="120" fill="#efebe9" stroke="#8d6e63" stroke-width="3"/><circle cx="250" cy="235" r="112" fill="none" stroke="#d7ccc8" stroke-width="1.5"/>
+<circle cx="250" cy="235" r="28" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/>
+<path d="M 233 231 q 6 -10 12 0 t 12 0 t 10 0 M 232 240 q 6 -10 12 0 t 12 0 t 12 0 M 237 248 q 6 -9 12 0 t 12 0" fill="none" stroke="#fbc02d" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="250.0" cy="153.0" r="15" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="250.0" cy="153.0" r="9" fill="none" stroke="#d7ccc8"/>
+<g transform="translate(302.9,162.2) rotate(36.0) scale(1.0)" fill="none" stroke="#546e7a" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="284.1" y="193.1" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F0</text>
+<circle cx="250.0" cy="60.0" r="11" fill="#546e7a"/><path d="M 232.0 89.0 Q 232.0 73.0 250.0 73.0 Q 268.0 73.0 268.0 89.0 Z" fill="#546e7a"/><text x="250.0" y="107.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P0</text>
+<circle cx="172.0" cy="209.7" r="15" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="172.0" cy="209.7" r="9" fill="none" stroke="#d7ccc8"/>
+<g transform="translate(197.1,162.2) rotate(-36.0) scale(1.0)" fill="none" stroke="#546e7a" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="215.9" y="193.1" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F1</text>
+<circle cx="93.1" cy="174.0" r="11" fill="#546e7a"/><path d="M 75.1 203.0 Q 75.1 187.0 93.1 187.0 Q 111.1 187.0 111.1 203.0 Z" fill="#546e7a"/><text x="93.1" y="221.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P1</text>
+<circle cx="201.8" cy="301.3" r="15" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="201.8" cy="301.3" r="9" fill="none" stroke="#d7ccc8"/>
+<g transform="translate(164.4,262.8) rotate(-108.0) scale(1.0)" fill="none" stroke="#546e7a" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="194.8" y="257.9" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F2</text>
+<circle cx="153.0" cy="358.5" r="11" fill="#546e7a"/><path d="M 135.0 387.5 Q 135.0 371.5 153.0 371.5 Q 171.0 371.5 171.0 387.5 Z" fill="#546e7a"/><text x="153.0" y="405.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P2</text>
+<circle cx="298.2" cy="301.3" r="15" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="298.2" cy="301.3" r="9" fill="none" stroke="#d7ccc8"/>
+<g transform="translate(250.0,325.0) rotate(-180.0) scale(1.0)" fill="none" stroke="#546e7a" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="250.0" y="298.0" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F3</text>
+<circle cx="347.0" cy="358.5" r="11" fill="#546e7a"/><path d="M 329.0 387.5 Q 329.0 371.5 347.0 371.5 Q 365.0 371.5 365.0 387.5 Z" fill="#546e7a"/><text x="347.0" y="405.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P3</text>
+<circle cx="328.0" cy="209.7" r="15" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="328.0" cy="209.7" r="9" fill="none" stroke="#d7ccc8"/>
+<g transform="translate(335.6,262.8) rotate(-252.0) scale(1.0)" fill="none" stroke="#546e7a" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="305.2" y="257.9" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F4</text>
+<circle cx="406.9" cy="174.0" r="11" fill="#546e7a"/><path d="M 388.9 203.0 Q 388.9 187.0 406.9 187.0 Q 424.9 187.0 424.9 203.0 Z" fill="#546e7a"/><text x="406.9" y="221.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P4</text>
+<rect x="500" y="60" width="380" height="350" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<text x="520" y="88" font-size="14" font-weight="bold" fill="#263238">In Java</text>
+<circle cx="540.0" cy="108.0" r="11" fill="#546e7a"/><path d="M 522.0 137.0 Q 522.0 121.0 540.0 121.0 Q 558.0 121.0 558.0 137.0 Z" fill="#546e7a"/><text x="540.0" y="155.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238"></text>
+<text x="575" y="122" font-size="13" fill="#263238">philosopher = a <tspan font-weight="bold">thread</tspan></text>
+<g transform="translate(540.0,168.0) rotate(0.0) scale(1.0)" fill="none" stroke="#546e7a" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="575" y="172" font-size="13" fill="#263238">fork = an <tspan font-weight="bold">object used as a lock</tspan></text>
+<line x1="520" y1="200" x2="860" y2="200" stroke="#cfd8dc"/>
+<text x="520" y="228" font-size="14" font-weight="bold" fill="#263238">Rules</text>
+<text x="520" y="256" font-size="13" fill="#263238">• Philosopher <tspan font-family="Consolas, Menlo, monospace" font-weight="bold">i</tspan> needs two forks:</text>
+<text x="540" y="282" font-size="13" fill="#263238">– <tspan font-family="Consolas, Menlo, monospace" font-weight="bold">left = F[i]</tspan></text>
+<text x="540" y="308" font-size="13" fill="#263238">– <tspan font-family="Consolas, Menlo, monospace" font-weight="bold">right = F[(i + 1) % 5]</tspan></text>
+<text x="520" y="334" font-size="13" fill="#263238">• First the left one, then the right one.</text>
+<text x="520" y="360" font-size="13" fill="#263238">• A fork is used by one philosopher at a time.</text>
+<text x="520" y="400" font-size="13" font-style="italic" fill="#546e7a">Example: P4 needs F4 and F0.</text>
+</svg>

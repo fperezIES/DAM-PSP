@@ -1054,16 +1054,7 @@
 <h2 id="51-executors-and-thread-pools">⁠5.1. Executors and Thread Pools<a class="headerlink" href="#51-executors-and-thread-pools" title="Permanent link">&para;</a></h2>
 <p>An <strong>executor</strong> is an object that runs tasks for you. You give it tasks (<code>Runnable</code> objects) and it decides which thread runs each one. You do not create, start or join threads anymore.</p>
 <p>Most executors use a <strong>thread pool</strong>: a group of threads that are created once and <strong>reused</strong> for many tasks. When you send a task, it goes to a <strong>queue</strong>. A free thread of the pool takes the next task from the queue, runs it and then takes another one.</p>
-<pre class="mermaid"><code>flowchart LR
-    M["Your program"] -- "submit(task)" --&gt; Q[["Task queue&lt;br&gt;T5 T6 T7 ..."]]
-    subgraph P["Thread pool (3 threads)"]
-        W1["pool-1-thread-1&lt;br&gt;running T2"]
-        W2["pool-1-thread-2&lt;br&gt;running T3"]
-        W3["pool-1-thread-3&lt;br&gt;running T4"]
-    end
-    Q --&gt; W1
-    Q --&gt; W2
-    Q --&gt; W3</code></pre>
+<p><img alt="Your program calls submit(task) and the task waits in a queue. A pool of three threads takes the tasks from the queue, runs them and then takes the next one" src="img/thread-pool.svg" /></p>
 <h3 id="your-first-executor">Your first executor<a class="headerlink" href="#your-first-executor" title="Permanent link">&para;</a></h3>
 <p>The class <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Executors.html"><code>Executors</code></a> has static methods that create the most common executors. All of them return an <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html"><code>ExecutorService</code></a>:</p>
 <div class="language-java highlight"><span class="filename">FirstExecutor.java</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.ExecutorService</span><span class="p">;</span>
@@ -1199,6 +1190,7 @@
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>The lambda returns a value, so the compiler knows that it is a <code>Callable</code> and not a <code>Runnable</code>. Notice that it can call <code>Thread.sleep()</code> without <code>try</code>: <code>call()</code> can throw any exception.</p>
+<p><img alt="The main thread calls submit() and gets an empty Future at once. It keeps working and then waits in get() until a pool thread finishes call() and stores 42 in the Future" src="img/callable-future.svg" /></p>
 <h3 id="example-parallel-primes-with-an-executor">Example: parallel primes with an executor<a class="headerlink" href="#example-parallel-primes-with-an-executor" title="Permanent link">&para;</a></h3>
 <p>Let's write the prime example of section 3.4 again. Each block is now a <code>Callable&lt;Long&gt;</code>, and the results come back through <code>Future</code> objects. No shared array, no <code>join()</code>:</p>
 <div class="language-java highlight"><span class="filename">PrimeExecutor.java</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
@@ -1455,6 +1447,7 @@
 </tr>
 </tbody>
 </table>
+<p><img alt="Timeline with a period of 3 seconds and a task of 1 second: with fixed rate the task starts at seconds 0, 3, 6 and 9; with fixed delay it starts at seconds 0, 4 and 8" src="img/scheduled-rate-vs-delay.svg" /></p>
 <div class="language-java highlight"><span class="filename">ScheduledExample.java</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalTime</span><span class="p">;</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.Executors</span><span class="p">;</span>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.ScheduledExecutorService</span><span class="p">;</span>
@@ -1591,6 +1584,7 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>The main thread is free while the page downloads
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>Size: 31 characters
 </span></code></pre></div>
+<p><img alt="The three steps of the pipeline, supplyAsync, thenApply and thenAccept, pass the HTML text and then its length from one to the next. A pool thread runs the steps one after another while the main thread is free" src="img/completable-future-pipeline.svg" /></p>
 <p>The main methods:</p>
 <table>
 <thead>
@@ -1652,6 +1646,7 @@
 <li><strong><code>orTimeout(time, unit)</code></strong>: if the result is not ready in time, completes with a <code>TimeoutException</code>.</li>
 <li><strong><code>completeOnTimeout(value, time, unit)</code></strong>: if the result is not ready in time, uses a default value.</li>
 </ul>
+<p><img alt="Without errors, the value skips exceptionally. If supplyAsync throws an exception, thenApply is skipped, exceptionally returns a default value and thenAccept runs with it" src="img/completable-future-errors.svg" /></p>
 <h3 id="example-comparing-flight-prices">Example: comparing flight prices<a class="headerlink" href="#example-comparing-flight-prices" title="Permanent link">&para;</a></h3>
 <p>A travel website asks several airlines for the price of a flight at the same time and shows the cheapest one. Some airlines answer fast, others are slow, and some fail. The website cannot wait forever:</p>
 <div class="language-java highlight"><span class="filename">FlightSearch.java</span><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
@@ -1847,29 +1842,7 @@
 <li>The JVM runs the virtual threads on a small pool of platform threads, called <strong>carrier threads</strong> (one per core, by default).</li>
 <li>When a virtual thread blocks (for example, in <code>sleep()</code>, reading a socket or waiting for a database), the JVM <strong>unmounts</strong> it from its carrier and puts another virtual thread on that carrier. When the operation finishes, the virtual thread continues on any free carrier.</li>
 </ul>
-<pre class="mermaid"><code>flowchart TB
-    subgraph V["Virtual threads (millions)"]
-        direction LR
-        V1["V1&lt;br&gt;running"]
-        V2["V2&lt;br&gt;running"]
-        V3["V3&lt;br&gt;waiting DB"]
-        V4["V4&lt;br&gt;waiting HTTP"]
-        V5["V5&lt;br&gt;ready"]
-    end
-    subgraph C["Carrier threads (one per core)"]
-        direction LR
-        C1["carrier-1"]
-        C2["carrier-2"]
-    end
-    subgraph OS["Operating system threads"]
-        direction LR
-        O1["OS thread"]
-        O2["OS thread"]
-    end
-    V1 --&gt; C1
-    V2 --&gt; C2
-    C1 --&gt; O1
-    C2 --&gt; O2</code></pre>
+<p><img alt="Many virtual threads share a few carrier threads. V1 and V2 are mounted on carrier-1 and carrier-2; V3 and V4 wait for the database and the network without using a carrier; V5 is ready. Each carrier runs on an operating system thread" src="img/virtual-threads.svg" /></p>
 <p>The best part: your code does not change. A virtual thread is a normal <code>Thread</code>, and you program it in the same blocking style of the previous sections: <code>sleep()</code>, <code>join()</code>, <code>synchronized</code>, <code>BlockingQueue</code>...</p>
 <h3 id="creating-virtual-threads">Creating virtual threads<a class="headerlink" href="#creating-virtual-threads" title="Permanent link">&para;</a></h3>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c1">// One virtual thread</span>
@@ -2084,6 +2057,7 @@
 </span><span id="__span-39-42"><a id="__codelineno-39-42" name="__codelineno-39-42" href="#__codelineno-39-42"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>The pool of Fork/Join uses <strong>work stealing</strong>: each thread has its own queue of subtasks, and a thread with no work takes ("steals") subtasks from the queues of the busy threads. This keeps all the cores busy.</p>
+<p><img alt="A task that sums 50 million numbers splits into halves and then quarters, which are summed directly and joined on the way up. An idle worker steals a subtask from the queue of a busy worker" src="img/fork-join.svg" /></p>
 <p>In practice, you will rarely write <code>RecursiveTask</code> classes: a parallel stream solves most cases with less code. But it helps to understand what happens inside.</p>
 <h2 id="57-choosing-the-right-tool">⁠5.7. Choosing the Right Tool<a class="headerlink" href="#57-choosing-the-right-tool" title="Permanent link">&para;</a></h2>
 <table>

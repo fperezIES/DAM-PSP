@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The concurrent kitchen. Two cook threads, Cook-1 and Cook-2, leave orders on the counter with placeOrder(). The counter holds at most 5 orders and now has three: #3 Salad, #4 Pizza and #5 Burger. Three customer threads pick up orders with pickUpOrder(), the oldest first. If the counter is full, a cook waits; if it is empty, a customer waits. When the restaurant closes, main interrupts all the threads.">
+<defs>
+  <marker id="ckOrange" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#fb8c00"/></marker>
+  <marker id="ckGreen" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#43a047"/></marker>
+  <g id="ckPill">
+    <rect x="0" y="0" width="170" height="40" rx="20" fill="#fb8c00"/>
+    <path d="M 52 20 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="22" cy="20" r="15" fill="#ffffff"/>
+  </g>
+  <!-- chef hat -->
+  <g id="ckHat">
+    <path d="M -8 2 a 5 5 0 0 1 2 -9 a 6 6 0 0 1 12 0 a 5 5 0 0 1 2 9 Z" fill="#ffffff" stroke="#e65100" stroke-width="1.6"/>
+    <rect x="-6" y="2" width="12" height="6" rx="1" fill="#ffffff" stroke="#e65100" stroke-width="1.6"/>
+  </g>
+  <!-- person -->
+  <g id="ckPerson">
+    <circle cx="0" cy="-4" r="4" fill="#e65100"/>
+    <path d="M -8 9 a 8 7 0 0 1 16 0 Z" fill="#e65100"/>
+  </g>
+  <!-- order: plate with a dish -->
+  <g id="ckDish">
+    <ellipse cx="0" cy="6" rx="16" ry="5" fill="#ffffff" stroke="#1e88e5" stroke-width="1.5"/>
+    <path d="M -10 5 a 10 9 0 0 1 20 0 Z" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+    <circle cx="0" cy="-5" r="1.8" fill="#1e88e5"/>
+  </g>
+  <g id="ckPause">
+    <rect x="0" y="0" width="4" height="14" rx="1"/>
+    <rect x="7" y="0" width="4" height="14" rx="1"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="340" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">The concurrent kitchen: cooks and customers share one counter</text>
+
+<!-- Cooks -->
+<g font-size="13" font-weight="bold" fill="#ffffff">
+  <use href="#ckPill" x="20" y="80"/>
+  <use href="#ckHat" x="42" y="101"/>
+  <text x="98" y="105">Cook-1</text>
+  <use href="#ckPill" x="20" y="160"/>
+  <use href="#ckHat" x="42" y="181"/>
+  <text x="98" y="185">Cook-2</text>
+</g>
+<text x="105" y="66" font-size="12" font-style="italic" text-anchor="middle" fill="#546e7a">producers</text>
+
+<!-- Counter -->
+<text x="450" y="66" font-size="13" font-weight="bold" text-anchor="middle" fill="#1565c0">Counter (max. 5 orders)</text>
+<rect x="270" y="76" width="360" height="124" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<g font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#263238">
+  <rect x="284" y="94" width="60" height="88" rx="6" fill="none" stroke="#90caf9" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="314" y="143" font-family="Roboto, Helvetica, Arial, sans-serif" font-style="italic" fill="#64b5f6">free</text>
+  <rect x="352" y="94" width="60" height="88" rx="6" fill="none" stroke="#90caf9" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="382" y="143" font-family="Roboto, Helvetica, Arial, sans-serif" font-style="italic" fill="#64b5f6">free</text>
+  <rect x="420" y="94" width="60" height="88" rx="6" fill="#ffffff" stroke="#1e88e5"/>
+  <use href="#ckDish" x="450" y="125"/>
+  <text x="450" y="157" font-weight="bold">#5</text><text x="450" y="171">Burger</text>
+  <rect x="488" y="94" width="60" height="88" rx="6" fill="#ffffff" stroke="#1e88e5"/>
+  <use href="#ckDish" x="518" y="125"/>
+  <text x="518" y="157" font-weight="bold">#4</text><text x="518" y="171">Pizza</text>
+  <rect x="556" y="94" width="60" height="88" rx="6" fill="#ffffff" stroke="#1e88e5"/>
+  <use href="#ckDish" x="586" y="125"/>
+  <text x="586" y="157" font-weight="bold">#3</text><text x="586" y="171">Salad</text>
+</g>
+<text x="450" y="218" font-size="12" text-anchor="middle" fill="#546e7a">first placed, first picked up · shared by all the threads</text>
+
+<!-- Customers -->
+<g font-size="13" font-weight="bold" fill="#ffffff">
+  <use href="#ckPill" x="702" y="60"/>
+  <use href="#ckPerson" x="724" y="81"/>
+  <text x="780" y="85">Customer-1</text>
+  <use href="#ckPill" x="702" y="120"/>
+  <use href="#ckPerson" x="724" y="141"/>
+  <text x="780" y="145">Customer-2</text>
+  <use href="#ckPill" x="702" y="180"/>
+  <use href="#ckPerson" x="724" y="201"/>
+  <text x="780" y="205">Customer-3</text>
+</g>
+<text x="787" y="50" font-size="12" font-style="italic" text-anchor="middle" fill="#546e7a">consumers</text>
+
+<!-- Arrows -->
+<g fill="none" stroke-width="2.5">
+  <path d="M 192 100 C 225 100, 230 125, 266 125" stroke="#fb8c00" marker-end="url(#ckOrange)"/>
+  <path d="M 192 180 C 225 180, 230 155, 266 155" stroke="#fb8c00" marker-end="url(#ckOrange)"/>
+  <path d="M 632 120 C 675 120, 680 80, 698 80" stroke="#43a047" marker-end="url(#ckGreen)"/>
+  <line x1="632" y1="140" x2="698" y2="140" stroke="#43a047" marker-end="url(#ckGreen)"/>
+  <path d="M 632 160 C 675 160, 680 200, 698 200" stroke="#43a047" marker-end="url(#ckGreen)"/>
+</g>
+<g font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace">
+  <text x="226" y="140" text-anchor="middle" fill="#e65100">placeOrder()</text>
+  <text x="674" y="232" text-anchor="middle" fill="#2e7d32">pickUpOrder()</text>
+</g>
+
+<!-- Rules -->
+<rect x="20" y="256" width="270" height="62" rx="8" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+<use href="#ckPause" x="36" y="270" fill="#e65100"/>
+<text x="58" y="282" font-size="13" font-weight="bold" fill="#263238">Counter full</text>
+<text x="58" y="302" font-size="12" fill="#263238">the cook waits (<tspan font-family="Consolas, Menlo, monospace">wait()</tspan>)</text>
+<rect x="315" y="256" width="270" height="62" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<use href="#ckPause" x="331" y="270" fill="#2e7d32"/>
+<text x="353" y="282" font-size="13" font-weight="bold" fill="#263238">Counter empty</text>
+<text x="353" y="302" font-size="12" fill="#263238">the customer waits (<tspan font-family="Consolas, Menlo, monospace">wait()</tspan>)</text>
+<rect x="610" y="256" width="270" height="62" rx="8" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/>
+<path d="M 628 270 h 10 v 4 h -6 v 10 h 6 v 4 h -10 Z M 642 279 h 10 l -3 -4 M 652 279 l -3 4" fill="none" stroke="#455a64" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="664" y="282" font-size="13" font-weight="bold" fill="#263238">Closing time</text>
+<text x="664" y="302" font-size="12" fill="#263238"><tspan font-family="Consolas, Menlo, monospace">main</tspan> interrupts everybody</text>
+</svg>

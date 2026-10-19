@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 385" width="900" height="385" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Thread states. new Thread creates a thread in state NEW; start() makes it RUNNABLE. From RUNNABLE it goes to BLOCKED when a synchronized block is in use and back when the lock is released; to WAITING with join() or wait() and back when the other thread ends, notify() or interrupt(); to TIMED_WAITING with sleep(ms) or join(ms) and back when the time is over or interrupt(). When run() ends it is TERMINATED.">
+<defs><marker id="tsArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#607d8b"/></marker></defs>
+<rect x="0" y="0" width="900" height="385" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Life cycle of a thread (Thread.State)</text>
+
+<!-- Transitions -->
+<g stroke="#607d8b" stroke-width="2" fill="none" marker-end="url(#tsArr)">
+  <line x1="85" y1="96" x2="85" y2="146"/>
+  <line x1="805" y1="148" x2="805" y2="98"/>
+  <line x1="145" y1="208" x2="145" y2="316"/>
+  <line x1="185" y1="320" x2="185" y2="212"/>
+  <line x1="430" y1="208" x2="430" y2="316"/>
+  <line x1="470" y1="320" x2="470" y2="212"/>
+  <line x1="715" y1="208" x2="715" y2="316"/>
+  <line x1="755" y1="320" x2="755" y2="212"/>
+</g>
+
+<!-- Transition labels -->
+<g font-size="12" fill="#455a64">
+  <text x="95" y="126" font-weight="bold" font-family="Consolas, Menlo, monospace">start()</text>
+  <text x="795" y="126" text-anchor="end" font-weight="bold" font-family="Consolas, Menlo, monospace">run() ends</text>
+  <g text-anchor="end">
+    <text x="137" y="258">synchronized</text>
+    <text x="137" y="273">block in use</text>
+    <text x="422" y="258" font-family="Consolas, Menlo, monospace">join()</text>
+    <text x="422" y="273" font-family="Consolas, Menlo, monospace">wait()</text>
+    <text x="707" y="258" font-family="Consolas, Menlo, monospace">sleep(ms)</text>
+    <text x="707" y="273" font-family="Consolas, Menlo, monospace">join(ms)</text>
+  </g>
+  <text x="193" y="258">lock</text>
+  <text x="193" y="273">released</text>
+  <text x="478" y="250">other thread ends,</text>
+  <text x="478" y="265" font-family="Consolas, Menlo, monospace">notify(),</text>
+  <text x="478" y="280" font-family="Consolas, Menlo, monospace">interrupt()</text>
+  <text x="763" y="258">time over,</text>
+  <text x="763" y="273" font-family="Consolas, Menlo, monospace">interrupt()</text>
+</g>
+
+<!-- States -->
+<rect x="20" y="50" width="130" height="44" rx="22" fill="#78909c"/>
+<text x="85" y="77" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">NEW</text>
+<text x="162" y="77" font-size="12" font-family="Consolas, Menlo, monospace" fill="#546e7a">new Thread(…)</text>
+<rect x="730" y="50" width="150" height="44" rx="22" fill="#455a64"/>
+<text x="805" y="77" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">TERMINATED</text>
+
+<rect x="20" y="150" width="860" height="56" rx="28" fill="#43a047"/>
+<text x="450" y="174" font-size="15" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">RUNNABLE</text>
+<text x="450" y="194" font-size="12" text-anchor="middle" fill="#ffffff">ready or running: the OS decides which thread uses each core</text>
+
+<rect x="50" y="320" width="230" height="44" rx="22" fill="#e53935"/>
+<text x="165" y="347" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">BLOCKED</text>
+<rect x="335" y="320" width="230" height="44" rx="22" fill="#1e88e5"/>
+<text x="450" y="347" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">WAITING</text>
+<rect x="620" y="320" width="230" height="44" rx="22" fill="#fb8c00"/>
+<text x="735" y="347" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">TIMED_WAITING</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Comparison of scheduleAtFixedRate and scheduleWithFixedDelay with a period or delay of 3 seconds and a task that takes 1 second. With fixed rate, the task starts at seconds 0, 3, 6 and 9: the period is counted from the start of each execution. With fixed delay, it starts at seconds 0, 4 and 8: the 3 seconds are counted from the end of each execution.">
+<defs>
+  <marker id="srGrey" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0.5 L8,4 L0,7.5 z" fill="#546e7a"/></marker>
+  <marker id="srTime" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#607d8b"/></marker>
+  <g id="srRun">
+    <rect x="0" y="0" width="60" height="30" rx="4" fill="#fb8c00"/>
+    <path d="M 10 15 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="290" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Fixed rate vs fixed delay (period or delay: 3 s, each run takes 1 s)</text>
+
+<!-- Grid: 1 s = 60 px, second 0 at x=200 -->
+<g stroke="#eceff1" stroke-width="1">
+  <line x1="200" y1="55" x2="200" y2="235"/><line x1="260" y1="55" x2="260" y2="235"/>
+  <line x1="320" y1="55" x2="320" y2="235"/><line x1="380" y1="55" x2="380" y2="235"/>
+  <line x1="440" y1="55" x2="440" y2="235"/><line x1="500" y1="55" x2="500" y2="235"/>
+  <line x1="560" y1="55" x2="560" y2="235"/><line x1="620" y1="55" x2="620" y2="235"/>
+  <line x1="680" y1="55" x2="680" y2="235"/><line x1="740" y1="55" x2="740" y2="235"/>
+  <line x1="800" y1="55" x2="800" y2="235"/>
+</g>
+
+<!-- Fixed rate -->
+<text x="20" y="85" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">scheduleAtFixedRate</text>
+<text x="20" y="101" font-size="12" fill="#546e7a">from the start of each run</text>
+<use href="#srRun" x="200" y="70"/>
+<use href="#srRun" x="380" y="70"/>
+<use href="#srRun" x="560" y="70"/>
+<use href="#srRun" x="740" y="70"/>
+<g stroke="#546e7a" stroke-width="1.5" marker-start="url(#srGrey)" marker-end="url(#srGrey)">
+  <line x1="202" y1="115" x2="378" y2="115"/>
+  <line x1="382" y1="115" x2="558" y2="115"/>
+  <line x1="562" y1="115" x2="738" y2="115"/>
+</g>
+<g font-size="12" text-anchor="middle" fill="#546e7a">
+  <text x="290" y="131">3 s</text><text x="470" y="131">3 s</text><text x="650" y="131">3 s</text>
+</g>
+
+<!-- Fixed delay -->
+<text x="20" y="170" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">scheduleWithFixedDelay</text>
+<text x="20" y="186" font-size="12" fill="#546e7a">from the end of each run</text>
+<use href="#srRun" x="200" y="155"/>
+<use href="#srRun" x="440" y="155"/>
+<use href="#srRun" x="680" y="155"/>
+<g stroke="#546e7a" stroke-width="1.5" marker-start="url(#srGrey)" marker-end="url(#srGrey)">
+  <line x1="262" y1="200" x2="438" y2="200"/>
+  <line x1="502" y1="200" x2="678" y2="200"/>
+</g>
+<g font-size="12" text-anchor="middle" fill="#546e7a">
+  <text x="350" y="216">3 s</text><text x="590" y="216">3 s</text>
+</g>
+
+<!-- Time axis -->
+<line x1="200" y1="240" x2="870" y2="240" stroke="#607d8b" stroke-width="2" marker-end="url(#srTime)"/>
+<g font-size="11" text-anchor="middle" fill="#607d8b">
+  <text x="200" y="256">0 s</text><text x="260" y="256">1</text><text x="320" y="256">2</text>
+  <text x="380" y="256">3</text><text x="440" y="256">4</text><text x="500" y="256">5</text>
+  <text x="560" y="256">6</text><text x="620" y="256">7</text><text x="680" y="256">8</text>
+  <text x="740" y="256">9</text><text x="800" y="256">10</text>
+</g>
+
+<!-- Legend -->
+<rect x="200" y="266" width="14" height="14" rx="3" fill="#fb8c00"/>
+<text x="220" y="278" font-size="12" fill="#263238">the task runs (1 s) in a thread of the scheduler</text>
+</svg>

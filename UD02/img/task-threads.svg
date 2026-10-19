@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="How a Task connects two threads. In the background thread, call() calls updateProgress() and updateMessage() and finally returns the result. These calls change the properties progress, message, state and value of the task, always in the FX thread. In the FX thread, the progress bar and the label are bound to progress and message, and when the state changes to SUCCEEDED the onSucceeded handler shows the result.">
+<defs>
+  <marker id="ttOrange" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#fb8c00"/></marker>
+  <marker id="ttBlue" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e88e5"/></marker>
+  <marker id="ttGreen" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#43a047"/></marker>
+  <path id="ttWave" d="M 0 0 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</defs>
+<rect x="0" y="0" width="900" height="330" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">A Task connects the background thread with the interface</text>
+
+<!-- Background thread -->
+<rect x="20" y="50" width="250" height="230" rx="10" fill="#fff8f0" stroke="#ffcc80"/>
+<rect x="34" y="62" width="222" height="32" rx="16" fill="#fb8c00"/>
+<use href="#ttWave" x="48" y="78"/>
+<text x="74" y="83" font-size="13" font-weight="bold" fill="#ffffff">background thread</text>
+<g font-size="12" font-family="Consolas, Menlo, monospace" fill="#263238">
+  <text x="36" y="122">call() {</text>
+  <text x="52" y="152">updateProgress(n, limit);</text>
+  <text x="52" y="182">updateMessage("Checked…");</text>
+  <text x="52" y="242">return count;</text>
+  <text x="36" y="268">}</text>
+</g>
+<text x="52" y="212" font-size="11" font-style="italic" fill="#546e7a">never touches the controls</text>
+
+<!-- Task properties -->
+<rect x="340" y="50" width="220" height="230" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<text x="450" y="76" font-size="13" font-weight="bold" text-anchor="middle" fill="#1565c0">Properties of the Task</text>
+<g font-size="12" font-family="Consolas, Menlo, monospace">
+  <rect x="356" y="135" width="188" height="26" rx="5" fill="#ffffff" stroke="#90caf9"/>
+  <text x="366" y="152" font-weight="bold" fill="#1565c0">progress</text><text x="534" y="152" text-anchor="end" fill="#263238">0.42</text>
+  <rect x="356" y="165" width="188" height="26" rx="5" fill="#ffffff" stroke="#90caf9"/>
+  <text x="366" y="182" font-weight="bold" fill="#1565c0">message</text><text x="534" y="182" text-anchor="end" fill="#263238">"Checked…"</text>
+  <rect x="356" y="200" width="188" height="26" rx="5" fill="#ffffff" stroke="#90caf9"/>
+  <text x="366" y="217" font-weight="bold" fill="#1565c0">state</text><text x="534" y="217" text-anchor="end" fill="#2e7d32">SUCCEEDED</text>
+  <rect x="356" y="230" width="188" height="26" rx="5" fill="#ffffff" stroke="#90caf9"/>
+  <text x="366" y="247" font-weight="bold" fill="#1565c0">value</text><text x="534" y="247" text-anchor="end" fill="#263238">664579</text>
+</g>
+<text x="450" y="96" font-size="11" font-style="italic" text-anchor="middle" fill="#546e7a">they change in the FX thread,</text>
+<text x="450" y="111" font-size="11" font-style="italic" text-anchor="middle" fill="#546e7a">so the controls can use them</text>
+
+<!-- FX thread -->
+<rect x="630" y="50" width="250" height="230" rx="10" fill="#fff8f0" stroke="#ffcc80"/>
+<rect x="644" y="62" width="222" height="32" rx="16" fill="#fb8c00"/>
+<use href="#ttWave" x="658" y="78"/>
+<text x="684" y="83" font-size="13" font-weight="bold" fill="#ffffff">FX thread</text>
+<!-- progress bar -->
+<rect x="646" y="140" width="120" height="14" rx="7" fill="#ffffff" stroke="#90a4ae"/>
+<rect x="646" y="140" width="50" height="14" rx="7" fill="#1e88e5"/>
+<text x="778" y="152" font-size="11" font-family="Consolas, Menlo, monospace" fill="#546e7a">ProgressBar</text>
+<text x="646" y="186" font-size="12" fill="#263238">Checked 4,200,000…</text>
+<text x="778" y="186" font-size="11" font-family="Consolas, Menlo, monospace" fill="#546e7a">Label</text>
+<rect x="646" y="208" width="220" height="56" rx="6" fill="#e8f5e9" stroke="#43a047"/>
+<text x="656" y="228" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#2e7d32">onSucceeded</text>
+<text x="656" y="248" font-size="12" fill="#263238">resultLabel shows the value</text>
+
+<!-- Arrows: background thread to properties -->
+<g stroke="#fb8c00" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#ttOrange)">
+  <line x1="236" y1="148" x2="352" y2="148"/>
+  <line x1="248" y1="178" x2="352" y2="178"/>
+  <path d="M 150 238 C 250 238, 280 243, 352 243"/>
+</g>
+<!-- Arrows: properties to controls -->
+<g stroke="#1e88e5" stroke-width="2" fill="none" marker-end="url(#ttBlue)">
+  <line x1="546" y1="148" x2="640" y2="148"/>
+  <line x1="546" y1="182" x2="640" y2="182"/>
+</g>
+<text x="593" y="140" font-size="11" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#1565c0">bind</text>
+<path d="M 546 222 C 590 222, 600 232, 640 234" fill="none" stroke="#43a047" stroke-width="2" marker-end="url(#ttGreen)"/>
+
+<text x="20" y="306" font-size="12" font-style="italic" fill="#546e7a">No <tspan font-family="Consolas, Menlo, monospace">runLater()</tspan> and no <tspan font-family="Consolas, Menlo, monospace">synchronized</tspan>: the <tspan font-family="Consolas, Menlo, monospace">update…()</tspan> methods send the changes to the FX thread, and join them if they arrive too fast.</text>
+</svg>

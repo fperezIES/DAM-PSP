@@ -752,12 +752,7 @@
 <p>In this assignment you will simulate the kitchen of a fast-food restaurant. <strong>Cooks</strong> prepare orders and leave them on a <strong>counter</strong>. <strong>Customers</strong> come to the counter and pick them up. Each cook and each customer is a thread, and the counter is the resource that all of them share.</p>
 <p>This is the <strong>producer-consumer</strong> problem: some threads produce data and others consume it, through a buffer with limited space. You will find it everywhere in real software: print queues, message queues, the requests that arrive to a web server, the frames of a video player...</p>
 <p>You will practise the contents of <em>Threads in Java</em> and <em>Thread Synchronization</em>: creating, starting and stopping threads, thread states, race conditions, <code>synchronized</code>, <code>wait()</code> and <code>notifyAll()</code>.</p>
-<pre class="mermaid"><code>flowchart LR
-    C1["Cook-1"] -- "placeOrder()" --&gt; K[("Counter&lt;br/&gt;max. 5 orders")]
-    C2["Cook-2"] -- "placeOrder()" --&gt; K
-    K -- "pickUpOrder()" --&gt; U1["Customer-1"]
-    K -- "pickUpOrder()" --&gt; U2["Customer-2"]
-    K -- "pickUpOrder()" --&gt; U3["Customer-3"]</code></pre>
+<p><img alt="Two cooks leave orders on a counter with space for 5 orders using placeOrder(), and three customers pick them up with pickUpOrder(). A full counter makes the cook wait, an empty counter makes the customer wait, and at closing time main interrupts everybody" src="../img/concurrent-kitchen.svg" /></p>
 <h2 id="1-learning-goals">⁠1. Learning Goals<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
 <p>When you finish this assignment you will be able to:</p>
 <ul>

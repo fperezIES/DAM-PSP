@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 335" width="900" height="335" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="With setDaemon(true), the JVM ends when the main thread ends and the daemon monitor thread is killed. Without setDaemon(true), the monitor keeps running forever and the JVM never ends.">
+<defs>
+  <marker id="dmBlue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#1e88e5"/></marker>
+  <marker id="dmGrey" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#90a4ae"/></marker>
+  <!-- loop icon: one iteration of while (true) -->
+  <g id="dmLoop">
+    <path d="M 0 0 A 6 6 0 1 1 -6 -6" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <path d="M -9 -9 L -5 -6 L -9 -2 Z" fill="#ffffff"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="335" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">The JVM does not wait for daemon threads</text>
+
+<!-- ===== Case 1: daemon ===== -->
+<rect x="20" y="45" width="860" height="132" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<text x="36" y="68" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#2e7d32">monitor.setDaemon(true)</text>
+
+<g font-size="13" font-weight="bold" fill="#263238">
+  <text x="36" y="99">main</text>
+  <text x="36" y="134">monitor</text>
+  <text x="36" y="164">JVM</text>
+</g>
+<text x="36" y="148" font-size="11" fill="#546e7a">daemon</text>
+<rect x="150" y="80" width="450" height="28" rx="4" fill="#fb8c00"/>
+<text x="375" y="99" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">main does its work</text>
+<rect x="180" y="115" width="420" height="28" rx="4" fill="#1e88e5"/>
+<use href="#dmLoop" x="220" y="132"/><use href="#dmLoop" x="300" y="132"/><use href="#dmLoop" x="380" y="132"/>
+<use href="#dmLoop" x="460" y="132"/><use href="#dmLoop" x="540" y="132"/>
+<rect x="150" y="151" width="450" height="18" rx="9" fill="#90a4ae"/>
+
+<line x1="604" y1="74" x2="604" y2="172" stroke="#e53935" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="604" cy="129" r="11" fill="#ffffff" stroke="#e53935" stroke-width="2"/>
+<path d="M 599 124 L 609 134 M 609 124 L 599 134" stroke="#e53935" stroke-width="2.5" stroke-linecap="round"/>
+<g font-size="12" fill="#c62828">
+  <text x="622" y="99" font-weight="bold">main ends: only daemon threads left</text>
+  <text x="622" y="133">the monitor is killed</text>
+  <text x="622" y="164" font-weight="bold">the JVM ends</text>
+</g>
+
+<!-- ===== Case 2: not daemon ===== -->
+<rect x="20" y="190" width="860" height="132" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<text x="36" y="213" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#c62828">without setDaemon(true)</text>
+
+<g font-size="13" font-weight="bold" fill="#263238">
+  <text x="36" y="244">main</text>
+  <text x="36" y="279">monitor</text>
+  <text x="36" y="309">JVM</text>
+</g>
+<rect x="150" y="225" width="450" height="28" rx="4" fill="#fb8c00"/>
+<text x="375" y="244" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">main does its work</text>
+<text x="612" y="244" font-size="12" font-weight="bold" fill="#e65100">main ends</text>
+<rect x="180" y="260" width="640" height="28" rx="4" fill="#1e88e5"/>
+<use href="#dmLoop" x="220" y="277"/><use href="#dmLoop" x="300" y="277"/><use href="#dmLoop" x="380" y="277"/>
+<use href="#dmLoop" x="460" y="277"/><use href="#dmLoop" x="540" y="277"/><use href="#dmLoop" x="620" y="277"/>
+<use href="#dmLoop" x="700" y="277"/><use href="#dmLoop" x="780" y="277"/>
+<line x1="820" y1="274" x2="862" y2="274" stroke="#1e88e5" stroke-width="3" stroke-dasharray="4 4" marker-end="url(#dmBlue)"/>
+<rect x="150" y="296" width="670" height="18" rx="9" fill="#90a4ae"/>
+<text x="808" y="309" font-size="12" font-weight="bold" text-anchor="end" fill="#ffffff">the JVM never ends</text>
+<line x1="820" y1="305" x2="862" y2="305" stroke="#90a4ae" stroke-width="3" stroke-dasharray="4 4" marker-end="url(#dmGrey)"/>
+</svg>

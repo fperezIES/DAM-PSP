@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 510" width="900" height="510" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Left: every philosopher holds the left fork and waits for the right one, held by the neighbour. The waits form a cycle: deadlock. Right: with lock ordering, philosopher 4 takes fork 0 first and waits with no fork, so philosopher 3 can take forks 3 and 4 and eat. There is no cycle.">
+<defs><marker id="dpRed" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#e53935"/></marker></defs>
+<rect x="0" y="0" width="900" height="510" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Breaking the circular wait</text>
+<circle cx="300" cy="25" r="7" fill="#e53935"/><text x="312" y="30" font-size="12" fill="#263238">deadlocked</text>
+<circle cx="404" cy="25" r="7" fill="#fb8c00"/><text x="416" y="30" font-size="12" fill="#263238">waits with one fork</text>
+<circle cx="571" cy="25" r="7" fill="#78909c"/><text x="583" y="30" font-size="12" fill="#263238">waits with no fork</text>
+<circle cx="731" cy="25" r="7" fill="#43a047"/><text x="743" y="30" font-size="12" fill="#263238">eats</text>
+<rect x="20" y="45" width="420" height="450" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 20 55 Q 20 45 30 45 L 430 45 Q 440 45 440 55 L 440 79 L 20 79 Z" fill="#e53935"/>
+<text x="36" y="67" font-size="14" font-weight="bold" fill="#ffffff">Everybody takes the left fork first</text>
+<circle cx="235" cy="245" r="98" fill="#efebe9" stroke="#8d6e63" stroke-width="3"/><circle cx="235" cy="245" r="90" fill="none" stroke="#d7ccc8" stroke-width="1.5"/>
+<circle cx="235.0" cy="177.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="235.0" cy="177.0" r="7" fill="none" stroke="#d7ccc8"/>
+<circle cx="170.3" cy="224.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="170.3" cy="224.0" r="7" fill="none" stroke="#d7ccc8"/>
+<circle cx="195.0" cy="300.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="195.0" cy="300.0" r="7" fill="none" stroke="#d7ccc8"/>
+<circle cx="275.0" cy="300.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="275.0" cy="300.0" r="7" fill="none" stroke="#d7ccc8"/>
+<circle cx="299.7" cy="224.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="299.7" cy="224.0" r="7" fill="none" stroke="#d7ccc8"/>
+<g transform="translate(275.5,144.9) rotate(22.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="266.5" y="171.1" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F0</text>
+<g transform="translate(152.3,175.6) rotate(-50.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="170.7" y="195.0" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F1</text>
+<g transform="translate(143.4,302.2) rotate(-122.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="163.8" y="293.5" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F2</text>
+<g transform="translate(261.1,349.8) rotate(-194.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="255.3" y="330.5" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F3</text>
+<g transform="translate(342.7,252.5) rotate(-266.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="318.8" y="254.9" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F4</text>
+<path d="M 205.5 126.6 Q 165.7 111.9 155.0 152.9" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#dpRed)"/>
+<path d="M 113.3 236.5 Q 87.1 269.8 122.7 292.7" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#dpRed)"/>
+<path d="M 189.3 358.1 Q 212.8 393.4 245.6 366.5" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#dpRed)"/>
+<path d="M 328.5 323.4 Q 369.2 311.9 353.9 272.4" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#dpRed)"/>
+<path d="M 338.5 180.3 Q 340.1 138.0 297.8 140.4" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#dpRed)"/>
+<circle cx="235.0" cy="83.0" r="11" fill="#e53935"/><path d="M 217.0 112.0 Q 217.0 96.0 235.0 96.0 Q 253.0 96.0 253.0 112.0 Z" fill="#e53935"/><text x="235.0" y="130.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P0</text>
+<circle cx="90.4" cy="188.0" r="11" fill="#e53935"/><path d="M 72.4 217.0 Q 72.4 201.0 90.4 201.0 Q 108.4 201.0 108.4 217.0 Z" fill="#e53935"/><text x="90.4" y="235.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P1</text>
+<circle cx="145.7" cy="358.0" r="11" fill="#e53935"/><path d="M 127.7 387.0 Q 127.7 371.0 145.7 371.0 Q 163.7 371.0 163.7 387.0 Z" fill="#e53935"/><text x="145.7" y="405.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P2</text>
+<circle cx="324.3" cy="358.0" r="11" fill="#e53935"/><path d="M 306.3 387.0 Q 306.3 371.0 324.3 371.0 Q 342.3 371.0 342.3 387.0 Z" fill="#e53935"/><text x="324.3" y="405.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P3</text>
+<circle cx="379.6" cy="188.0" r="11" fill="#e53935"/><path d="M 361.6 217.0 Q 361.6 201.0 379.6 201.0 Q 397.6 201.0 397.6 217.0 Z" fill="#e53935"/><text x="379.6" y="235.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P4</text>
+<g fill="none" stroke="#e53935" stroke-width="3"><path d="M 261 235 A 28 28 0 0 0 209 235" marker-end="url(#dpRed)"/><path d="M 209 255 A 28 28 0 0 0 261 255" marker-end="url(#dpRed)"/></g><text x="235" y="250" font-size="12" font-weight="bold" text-anchor="middle" fill="#c62828">cycle</text>
+<text x="235" y="462" font-size="13" text-anchor="middle" fill="#263238">Each one holds the left fork and waits</text>
+<text x="235" y="480" font-size="13" text-anchor="middle" fill="#263238">for the right one: <tspan font-weight="bold" fill="#c62828">deadlock</tspan></text>
+<rect x="460" y="45" width="420" height="450" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 460 55 Q 460 45 470 45 L 870 45 Q 880 45 880 55 L 880 79 L 460 79 Z" fill="#43a047"/>
+<text x="476" y="67" font-size="14" font-weight="bold" fill="#ffffff">Lower fork first (lock ordering)</text>
+<circle cx="675" cy="245" r="98" fill="#efebe9" stroke="#8d6e63" stroke-width="3"/><circle cx="675" cy="245" r="90" fill="none" stroke="#d7ccc8" stroke-width="1.5"/>
+<circle cx="675.0" cy="177.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="675.0" cy="177.0" r="7" fill="none" stroke="#d7ccc8"/>
+<circle cx="610.3" cy="224.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="610.3" cy="224.0" r="7" fill="none" stroke="#d7ccc8"/>
+<circle cx="635.0" cy="300.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="635.0" cy="300.0" r="7" fill="none" stroke="#d7ccc8"/>
+<circle cx="715.0" cy="300.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="715.0" cy="300.0" r="7" fill="none" stroke="#d7ccc8"/>
+<circle cx="739.7" cy="224.0" r="13" fill="#ffffff" stroke="#bcaaa4" stroke-width="2"/><circle cx="739.7" cy="224.0" r="7" fill="none" stroke="#d7ccc8"/>
+<g transform="translate(715.5,144.9) rotate(22.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="706.5" y="171.1" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F0</text>
+<g transform="translate(592.3,175.6) rotate(-50.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="610.7" y="195.0" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F1</text>
+<g transform="translate(583.4,302.2) rotate(-122.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="603.8" y="293.5" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F2</text>
+<g transform="translate(701.1,349.8) rotate(-194.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="695.3" y="330.5" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F3</text>
+<g transform="translate(766.6,302.2) rotate(-238.0) scale(1.0)" fill="none" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"><path d="M 0 14 V -2"/><path d="M -5 -14 V -6 Q -5 -2 0 -2 Q 5 -2 5 -6 V -14 M 0 -14 V -4"/></g>
+<text x="746.2" y="293.5" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#6d4c41">F4</text>
+<path d="M 645.5 126.6 Q 605.7 111.9 595.0 152.9" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#dpRed)"/>
+<path d="M 553.3 236.5 Q 527.1 269.8 562.7 292.7" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#dpRed)"/>
+<path d="M 629.3 358.1 Q 652.8 393.4 685.6 366.5" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#dpRed)"/>
+<circle cx="675.0" cy="83.0" r="11" fill="#fb8c00"/><path d="M 657.0 112.0 Q 657.0 96.0 675.0 96.0 Q 693.0 96.0 693.0 112.0 Z" fill="#fb8c00"/><text x="675.0" y="130.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P0</text>
+<circle cx="530.4" cy="188.0" r="11" fill="#fb8c00"/><path d="M 512.4 217.0 Q 512.4 201.0 530.4 201.0 Q 548.4 201.0 548.4 217.0 Z" fill="#fb8c00"/><text x="530.4" y="235.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P1</text>
+<circle cx="585.7" cy="358.0" r="11" fill="#fb8c00"/><path d="M 567.7 387.0 Q 567.7 371.0 585.7 371.0 Q 603.7 371.0 603.7 387.0 Z" fill="#fb8c00"/><text x="585.7" y="405.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P2</text>
+<circle cx="764.3" cy="358.0" r="11" fill="#43a047"/><path d="M 746.3 387.0 Q 746.3 371.0 764.3 371.0 Q 782.3 371.0 782.3 387.0 Z" fill="#43a047"/><text x="764.3" y="405.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P3</text>
+<circle cx="819.6" cy="188.0" r="11" fill="#78909c"/><path d="M 801.6 217.0 Q 801.6 201.0 819.6 201.0 Q 837.6 201.0 837.6 217.0 Z" fill="#78909c"/><text x="819.6" y="235.0" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">P4</text>
+<circle cx="675" cy="245" r="24" fill="#e8f5e9" stroke="#43a047" stroke-width="2.5"/><path d="M 665 245 L 672 253 L 686 237" fill="none" stroke="#2e7d32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="675" y="462" font-size="13" text-anchor="middle" fill="#263238">P4 waits for F0 with no fork, so P3 can</text>
+<text x="675" y="480" font-size="13" text-anchor="middle" fill="#263238">take F3 and F4 and eat: <tspan font-weight="bold" fill="#2e7d32">no cycle</tspan></text>
+</svg>

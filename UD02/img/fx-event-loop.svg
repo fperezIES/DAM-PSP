@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The event loop of the JavaFX Application Thread. The user generates events like clicks and keys, and other threads send Runnables with Platform.runLater(). Everything goes to the event queue. The FX thread takes the next event, runs its handler, draws the window in a pulse and takes the next event again.">
+<defs>
+  <marker id="elBlue" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <marker id="elOrange" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#fb8c00"/></marker>
+  <path id="elWave" d="M 0 0 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <g id="elEvent">
+    <rect x="0" y="0" width="58" height="50" rx="6" fill="#ffffff" stroke="#1e88e5" stroke-width="1.5"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="300" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">The FX thread is an event loop</text>
+
+<!-- Sources -->
+<rect x="20" y="60" width="180" height="70" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 40 78 h 14 a 7 7 0 0 1 7 7 v 16 a 14 14 0 0 1 -28 0 v -16 a 7 7 0 0 1 7 -7 z M 47 78 v 10" fill="#ffffff" stroke="#455a64" stroke-width="2"/>
+<text x="74" y="91" font-size="13" font-weight="bold" fill="#263238">User</text>
+<text x="74" y="108" font-size="12" fill="#546e7a">clicks, keys, resize…</text>
+
+<rect x="20" y="165" width="180" height="80" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<rect x="34" y="177" width="152" height="30" rx="15" fill="#fb8c00"/>
+<use href="#elWave" x="46" y="192"/>
+<text x="70" y="197" font-size="12" font-weight="bold" fill="#ffffff">other threads</text>
+<text x="110" y="231" font-size="12" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#263238">Platform.runLater(r)</text>
+
+<g stroke="#1e88e5" stroke-width="2.5" fill="none" marker-end="url(#elBlue)">
+  <path d="M 202 95 C 232 95, 232 135, 256 135"/>
+  <path d="M 202 205 C 232 205, 232 165, 256 165"/>
+</g>
+
+<!-- Queue -->
+<text x="365" y="102" font-size="13" font-weight="bold" text-anchor="middle" fill="#1565c0">Event queue</text>
+<rect x="260" y="112" width="210" height="76" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<use href="#elEvent" x="272" y="125"/>
+<use href="#elEvent" x="336" y="125"/>
+<use href="#elEvent" x="400" y="125"/>
+<g font-size="11" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#1565c0">
+  <text x="301" y="154">r</text>
+  <text x="365" y="154">key</text>
+  <text x="429" y="154">click</text>
+</g>
+
+<!-- FX thread loop -->
+<rect x="560" y="60" width="320" height="56" rx="28" fill="#fb8c00"/>
+<use href="#elWave" x="580" y="88"/>
+<text x="606" y="84" font-size="13" font-weight="bold" fill="#ffffff">JavaFX Application Thread</text>
+<text x="606" y="102" font-size="12" fill="#ffffff">runs the handler of the next event</text>
+
+<rect x="560" y="180" width="320" height="64" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<rect x="578" y="192" width="54" height="40" rx="4" fill="#ffffff" stroke="#455a64" stroke-width="2"/>
+<rect x="578" y="192" width="54" height="10" rx="3" fill="#455a64"/>
+<rect x="586" y="208" width="24" height="6" rx="2" fill="#90a4ae"/>
+<rect x="586" y="219" width="38" height="6" rx="2" fill="#90caf9"/>
+<text x="646" y="208" font-size="13" font-weight="bold" fill="#263238">Draws the window</text>
+<text x="646" y="226" font-size="12" fill="#546e7a">a pulse, about 60 times per second</text>
+
+<g stroke="#fb8c00" stroke-width="2.5" fill="none" marker-end="url(#elOrange)">
+  <path d="M 472 140 C 510 140, 520 88, 556 88"/>
+  <line x1="720" y1="118" x2="720" y2="176"/>
+  <path d="M 558 222 C 470 222, 380 240, 368 192"/>
+</g>
+<text x="728" y="152" font-size="12" fill="#e65100">then</text>
+<text x="455" y="258" font-size="12" font-style="italic" text-anchor="middle" fill="#e65100">and takes the next event</text>
+<text x="20" y="282" font-size="12" font-style="italic" fill="#546e7a">While the FX thread runs a handler, it cannot draw the window or attend other events.</text>
+</svg>

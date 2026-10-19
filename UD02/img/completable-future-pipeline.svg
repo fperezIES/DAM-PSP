@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="A CompletableFuture pipeline with three steps. supplyAsync runs downloadPage(url) and produces the HTML text. thenApply receives the text and returns its length, 31. thenAccept receives 31 and prints it. A pool thread runs each step when the previous one finishes. Meanwhile the main thread builds the pipeline, is free to do other work, and only waits at the end in join().">
+<defs>
+  <marker id="cpBlue" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <marker id="cpTime" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#607d8b"/></marker>
+  <g id="cpCard">
+    <rect x="0" y="0" width="220" height="76" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+    <path d="M 0 8 a 8 8 0 0 1 8 -8 H 212 a 8 8 0 0 1 8 8 V 28 H 0 Z" fill="#455a64"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="290" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">A pipeline: each step runs when the previous one has its result</text>
+
+<!-- Steps -->
+<use href="#cpCard" x="20" y="60"/>
+<use href="#cpCard" x="340" y="60"/>
+<use href="#cpCard" x="660" y="60"/>
+<g font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#ffffff">
+  <text x="34" y="79">1. supplyAsync</text>
+  <text x="354" y="79">2. thenApply</text>
+  <text x="674" y="79">3. thenAccept</text>
+</g>
+<g font-size="12" font-family="Consolas, Menlo, monospace" fill="#263238">
+  <text x="34" y="111">() -> downloadPage(url)</text>
+  <text x="354" y="111">html -> html.length()</text>
+  <text x="674" y="111">size -> println(…)</text>
+</g>
+<g font-size="11" font-style="italic" fill="#546e7a">
+  <text x="34" y="127">starts the task</text>
+  <text x="354" y="127">transforms the result</text>
+  <text x="674" y="127">uses the result</text>
+</g>
+
+<!-- Values flowing -->
+<g stroke="#1e88e5" stroke-width="2.5" marker-end="url(#cpBlue)">
+  <line x1="242" y1="98" x2="336" y2="98"/>
+  <line x1="562" y1="98" x2="656" y2="98"/>
+</g>
+<g font-size="11" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#1565c0">
+  <rect x="246" y="60" width="86" height="24" rx="12" fill="#e3f2fd" stroke="#1e88e5"/>
+  <text x="289" y="76">"&lt;html&gt;…"</text>
+  <rect x="582" y="60" width="54" height="24" rx="12" fill="#e3f2fd" stroke="#1e88e5"/>
+  <text x="609" y="76">31</text>
+</g>
+
+<!-- Threads -->
+<g font-size="13" font-weight="bold" fill="#263238">
+  <text x="20" y="182">pool thread</text>
+  <text x="20" y="227">main</text>
+</g>
+<rect x="130" y="162" width="350" height="30" rx="4" fill="#fb8c00"/>
+<path d="M 142 177 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+<text x="168" y="182" font-size="12" font-weight="bold" fill="#ffffff">step 1: downloads the page (1 s)</text>
+<rect x="482" y="162" width="80" height="30" rx="4" fill="#fb8c00"/>
+<text x="522" y="182" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">step 2</text>
+<rect x="564" y="162" width="80" height="30" rx="4" fill="#fb8c00"/>
+<text x="604" y="182" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">step 3</text>
+
+<rect x="130" y="207" width="100" height="30" rx="4" fill="#fb8c00"/>
+<text x="180" y="227" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">builds it</text>
+<rect x="232" y="207" width="160" height="30" rx="4" fill="#43a047"/>
+<text x="312" y="227" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">free for other work</text>
+<rect x="394" y="207" width="250" height="30" rx="4" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="5 3"/>
+<rect x="472" y="214" width="5" height="16" rx="1" fill="#546e7a"/>
+<rect x="481" y="214" width="5" height="16" rx="1" fill="#546e7a"/>
+<text x="494" y="227" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#546e7a">join()</text>
+<text x="660" y="227" font-size="12" font-style="italic" fill="#546e7a">only to keep the program alive</text>
+
+<!-- Time axis -->
+<line x1="130" y1="257" x2="870" y2="257" stroke="#607d8b" stroke-width="2" marker-end="url(#cpTime)"/>
+<text x="870" y="277" font-size="12" text-anchor="end" fill="#607d8b">time</text>
+</svg>

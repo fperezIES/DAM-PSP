@@ -1048,18 +1048,7 @@
 <li><strong>The stack.</strong> Each thread has its own stack, with the <strong>local variables</strong> and parameters of the methods it is running.</li>
 <li><strong>The heap.</strong> It contains all the <strong>objects</strong>. It is shared by all the threads of the process.</li>
 </ul>
-<pre class="mermaid"><code>flowchart LR
-    subgraph T1["Thread 1"]
-        S1["Stack&lt;br&gt;local variables"]
-    end
-    subgraph T2["Thread 2"]
-        S2["Stack&lt;br&gt;local variables"]
-    end
-    subgraph H["Heap (shared)"]
-        O1[("Objects&lt;br&gt;attributes&lt;br&gt;static variables")]
-    end
-    S1 -- reference --&gt; O1
-    S2 -- reference --&gt; O1</code></pre>
+<p><img alt="Threads t1 and t2 have their own stack with their local variables, and both have a reference to the same object of the heap, so they share its attribute visits" src="img/stack-and-heap.svg" /></p>
 <p>So, as a rule:</p>
 <table>
 <thead>
@@ -1167,54 +1156,7 @@
 <li><strong>Write</strong> the new value to memory.</li>
 </ol>
 <p>The scheduler can stop a thread between any two steps. This is a possible sequence, with <code>counter</code> equal to 5 at the beginning:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">Time</th>
-<th style="text-align: left;">Thread 1</th>
-<th style="text-align: left;">Thread 2</th>
-<th style="text-align: center;"><code>counter</code> in memory</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">1</td>
-<td style="text-align: left;">reads 5</td>
-<td style="text-align: left;"></td>
-<td style="text-align: center;">5</td>
-</tr>
-<tr>
-<td style="text-align: center;">2</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">reads 5</td>
-<td style="text-align: center;">5</td>
-</tr>
-<tr>
-<td style="text-align: center;">3</td>
-<td style="text-align: left;">adds 1 → 6</td>
-<td style="text-align: left;"></td>
-<td style="text-align: center;">5</td>
-</tr>
-<tr>
-<td style="text-align: center;">4</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">adds 1 → 6</td>
-<td style="text-align: center;">5</td>
-</tr>
-<tr>
-<td style="text-align: center;">5</td>
-<td style="text-align: left;">writes 6</td>
-<td style="text-align: left;"></td>
-<td style="text-align: center;">6</td>
-</tr>
-<tr>
-<td style="text-align: center;">6</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">writes 6</td>
-<td style="text-align: center;"><strong>6</strong></td>
-</tr>
-</tbody>
-</table>
+<p><img alt="Thread 1 reads 5, thread 2 reads 5, both add 1 and both write 6: after two increments the counter is 6 instead of 7" src="img/race-condition.svg" /></p>
 <p>Two increments, but the counter only went up by one. Thread 2 overwrote the result of thread 1.</p>
 <p>This kind of error is a <strong>race condition</strong>: the result depends on the exact order in which the threads run, which is different in each execution. The threads "race" to use the data, and the result depends on who wins.</p>
 <p>The part of the code that uses shared data and must not be run by two threads at the same time is a <strong>critical section</strong>. In the example, the critical section is <code>counter++</code>.</p>
@@ -1240,6 +1182,8 @@
 <li>If another thread has the lock, the thread waits in state <code>BLOCKED</code> until the lock is free.</li>
 <li>When the thread leaves the block (normally or with an exception), it releases the lock automatically.</li>
 </ul>
+<p><img alt="Thread 1 has the lock and is inside the synchronized block; threads 2 and 3 wait outside in state BLOCKED until thread 1 leaves and releases the lock" src="img/monitor-lock.svg" /></p>
+<p>The same idea, step by step in time:</p>
 <pre class="mermaid"><code>sequenceDiagram
     participant T1 as Thread 1
     participant L as Lock of the object
@@ -1473,6 +1417,7 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Main: running = false
 </span></code></pre></div>
 <p>In most computers, the program <strong>never ends</strong>. The main thread changes <code>running</code>, but the worker does not see the change. The JIT sees that the loop never changes <code>running</code> and reads the variable only once.</p>
+<p><img alt="The worker on core 1 keeps reading running = true from its cache, while the main thread on core 2 has written running = false to main memory" src="img/cpu-caches.svg" /></p>
 <p>The solution is to declare the variable <code>volatile</code>:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">volatile</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">running</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
 </span></code></pre></div>
@@ -1494,10 +1439,7 @@
 <li>If the buffer is full, producers must wait. If it is empty, consumers must wait.</li>
 </ul>
 <p>You can find this pattern everywhere: a web server that receives requests (producer) and threads that process them (consumers), a print queue, a queue of messages, a video player that downloads blocks while it plays the previous ones...</p>
-<pre class="mermaid"><code>flowchart LR
-    P1["Producer 1"] -- put --&gt; B[["Buffer&lt;br&gt;capacity 3"]]
-    P2["Producer 2"] -- put --&gt; B
-    B -- take --&gt; C1["Consumer"]</code></pre>
+<p><img alt="Two producers put orders into a buffer with capacity 3 and a consumer takes them out; put() waits if the buffer is full and take() waits if it is empty" src="img/producer-consumer.svg" /></p>
 <p>A consumer could check the buffer in a loop with <code>sleep()</code>, but it would waste CPU and react late. Java offers three methods of the class <code>Object</code>, so all objects have them:</p>
 <ul>
 <li><strong><code>wait()</code></strong>: the current thread releases the lock of the object and sleeps (state <code>WAITING</code>) until another thread calls <code>notify()</code> or <code>notifyAll()</code> on the same object. When it wakes up, it takes the lock again before continuing.</li>
@@ -1753,11 +1695,7 @@
 </span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>transfer-B-to-A locked account 2
 </span></code></pre></div>
 <p>And the program stops forever. The first thread has the lock of account 1 and waits for account 2. The second thread has account 2 and waits for account 1. Neither of them can continue. This situation is a <strong>deadlock</strong>.</p>
-<pre class="mermaid"><code>flowchart LR
-    T1["transfer-A-to-B"] -- has --&gt; A[("Account 1")]
-    T1 -. waits for .-&gt; B[("Account 2")]
-    T2["transfer-B-to-A"] -- has --&gt; B
-    T2 -. waits for .-&gt; A</code></pre>
+<p><img alt="transfer-A-to-B holds account 1 and waits for account 2, while transfer-B-to-A holds account 2 and waits for account 1: the waits form a cycle" src="img/deadlock-transfer.svg" /></p>
 <p>A deadlock can only happen when <strong>four conditions</strong> are true at the same time:</p>
 <ol>
 <li><strong>Mutual exclusion:</strong> a resource can only be used by one thread at a time.</li>
@@ -1834,6 +1772,7 @@
 <div class="admonition question">
 <p class="admonition-title">Exercise 3: Dining philosophers</p>
 <p>This is a classic problem of concurrency. Five philosophers sit around a round table. Between each pair of philosophers there is one fork (5 forks in total). A philosopher thinks for a while and then eats, and to eat they need <strong>the two forks</strong> next to them: first the left one, then the right one.</p>
+<p><img alt="Five philosophers P0 to P4 around a round table, with fork F0 to F4 between each pair; philosopher i needs fork i (left) and fork (i + 1) % 5 (right)" src="img/dining-philosophers.svg" /></p>
 <div class="language-java highlight"><span class="filename">DiningPhilosophers.java</span><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">DiningPhilosophers</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>
 </span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1887,6 +1826,7 @@
 <p>The easiest condition to break is the circular wait. Number the forks and make every philosopher take <strong>the fork with the lower number first</strong>. Philosophers 0 to 3 do not change, but philosopher 4 now takes fork 0 before fork 4, so the cycle is impossible:</p>
 </li>
 </ol>
+<p><img alt="Left: every philosopher holds the left fork and waits for the right one, which forms a cycle. Right: philosopher 4 waits for fork 0 with no fork, so philosopher 3 can take forks 3 and 4 and eat" src="img/dining-philosophers-solution.svg" /></p>
 <div class="language-java highlight"><span class="filename">DiningPhilosophersFixed.java</span><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">DiningPhilosophersFixed</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>
 </span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -2025,6 +1965,7 @@
 <h3 id="semaphore"><code>Semaphore</code><a class="headerlink" href="#semaphore" title="Permanent link">&para;</a></h3>
 <p>A <strong>semaphore</strong> controls how many threads can use a resource at the same time. It has a number of <strong>permits</strong>: a thread takes a permit with <code>acquire()</code> (and waits if there are none) and returns it with <code>release()</code>. A semaphore with 1 permit works like a lock; with more permits, it limits the access to a group of resources.</p>
 <p>It is a typical tool for limiting connections: a database that accepts only 3 connections, an API that allows 2 requests at the same time...</p>
+<p><img alt="A semaphore with 2 permits: two downloads have a permit and run, three more wait in acquire() until release() gives a permit back" src="img/semaphore.svg" /></p>
 <div class="language-java highlight"><span class="filename">SemaphoreExample.java</span><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.Semaphore</span><span class="p">;</span>
 </span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>
 </span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SemaphoreExample</span><span class="w"> </span><span class="p">{</span>

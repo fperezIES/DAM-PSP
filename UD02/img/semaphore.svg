@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="900" height="310" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="A semaphore with 2 permits. download-1 and download-2 have a permit and are downloading. download-3, download-4 and download-5 wait in acquire(). When a thread calls release(), its permit goes back to the semaphore and a waiting thread can take it.">
+<defs>
+  <marker id="smGreen" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#43a047"/></marker>
+  <marker id="smGrey" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#78909c"/></marker>
+  <marker id="smBlue" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <g id="smBadge">
+    <rect x="0" y="0" width="170" height="34" rx="17"/>
+    <path d="M 14 17 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- permit (ticket) -->
+  <g id="smTicket">
+    <path d="M 0 0 H 28 V 6 A 4 4 0 0 0 28 14 V 20 H 0 V 14 A 4 4 0 0 0 0 6 Z" fill="#fbc02d" stroke="#f57f17" stroke-width="1.5"/>
+    <path d="M 9 4 V 16" stroke="#f57f17" stroke-width="1.5" stroke-dasharray="2 2"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="310" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">new Semaphore(2): at most two threads at the same time</text>
+
+<!-- Waiting threads -->
+<rect x="20" y="50" width="220" height="190" rx="10" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="6 4"/>
+<text x="36" y="75" font-size="13" font-weight="bold" fill="#546e7a">Waiting in <tspan font-family="Consolas, Menlo, monospace">acquire()</tspan></text>
+<use href="#smBadge" x="45" y="92" fill="#78909c"/>
+<text x="80" y="114" font-size="13" font-weight="bold" fill="#ffffff">download-3</text>
+<use href="#smBadge" x="45" y="140" fill="#78909c"/>
+<text x="80" y="162" font-size="13" font-weight="bold" fill="#ffffff">download-4</text>
+<use href="#smBadge" x="45" y="188" fill="#78909c"/>
+<text x="80" y="210" font-size="13" font-weight="bold" fill="#ffffff">download-5</text>
+<line x1="242" y1="145" x2="296" y2="145" stroke="#78909c" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#smGrey)"/>
+
+<!-- Semaphore -->
+<rect x="300" y="70" width="150" height="150" rx="10" fill="#ffffff" stroke="#455a64" stroke-width="2"/>
+<path d="M 300 80 Q 300 70 310 70 L 440 70 Q 450 70 450 80 L 450 100 L 300 100 Z" fill="#455a64"/>
+<text x="375" y="90" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">Semaphore</text>
+<text x="375" y="128" font-size="12" text-anchor="middle" fill="#546e7a">free permits</text>
+<text x="375" y="160" font-size="26" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#c62828">0</text>
+<rect x="333" y="178" width="34" height="26" rx="4" fill="none" stroke="#b0bec5" stroke-dasharray="4 3"/>
+<rect x="383" y="178" width="34" height="26" rx="4" fill="none" stroke="#b0bec5" stroke-dasharray="4 3"/>
+<line x1="452" y1="145" x2="506" y2="145" stroke="#43a047" stroke-width="2.5" marker-end="url(#smGreen)"/>
+
+<!-- Threads with a permit -->
+<rect x="510" y="50" width="370" height="190" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<text x="526" y="75" font-size="13" font-weight="bold" fill="#2e7d32">Downloading (with a permit)</text>
+<use href="#smBadge" x="545" y="105" fill="#43a047"/>
+<text x="580" y="127" font-size="13" font-weight="bold" fill="#ffffff">download-1</text>
+<use href="#smTicket" x="730" y="112"/>
+<use href="#smBadge" x="545" y="165" fill="#43a047"/>
+<text x="580" y="187" font-size="13" font-weight="bold" fill="#ffffff">download-2</text>
+<use href="#smTicket" x="730" y="172"/>
+
+<!-- release() gives the permit back -->
+<path d="M 790 242 C 790 300, 375 300, 375 224" fill="none" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#smBlue)"/>
+<rect x="545" y="274" width="200" height="24" rx="12" fill="#ffffff"/>
+<text x="645" y="291" font-size="13" text-anchor="middle" fill="#1565c0"><tspan font-weight="bold" font-family="Consolas, Menlo, monospace">release()</tspan> gives it back</text>
+</svg>

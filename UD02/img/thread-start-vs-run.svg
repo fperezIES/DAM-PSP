@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="With worker.start() the main thread and the new worker thread run at the same time. With worker.run() there is no new thread: the main thread runs the task first and then its own loop.">
+<defs>
+  <marker id="srArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <marker id="srTime" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#607d8b"/></marker>
+</defs>
+<rect x="0" y="0" width="900" height="290" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">start() creates a new thread, run() does not</text>
+
+<!-- ===== Left: start() ===== -->
+<rect x="20" y="45" width="420" height="230" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 20 55 Q 20 45 30 45 L 430 45 Q 440 45 440 55 L 440 79 L 20 79 Z" fill="#43a047"/>
+<text x="36" y="68" font-size="15" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#ffffff">worker.start()</text>
+<rect x="320" y="52" width="108" height="20" rx="10" fill="#ffffff"/>
+<path d="M 332 62 L 337 67 L 345 57" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="352" y="67" font-size="12" font-weight="bold" fill="#2e7d32">new thread</text>
+
+<g font-size="13" font-weight="bold" fill="#263238">
+  <text x="36" y="125">main</text>
+  <text x="36" y="195">worker</text>
+</g>
+<rect x="100" y="106" width="70" height="30" rx="4" fill="#90a4ae"/>
+<text x="135" y="126" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">start()</text>
+<rect x="172" y="106" width="250" height="30" rx="4" fill="#fb8c00"/>
+<text x="297" y="126" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">Main: 1 … 5</text>
+<line x1="171" y1="138" x2="171" y2="174" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#srArr)"/>
+<rect x="172" y="176" width="230" height="30" rx="4" fill="#1e88e5"/>
+<text x="287" y="196" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">run() → Worker: 1 … 5</text>
+
+<line x1="100" y1="228" x2="420" y2="228" stroke="#607d8b" stroke-width="2" marker-end="url(#srTime)"/>
+<text x="420" y="246" font-size="12" text-anchor="end" fill="#607d8b">time</text>
+<text x="230" y="264" font-size="13" font-weight="bold" text-anchor="middle" fill="#2e7d32">Two threads run at the same time</text>
+
+<!-- ===== Right: run() ===== -->
+<rect x="460" y="45" width="420" height="230" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 460 55 Q 460 45 470 45 L 870 45 Q 880 45 880 55 L 880 79 L 460 79 Z" fill="#e53935"/>
+<text x="476" y="68" font-size="15" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#ffffff">worker.run()</text>
+<rect x="770" y="52" width="98" height="20" rx="10" fill="#ffffff"/>
+<path d="M 781 57 L 791 67 M 791 57 L 781 67" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linecap="round"/>
+<text x="799" y="67" font-size="12" font-weight="bold" fill="#c62828">no thread</text>
+
+<g font-size="13" font-weight="bold" fill="#263238">
+  <text x="476" y="125">main</text>
+  <text x="476" y="195">worker</text>
+</g>
+<rect x="540" y="106" width="200" height="30" rx="4" fill="#1e88e5"/>
+<text x="640" y="126" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">task: Worker 1 … 5</text>
+<rect x="742" y="106" width="120" height="30" rx="4" fill="#fb8c00"/>
+<text x="802" y="126" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">Main: 1 … 5</text>
+<rect x="540" y="176" width="322" height="30" rx="4" fill="none" stroke="#b0bec5" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="701" y="196" font-size="13" font-style="italic" text-anchor="middle" fill="#78909c">no new thread</text>
+
+<line x1="540" y1="228" x2="860" y2="228" stroke="#607d8b" stroke-width="2" marker-end="url(#srTime)"/>
+<text x="860" y="246" font-size="12" text-anchor="end" fill="#607d8b">time</text>
+<text x="670" y="264" font-size="13" font-weight="bold" text-anchor="middle" fill="#c62828">Only main: first the task, then the loop</text>
+</svg>

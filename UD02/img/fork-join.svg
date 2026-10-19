@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Fork/Join. On the left, divide and conquer: the task that sums the range 0 to 50 million is too big, so it splits into two halves of 25 million, and each half splits again into ranges of 12.5 million. Small tasks are solved directly and the results are joined on the way up. On the right, work stealing: worker-1 has three subtasks in its queue, worker-2 has none, so worker-2 steals a subtask from the queue of worker-1.">
+<defs>
+  <marker id="fjBlue" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e88e5"/></marker>
+  <marker id="fjGreen" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#43a047"/></marker>
+  <g id="fjSub">
+    <rect x="0" y="0" width="34" height="30" rx="4" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+    <path d="M 10 8 H 24 M 10 15 H 24 M 10 22 H 19" stroke="#1e88e5" stroke-width="1.5"/>
+  </g>
+  <path id="fjWave" d="M 0 0 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</defs>
+<rect x="0" y="0" width="900" height="360" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Fork/Join: divide and conquer, with work stealing</text>
+
+<!-- Tree edges -->
+<g stroke="#1e88e5" stroke-width="2" fill="none" marker-end="url(#fjBlue)">
+  <line x1="245" y1="102" x2="152" y2="146"/>
+  <line x1="315" y1="102" x2="408" y2="146"/>
+  <line x1="125" y1="182" x2="83" y2="226"/>
+  <line x1="155" y1="182" x2="207" y2="226"/>
+  <line x1="405" y1="182" x2="353" y2="226"/>
+  <line x1="435" y1="182" x2="477" y2="226"/>
+</g>
+<g font-size="11" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#1565c0">
+  <text x="170" y="118" text-anchor="end">fork()</text>
+  <text x="390" y="118">compute()</text>
+</g>
+
+<!-- Tree nodes -->
+<g font-size="12" font-family="Consolas, Menlo, monospace" text-anchor="middle">
+  <rect x="190" y="62" width="180" height="40" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="280" y="80" font-weight="bold" fill="#1565c0">[0, 50M)</text>
+  <text x="280" y="95" font-size="11" font-family="Roboto, Helvetica, Arial, sans-serif" fill="#546e7a">too big: split</text>
+  <rect x="70" y="146" width="140" height="36" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="140" y="169" font-weight="bold" fill="#1565c0">[0, 25M)</text>
+  <rect x="350" y="146" width="140" height="36" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="420" y="169" font-weight="bold" fill="#1565c0">[25M, 50M)</text>
+  <rect x="20" y="226" width="120" height="44" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="80" y="245" fill="#2e7d32">[0, 12.5M)</text>
+  <rect x="150" y="226" width="120" height="44" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="210" y="245" fill="#2e7d32">[12.5M, 25M)</text>
+  <rect x="290" y="226" width="120" height="44" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="350" y="245" fill="#2e7d32">[25M, 37.5M)</text>
+  <rect x="420" y="226" width="120" height="44" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="480" y="245" fill="#2e7d32">[37.5M, 50M)</text>
+</g>
+<g font-size="11" text-anchor="middle" fill="#2e7d32">
+  <text x="80" y="261">sum directly</text>
+  <text x="210" y="261">sum directly</text>
+  <text x="350" y="261">sum directly</text>
+  <text x="480" y="261">sum directly</text>
+</g>
+<text x="280" y="300" font-size="12" text-anchor="middle" fill="#263238">small tasks (≤ <tspan font-family="Consolas, Menlo, monospace">THRESHOLD</tspan>) are solved directly;</text>
+<text x="280" y="318" font-size="12" text-anchor="middle" fill="#263238">the results are joined on the way up: <tspan font-family="Consolas, Menlo, monospace">left.join() + rightResult</tspan></text>
+
+<!-- Work stealing -->
+<rect x="580" y="52" width="300" height="290" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 580 62 a 10 10 0 0 1 10 -10 H 870 a 10 10 0 0 1 10 10 V 80 H 580 Z" fill="#455a64"/>
+<text x="730" y="71" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">Work stealing</text>
+
+<g font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#ffffff">
+  <rect x="600" y="98" width="130" height="36" rx="18" fill="#fb8c00"/>
+  <use href="#fjWave" x="614" y="116"/>
+  <text x="638" y="121">worker-1</text>
+  <rect x="600" y="228" width="130" height="36" rx="18" fill="#fb8c00"/>
+  <use href="#fjWave" x="614" y="246"/>
+  <text x="638" y="251">worker-2</text>
+</g>
+<text x="745" y="121" font-size="12" fill="#263238">busy</text>
+<text x="745" y="251" font-size="12" fill="#263238">idle</text>
+
+<rect x="600" y="144" width="160" height="44" rx="8" fill="#ffffff" stroke="#90a4ae"/>
+<use href="#fjSub" x="609" y="151"/>
+<use href="#fjSub" x="649" y="151"/>
+<use href="#fjSub" x="689" y="151"/>
+<rect x="600" y="274" width="160" height="44" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-dasharray="5 4"/>
+<text x="680" y="301" font-size="11" font-style="italic" text-anchor="middle" fill="#90a4ae">empty queue</text>
+
+<path d="M 764 166 C 868 166, 868 296, 768 296" fill="none" stroke="#43a047" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#fjGreen)"/>
+<text x="824" y="216" font-size="13" font-weight="bold" text-anchor="end" fill="#2e7d32">steals</text>
+<text x="824" y="232" font-size="12" text-anchor="end" fill="#2e7d32">a subtask</text>
+</svg>
