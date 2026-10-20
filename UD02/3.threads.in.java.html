@@ -1235,7 +1235,7 @@
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span><span class="w">     </span><span class="c1">// Java 19+, with java.time.Duration</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">TimeUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span><span class="w">               </span><span class="c1">// java.util.concurrent.TimeUnit</span>
 </span></code></pre></div>
-<p><code>sleep()</code> can throw <code>InterruptedException</code>, a checked exception, so you must catch it or declare it. You will see what it means in <a href="#36-stopping-a-thread">section 3.6</a>.</p>
+<p><code>sleep()</code> can throw <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/InterruptedException.html"><code>InterruptedException</code></a>, a checked exception, so you must catch it or declare it. You will see what it means in <a href="#36-stopping-a-thread">section 3.6</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>sleep()</code> always affects the current thread</p>
 <p><code>sleep()</code> is a <strong>static</strong> method. If you write <code>worker.sleep(1000)</code>, it is the thread that runs this line who sleeps, not <code>worker</code>. The compiler allows it but shows a warning. Always write <code>Thread.sleep(...)</code>.</p>
@@ -1445,7 +1445,7 @@
 <p><code>Files.lines()</code> reads the file lazily. If the file has characters that are not valid UTF-8, the error appears while counting, as an <code>UncheckedIOException</code>. That is why the <code>catch</code> handles both exceptions.</p>
 </details>
 <h2 id="35-thread-states">⁠3.5. Thread States<a class="headerlink" href="#35-thread-states" title="Permanent link">&para;</a></h2>
-<p>During its life, a thread goes through several states. They are similar to the <a href="1.introduction.to.concurrency.html#13-process-states">process states</a> of section 1.3. The method <code>getState()</code> returns the current state as a value of the enum <code>Thread.State</code>:</p>
+<p>During its life, a thread goes through several states. They are similar to the <a href="1.introduction.to.concurrency.html#13-process-states">process states</a> of section 1.3. The method <code>getState()</code> returns the current state as a value of the enum <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.State.html"><code>Thread.State</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -1575,13 +1575,16 @@
 <div class="admonition warning">
 <p class="admonition-title">Do not swallow <code>InterruptedException</code></p>
 <p>This code is a typical mistake:</p>
-<div class="language-java highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">InterruptedException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">    </span><span class="c1">// nothing</span>
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="p">}</span>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">isInterrupted</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Working...&quot;</span><span class="p">);</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">        </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">InterruptedException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">        </span><span class="c1">// nothing</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>When <code>InterruptedException</code> is thrown, the interrupt flag is <strong>cleared</strong> (set back to <code>false</code>). If you ignore the exception, the request to stop is lost, and the thread keeps running. Do one of these things:</p>
+<p>When <code>InterruptedException</code> is thrown, the interrupt flag is <strong>cleared</strong> (set back to <code>false</code>). If you ignore the exception, the request to stop is lost: the <code>while</code> condition is checked again, <code>isInterrupted()</code> returns <code>false</code>, and the thread never stops. Do one of these things:</p>
 <ul>
 <li>Finish the task (leave the loop, return from <code>run()</code>).</li>
 <li>Declare <code>throws InterruptedException</code> and let the caller decide.</li>
@@ -1684,7 +1687,7 @@
 </span><span id="__span-27-19"><a id="__codelineno-27-19" name="__codelineno-27-19" href="#__codelineno-27-19"></a><span class="p">}</span>
 </span></code></pre></div>
 <p><code>position</code> must be <code>volatile</code>. Each runner changes it and the main thread reads it. Without <code>volatile</code>, the main thread could keep reading an old value.</p>
-<p><code>ThreadLocalRandom</code> is a random generator prepared for threads: each thread uses its own generator, so they do not compete for a shared <code>Random</code> object.</p>
+<p><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ThreadLocalRandom.html"><code>ThreadLocalRandom</code></a> is a random generator prepared for threads: each thread uses its own generator, so they do not compete for a shared <code>Random</code> object.</p>
 </details>
 <h2 id="37-daemon-threads">⁠3.7. Daemon Threads<a class="headerlink" href="#37-daemon-threads" title="Permanent link">&para;</a></h2>
 <p>The JVM ends when all the threads of the program have finished... except the <strong>daemon threads</strong>. A daemon thread is a background thread that does not keep the program alive: when only daemon threads remain, the JVM ends and kills them.</p>
@@ -1849,12 +1852,14 @@
 </div>
 <p>In IntelliJ, the debugger has a <strong>Get Thread Dump</strong> button with the same information. Graphical tools like <strong>JConsole</strong> (included in the JDK, command <code>jconsole</code>) or <a href="https://visualvm.github.io/">VisualVM</a> show the threads of a running program in real time.</p>
 <h3 id="document-who-runs-each-method">Document who runs each method<a class="headerlink" href="#document-who-runs-each-method" title="Permanent link">&para;</a></h3>
-<p>When you write a class that is used by several threads, write it in the Javadoc. For example: <em>"This method is called from the worker thread"</em> or <em>"This class is not thread-safe"</em>. The professional code of the Java library does the same: read the documentation of <code>ArrayList</code> and look for the word <em>synchronized</em>.</p>
+<p>When you write a class that is used by several threads, write it in the Javadoc. For example: <em>"This method is called from the worker thread"</em> or <em>"This class is not thread-safe"</em>. The professional code of the Java library does the same: read the documentation of <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html"><code>ArrayList</code></a> and look for the word <em>synchronized</em>.</p>
 <h2 id="311-references">⁠3.11. References<a class="headerlink" href="#311-references" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html">Java 25 API: <code>Thread</code></a></li>
 <li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html">Java 25 API: <code>Runnable</code></a></li>
 <li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.State.html">Java 25 API: <code>Thread.State</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/InterruptedException.html">Java 25 API: <code>InterruptedException</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html">Java 25 API: <code>ArrayList</code></a></li>
 <li><a href="https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html">The Java Tutorials: Concurrency</a></li>
 <li><a href="https://www.jetbrains.com/help/idea/debug-asynchronous-code.html">IntelliJ IDEA: Debug asynchronous code</a></li>
 <li><a href="https://www.baeldung.com/java-thread-lifecycle">Baeldung: Life Cycle of a Thread in Java</a></li>
