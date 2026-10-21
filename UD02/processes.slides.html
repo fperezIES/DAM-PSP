@@ -69,7 +69,7 @@ Programs, processes and services. Concurrency vs parallelism. Process states, th
 
 <div class="callout tip">Each section is a <b>column</b> of slides. Press <kbd>Esc</kbd> to see all the columns and jump to any slide.</div>
 
-<div class="callout">The slides are a summary. The details, the exercises and their solutions are in the <a href="index.html">notes of the unit</a> <span class="ms">menu_book</span> (bottom-left link).</div>
+<div class="callout">The slides are a summary. The details, the exercises and their solutions are in the <a href="index.html">notes of the unit</a>. The <span class="ms">menu_book</span> link at the bottom of each slide opens the part of the notes that it summarizes.</div>
 
 </div>
 </div>
@@ -87,6 +87,8 @@ Programs, processes and services. Concurrency vs parallelism. Process states, th
 </div>
 
 --
+
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#11-programs-processes-and-services" data-ref-title="1.1 Programs, Processes and Services" -->
 
 ## 1.1 Programs, processes and services
 
@@ -115,6 +117,8 @@ A process that runs in the <b>background</b>, without user interface, usually st
 
 --
 
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#what-does-a-process-contain" data-ref-title="1.1 What does a process contain?" -->
+
 ## What does a process contain?
 
 <div class="cols c3">
@@ -134,6 +138,8 @@ CPU register with the address of the <b>next instruction</b> to run.
 
 --
 
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#12-concurrency-parallelism-and-distribution" data-ref-title="1.2 Concurrency, Parallelism and Distribution" -->
+
 ## 1.2 Concurrency vs parallelism
 
 <img class="fig" src="img/concurrency-vs-parallelism.svg" alt="Concurrency on one core versus parallelism on two cores">
@@ -141,6 +147,8 @@ CPU register with the address of the <b>next instruction</b> to run.
 <div class="callout key"><b>Concurrency</b> is <i>dealing with</i> many things at once (time slicing, context switches). <b>Parallelism</b> is <i>doing</i> many things at once (several cores).</div>
 
 --
+
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#concurrency" data-ref-title="1.2 Concurrency" -->
 
 ## The scheduler and the context switch
 
@@ -156,6 +164,8 @@ The changes are so fast that the user thinks that all the programs run at the sa
 
 --
 
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#distributed-programming" data-ref-title="1.2 Distributed programming" -->
+
 ## Parallel vs distributed programming
 
 | | <span class="ms">developer_board</span> Parallel | <span class="ms">lan</span> Distributed |
@@ -168,6 +178,8 @@ The changes are so fast that the user thinks that all the programs run at the sa
 <div class="callout">Distributed programming comes later: units 3 (sockets) and 4 (network services).</div>
 
 --
+
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#why-use-concurrent-programming" data-ref-title="1.2 Why use concurrent programming?" -->
 
 ## Why concurrent programming?
 
@@ -182,6 +194,8 @@ The changes are so fast that the user thinks that all the programs run at the sa
 
 --
 
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#13-process-states" data-ref-title="1.3 Process States" -->
+
 ## 1.3 Process states
 
 <img class="fig" src="img/process-states.svg" alt="Process states and the transitions between them">
@@ -189,6 +203,8 @@ The changes are so fast that the user thinks that all the programs run at the sa
 <div class="callout warning">When the event arrives, a <b>Blocked</b> process goes to <b>Ready</b>, not to Running. It waits for its turn again.</div>
 
 --
+
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#13-process-states" data-ref-title="1.3 Process States" -->
 
 ## Exit codes
 
@@ -219,6 +235,8 @@ echo %ERRORLEVEL%      # CMD
 
 --
 
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#14-processes-and-threads" data-ref-title="1.4 Processes and Threads" -->
+
 ## 1.4 Processes and threads
 
 <img class="fig" src="img/processes-and-threads.svg" alt="Process A has three threads that share its memory, each with its own stack and program counter; process B has its own memory, and both processes communicate through IPC">
@@ -226,6 +244,8 @@ echo %ERRORLEVEL%      # CMD
 A **thread** runs inside a process. Threads **share the memory** of their process, but each one has its own **stack** and **program counter**.
 
 --
+
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#14-processes-and-threads" data-ref-title="1.4 Processes and Threads" -->
 
 ## Process or thread?
 
@@ -244,6 +264,8 @@ A **thread** runs inside a process. Threads **share the memory** of their proces
 
 --
 
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#15-process-tree-and-identifiers" data-ref-title="1.5 Process Tree and Identifiers" -->
+
 ## 1.5 Process tree: PID and PPID
 
 <div class="cols wide-left middle">
@@ -261,6 +283,8 @@ A **thread** runs inside a process. Threads **share the memory** of their proces
 </div>
 
 --
+
+<!-- .slide: data-ref="1.introduction.to.concurrency.html#inspecting-processes-from-the-command-line" data-ref-title="1.5 Inspecting processes from the command line" -->
 
 ## Inspecting processes from the terminal
 
@@ -310,6 +334,8 @@ Stop-Process -Id 4163 -Force
 
 --
 
+<!-- .slide: data-ref="2.process.management.java.html" data-ref-title="2. Process Management in Java" -->
+
 ## Three classes of `java.lang`
 
 <img class="fig short" src="img/process-api-classes.svg" alt="ProcessBuilder launches a Process with start(), and toHandle() gives its ProcessHandle">
@@ -321,6 +347,8 @@ Stop-Process -Id 4163 -Force
 </div>
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#21-launching-a-process" data-ref-title="2.1 Launching a Process" -->
 
 ## 2.1 Launching a process
 
@@ -340,6 +368,8 @@ System.out.println("Editor launched with PID " + process.pid());
 </div>
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#commands-and-arguments" data-ref-title="2.1 Commands and arguments" -->
 
 ## Commands and arguments
 
@@ -369,6 +399,8 @@ Java looks for a program called `ping -c 3 localhost` → `IOException`.
 <div class="callout"><code>start()</code> throws <code>IOException</code> if the program is not in the <code>PATH</code>, you have no permission, or the working directory does not exist.</div>
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#22-waiting-for-a-process-and-its-exit-code" data-ref-title="2.2 Waiting for a Process and Its Exit Code" -->
 
 ## 2.2 Waiting: `waitFor()` and the exit code
 
@@ -405,6 +437,8 @@ if (process.waitFor(10, TimeUnit.SECONDS)) {
 
 --
 
+<!-- .slide: data-ref="2.process.management.java.html#23-shell-commands" data-ref-title="2.3 Shell Commands" -->
+
 ## 2.3 Shell commands
 
 `dir`, `echo`, pipes `|`, redirections `>`, wildcards `*.java` and `$VARIABLES` belong to the **shell**. Launch the shell and pass it the whole line:
@@ -419,6 +453,8 @@ new ProcessBuilder("sh", "-c", "ls *.java > files.txt");         // Linux / macO
 Pass user data as a <b>separate argument</b>: <code>new ProcessBuilder("ping", "-c", "1", userInput)</code>.</div>
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#24-working-directory-and-environment" data-ref-title="2.4 Working Directory and Environment" -->
 
 ## 2.4 Working directory and environment
 
@@ -438,6 +474,8 @@ pb.start().waitFor();          // Hello from /home/student
 
 --
 
+<!-- .slide: data-ref="2.process.management.java.html#standard-streams" data-ref-title="2.5 Standard streams" -->
+
 ## 2.5 Standard streams
 
 <img class="fig" src="img/process-streams.svg" alt="The parent writes into the stdin of the child with outputWriter(), and reads its stdout with inputReader() and its stderr with errorReader()">
@@ -445,6 +483,8 @@ pb.start().waitFor();          // Hello from /home/student
 <div class="callout warning">The names are from the <b>parent's</b> point of view: the <b>output</b> of the child is an <b>input</b> for the parent (<code>inputReader()</code>).</div>
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#reading-the-output-of-a-process" data-ref-title="2.5 Reading the output of a process" -->
 
 ## Reading the output of a process
 
@@ -465,6 +505,8 @@ int exitCode = process.waitFor();                        // AFTER reading
 <div class="callout">Errors go to stderr. The easy way to read both: <code>pb.redirectErrorStream(true)</code>.</div>
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#sending-data-to-a-process" data-ref-title="2.5 Sending data to a process" -->
 
 ## Sending data to a process
 
@@ -487,6 +529,8 @@ try (BufferedReader reader = process.inputReader()) {
 
 --
 
+<!-- .slide: data-ref="2.process.management.java.html#26-redirecting-streams" data-ref-title="2.6 Redirecting Streams" -->
+
 ## 2.6 Redirecting streams
 
 When the parent does not need the data, **redirect** it. No pipes, nothing to read.
@@ -501,6 +545,8 @@ When the parent does not need the data, **redirect** it. No pipes, nothing to re
 | `redirectErrorStream(true)` | stderr → same place as stdout |
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#connecting-processes-pipelines" data-ref-title="2.6 Connecting processes: pipelines" -->
 
 ## Pipelines without a shell
 
@@ -519,6 +565,8 @@ try (BufferedReader reader = processes.getLast().inputReader()) {
 <div class="callout">The data flows directly from one process to the next one. We only read the output of the <b>last</b> process.</div>
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#27-stopping-a-process" data-ref-title="2.7 Stopping a Process" -->
 
 ## 2.7 Stopping a process
 
@@ -540,6 +588,8 @@ if (!process.waitFor(5, TimeUnit.SECONDS)) {
 <div class="callout">Exit codes on Linux/macOS: <code>128 + signal</code> → <code>143</code> (SIGTERM), <code>137</code> (SIGKILL). On Windows, both kill at once and return <code>1</code>.</div>
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#28-process-information-with-processhandle" data-ref-title="2.8 Process Information with ProcessHandle" -->
 
 ## 2.8 `ProcessHandle`: information about any process
 
@@ -568,13 +618,16 @@ React when a child ends, **without blocking**:
 
 ```java
 process.onExit().thenAccept(p ->
-    System.out.println(p.pid() + " ended: " + p.exitValue()));
+    System.out.println(p.pid() + " ended: "
+                       + p.exitValue()));
 ```
 
 </div>
 </div>
 
 --
+
+<!-- .slide: data-ref="2.process.management.java.html#29-running-tasks-in-parallel-with-processes" data-ref-title="2.9 Running Tasks in Parallel with Processes" -->
 
 ## 2.9 Parallel work with processes
 
@@ -636,7 +689,7 @@ for (Process w : workers) {
 </textarea>
     </section>
   </div>
-  <div class="deck-footer"><a href="index.html" title="Back to the notes of the unit"><span class="ms">menu_book</span></a><span class="deck-section"></span></div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Notes of the unit</span></a></div>
 </div>
 
 <script src="../reveal/dist/reveal.js"></script>
@@ -666,11 +719,15 @@ for (Process w : workers) {
   });
 
   // The footer shows the title of the current section (data-section of the first slide of each stack)
+  // and a link to the part of the notes that the slide summarizes (data-ref and data-ref-title of the slide)
   function updateFooter(event) {
     const slide = event.currentSlide;
     const stack = slide.parentElement.closest('section') || slide;
     const first = stack.querySelector('section[data-section]') || stack;
     document.querySelector('.deck-section').textContent = first.dataset.section || '';
+    const link = document.querySelector('.deck-ref');
+    link.href = slide.dataset.ref || 'index.html';
+    document.querySelector('.deck-ref-title').textContent = slide.dataset.refTitle || 'Notes of the unit';
   }
   Reveal.on('ready', updateFooter);
   Reveal.on('slidechanged', updateFooter);

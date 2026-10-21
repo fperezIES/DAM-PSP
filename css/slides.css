@@ -112,6 +112,20 @@
   text-decoration: none;
 }
 
+.deck-footer a:hover {
+  text-decoration: underline;
+}
+
+.deck-footer .ms {
+  font-size: 18px;
+  vertical-align: -4px;
+}
+
+.deck-section:not(:empty)::after {
+  content: "·";
+  margin-left: 10px;
+}
+
 .reveal-viewport.title .deck-footer,
 .reveal-viewport.divider .deck-footer {
   display: none;

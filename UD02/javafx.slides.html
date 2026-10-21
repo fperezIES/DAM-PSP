@@ -69,7 +69,7 @@ Threads, interruptions and daemon threads (section 3), and executors, <code>Comp
 
 <div class="callout tip">Each section is a <b>column</b> of slides. Press <kbd>Esc</kbd> to see all the columns and jump to any slide.</div>
 
-<div class="callout">The slides are a summary. The details, the exercises and their solutions are in the <a href="index.html">notes of the unit</a> <span class="ms">menu_book</span> (bottom-left link).</div>
+<div class="callout">The slides are a summary. The details, the exercises and their solutions are in the <a href="index.html">notes of the unit</a>. The <span class="ms">menu_book</span> link at the bottom of each slide opens the part of the notes that it summarizes.</div>
 
 </div>
 </div>
@@ -88,6 +88,8 @@ Threads, interruptions and daemon threads (section 3), and executors, <code>Comp
 
 --
 
+<!-- .slide: data-ref="6.concurrency.javafx.html#61-the-javafx-application-thread" data-ref-title="6.1 The JavaFX Application Thread" -->
+
 ## 6.1 The JavaFX Application Thread
 
 <img class="fig" src="img/fx-event-loop.svg" alt="The user and Platform.runLater() put events in the event queue. The FX thread takes the next event, runs its handler, draws the window and takes the next event">
@@ -95,6 +97,8 @@ Threads, interruptions and daemon threads (section 3), and executors, <code>Comp
 One thread runs `start()`, **all the event handlers** and **draws the window** (~60 pulses per second).
 
 --
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#rule-1-never-block-the-fx-thread" data-ref-title="6.1 Rule 1: never block the FX thread" -->
 
 ## The two rules
 
@@ -131,6 +135,8 @@ new Thread(() ->
 
 --
 
+<!-- .slide: data-ref="6.concurrency.javafx.html#62-platformrunlater" data-ref-title="6.2 Platform.runLater()" -->
+
 ## 6.2 `Platform.runLater()`
 
 <img class="fig xshort" src="img/fx-frozen-vs-runlater.svg" alt="Above, the copy runs in the handler and blocks the FX thread for 5 seconds. Below, a worker thread does the copy and sends a short setText() to the FX thread every half second with runLater(), so the FX thread is free the rest of the time">
@@ -149,6 +155,8 @@ worker.start();
 
 --
 
+<!-- .slide: data-ref="6.concurrency.javafx.html#62-platformrunlater" data-ref-title="6.2 Platform.runLater()" -->
+
 ## `runLater()`: what you did in 2.T1
 
 ```java
@@ -162,6 +170,8 @@ process.onExit().thenAccept(p ->
 </div>
 
 --
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#writing-a-task" data-ref-title="6.3 Writing a Task" -->
 
 ## 6.3 The `Task` class
 
@@ -204,6 +214,8 @@ public class PrimeTask extends Task<Long> {
 
 --
 
+<!-- .slide: data-ref="6.concurrency.javafx.html#using-a-task-from-the-interface" data-ref-title="6.3 Using a Task from the interface" -->
+
 ## Connecting a `Task` to the interface
 
 <img class="fig short" src="img/task-threads.svg" alt="In the background thread, call() calls updateProgress() and updateMessage() and returns the result. The task properties change in the FX thread, where the progress bar and the label are bound to them and onSucceeded shows the result">
@@ -217,6 +229,8 @@ new Thread(task).start();
 ```
 
 --
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#states-of-a-task" data-ref-title="6.3 States of a Task" -->
 
 ## States and cancellation of a `Task`
 
@@ -238,6 +252,8 @@ new Thread(task).start();
 </div>
 
 --
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#service" data-ref-title="6.4 Service" -->
 
 ## 6.4 `Service` and `ScheduledService`
 
@@ -268,6 +284,8 @@ startButton.setOnAction(e -> service.restart());
 
 --
 
+<!-- .slide: data-ref="6.concurrency.javafx.html#65-executors-completablefuture-and-virtual-threads-in-javafx" data-ref-title="6.5 Executors, CompletableFuture and Virtual Threads in JavaFX" -->
+
 ## 6.5 Section 5 tools in JavaFX
 
 ```java
@@ -286,6 +304,8 @@ Thread.ofVirtual().name("download").start(task);
 ```
 
 --
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#66-common-errors" data-ref-title="6.6 Common Errors" -->
 
 ## 6.6 Common errors
 
@@ -324,7 +344,7 @@ Thread.ofVirtual().name("download").start(task);
 </textarea>
     </section>
   </div>
-  <div class="deck-footer"><a href="index.html" title="Back to the notes of the unit"><span class="ms">menu_book</span></a><span class="deck-section"></span></div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Notes of the unit</span></a></div>
 </div>
 
 <script src="../reveal/dist/reveal.js"></script>
@@ -354,11 +374,15 @@ Thread.ofVirtual().name("download").start(task);
   });
 
   // The footer shows the title of the current section (data-section of the first slide of each stack)
+  // and a link to the part of the notes that the slide summarizes (data-ref and data-ref-title of the slide)
   function updateFooter(event) {
     const slide = event.currentSlide;
     const stack = slide.parentElement.closest('section') || slide;
     const first = stack.querySelector('section[data-section]') || stack;
     document.querySelector('.deck-section').textContent = first.dataset.section || '';
+    const link = document.querySelector('.deck-ref');
+    link.href = slide.dataset.ref || 'index.html';
+    document.querySelector('.deck-ref-title').textContent = slide.dataset.refTitle || 'Notes of the unit';
   }
   Reveal.on('ready', updateFooter);
   Reveal.on('slidechanged', updateFooter);
