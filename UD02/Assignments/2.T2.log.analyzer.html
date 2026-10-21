@@ -1,0 +1,1410 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.T2.log.analyzer.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>⁠Assignment 2.T2: Parallel Log Analyzer - Service and Process Programming</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#assignment-2t2-parallel-log-analyzer" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Service and Process Programming" class="md-header__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Service and Process Programming
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠Assignment 2.T2: Parallel Log Analyzer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Service and Process Programming" class="md-nav__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Service and Process Programming
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DAM - Service and Process Programming
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            UD01
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Initial Setup: Preparing Your Development Environment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Functional Programming in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Managing Collections with Streams
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    4.JavaFX
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            4.JavaFX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. First steps with JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. JavaFX application development
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Building complex JavaFX applications
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD02
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introduction to Concurrent Programming
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Process Management in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Threads in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Thread Synchronization
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Modern Concurrency in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Concurrency in JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../javafx.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Unit 2 slides (3/3): Threads in JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../processes.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Unit 2 slides (1/3): Processes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threads.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Unit 2 slides (2/3): Threads
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="assignment-2t2-parallel-log-analyzer">⁠Assignment 2.T2: Parallel Log Analyzer<a class="headerlink" href="#assignment-2t2-parallel-log-analyzer" title="Permanent link">&para;</a></h1>
+<p>Every web server writes an <strong>access log</strong>: a text file with one line for each request it receives. System administrators and developers analyze these files every day. They answer questions such as: how many errors did the server return? At what time of the day does it receive more visits? Which client makes the most requests (maybe an attack)?</p>
+<p>A real log can have millions of lines. In this assignment you will analyze one with <strong>several threads</strong>, and you will check two things: that the result is <strong>correct</strong> (exactly the same as with one thread), and that it is <strong>faster</strong>.</p>
+<p>You will practise the contents of <em>Threads in Java</em> and <em>Thread Synchronization</em>: creating, starting and stopping threads, thread states, race conditions, <code>synchronized</code>, atomic variables, thread-safe collections, <code>wait()</code> and <code>notifyAll()</code>, and the producer-consumer pattern.</p>
+<p><img alt="Two ways to analyze the log with threads. In the chunks version, main reads all the lines, splits them in four parts, and four workers add their results to the same shared Stats. In the pipeline version, a Reader thread puts batches of 1,000 lines in a LineBuffer, and the workers take them and add the results to the shared Stats; an END batch is the poison pill, and main prints the progress and can interrupt all the threads" src="../img/log-analyzer.svg" /></p>
+<h2 id="1-learning-goals">⁠1. Learning Goals<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
+<p>When you finish this assignment you will be able to:</p>
+<ul>
+<li>Identify a task that can be split between several threads, and measure if it is really faster.</li>
+<li>Create threads, give them a name, start them and wait for them with <code>join()</code>.</li>
+<li>Detect race conditions in shared data and fix them in two ways: with <code>synchronized</code>, and with atomic variables and <code>ConcurrentHashMap</code>.</li>
+<li>Write a monitor with <code>synchronized</code>, <code>wait()</code> and <code>notifyAll()</code>, and use it in a producer-consumer pipeline.</li>
+<li>Stop threads in an orderly way with a poison pill and with <code>interrupt()</code>.</li>
+<li>Observe the states of the threads (<code>RUNNABLE</code>, <code>BLOCKED</code>, <code>WAITING</code>, <code>TIMED_WAITING</code>, <code>TERMINATED</code>) and explain them with a thread dump.</li>
+</ul>
+<h2 id="2-starting-point">⁠2. Starting Point<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
+<h3 id="21-download-and-run-the-project">⁠2.1. Download and run the project<a class="headerlink" href="#21-download-and-run-the-project" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Download the <a href="assets/log-analyzer/log-analyzer-skeleton.zip">starter project</a> and unzip it.</li>
+<li>In IntelliJ IDEA, choose <strong>File → Open</strong>, select the <strong><code>pom.xml</code></strong> file inside the <code>log-analyzer</code> folder and choose <strong>Open as Project</strong>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Requirements</p>
+<p>The project uses Java 21 or later. It does not need any external library. You need about 200 MB of free disk space for the log.</p>
+</div>
+<h3 id="22-generate-your-log">⁠2.2. Generate your log<a class="headerlink" href="#22-generate-your-log" title="Permanent link">&para;</a></h3>
+<p>Each student analyzes a <strong>different log</strong>. The class <code>LogGenerator</code> creates it from a number called the <strong>seed</strong>: the same seed always generates exactly the same file. Use as seed <strong>your number in the class list</strong> (your teacher publishes it in Aules).</p>
+<p>From a terminal, in the <code>log-analyzer</code> folder (replace <code>17</code> with your number):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;17&quot;</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>access.log: 2,000,000 lines, 173 MB, generated in 768 ms (seed 17)
+</span></code></pre></div>
+<p>The file <code>access.log</code> appears in the project folder. Open it with a text editor that can open big files (or look at the first lines with <code>head access.log</code> in Linux and macOS).</p>
+<div class="admonition tip">
+<p class="admonition-title">Running the other classes</p>
+<p>All the commands of this assignment run from the <code>log-analyzer</code> folder, because the programs look for <code>access.log</code> in the current folder. To run another class with <code>main()</code>, add <code>-Dexec.mainClass</code>, and to give it arguments, add <code>-Dexec.args</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.logs.ChunkAnalyzer<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;4 unsafe&quot;</span>
+</span></code></pre></div>
+<p>In IntelliJ IDEA, you can also run the class with the green arrow and write the arguments in <strong>Run → Edit Configurations… → Program arguments</strong>. Check that the <strong>Working directory</strong> is the <code>log-analyzer</code> folder.</p>
+</div>
+<h3 id="23-format-of-the-log">⁠2.3. Format of the log<a class="headerlink" href="#23-format-of-the-log" title="Permanent link">&para;</a></h3>
+<p>Each line of <code>access.log</code> is a request. The format is similar to the <em>Common Log Format</em> of Apache and Nginx, with the response time at the end:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>49.169.199.18 - - [12/Oct/2026:00:00:03 +0200] &quot;GET /login HTTP/1.1&quot; 200 27443 143
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">IP address</td>
+<td style="text-align: left;"><code>49.169.199.18</code></td>
+<td style="text-align: left;">The client that made the request</td>
+</tr>
+<tr>
+<td style="text-align: left;">Date and time</td>
+<td style="text-align: left;"><code>12/Oct/2026:00:00:03 +0200</code></td>
+<td style="text-align: left;">When the request arrived</td>
+</tr>
+<tr>
+<td style="text-align: left;">Request</td>
+<td style="text-align: left;"><code>GET /login HTTP/1.1</code></td>
+<td style="text-align: left;">HTTP method, path and protocol</td>
+</tr>
+<tr>
+<td style="text-align: left;">Status code</td>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;">Result: <code>200</code> OK, <code>304</code> not modified, <code>404</code> not found, <code>500</code> server error...</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bytes</td>
+<td style="text-align: left;"><code>27443</code></td>
+<td style="text-align: left;">Size of the response</td>
+</tr>
+<tr>
+<td style="text-align: left;">Milliseconds</td>
+<td style="text-align: left;"><code>143</code></td>
+<td style="text-align: left;">Time that the server needed to answer</td>
+</tr>
+</tbody>
+</table>
+<p>About one line in a thousand is <strong>malformed</strong>: it was cut while the server was writing it. The analysis must count these lines, not crash.</p>
+<p>The analysis calculates these <strong>statistics</strong>: number of requests and malformed lines, total bytes, the slowest request, requests per status code, requests per hour of the day, and the 5 IP addresses with more requests.</p>
+<h3 id="24-files-of-the-project">⁠2.4. Files of the project<a class="headerlink" href="#24-files-of-the-project" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Content</th>
+<th style="text-align: left;">Do you change it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>LogGenerator.java</code></td>
+<td style="text-align: left;">Generates <code>access.log</code> from a seed.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LogEntry.java</code></td>
+<td style="text-align: left;">A <code>record</code> with the data of one request.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LogParser.java</code></td>
+<td style="text-align: left;"><code>LogParser.parse(line)</code> converts a line into a <code>LogEntry</code>, or returns <code>null</code> if the line is malformed. It is thread-safe.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Stats.java</code></td>
+<td style="text-align: left;">The interface of the statistics. <code>process(line)</code> parses a line and counts it. <code>Stats.create("sync")</code> creates the statistics of a type.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>UnsafeStats.java</code></td>
+<td style="text-align: left;">Statistics <strong>without synchronization</strong>. Correct with only one thread.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Report.java</code></td>
+<td style="text-align: left;">Prints the statistics, saves the correct result in <code>expected.txt</code> and compares other results with it.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Log.java</code></td>
+<td style="text-align: left;"><code>Log.print(message)</code> prints the time, the name of the current thread and the message.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SequentialAnalyzer.java</code></td>
+<td style="text-align: left;">Analyzes the log with one thread and saves the correct result.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ChunkAnalyzer.java</code></td>
+<td style="text-align: left;">Analyzes the log with several threads, one part of the list each.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SyncStats.java</code></td>
+<td style="text-align: left;">Thread-safe statistics with <code>synchronized</code>.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ConcurrentStats.java</code></td>
+<td style="text-align: left;">Thread-safe statistics with atomic variables and <code>ConcurrentHashMap</code>.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>BatchQueue.java</code></td>
+<td style="text-align: left;">The interface of the queue of the pipeline, and the poison pill <code>END</code>.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LineBuffer.java</code></td>
+<td style="text-align: left;">The queue of the pipeline: a monitor.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LineReader.java</code></td>
+<td style="text-align: left;">The producer of the pipeline: reads the file and sends batches of lines.</td>
+<td style="text-align: left;">No (but read it)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LineWorker.java</code></td>
+<td style="text-align: left;">The consumer of the pipeline.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PipelineAnalyzer.java</code></td>
+<td style="text-align: left;">Starts the pipeline, shows the progress and can cancel it.</td>
+<td style="text-align: left;"><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>TODO</code> in the code has the same number as the steps below.</p>
+<h2 id="3-tasks">⁠3. Tasks<a class="headerlink" href="#3-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="31-level-1-the-correct-result-and-the-first-threads">⁠3.1. Level 1: The correct result and the first threads<a class="headerlink" href="#31-level-1-the-correct-result-and-the-first-threads" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Generate your log</strong> as explained in <a href="#22-generate-your-log">section 2.2</a>.</p>
+</li>
+<li>
+<p><strong>Get the correct result.</strong> Run <code>SequentialAnalyzer</code>. It analyzes the log with only one thread, prints the statistics and saves them in <code>expected.txt</code>. The concurrent versions compare their result with this file.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Lines:            2,000,000
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Requests:         1,998,005
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Malformed lines:  1,995
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Bytes sent:       69,406,846,257
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Slowest request:  29,680 ms
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>Status codes:     200=1,732,384 302=3,359 304=199,620 401=3,352 403=7,996 404=46,898 500=4,396
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>Requests per hour:
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  00h    34,285  01h    22,725  02h    11,343  03h    11,478  04h    11,357  05h    11,339
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>  ...
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>Top 5 IPs:
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>  186.203.178.5    117,112
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>  ...
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>Correct result saved in expected.txt
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>Reading: 199 ms | processing: 1,374 ms | total: 1,573 ms
+</span></code></pre></div>
+<p>Your numbers are different: your log is different. Write down the processing time: you will compare it with the concurrent versions.</p>
+</li>
+<li>
+<p><strong><code>ChunkAnalyzer</code></strong>: the program reads all the lines in a list. Complete it to split the list in as many parts as threads:</p>
+<ol>
+<li>Calculate the size of each part: the number of lines divided by the number of threads, rounded up. The last part can be smaller.</li>
+<li>Create one thread for each part, named <code>Worker-1</code>, <code>Worker-2</code>... Each thread calls <code>stats.process(line)</code> for each line of its part, and at the end prints <code>processed 500,000 lines</code> with <code>Log.print()</code>.</li>
+<li>Start all the threads and wait until all of them finish.</li>
+</ol>
+<p>Use <code>lines.subList(from, to)</code> to get each part: it does not copy the lines, it is a <em>view</em> of a piece of the list.</p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Why can all the threads share the list and the parser?</p>
+<p>The threads only <strong>read</strong> the list <code>lines</code>: nobody changes it while they work. Shared data that nobody changes is always thread-safe. The same happens with <code>LogParser</code>: it has no attributes that change, and the classes that it uses (<code>Pattern</code> and <code>DateTimeFormatter</code>) are thread-safe. The problem is the <strong>statistics</strong>: all the threads change them.</p>
+</div>
+<p><strong>Check:</strong> run <code>ChunkAnalyzer</code> with the arguments <code>4 unsafe</code> (4 threads and <code>UnsafeStats</code>). The program is faster, but the result is wrong. You will probably see exceptions like this one, and a long list of differences:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Analyzing 2,000,000 lines with 4 threads and unsafe stats
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Exception in thread &quot;Worker-2&quot; java.util.ConcurrentModificationException
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    at java.base/java.util.HashMap.merge(HashMap.java:1394)
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    at psp.logs.UnsafeStats.add(UnsafeStats.java:26)
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    ...
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>15:29:29.856 [Worker-4  ] processed 500,000 lines
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>Check: the result is different from the sequential version -&gt; ERROR
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>  expected: Lines:            2,000,000
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>  actual:   Lines:            500,919
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>  ...
+</span></code></pre></div>
+<p>Run it several times, also with 2 threads. Save some of these outputs for the documentation.</p>
+<h3 id="32-level-2-thread-safe-statistics">⁠3.2. Level 2: Thread-safe statistics<a class="headerlink" href="#32-level-2-thread-safe-statistics" title="Permanent link">&para;</a></h3>
+<p>You will write two thread-safe versions of the statistics. Both must give exactly the same result as the sequential version. Review <a href="../4.thread.synchronization.html#42-race-conditions">Race Conditions</a> and <a href="../4.thread.synchronization.html#check-then-act">Check-then-act</a>.</p>
+<ol>
+<li>
+<p><strong><code>SyncStats</code></strong>: the same code as <code>UnsafeStats</code>, but all the methods are <code>synchronized</code>. The getters of the maps and the array return <strong>copies</strong> (<code>new HashMap&lt;&gt;(map)</code>, <code>array.clone()</code>): if they returned the original object, another class could read it or change it without the lock.</p>
+</li>
+<li>
+<p><strong><code>ConcurrentStats</code></strong>: thread-safe without <code>synchronized</code>. Review <a href="../4.thread.synchronization.html#atomic-variables">Atomic variables</a> and <a href="../4.thread.synchronization.html#thread-safe-collections">Thread-safe collections</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">In <code>UnsafeStats</code></th>
+<th style="text-align: left;">In <code>ConcurrentStats</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>long requests</code> and the other counters</td>
+<td style="text-align: left;"><code>AtomicLong</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>if (millis &gt; maxMillis) maxMillis = millis;</code></td>
+<td style="text-align: left;"><code>AtomicLong</code> with <code>updateAndGet(max -&gt; Math.max(max, millis))</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>HashMap</code> with <code>merge(key, 1L, Long::sum)</code></td>
+<td style="text-align: left;"><code>ConcurrentHashMap</code> with the same <code>merge()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>long[24]</code> for the hours</td>
+<td style="text-align: left;">An array of 24 <code>AtomicLong</code> objects</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Run <code>ChunkAnalyzer</code> with <code>4 sync</code> and with <code>4 concurrent</code>.</p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Keep the lock as short as possible</p>
+<p><code>process(line)</code> (in <code>Stats</code>) first parses the line and then calls <code>add()</code>. Parsing is the slow part, and it does not use shared data, so it runs <strong>outside</strong> the lock. Do not make <code>process()</code> synchronized, and do not parse inside <code>add()</code>: the threads would wait for each other all the time, and the program would be as slow as with one thread.</p>
+</div>
+<p><strong>Check:</strong> with both types of statistics, the result is the same as the sequential version:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Analyzing 2,000,000 lines with 4 threads and sync stats
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>15:29:30.790 [Worker-3  ] processed 500,000 lines
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>15:29:30.790 [Worker-2  ] processed 500,000 lines
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>15:29:30.790 [Worker-4  ] processed 500,000 lines
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>15:29:30.790 [Worker-1  ] processed 500,000 lines
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>...
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>Check: same result as the sequential version -&gt; OK
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>Reading: 204 ms | processing: 674 ms | total: 878 ms
+</span></code></pre></div>
+<h3 id="33-level-3-a-producer-consumer-pipeline">⁠3.3. Level 3: A producer-consumer pipeline<a class="headerlink" href="#33-level-3-a-producer-consumer-pipeline" title="Permanent link">&para;</a></h3>
+<p><code>ChunkAnalyzer</code> reads the whole file in memory before it starts. With 173 MB it works, but a real log can have 50 GB. A <strong>pipeline</strong> solves it: one thread reads the file line by line and sends the lines to the workers through a queue with limited space, while the workers analyze them. It is the producer-consumer pattern of <a href="../4.thread.synchronization.html#45-coordinating-threads-wait-and-notify">section 4.5</a>.</p>
+<ul>
+<li>The <strong>producer</strong> is <code>LineReader</code> (it is already written: read its code). It sends the lines in <strong>batches</strong> of 1,000 lines. Each <code>put()</code> and <code>take()</code> uses the lock of the queue: with batches, the threads use the lock 1,000 times less.</li>
+<li>At the end of the file, the reader sends one <strong>poison pill</strong> to each worker: the special batch <code>BatchQueue.END</code>. A worker that receives it knows that there are no more lines.</li>
+<li>The <strong>consumers</strong> are the <code>LineWorker</code> threads.</li>
+<li>
+<p>The <strong>main</strong> thread starts everybody and shows the progress. If the analysis takes too long, it cancels it with <code>interrupt()</code>.</p>
+</li>
+<li>
+<p><strong><code>LineBuffer</code></strong>: a monitor with space for <code>capacity</code> batches, like the bounded buffer of the notes.</p>
+<ul>
+<li><code>put(batch)</code>: <strong>while</strong> the buffer is full, add 1 to <code>fullWaits</code> and call <code>wait()</code>. Then add the batch at the end and call <code>notifyAll()</code>.</li>
+<li><code>take()</code>: <strong>while</strong> the buffer is empty, add 1 to <code>emptyWaits</code> and call <code>wait()</code>. Then remove the first batch, call <code>notifyAll()</code> and return it.</li>
+<li><code>size()</code>, <code>getFullWaits()</code> and <code>getEmptyWaits()</code>: they read data that other threads change, so they must be <code>synchronized</code> too.</li>
+</ul>
+<p>The counters <code>fullWaits</code> and <code>emptyWaits</code> show which side of the pipeline is the slowest one. You will use them in the experiments.</p>
+</li>
+<li>
+<p><strong><code>LineWorker.run()</code></strong>: repeat until the thread is interrupted:</p>
+<ol>
+<li>Take a batch from the queue.</li>
+<li>If it is the poison pill (<code>batch == BatchQueue.END</code>), print <code>no more lines: 500,000 lines processed</code> and finish.</li>
+<li>Process each line with <code>stats.process(line)</code> and add the size of the batch to <code>linesProcessed</code>.</li>
+<li>If <code>delayMillis</code> is greater than 0, sleep <code>delayMillis</code> milliseconds. This simulates a slower task (for example, saving the results in a database). You will use it in the experiments.</li>
+</ol>
+<p>When the thread is interrupted, it must finish, whether it is working, waiting in <code>take()</code> or sleeping. Print a message such as <code>interrupted after 67,000 lines</code>.</p>
+</li>
+<li>
+<p><strong><code>PipelineAnalyzer.main()</code></strong>: the arguments are the number of workers, the type of statistics (<code>sync</code> or <code>concurrent</code>), the delay of the workers in milliseconds (default 0) and the time limit in seconds (default 60). The program already creates the buffer, the statistics and the <code>LineReader</code>.</p>
+<ol>
+<li><strong>TODO 3.3:</strong> create a thread named <code>Reader</code> for the reader and one thread for each worker, named <code>Worker-1</code>, <code>Worker-2</code>... Add all of them to <code>threads</code> (the reader first) and the <code>LineWorker</code> objects to <code>lineWorkers</code>. Print <code>analyzing...</code> with the configuration and start all the threads.</li>
+<li><strong>TODO 3.4:</strong> while some thread is alive (use <code>firstAlive()</code>):<ul>
+<li>Wait for that thread with <code>join(PROGRESS_MILLIS)</code>: it returns when the thread finishes <strong>or</strong> after half a second.</li>
+<li>If at least <code>PROGRESS_MILLIS</code> have passed since the last progress line, call <code>printProgress()</code>.</li>
+<li>If the analysis has taken more than <code>maxSeconds</code>, print <code>time limit reached: cancelling the analysis</code>, interrupt all the threads, set <code>cancelled</code> to <code>true</code> and leave the loop.</li>
+</ul>
+</li>
+<li><strong>TODO 3.5:</strong> wait until all the threads finish.</li>
+</ol>
+<p>The rest of <code>main()</code> is already written: it prints the lines of each worker and the waits of the buffer, and then the report.</p>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Do not swallow <code>InterruptedException</code></p>
+<p><code>take()</code>, <code>put()</code> and <code>sleep()</code> throw <code>InterruptedException</code> when somebody interrupts the thread. It is the signal to finish: put the whole loop inside the <code>try</code>, and finish in the <code>catch</code>. Review <a href="../3.threads.in.java.html#36-stopping-a-thread">Stopping a Thread</a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Why does <code>LineReader</code> send the poison pills even after an error?</p>
+<p>If the reader cannot read the file and finishes without sending them, the workers wait in <code>take()</code> forever, and the program never ends. A producer must always tell the consumers that it has finished.</p>
+</div>
+<p><strong>Check:</strong> run <code>PipelineAnalyzer</code> with <code>4 sync</code>. The result is <code>OK</code>, and the output is similar to this one:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>15:29:38.085 [main      ] analyzing access.log with 4 workers and sync stats (delay: 0 ms, limit: 60 s)
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>15:29:38.595 [main      ] read 1,386,000 | analyzed 1,374,526 | buffer 10/10 | Reader RUNNABLE | workers: RUNNABLE=3 BLOCKED=1
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>15:29:38.735 [Reader    ] finished: 2,000,000 lines read
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>15:29:38.736 [Worker-3  ] no more lines: 502,000 lines processed
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>15:29:38.737 [Worker-2  ] no more lines: 502,000 lines processed
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>15:29:38.737 [Worker-4  ] no more lines: 495,000 lines processed
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>15:29:38.737 [Worker-1  ] no more lines: 501,000 lines processed
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>Worker-1 processed 501,000 lines
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>Worker-2 processed 502,000 lines
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>Worker-3 processed 502,000 lines
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>Worker-4 processed 495,000 lines
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>The reader waited 967 times (buffer full) and the workers waited 11 times (buffer empty)
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>...
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>Check: same result as the sequential version -&gt; OK
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>Total: 670 ms
+</span></code></pre></div>
+<p>Now check the cancellation: run it with <code>4 sync 10 1</code> (each worker waits 10 ms after each batch, and the limit is 1 second). The program must finish by itself in about one second:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>15:35:28.299 [main      ] read 282,000 | analyzed 272,000 | buffer 10/10 | Reader WAITING | workers: TIMED_WAITING=4
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>15:35:28.300 [main      ] time limit reached: cancelling the analysis
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>15:35:28.300 [Worker-4  ] interrupted while waiting or sleeping, after 67,000 lines
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>15:35:28.301 [Reader    ] interrupted after reading 282,000 lines
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>...
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>CANCELLED after 1,039 ms: only 272,000 lines analyzed
+</span></code></pre></div>
+<h3 id="34-level-4-optional-other-solutions">⁠3.4. Level 4 (optional): Other solutions<a class="headerlink" href="#34-level-4-optional-other-solutions" title="Permanent link">&para;</a></h3>
+<p>Choose one or both:</p>
+<ol>
+<li><strong>High-level tools.</strong> Write <code>BlockingBatchQueue</code>, a <code>BatchQueue</code> with an <code>ArrayBlockingQueue</code> inside, without <code>synchronized</code>, <code>wait()</code> or <code>notifyAll()</code>. Then write <code>ExecutorAnalyzer</code>: the same pipeline as <code>PipelineAnalyzer</code>, but the reader and the workers run in a pool (<code>Executors.newFixedThreadPool()</code>) instead of threads that you create. Cancel it with <code>shutdownNow()</code> when <code>awaitTermination()</code> reaches the time limit. Review <a href="../4.thread.synchronization.html#blockingqueue-producer-consumer-in-a-few-lines"><code>BlockingQueue</code></a> and <a href="../5.modern.concurrency.html#51-executors-and-thread-pools">Executors</a>.</li>
+<li><strong>No shared data.</strong> Write <code>LocalStatsAnalyzer</code>: like <code>ChunkAnalyzer</code>, but each thread has <strong>its own</strong> <code>UnsafeStats</code>. While the threads work, they share nothing, so they need no synchronization. After <code>join()</code>, <code>main</code> merges the partial results into one object. Add a method <code>merge(UnsafeStats other)</code> to <code>UnsafeStats</code>. Compare its time with <code>ChunkAnalyzer</code>.</li>
+</ol>
+<h2 id="4-experiments">⁠4. Experiments<a class="headerlink" href="#4-experiments" title="Permanent link">&para;</a></h2>
+<p>Do these experiments with the finished program (level 3). You need the results for the documentation. Close other heavy programs while you measure.</p>
+<ol>
+<li>
+<p><strong>How much faster?</strong> Find the number of cores of your computer (<code>Runtime.getRuntime().availableProcessors()</code>; you can run it in <code>jshell</code>). Fill in this table with the processing time of <code>ChunkAnalyzer</code> and the total time of <code>PipelineAnalyzer</code>, for 1, 2, 4 and 8 threads, and for as many threads as cores if it is a different number:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Threads</th>
+<th style="text-align: right;">Chunks, <code>sync</code></th>
+<th style="text-align: right;">Chunks, <code>concurrent</code></th>
+<th style="text-align: right;">Pipeline, <code>sync</code></th>
+<th style="text-align: right;">Pipeline, <code>concurrent</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">...</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Run each configuration <strong>three times</strong> and write the best time: the first runs are slower, because the JVM is still optimizing the code. Compare the times with the sequential version.</p>
+</li>
+<li>
+<p><strong>Who is the bottleneck?</strong> The <em>bottleneck</em> is the slowest part of a pipeline: it decides the speed of the whole pipeline. Run <code>PipelineAnalyzer</code> with <code>1 concurrent</code> and with <code>8 concurrent</code>, and compare the waits of the buffer. Who waits more in each case, the reader or the workers? Which part is the bottleneck?</p>
+</li>
+<li>
+<p><strong>States and thread dump.</strong> A <strong>thread dump</strong> is a list of all the threads of a JVM with their state and the line of code that each one is running. Review <a href="../3.threads.in.java.html#35-thread-states">Thread States</a> and <a href="../3.threads.in.java.html#thread-dumps">Thread dumps</a>.</p>
+<ol>
+<li>Run <code>PipelineAnalyzer</code> three times with <code>8 sync</code> and three times with <code>8 concurrent</code>, and look at the progress lines. How many workers are <code>BLOCKED</code> in each case? With <code>concurrent</code> stats there are fewer, but there are some: which other locks do the workers share?</li>
+<li>
+<p>Run it with <code>4 sync 10</code>. Now it takes several seconds. While it runs, get a thread dump:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">IntelliJ IDEA</label><label for="__tabbed_1_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>In the <strong>Run</strong> window, click <strong>Dump Threads</strong> (the camera icon; in the new UI it may be inside the <strong>⋮</strong> menu).</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>jps<span class="w"> </span>-l<span class="w">                    </span><span class="c1"># find the PID of psp.logs.PipelineAnalyzer (or of Maven)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>jcmd<span class="w"> </span><span class="m">12345</span><span class="w"> </span>Thread.print<span class="w">   </span><span class="c1"># replace 12345 with that PID</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Find the reader and one worker. What is the state of each one, and in which method and line is it?</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>Priorities.</strong> In <code>PipelineAnalyzer</code>, before starting the threads, give <code>Worker-1</code> the maximum priority (<code>Thread.MAX_PRIORITY</code>) and the other workers the minimum one (<code>Thread.MIN_PRIORITY</code>). Run it with twice as many workers as cores and the type <code>concurrent</code>. Does <code>Worker-1</code> process more lines than the rest? Repeat it two or three times. Review <a href="../3.threads.in.java.html#38-thread-priorities">Thread Priorities</a>. Remove the priorities when you finish.</p>
+</li>
+</ol>
+<h2 id="5-documentation">⁠5. Documentation<a class="headerlink" href="#5-documentation" title="Permanent link">&para;</a></h2>
+<p>Add a <code>README.md</code> file to the root of the project with:</p>
+<ol>
+<li>Your name, your seed, the operating system, the Java version and the number of cores of your computer.</li>
+<li>The first five lines of your <code>expected.txt</code> (from <code>Lines</code> to <code>Slowest request</code>).</li>
+<li>The output of <code>ChunkAnalyzer</code> with <code>unsafe</code> stats (level 1), and the output of a complete run of <code>PipelineAnalyzer</code> with <code>concurrent</code> stats.</li>
+<li>The table of times of experiment 1, and the results of experiment 2.</li>
+<li>The relevant part of your thread dump (experiment 3), with an explanation of the state of the reader and of the worker.</li>
+<li>Short answers to these questions:<ol>
+<li>Which problems did <code>UnsafeStats</code> have with several threads? Explain why <code>requests++</code> loses increments, and why <code>HashMap</code> can even throw an exception.</li>
+<li>In <code>UnsafeStats</code>, <code>if (entry.millis() &gt; maxMillis) maxMillis = entry.millis();</code> is a <em>check-then-act</em>. Describe step by step how two threads can lose the slowest request. How did you solve it in <code>SyncStats</code> and in <code>ConcurrentStats</code>?</li>
+<li>Why does each worker need its <strong>own</strong> poison pill? What would happen if the reader sent only one <code>END</code> for all the workers?</li>
+<li>Look at your table of times. Is the program 8 times faster with 8 threads? Why not? Is <code>sync</code> much slower than <code>concurrent</code>? Why do you think so?</li>
+<li>Explain the states that you observed in experiment 3: why are some workers <code>BLOCKED</code>, and why is the reader <code>WAITING</code>?</li>
+<li>What happened in the priorities experiment? Why?</li>
+<li>Name two real applications (not logs) where the work can be split between several threads in the same way, and say if they would use chunks or a pipeline.</li>
+</ol>
+</li>
+</ol>
+<h2 id="6-submission-and-evaluation">⁠6. Submission and Evaluation<a class="headerlink" href="#6-submission-and-evaluation" title="Permanent link">&para;</a></h2>
+<p>Submit a <code>.zip</code> file with the project folder, <strong>without</strong> the <code>target</code> folder and <strong>without</strong> <code>access.log</code> (it is too big: your teacher can generate it again with your seed). Include <code>expected.txt</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criteria</th>
+<th style="text-align: left;">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Level 1:</strong> <code>ChunkAnalyzer</code> splits the work between named threads and waits for all of them.</td>
+<td style="text-align: left;">15%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 2:</strong> <code>SyncStats</code> and <code>ConcurrentStats</code> are thread-safe and give the correct result.</td>
+<td style="text-align: left;">25%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 3:</strong> <code>LineBuffer</code> uses <code>synchronized</code>, <code>wait()</code> and <code>notifyAll()</code> correctly; the workers stop with the poison pill and with <code>interrupt()</code>; the progress and the cancellation work.</td>
+<td style="text-align: left;">25%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Experiments and documentation:</strong> README with the outputs, the times, the thread dump and the answers.</td>
+<td style="text-align: left;">25%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Code quality:</strong> clear names, no repeated code, no empty <code>catch</code> blocks.</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Optional level 4</strong></td>
+<td style="text-align: left;">up to +10%</td>
+</tr>
+</tbody>
+</table>
+<p>The result must be <code>OK</code> with <code>sync</code> and <code>concurrent</code> stats and any number of threads, and the program must end by itself, also when it is cancelled. If it hangs or the check shows <code>ERROR</code>, levels 2 and 3 cannot get more than 50%.</p>
+<h2 id="7-references">⁠7. References<a class="headerlink" href="#7-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../3.threads.in.java.html">Threads in Java</a> and <a href="../4.thread.synchronization.html">Thread Synchronization</a> (unit notes)</li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html">Java 25 API: <code>Thread</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html">Java 25 API: <code>Object</code> (<code>wait()</code>, <code>notify()</code>, <code>notifyAll()</code>)</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicLong.html">Java 25 API: <code>AtomicLong</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html">Java 25 API: <code>ConcurrentHashMap</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html#subList(int,int)">Java 25 API: <code>List.subList()</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html">Java 25 API: <code>ArrayBlockingQueue</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html">Java 25 API: <code>ExecutorService</code></a></li>
+<li><a href="https://httpd.apache.org/docs/2.4/logs.html#common">Apache HTTP Server: Log Files (Common Log Format)</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html"><code>jcmd</code> command</a></li>
+<li><a href="https://www.jetbrains.com/help/idea/thread-dumps.html">IntelliJ IDEA: Thread dumps</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

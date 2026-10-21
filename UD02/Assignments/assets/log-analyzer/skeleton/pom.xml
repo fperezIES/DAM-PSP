@@ -5,14 +5,14 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>psp</groupId>
-    <artifactId>concurrent-kitchen</artifactId>
+    <artifactId>log-analyzer</artifactId>
     <version>1.0</version>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
-        <!-- Class run by "mvn exec:java". Change it with -Dexec.mainClass=psp.kitchen.StatsRaceTest -->
-        <exec.mainClass>psp.kitchen.Restaurant</exec.mainClass>
+        <!-- Class run by "mvn exec:java". Change it with -Dexec.mainClass=psp.logs.ChunkAnalyzer -->
+        <exec.mainClass>psp.logs.LogGenerator</exec.mainClass>
     </properties>
 
     <build>

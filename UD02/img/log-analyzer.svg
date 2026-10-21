@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Two ways to analyze the log with threads. First, chunks: main reads all the lines of access.log with readAllLines() and splits the list in four parts; Worker-1 to Worker-4 analyze one part each and add their results to the same shared Stats object. With unsafe stats the totals are wrong and there are exceptions; with sync or concurrent stats the result is the same as the sequential version. Second, a pipeline: the Reader thread reads the file and puts batches of 1,000 lines in a LineBuffer with space for 10 batches; at the end it puts one END batch, the poison pill, for each worker. The workers take the oldest batch first and add the results to the shared Stats. The main thread starts the threads, prints the progress every half second, interrupts all the threads at the time limit and waits for them with join().">
+<defs>
+  <marker id="laOrange" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#fb8c00"/></marker>
+  <marker id="laGreen" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#43a047"/></marker>
+  <marker id="laBlue" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <!-- thread: orange pill with a wave -->
+  <g id="laPill">
+    <rect x="0" y="0" width="130" height="28" rx="14" fill="#fb8c00"/>
+    <circle cx="15" cy="14" r="10" fill="#ffffff"/>
+    <path d="M 8 14 q 3.5 -6 7 0 t 7 0" fill="none" stroke="#fb8c00" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- log file -->
+  <g id="laFile">
+    <path d="M 0 0 h 36 l 14 14 v 46 h -50 z" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 36 0 v 14 h 14" fill="none" stroke="#1e88e5" stroke-width="2" stroke-linejoin="round"/>
+    <g stroke="#64b5f6" stroke-width="2" stroke-linecap="round">
+      <line x1="8" y1="24" x2="42" y2="24"/>
+      <line x1="8" y1="32" x2="42" y2="32"/>
+      <line x1="8" y1="40" x2="42" y2="40"/>
+      <line x1="8" y1="48" x2="32" y2="48"/>
+    </g>
+  </g>
+  <!-- batch of lines -->
+  <g id="laBatch">
+    <rect x="0" y="0" width="24" height="40" rx="3" fill="#ffffff" stroke="#1e88e5" stroke-width="1.5"/>
+    <g stroke="#90caf9" stroke-width="2" stroke-linecap="round">
+      <line x1="5" y1="10" x2="19" y2="10"/>
+      <line x1="5" y1="17" x2="19" y2="17"/>
+      <line x1="5" y1="24" x2="19" y2="24"/>
+      <line x1="5" y1="31" x2="15" y2="31"/>
+    </g>
+  </g>
+  <!-- clock -->
+  <g id="laClock">
+    <circle cx="0" cy="0" r="8" fill="#ffffff" stroke="#455a64" stroke-width="2"/>
+    <path d="M 0 -4.5 V 0 H 3.5" fill="none" stroke="#455a64" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="460" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Two ways to analyze the log with threads</text>
+
+<!-- ============ 1. Chunks ============ -->
+<text x="20" y="58" font-size="13" font-weight="bold" fill="#455a64">1 · Chunks (levels 1 and 2): each thread analyzes one part of the list</text>
+
+<use href="#laFile" x="30" y="108"/>
+<text x="55" y="186" font-size="12" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#263238">access.log</text>
+
+<line x1="90" y1="138" x2="196" y2="138" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#laBlue)"/>
+<text x="143" y="128" font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#1565c0">readAllLines()</text>
+
+<text x="245" y="80" font-size="12" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#1565c0">lines</text>
+<g font-size="11" text-anchor="middle" fill="#263238">
+  <rect x="200" y="88" width="90" height="30" fill="#bbdefb" stroke="#1e88e5"/>
+  <text x="245" y="107">part 1</text>
+  <rect x="200" y="118" width="90" height="30" fill="#e3f2fd" stroke="#1e88e5"/>
+  <text x="245" y="137">part 2</text>
+  <rect x="200" y="148" width="90" height="30" fill="#bbdefb" stroke="#1e88e5"/>
+  <text x="245" y="167">part 3</text>
+  <rect x="200" y="178" width="90" height="30" fill="#e3f2fd" stroke="#1e88e5"/>
+  <text x="245" y="197">part 4</text>
+</g>
+
+<g stroke="#1e88e5" stroke-width="2" fill="none">
+  <line x1="292" y1="103" x2="336" y2="103" marker-end="url(#laBlue)"/>
+  <line x1="292" y1="133" x2="336" y2="133" marker-end="url(#laBlue)"/>
+  <line x1="292" y1="163" x2="336" y2="163" marker-end="url(#laBlue)"/>
+  <line x1="292" y1="193" x2="336" y2="193" marker-end="url(#laBlue)"/>
+</g>
+
+<g font-size="12" font-weight="bold" fill="#ffffff">
+  <use href="#laPill" x="340" y="89"/><text x="372" y="107">Worker-1</text>
+  <use href="#laPill" x="340" y="119"/><text x="372" y="137">Worker-2</text>
+  <use href="#laPill" x="340" y="149"/><text x="372" y="167">Worker-3</text>
+  <use href="#laPill" x="340" y="179"/><text x="372" y="197">Worker-4</text>
+</g>
+
+<g stroke="#fb8c00" stroke-width="2" fill="none">
+  <path d="M 472 103 C 505 103, 505 130, 536 136" marker-end="url(#laOrange)"/>
+  <path d="M 472 133 C 500 133, 505 142, 536 143" marker-end="url(#laOrange)"/>
+  <path d="M 472 163 C 500 163, 505 154, 536 153" marker-end="url(#laOrange)"/>
+  <path d="M 472 193 C 505 193, 505 166, 536 160" marker-end="url(#laOrange)"/>
+</g>
+<text x="504" y="222" font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#e65100">process(line)</text>
+
+<rect x="540" y="96" width="180" height="104" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<text x="630" y="118" font-size="13" font-weight="bold" text-anchor="middle" fill="#1565c0">Stats (shared)</text>
+<g font-size="11" font-family="Consolas, Menlo, monospace" fill="#263238">
+  <text x="554" y="140">requests, bytes, max</text>
+  <text x="554" y="158">status → count</text>
+  <text x="554" y="176">hour   → count</text>
+  <text x="554" y="194">ip     → count</text>
+</g>
+
+<rect x="736" y="96" width="146" height="48" rx="8" fill="#ffcdd2" stroke="#e53935" stroke-width="2"/>
+<path d="M 752 109 l 10 10 m 0 -10 l -10 10" stroke="#c62828" stroke-width="2.5" stroke-linecap="round"/>
+<text x="770" y="118" font-size="12" font-weight="bold" fill="#c62828">unsafe</text>
+<text x="748" y="135" font-size="11" fill="#263238">wrong totals, exceptions</text>
+
+<rect x="736" y="152" width="146" height="48" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<path d="M 750 168 l 4 5 l 8 -9" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="770" y="174" font-size="12" font-weight="bold" fill="#2e7d32">sync, concurrent</text>
+<text x="748" y="191" font-size="11" fill="#263238">same as the sequential</text>
+
+<line x1="20" y1="240" x2="880" y2="240" stroke="#cfd8dc" stroke-dasharray="6 5"/>
+
+<!-- ============ 2. Pipeline ============ -->
+<text x="20" y="266" font-size="13" font-weight="bold" fill="#455a64">2 · Pipeline (level 3): a reader sends batches of lines to the workers</text>
+
+<use href="#laFile" x="30" y="300"/>
+<text x="55" y="378" font-size="12" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#263238">access.log</text>
+
+<line x1="90" y1="330" x2="120" y2="330" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#laBlue)"/>
+<g font-size="12" font-weight="bold" fill="#ffffff">
+  <use href="#laPill" x="124" y="316"/><text x="156" y="334">Reader</text>
+</g>
+
+<line x1="256" y1="330" x2="290" y2="330" stroke="#fb8c00" stroke-width="2.5" marker-end="url(#laOrange)"/>
+<text x="273" y="320" font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#e65100">put()</text>
+
+<text x="440" y="290" font-size="13" font-weight="bold" text-anchor="middle" fill="#1565c0">LineBuffer (max. 10 batches)</text>
+<rect x="294" y="298" width="292" height="64" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<rect x="306" y="310" width="24" height="40" rx="3" fill="none" stroke="#90caf9" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="338" y="310" width="24" height="40" rx="3" fill="none" stroke="#90caf9" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="370" y="310" width="24" height="40" rx="3" fill="#ffcdd2" stroke="#e53935" stroke-width="1.5"/>
+<text x="382" y="334" font-size="9" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#c62828">END</text>
+<use href="#laBatch" x="402" y="310"/>
+<use href="#laBatch" x="434" y="310"/>
+<use href="#laBatch" x="466" y="310"/>
+<use href="#laBatch" x="498" y="310"/>
+<use href="#laBatch" x="530" y="310"/>
+<text x="440" y="380" font-size="12" text-anchor="middle" fill="#546e7a">1 batch = 1,000 lines · <tspan fill="#c62828" font-weight="bold">END</tspan> = poison pill</text>
+
+<g stroke="#43a047" stroke-width="2.5" fill="none">
+  <path d="M 590 320 C 612 320, 612 302, 636 302" marker-end="url(#laGreen)"/>
+  <line x1="590" y1="332" x2="636" y2="332" marker-end="url(#laGreen)"/>
+  <path d="M 590 344 C 612 344, 612 362, 636 362" marker-end="url(#laGreen)"/>
+</g>
+<text x="612" y="292" font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#2e7d32">take()</text>
+
+<g font-size="12" font-weight="bold" fill="#ffffff">
+  <use href="#laPill" x="640" y="288"/><text x="672" y="306">Worker-1</text>
+  <use href="#laPill" x="640" y="318"/><text x="672" y="336">Worker-2</text>
+  <use href="#laPill" x="640" y="348"/><text x="672" y="366">Worker-3</text>
+</g>
+
+<g stroke="#fb8c00" stroke-width="2" fill="none">
+  <path d="M 772 302 C 790 302, 790 322, 806 326" marker-end="url(#laOrange)"/>
+  <line x1="772" y1="332" x2="806" y2="332" marker-end="url(#laOrange)"/>
+  <path d="M 772 362 C 790 362, 790 342, 806 338" marker-end="url(#laOrange)"/>
+</g>
+<rect x="810" y="308" width="72" height="48" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<text x="846" y="337" font-size="13" font-weight="bold" text-anchor="middle" fill="#1565c0">Stats</text>
+
+<rect x="124" y="402" width="758" height="38" rx="8" fill="#eceff1" stroke="#90a4ae" stroke-width="1.5"/>
+<use href="#laClock" x="146" y="421"/>
+<text x="164" y="425" font-size="12" fill="#263238"><tspan font-weight="bold">main</tspan> starts the threads · every 0.5 s prints the progress and the states of the threads · at the time limit calls <tspan font-family="Consolas, Menlo, monospace">interrupt()</tspan> · <tspan font-family="Consolas, Menlo, monospace">join()</tspan></text>
+</svg>

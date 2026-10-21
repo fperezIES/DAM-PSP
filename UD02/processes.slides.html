@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Unit 2 slides (1/3): Processes</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-title">
+<div class="unit">Service and Process Programming · Unit 2 · Slides 1/3</div>
+<h1>Processes</h1>
+<p class="subtitle">How the operating system runs many tasks at the same time, and how a Java program launches and controls other programs.</p>
+<div class="lo">
+<div><b>LO 1 · Processes</b>Develops applications made of several processes, applying the principles of parallel programming.</div>
+</div>
+</div>
+
+--
+
+## Roadmap
+
+<div class="cols">
+<div class="card blue">
+<h4><span class="ms">school</span> 1. Introduction to concurrency</h4>
+Programs, processes and services. Concurrency vs parallelism. Process states, threads and the process tree.
+</div>
+<div class="card blue">
+<h4><span class="ms">terminal</span> 2. Processes in Java</h4>
+<code>ProcessBuilder</code>, <code>Process</code> and <code>ProcessHandle</code>. Exit codes, streams, redirections, pipelines and parallel workers.
+</div>
+</div>
+
+<div class="callout">Unit 2 has three presentations: <a href="processes.slides.html">1 · Processes</a>, <a href="threads.slides.html">2 · Threads</a> and <a href="javafx.slides.html">3 · Threads in JavaFX</a>.</div>
+
+--
+
+## How to use these slides
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> next / previous slide
+- <kbd>↓</kbd> / <kbd>↑</kbd> inside a section
+- <kbd>Esc</kbd> overview of all the slides
+- <kbd>F</kbd> full screen
+- <kbd>Alt</kbd> + click to zoom
+
+</div>
+<div>
+
+<div class="callout tip">Each section is a <b>column</b> of slides. Press <kbd>Esc</kbd> to see all the columns and jump to any slide.</div>
+
+<div class="callout">The slides are a summary. The details, the exercises and their solutions are in the <a href="index.html">notes of the unit</a> <span class="ms">menu_book</span> (bottom-left link).</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="1 · Introduction to Concurrent Programming" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #1565c0 100%)" -->
+
+<div class="box-divider">
+<div class="num">1</div>
+<h2>Introduction to Concurrent Programming</h2>
+<p class="lead">The basic concepts you need for the rest of the unit.</p>
+<div class="chips"><span>Programs, processes, services</span><span>Concurrency vs parallelism</span><span>Distributed programming</span><span>Process states</span><span>Processes vs threads</span><span>Process tree</span></div>
+<a class="notes-link" href="1.introduction.to.concurrency.html"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+## 1.1 Programs, processes and services
+
+<div class="cols c3">
+<div class="card grey">
+<span class="ms big-icon">description</span>
+<h4>Program</h4>
+A file on disk with instructions. <b>Static</b>: it does nothing until somebody runs it.
+<p class="muted"><code>/usr/bin/git</code>, <code>notepad.exe</code>, <code>app.jar</code></p>
+</div>
+<div class="card blue">
+<span class="ms big-icon">memory</span>
+<h4>Process</h4>
+A <b>program in execution</b>. The OS loads it into RAM, gives it resources and CPU time. <b>Dynamic</b>.
+<p class="muted">Two editor windows = two processes</p>
+</div>
+<div class="card green">
+<span class="ms big-icon">dns</span>
+<h4>Service (daemon)</h4>
+A process that runs in the <b>background</b>, without user interface, usually started with the OS.
+<p class="muted">Web server, database, print spooler</p>
+</div>
+</div>
+
+<div class="callout">Your Java program is a process too: <code>java -jar app.jar</code> starts the <b>JVM</b>, and your code runs inside it.</div>
+
+--
+
+## What does a process contain?
+
+<div class="cols c3">
+<div class="card blue">
+<h4><span class="ms">memory_alt</span> Memory space</h4>
+Code, <b>heap</b> (objects) and <b>stack</b> (method calls). <b>Private</b>: a process cannot read the memory of another one.
+</div>
+<div class="card orange">
+<h4><span class="ms">arrow_forward</span> Program counter</h4>
+CPU register with the address of the <b>next instruction</b> to run.
+</div>
+<div class="card grey">
+<h4><span class="ms">badge</span> PCB</h4>
+<b>Process Control Block</b>: what the OS knows about the process. <b>PID</b>, state, priority, owner, open files...
+</div>
+</div>
+
+--
+
+## 1.2 Concurrency vs parallelism
+
+<img class="fig" src="img/concurrency-vs-parallelism.svg" alt="Concurrency on one core versus parallelism on two cores">
+
+<div class="callout key"><b>Concurrency</b> is <i>dealing with</i> many things at once (time slicing, context switches). <b>Parallelism</b> is <i>doing</i> many things at once (several cores).</div>
+
+--
+
+## The scheduler and the context switch
+
+<div class="steps">
+<div><b>1. Quantum</b>The <b>scheduler</b> gives a core to a process for a few milliseconds.</div>
+<div><b>2. Stop</b>When the quantum ends, the OS stops the process.</div>
+<div><b>3. Context switch</b>The OS saves its registers and PC, and restores those of the next process.</div>
+</div>
+
+The changes are so fast that the user thinks that all the programs run at the same time.
+
+<div class="callout">Modern computers use both: <b>parallelism</b> (one task per core) and <b>concurrency</b> (time slicing inside each core).</div>
+
+--
+
+## Parallel vs distributed programming
+
+| | <span class="ms">developer_board</span> Parallel | <span class="ms">lan</span> Distributed |
+| :--- | :--- | :--- |
+| **Where** | Several cores of the **same** computer | Several **different** computers |
+| **Communication** | Shared memory (fast) | Network messages (slower) |
+| **Advantages** | Fast communication, easy to deploy | Scales by adding computers, tolerates failures |
+| **Disadvantages** | Limited by the cores of one machine | Network delays and failures, harder to debug |
+
+<div class="callout">Distributed programming comes later: units 3 (sockets) and 4 (network services).</div>
+
+--
+
+## Why concurrent programming?
+
+<div class="cols c4">
+<div class="card blue"><span class="ms big-icon">touch_app</span><b>Responsive UIs</b><br>Download in the background, the window keeps answering.</div>
+<div class="card blue"><span class="ms big-icon">dns</span><b>Servers</b><br>Attend many clients at the same time.</div>
+<div class="card blue"><span class="ms big-icon">speed</span><b>Use all the cores</b><br>Split a big job into parts that run in parallel.</div>
+<div class="card blue"><span class="ms big-icon">hourglass_top</span><b>Slow resources</b><br>While a task waits for disk or network, others run.</div>
+</div>
+
+<div class="callout warning">The price: concurrent programs are <b>harder</b> to design, test and debug. Tasks that share data can interfere and give <b>wrong results</b>.</div>
+
+--
+
+## 1.3 Process states
+
+<img class="fig" src="img/process-states.svg" alt="Process states and the transitions between them">
+
+<div class="callout warning">When the event arrives, a <b>Blocked</b> process goes to <b>Ready</b>, not to Running. It waits for its turn again.</div>
+
+--
+
+## Exit codes
+
+<div class="cols middle">
+<div>
+
+<ul>
+<li>A process returns an <b>exit code</b> to its parent when it ends.</li>
+<li class="fragment"><code>0</code> means <b>success</b>; any other value means <b>error</b>.</li>
+<li class="fragment">In Java: <code>System.exit(code)</code></li>
+</ul>
+
+</div>
+<div>
+
+```bash
+ls /tmp ; echo $?      # 0
+ls /nope ; echo $?     # 1 or 2: error
+```
+
+```powershell
+$LASTEXITCODE          # PowerShell
+echo %ERRORLEVEL%      # CMD
+```
+
+</div>
+</div>
+
+--
+
+## 1.4 Processes and threads
+
+<img class="fig" src="img/processes-and-threads.svg" alt="Process A has three threads that share its memory, each with its own stack and program counter; process B has its own memory, and both processes communicate through IPC">
+
+A **thread** runs inside a process. Threads **share the memory** of their process, but each one has its own **stack** and **program counter**.
+
+--
+
+## Process or thread?
+
+| | Process | Thread |
+| :--- | :--- | :--- |
+| **Memory** | Own, isolated | Shared with the other threads |
+| **Creation cost** | High | Low |
+| **Context switch** | Slow | Fast |
+| **Communication** | IPC: pipes, sockets, files | Direct: same objects |
+| **Failures** | Do not affect other processes | Can crash the whole process |
+
+<div class="cols">
+<div class="callout"><b>Processes:</b> run an external program, or isolate tasks.</div>
+<div class="callout"><b>Threads:</b> tasks of the same application that share data.</div>
+</div>
+
+--
+
+## 1.5 Process tree: PID and PPID
+
+<div class="cols wide-left middle">
+<div>
+<img class="fig" src="img/process-tree.svg" alt="Process tree: systemd (PID 1) is the parent of gnome-terminal and sshd; gnome-terminal is the parent of bash, bash of java and java of ping">
+</div>
+<div class="small">
+
+- **PID**: unique id of a process.
+- **PPID**: PID of its parent.
+- The child **inherits** environment variables and working directory.
+- If the parent dies, the child becomes an **orphan** and gets a new parent.
+
+</div>
+</div>
+
+--
+
+## Inspecting processes from the terminal
+
+<div class="cols">
+<div>
+
+#### <span class="ms">terminal</span> Linux / macOS
+
+```bash
+ps -ef            # all, with PID and PPID
+pstree -p         # process tree
+pgrep -l java     # find by name
+top               # real-time monitor
+kill 4163         # SIGTERM: please stop
+kill -9 4163      # SIGKILL: stop now
+```
+
+</div>
+<div>
+
+#### <span class="ms">window</span> Windows (PowerShell)
+
+```powershell
+Get-Process
+Get-Process -Name java
+Get-CimInstance Win32_Process |
+  Select-Object ProcessId, ParentProcessId, Name
+Stop-Process -Id 4163 -Force
+```
+
+</div>
+</div>
+
+<div class="callout tip">For Java processes: <code>jps</code> lists only the running JVMs.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="2 · Process Management in Java" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #1565c0 100%)" -->
+
+<div class="box-divider">
+<div class="num">2</div>
+<h2>Process Management in Java</h2>
+<p class="lead">Launch, configure, talk to and stop operating system processes from Java.</p>
+<div class="chips"><span>ProcessBuilder</span><span>waitFor() and exit codes</span><span>Shell commands</span><span>Directory and environment</span><span>Standard streams</span><span>Redirections and pipelines</span><span>destroy()</span><span>ProcessHandle</span><span>Parallel workers</span></div>
+<a class="notes-link" href="2.process.management.java.html"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+## Three classes of `java.lang`
+
+<img class="fig short" src="img/process-api-classes.svg" alt="ProcessBuilder launches a Process with start(), and toHandle() gives its ProcessHandle">
+
+<div class="cols c3">
+<div class="card blue"><h4><code>ProcessBuilder</code></h4>Configures and <b>launches</b> a process.</div>
+<div class="card blue"><h4><code>Process</code></h4>A child we launched: <b>wait</b>, <b>talk</b>, <b>stop</b>.</div>
+<div class="card blue"><h4><code>ProcessHandle</code></h4><b>Information</b> about any process (Java 9+).</div>
+</div>
+
+--
+
+## 2.1 Launching a process
+
+```java [1-3|5|7]
+ProcessBuilder pb = new ProcessBuilder("notepad.exe");   // Windows
+// Linux: new ProcessBuilder("gedit")
+// macOS: new ProcessBuilder("open", "-a", "TextEdit")
+
+Process process = pb.start();      // throws IOException if it cannot start
+
+System.out.println("Editor launched with PID " + process.pid());
+```
+
+<div class="cols">
+<div class="card green"><h4><span class="ms">fast_forward</span> start() does not wait</h4>Parent and child run <b>concurrently</b>.</div>
+<div class="card green"><h4><span class="ms">call_split</span> Independent child</h4>If the parent ends, the child keeps running.</div>
+</div>
+
+--
+
+## Commands and arguments
+
+<div>
+<div class="card green">
+<h4><span class="ms">check_circle</span> Correct</h4>
+
+```java
+new ProcessBuilder("ping", "-c", "3", "localhost");
+new ProcessBuilder(List.of("ping", "-c", "3", "localhost"));
+```
+
+Program + **one string per argument**.
+</div>
+<p></p>
+<div class="card red">
+<h4><span class="ms">cancel</span> Wrong</h4>
+
+```java
+new ProcessBuilder("ping -c 3 localhost");
+```
+
+Java looks for a program called `ping -c 3 localhost` → `IOException`.
+</div>
+</div>
+
+<div class="callout"><code>start()</code> throws <code>IOException</code> if the program is not in the <code>PATH</code>, you have no permission, or the working directory does not exist.</div>
+
+--
+
+## 2.2 Waiting: `waitFor()` and the exit code
+
+<div class="cols wide-left">
+<div>
+
+```java
+Process process = pb.start();
+int exitCode = process.waitFor();      // blocks until the child ends
+System.out.println("Exit code " + exitCode);
+```
+
+With a time limit (safer):
+
+```java
+if (process.waitFor(10, TimeUnit.SECONDS)) {
+    System.out.println(process.exitValue());
+} else {
+    System.out.println("Still running");
+}
+```
+
+</div>
+<div>
+<div class="steps orange" style="flex-direction: column;">
+<div><b>start()</b>The child begins. The parent continues.</div>
+<div><b>waitFor()</b>The parent is <b>blocked</b>.</div>
+<div><b>Child ends</b>The parent continues with the exit code.</div>
+</div>
+</div>
+</div>
+
+<div class="callout"><code>waitFor()</code> throws <code>InterruptedException</code>: catch it and call <code>Thread.currentThread().interrupt()</code>.</div>
+
+--
+
+## 2.3 Shell commands
+
+`dir`, `echo`, pipes `|`, redirections `>`, wildcards `*.java` and `$VARIABLES` belong to the **shell**. Launch the shell and pass it the whole line:
+
+```java
+new ProcessBuilder("cmd.exe", "/c", "dir *.java > files.txt");   // Windows
+new ProcessBuilder("sh", "-c", "ls *.java > files.txt");         // Linux / macOS
+```
+
+<div class="callout danger"><b>Command injection.</b> Never concatenate user input into a shell command:
+<code>"ping -c 1 " + userInput</code> with <code>google.com; rm -rf ~</code> runs <b>two</b> commands.
+Pass user data as a <b>separate argument</b>: <code>new ProcessBuilder("ping", "-c", "1", userInput)</code>.</div>
+
+--
+
+## 2.4 Working directory and environment
+
+```java
+ProcessBuilder pb = new ProcessBuilder("sh", "-c", "echo $GREETING from $(pwd)");
+
+pb.directory(new File(System.getProperty("user.home")));   // working directory
+
+Map<String, String> env = pb.environment();                // copy of ours
+env.put("GREETING", "Hello");
+
+pb.inheritIO();
+pb.start().waitFor();          // Hello from /home/student
+```
+
+<div class="callout tip"><b>Professional use:</b> environment variables pass configuration to tools and scripts: credentials, paths, profile (<code>dev</code>, <code>prod</code>). The changes only affect the child.</div>
+
+--
+
+## 2.5 Standard streams
+
+<img class="fig" src="img/process-streams.svg" alt="The parent writes into the stdin of the child with outputWriter(), and reads its stdout with inputReader() and its stderr with errorReader()">
+
+<div class="callout warning">The names are from the <b>parent's</b> point of view: the <b>output</b> of the child is an <b>input</b> for the parent (<code>inputReader()</code>).</div>
+
+--
+
+## Reading the output of a process
+
+```java
+Process process = new ProcessBuilder("ping", "-c", "3", "localhost").start();
+
+try (BufferedReader reader = process.inputReader()) {    // child's stdout
+    String line;
+    while ((line = reader.readLine()) != null) {         // null = child closed it
+        System.out.println("> " + line);
+    }
+}
+int exitCode = process.waitFor();                        // AFTER reading
+```
+
+<div class="callout danger"><b>Read before <code>waitFor()</code>.</b> A pipe has a small buffer. If nobody reads it, the child blocks writing while the parent blocks in <code>waitFor()</code>: a <b>deadlock</b>.</div>
+
+<div class="callout">Errors go to stderr. The easy way to read both: <code>pb.redirectErrorStream(true)</code>.</div>
+
+--
+
+## Sending data to a process
+
+```java
+Process process = new ProcessBuilder("sort").start();
+
+try (BufferedWriter writer = process.outputWriter()) {   // child's stdin
+    for (String word : List.of("pear", "apple", "orange")) {
+        writer.write(word);
+        writer.newLine();
+    }
+}   // closing = "end of input" (EOF)
+
+try (BufferedReader reader = process.inputReader()) {
+    reader.lines().forEach(System.out::println);         // apple orange pear
+}
+```
+
+<div class="callout warning"><b>Close the input.</b> <code>sort</code> cannot finish until it receives EOF. If you forget it, both programs wait forever.</div>
+
+--
+
+## 2.6 Redirecting streams
+
+When the parent does not need the data, **redirect** it. No pipes, nothing to read.
+
+| Method | Effect |
+| :--- | :--- |
+| `inheritIO()` | The child uses the console of the parent |
+| `redirectOutput(File)` | stdout → file (overwritten) |
+| `redirectOutput(Redirect.appendTo(File))` | stdout → end of a file |
+| `redirectInput(File)` | stdin ← file |
+| `redirectError(Redirect.DISCARD)` | stderr is thrown away |
+| `redirectErrorStream(true)` | stderr → same place as stdout |
+
+--
+
+## Pipelines without a shell
+
+`ps -e | grep java`, in Java (9+):
+
+```java
+List<Process> processes = ProcessBuilder.startPipeline(List.of(
+        new ProcessBuilder("ps", "-e"),
+        new ProcessBuilder("grep", "-i", "java")));
+
+try (BufferedReader reader = processes.getLast().inputReader()) {
+    reader.lines().forEach(System.out::println);
+}
+```
+
+<div class="callout">The data flows directly from one process to the next one. We only read the output of the <b>last</b> process.</div>
+
+--
+
+## 2.7 Stopping a process
+
+<div class="steps">
+<div><b>1. Wait with a limit</b><code>waitFor(5, SECONDS)</code></div>
+<div><b>2. Ask politely</b><code>destroy()</code> → SIGTERM, the child can clean up</div>
+<div><b>3. Force it</b><code>destroyForcibly()</code> → SIGKILL, no clean-up</div>
+</div>
+
+```java
+if (!process.waitFor(5, TimeUnit.SECONDS)) {
+    process.destroy();
+    if (!process.waitFor(2, TimeUnit.SECONDS)) {
+        process.destroyForcibly();
+    }
+}
+```
+
+<div class="callout">Exit codes on Linux/macOS: <code>128 + signal</code> → <code>143</code> (SIGTERM), <code>137</code> (SIGKILL). On Windows, both kill at once and return <code>1</code>.</div>
+
+--
+
+## 2.8 `ProcessHandle`: information about any process
+
+<div class="cols">
+<div class="small">
+
+| Code | Returns |
+| :--- | :--- |
+| `ProcessHandle.current()` | Our process |
+| `process.toHandle()` | A child |
+| `ProcessHandle.of(pid)` | `Optional` |
+| `ProcessHandle.allProcesses()` | `Stream` |
+| `parent()` / `children()` | Relatives |
+
+</div>
+<div>
+
+```java
+ProcessHandle.allProcesses()
+    .filter(p -> p.info().command()
+                  .orElse("").contains("java"))
+    .forEach(p -> System.out.println(p.pid()));
+```
+
+React when a child ends, **without blocking**:
+
+```java
+process.onExit().thenAccept(p ->
+    System.out.println(p.pid() + " ended: " + p.exitValue()));
+```
+
+</div>
+</div>
+
+--
+
+## 2.9 Parallel work with processes
+
+<div class="cols wide-right middle">
+<div>
+<div class="card blue"><h4><span class="ms">manage_accounts</span> PrimeManager</h4>
+Splits [0, 20M) into 4 ranges, launches 4 workers, reads and adds their results.</div>
+<p></p>
+<div class="card orange"><h4><span class="ms">engineering</span> PrimeWorker × 4</h4>
+Receives a range as <b>arguments</b>, counts the primes, prints the result to <b>stdout</b>.</div>
+</div>
+<div>
+
+```java
+// 1. Launch ALL the workers
+for (int i = 0; i < WORKERS; i++) {
+    workers.add(new ProcessBuilder(javaBin, "-cp", classpath,
+            "PrimeWorker", from, to).start());
+}
+// 2. THEN collect the results
+for (Process w : workers) {
+    total += Long.parseLong(w.inputReader().readLine());
+}
+```
+
+<div class="bars">
+<div class="bar-row"><span>1 process</span><div class="bar red" style="width: 100%;">3,200 ms</div></div>
+<div class="bar-row"><span>4 processes</span><div class="bar green" style="width: 38%;">1,214 ms</div></div>
+</div>
+
+</div>
+</div>
+
+<div class="callout warning">If you wait for each worker just after launching it, they run one after another: no parallelism.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Summary" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Summary</h2>
+<p class="lead">The ideas you must take with you.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Back to the notes</a>
+</div>
+
+--
+
+## Key ideas
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">memory</span> Process</h4>A program in execution, with its own isolated memory, PID and state.</div>
+<div class="card blue"><h4><span class="ms">call_split</span> Concurrency</h4>Concurrency = time slicing. Parallelism = several cores at the same instant.</div>
+<div class="card orange"><h4><span class="ms">alt_route</span> Threads</h4>Live inside a process and share its memory. Next presentation!</div>
+<div class="card green"><h4><span class="ms">play_arrow</span> Launch</h4><code>ProcessBuilder</code> with one string per argument. Avoid the shell with user input.</div>
+<div class="card green"><h4><span class="ms">swap_horiz</span> Communicate</h4>Read the output <b>before</b> <code>waitFor()</code>. Close the input. Check the exit code.</div>
+<div class="card green"><h4><span class="ms">speed</span> Parallel</h4>Launch <b>all</b> the workers first, <b>then</b> collect the results.</div>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><a href="index.html" title="Back to the notes of the unit"><span class="ms">menu_book</span></a><span class="deck-section"></span></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    center: false,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    hash: true,
+    // Left/right arrows go through every slide, including the vertical ones
+    navigationMode: 'linear',
+    // Esc (or O) opens the overview of all the slides
+    overview: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes]
+  });
+
+  // The footer shows the title of the current section (data-section of the first slide of each stack)
+  function updateFooter(event) {
+    const slide = event.currentSlide;
+    const stack = slide.parentElement.closest('section') || slide;
+    const first = stack.querySelector('section[data-section]') || stack;
+    document.querySelector('.deck-section').textContent = first.dataset.section || '';
+  }
+  Reveal.on('ready', updateFooter);
+  Reveal.on('slidechanged', updateFooter);
+</script>
+</body>
+</html>
