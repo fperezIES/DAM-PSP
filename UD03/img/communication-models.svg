@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Three communication models. Client-server: four clients talk to one central server. Peer-to-peer: five peers talk directly to each other, with no central server. Publish-subscribe: two sensors publish messages to the topic temperature in a broker, and the broker delivers them to a dashboard and an alarm system that are subscribed to that topic.">
+<defs>
+  <marker id="cmArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <!-- Client node: circle with a small screen -->
+  <g id="cmClient">
+    <circle cx="0" cy="0" r="20" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <rect x="-9" y="-7" width="18" height="12" rx="1.5" fill="#ffffff" stroke="#1565c0" stroke-width="1.6"/>
+    <line x1="-5" y1="9" x2="5" y2="9" stroke="#1565c0" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <!-- Server node -->
+  <g id="cmServer">
+    <rect x="-28" y="-30" width="56" height="60" rx="8" fill="#455a64"/>
+    <rect x="-18" y="-20" width="36" height="10" rx="2" fill="#ffffff"/>
+    <rect x="-18" y="-5" width="36" height="10" rx="2" fill="#ffffff"/>
+    <rect x="-18" y="10" width="36" height="10" rx="2" fill="#ffffff"/>
+    <circle cx="-12" cy="-15" r="2" fill="#43a047"/><circle cx="-12" cy="0" r="2" fill="#43a047"/><circle cx="-12" cy="15" r="2" fill="#43a047"/>
+  </g>
+  <!-- Peer node: client and server at the same time -->
+  <g id="cmPeer">
+    <circle cx="0" cy="0" r="20" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+    <rect x="-9" y="-8" width="18" height="6" rx="1.5" fill="#455a64"/>
+    <rect x="-9" y="1" width="18" height="6" rx="1.5" fill="#455a64"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="380" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Communication models</text>
+
+<!-- ===== Panel 1: client-server ===== -->
+<rect x="20" y="50" width="275" height="315" rx="10" fill="#fafafa" stroke="#90a4ae"/>
+<text x="157" y="76" font-size="14" font-weight="bold" text-anchor="middle" fill="#263238">Client-server</text>
+<g stroke="#1e88e5" stroke-width="2.5">
+  <line x1="78" y1="128" x2="128" y2="182"/>
+  <line x1="236" y1="128" x2="186" y2="182"/>
+  <line x1="78" y1="282" x2="128" y2="228"/>
+  <line x1="236" y1="282" x2="186" y2="228"/>
+</g>
+<use href="#cmServer" x="157" y="205"/>
+<use href="#cmClient" x="65" y="115"/>
+<use href="#cmClient" x="249" y="115"/>
+<use href="#cmClient" x="65" y="295"/>
+<use href="#cmClient" x="249" y="295"/>
+<text x="157" y="257" font-size="12" text-anchor="middle" fill="#546e7a">server</text>
+<text x="157" y="340" font-size="12" text-anchor="middle" fill="#546e7a">Web, email, databases, games</text>
+
+<!-- ===== Panel 2: peer-to-peer ===== -->
+<rect x="312" y="50" width="275" height="315" rx="10" fill="#fafafa" stroke="#90a4ae"/>
+<text x="450" y="76" font-size="14" font-weight="bold" text-anchor="middle" fill="#263238">Peer-to-peer</text>
+<g stroke="#1e88e5" stroke-width="2">
+  <line x1="450" y1="115" x2="535" y2="177"/>
+  <line x1="450" y1="115" x2="365" y2="177"/>
+  <line x1="450" y1="115" x2="503" y2="278"/>
+  <line x1="450" y1="115" x2="397" y2="278"/>
+  <line x1="535" y1="177" x2="365" y2="177"/>
+  <line x1="535" y1="177" x2="503" y2="278"/>
+  <line x1="535" y1="177" x2="397" y2="278"/>
+  <line x1="365" y1="177" x2="503" y2="278"/>
+  <line x1="365" y1="177" x2="397" y2="278"/>
+  <line x1="503" y1="278" x2="397" y2="278"/>
+</g>
+<use href="#cmPeer" x="450" y="115"/>
+<use href="#cmPeer" x="535" y="177"/>
+<use href="#cmPeer" x="365" y="177"/>
+<use href="#cmPeer" x="503" y="278"/>
+<use href="#cmPeer" x="397" y="278"/>
+<text x="450" y="322" font-size="12" text-anchor="middle" fill="#546e7a">every peer is client and server</text>
+<text x="450" y="340" font-size="12" text-anchor="middle" fill="#546e7a">BitTorrent, WebRTC video calls</text>
+
+<!-- ===== Panel 3: publish-subscribe ===== -->
+<rect x="605" y="50" width="275" height="315" rx="10" fill="#fafafa" stroke="#90a4ae"/>
+<text x="742" y="76" font-size="14" font-weight="bold" text-anchor="middle" fill="#263238">Publish-subscribe</text>
+<!-- publishers: sensors -->
+<g>
+  <rect x="622" y="130" width="40" height="40" rx="8" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+  <path d="M 637 138 L 637 156 A 6 6 0 1 0 647 156 L 647 138 A 5 5 0 0 0 637 138 Z" fill="#ffcdd2" stroke="#e53935" stroke-width="1.5"/>
+  <rect x="622" y="230" width="40" height="40" rx="8" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+  <path d="M 637 238 L 637 256 A 6 6 0 1 0 647 256 L 647 238 A 5 5 0 0 0 637 238 Z" fill="#ffcdd2" stroke="#e53935" stroke-width="1.5"/>
+</g>
+<text x="642" y="120" font-size="12" text-anchor="middle" fill="#546e7a">publishers</text>
+<!-- broker -->
+<rect x="700" y="150" width="84" height="100" rx="8" fill="#455a64"/>
+<text x="742" y="172" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">broker</text>
+<rect x="707" y="186" width="70" height="22" rx="4" fill="#e3f2fd"/>
+<text x="742" y="201" font-size="10" font-weight="bold" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#1565c0">temperature</text>
+<text x="742" y="234" font-size="11" text-anchor="middle" fill="#cfd8dc">topic</text>
+<g stroke="#1e88e5" stroke-width="2.5" fill="none">
+  <path d="M 664 150 L 696 182" marker-end="url(#cmArr)"/>
+  <path d="M 664 250 L 696 218" marker-end="url(#cmArr)"/>
+  <path d="M 786 182 L 820 152" marker-end="url(#cmArr)"/>
+  <path d="M 786 218 L 820 248" marker-end="url(#cmArr)"/>
+</g>
+<!-- subscribers -->
+<g>
+  <rect x="822" y="125" width="44" height="40" rx="6" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+  <rect x="830" y="145" width="6" height="12" fill="#1e88e5"/><rect x="840" y="137" width="6" height="20" fill="#1e88e5"/><rect x="850" y="141" width="6" height="16" fill="#1e88e5"/>
+  <rect x="822" y="232" width="44" height="40" rx="6" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+  <path d="M 834 260 L 834 252 A 10 10 0 0 1 854 252 L 854 260 Z" fill="#fb8c00"/>
+  <rect x="831" y="260" width="26" height="4" rx="2" fill="#546e7a"/>
+</g>
+<text x="844" y="118" font-size="12" text-anchor="middle" fill="#546e7a">subscribers</text>
+<text x="742" y="322" font-size="12" text-anchor="middle" fill="#546e7a">publishers do not know the receivers</text>
+<text x="742" y="340" font-size="12" text-anchor="middle" fill="#546e7a">IoT with MQTT, events with Kafka</text>
+</svg>

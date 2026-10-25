@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Java networking libraries by level. At the top, application protocol libraries: HttpClient for HTTP, JDBC drivers for databases and Jakarta Mail for email. Below, secure sockets in javax.net.ssl: SSLSocket and SSLServerSocket. Below, TCP and UDP sockets in java.net: Socket, ServerSocket, DatagramSocket and InetAddress. At the bottom, the operating system implements TCP, UDP and IP and sends the data through the network. Higher levels mean less code; lower levels give more control.">
+<defs>
+  <marker id="jlArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#546e7a"/></marker>
+  <g id="jlChip">
+    <rect x="0" y="0" width="150" height="30" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="400" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Networking in Java, from high level to low level</text>
+
+<!-- Level 1: application protocols -->
+<rect x="20" y="50" width="740" height="70" rx="8" fill="#e8f5e9" stroke="#43a047"/>
+<text x="36" y="76" font-size="14" font-weight="bold" fill="#2e7d32">Application protocols</text>
+<text x="36" y="96" font-size="12" fill="#546e7a">libraries that speak a standard</text>
+<g font-size="12" fill="#263238">
+  <use href="#jlChip" x="250" y="70"/>
+  <text x="262" y="90"><tspan font-family="Consolas, Menlo, monospace" font-weight="bold">HttpClient</tspan> · HTTP</text>
+  <use href="#jlChip" x="415" y="70"/>
+  <text x="427" y="90"><tspan font-family="Consolas, Menlo, monospace" font-weight="bold">JDBC</tspan> · databases</text>
+  <use href="#jlChip" x="580" y="70"/>
+  <text x="592" y="90"><tspan font-family="Consolas, Menlo, monospace" font-weight="bold">Jakarta Mail</tspan> · email</text>
+</g>
+
+<!-- Level 2: secure sockets -->
+<rect x="20" y="130" width="740" height="70" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<text x="36" y="156" font-size="14" font-weight="bold" fill="#263238">Secure sockets (TLS)</text>
+<text x="36" y="176" font-size="12" font-family="Consolas, Menlo, monospace" fill="#546e7a">javax.net.ssl</text>
+<g font-size="12" font-family="Consolas, Menlo, monospace" font-weight="bold" fill="#263238">
+  <use href="#jlChip" x="250" y="150"/>
+  <path d="M 263 167 L 263 162 A 5 5 0 0 1 273 162 L 273 167" fill="none" stroke="#546e7a" stroke-width="1.8"/>
+  <rect x="260" y="166" width="16" height="10" rx="2" fill="#546e7a"/>
+  <text x="284" y="170">SSLSocket</text>
+  <use href="#jlChip" x="415" y="150"/>
+  <path d="M 428 167 L 428 162 A 5 5 0 0 1 438 162 L 438 167" fill="none" stroke="#546e7a" stroke-width="1.8"/>
+  <rect x="425" y="166" width="16" height="10" rx="2" fill="#546e7a"/>
+  <text x="449" y="170">SSLServerSocket</text>
+</g>
+
+<!-- Level 3: sockets -->
+<rect x="20" y="210" width="740" height="70" rx="8" fill="#e3f2fd" stroke="#1e88e5"/>
+<text x="36" y="236" font-size="14" font-weight="bold" fill="#1565c0">TCP and UDP sockets</text>
+<text x="36" y="256" font-size="12" font-family="Consolas, Menlo, monospace" fill="#546e7a">java.net</text>
+<g font-size="12" font-family="Consolas, Menlo, monospace" font-weight="bold" fill="#263238">
+  <rect x="250" y="230" width="110" height="30" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+  <text x="305" y="250" text-anchor="middle">Socket</text>
+  <rect x="368" y="230" width="120" height="30" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+  <text x="428" y="250" text-anchor="middle">ServerSocket</text>
+  <rect x="496" y="230" width="130" height="30" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+  <text x="561" y="250" text-anchor="middle">DatagramSocket</text>
+  <rect x="634" y="230" width="110" height="30" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+  <text x="689" y="250" text-anchor="middle">InetAddress</text>
+</g>
+
+<!-- Level 4: operating system -->
+<rect x="20" y="290" width="740" height="56" rx="8" fill="#455a64"/>
+<text x="36" y="316" font-size="14" font-weight="bold" fill="#ffffff">Operating system</text>
+<text x="36" y="334" font-size="12" fill="#cfd8dc">implements the protocols</text>
+<g font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">
+  <rect x="250" y="303" width="90" height="28" rx="14" fill="#546e7a"/><text x="295" y="322">TCP</text>
+  <rect x="350" y="303" width="90" height="28" rx="14" fill="#546e7a"/><text x="395" y="322">UDP</text>
+  <rect x="450" y="303" width="90" height="28" rx="14" fill="#546e7a"/><text x="495" y="322">IP</text>
+</g>
+
+<!-- Network wave -->
+<path d="M 40 372 q 15 -10 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0" fill="none" stroke="#1e88e5" stroke-width="2.5" stroke-linecap="round"/>
+<text x="400" y="392" font-size="12" text-anchor="middle" fill="#546e7a">network (Wi-Fi, Ethernet...)</text>
+
+<!-- Side arrow -->
+<line x1="800" y1="335" x2="800" y2="62" stroke="#546e7a" stroke-width="2.5" marker-end="url(#jlArr)"/>
+<text x="820" y="80" font-size="12" font-weight="bold" fill="#263238">less code</text>
+<text x="820" y="330" font-size="12" font-weight="bold" fill="#263238">more</text>
+<text x="820" y="346" font-size="12" font-weight="bold" fill="#263238">control</text>
+</svg>

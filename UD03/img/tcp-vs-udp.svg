@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="TCP versus UDP. With TCP, the client and the server first connect and then exchange a stream of bytes, like a phone call; all the bytes arrive complete and in order. With UDP there is no connection: the client sends datagrams 1, 2, 3 and 4 like letters; the server receives 1, 3 and 2, in a different order, and datagram 4 is lost without anybody knowing.">
+<defs>
+  <marker id="tuArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <g id="tuPc">
+    <rect x="0" y="0" width="70" height="50" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+    <rect x="15" y="10" width="40" height="24" rx="2" fill="#ffffff" stroke="#546e7a" stroke-width="1.8"/>
+    <line x1="27" y1="41" x2="43" y2="41" stroke="#546e7a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="tuDgram">
+    <rect x="0" y="0" width="34" height="26" rx="3" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.8"/>
+    <path d="M 0 2 L 17 13 L 34 2" fill="none" stroke="#1e88e5" stroke-width="1.5"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="360" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">TCP is a phone call, UDP is sending letters</text>
+
+<!-- ===== TCP ===== -->
+<rect x="20" y="50" width="420" height="295" rx="10" fill="#fafafa" stroke="#90a4ae"/>
+<text x="36" y="76" font-size="15" font-weight="bold" fill="#263238">TCP</text>
+<text x="80" y="76" font-size="12" fill="#546e7a">connection · stream of bytes</text>
+<use href="#tuPc" x="40" y="110"/>
+<use href="#tuPc" x="350" y="110"/>
+<text x="75" y="178" font-size="12" text-anchor="middle" fill="#546e7a">client</text>
+<text x="385" y="178" font-size="12" text-anchor="middle" fill="#546e7a">server</text>
+<!-- connection tube -->
+<rect x="118" y="118" width="224" height="34" rx="17" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<g font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#1565c0">
+  <rect x="134" y="125" width="26" height="20" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="147" y="140" text-anchor="middle">1</text>
+  <rect x="166" y="125" width="26" height="20" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="179" y="140" text-anchor="middle">2</text>
+  <rect x="198" y="125" width="26" height="20" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="211" y="140" text-anchor="middle">3</text>
+  <rect x="230" y="125" width="26" height="20" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="243" y="140" text-anchor="middle">4</text>
+</g>
+<line x1="270" y1="135" x2="330" y2="135" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#tuArr)"/>
+<text x="230" y="110" font-size="12" text-anchor="middle" fill="#2e7d32">open connection</text>
+<!-- received -->
+<text x="36" y="215" font-size="13" font-weight="bold" fill="#263238">The server reads</text>
+<g font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#1565c0">
+  <rect x="160" y="200" width="26" height="22" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="173" y="216" text-anchor="middle">1</text>
+  <rect x="192" y="200" width="26" height="22" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="205" y="216" text-anchor="middle">2</text>
+  <rect x="224" y="200" width="26" height="22" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="237" y="216" text-anchor="middle">3</text>
+  <rect x="256" y="200" width="26" height="22" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="269" y="216" text-anchor="middle">4</text>
+</g>
+<circle cx="310" cy="211" r="11" fill="#43a047"/><path d="M 305 211 L 308.5 215 L 315.5 207" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-size="12" fill="#263238">
+  <text x="36" y="255">• complete and in order, or an error</text>
+  <text x="36" y="277">• lost data is sent again automatically</text>
+  <text x="36" y="299">• slower to start, waits for lost data</text>
+</g>
+<text x="36" y="328" font-size="12" fill="#546e7a">Web, email, databases, files, chat</text>
+
+<!-- ===== UDP ===== -->
+<rect x="460" y="50" width="420" height="295" rx="10" fill="#fafafa" stroke="#90a4ae"/>
+<text x="476" y="76" font-size="15" font-weight="bold" fill="#263238">UDP</text>
+<text x="520" y="76" font-size="12" fill="#546e7a">no connection · independent datagrams</text>
+<use href="#tuPc" x="480" y="110"/>
+<use href="#tuPc" x="790" y="110"/>
+<text x="515" y="178" font-size="12" text-anchor="middle" fill="#546e7a">client</text>
+<text x="825" y="178" font-size="12" text-anchor="middle" fill="#546e7a">server</text>
+<!-- datagrams flying -->
+<g stroke="#1e88e5" stroke-width="2" fill="none">
+  <path d="M 553 120 Q 670 95 784 122" marker-end="url(#tuArr)"/>
+  <path d="M 553 135 Q 670 135 784 135" marker-end="url(#tuArr)"/>
+  <path d="M 553 150 Q 670 175 784 148" marker-end="url(#tuArr)"/>
+</g>
+<path d="M 553 160 Q 620 190 660 190" fill="none" stroke="#e53935" stroke-width="2" stroke-dasharray="5 4"/>
+<g font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#1565c0" text-anchor="middle">
+  <use href="#tuDgram" x="640" y="90"/><text x="657" y="128">1</text>
+  <use href="#tuDgram" x="690" y="122"/><text x="707" y="160">3</text>
+  <use href="#tuDgram" x="600" y="152"/><text x="617" y="190">2</text>
+</g>
+<use href="#tuDgram" x="662" y="177"/>
+<path d="M 667 180 L 691 200 M 691 180 L 667 200" stroke="#e53935" stroke-width="2.5" stroke-linecap="round"/>
+<text x="702" y="200" font-size="12" font-weight="bold" fill="#c62828">4 lost</text>
+<!-- received -->
+<text x="476" y="230" font-size="13" font-weight="bold" fill="#263238">The server receives</text>
+<g font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#1565c0">
+  <rect x="610" y="215" width="26" height="22" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="623" y="231" text-anchor="middle">1</text>
+  <rect x="642" y="215" width="26" height="22" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="655" y="231" text-anchor="middle">3</text>
+  <rect x="674" y="215" width="26" height="22" rx="3" fill="#e3f2fd" stroke="#1e88e5"/><text x="687" y="231" text-anchor="middle">2</text>
+</g>
+<text x="712" y="231" font-size="12" fill="#c62828">out of order, 4 missing</text>
+<g font-size="12" fill="#263238">
+  <text x="476" y="263">• each datagram arrives whole, or not at all</text>
+  <text x="476" y="285">• no order, no resending, nobody is told</text>
+  <text x="476" y="307">• fast: the first datagram is already data</text>
+</g>
+<text x="476" y="330" font-size="12" fill="#546e7a">DNS, video calls, games, metrics</text>
+</svg>

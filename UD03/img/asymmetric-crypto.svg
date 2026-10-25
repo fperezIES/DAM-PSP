@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Asymmetric cryptography with the key pair of Ben: a public key that anybody can have and a private key that only Ben has. To encrypt, Ana uses the public key of Ben, and only the private key of Ben can decrypt the message. To sign, Ben uses his private key, and anybody can check the signature with the public key of Ben.">
+<defs>
+  <marker id="acArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#546e7a"/></marker>
+  <g id="acPub">
+    <circle cx="10" cy="10" r="8" fill="none" stroke="#43a047" stroke-width="3.5"/>
+    <path d="M 18 10 L 44 10 M 36 10 L 36 18 M 42 10 L 42 16" fill="none" stroke="#43a047" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <g id="acPriv">
+    <circle cx="10" cy="10" r="8" fill="none" stroke="#455a64" stroke-width="3.5"/>
+    <path d="M 18 10 L 44 10 M 36 10 L 36 18 M 42 10 L 42 16" fill="none" stroke="#455a64" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <g id="acDoc">
+    <path d="M 0 0 L 26 0 L 34 8 L 34 42 L 0 42 Z" fill="#ffffff" stroke="#1e88e5" stroke-width="2"/>
+    <line x1="6" y1="14" x2="26" y2="14" stroke="#90caf9" stroke-width="2"/>
+    <line x1="6" y1="22" x2="28" y2="22" stroke="#90caf9" stroke-width="2"/>
+    <line x1="6" y1="30" x2="22" y2="30" stroke="#90caf9" stroke-width="2"/>
+  </g>
+  <g id="acCipher">
+    <path d="M 0 0 L 26 0 L 34 8 L 34 42 L 0 42 Z" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>
+    <text x="17" y="27" font-size="11" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#455a64">#%&amp;</text>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="400" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">One key pair, two uses</text>
+
+<!-- Legend: key pair of Ben -->
+<rect x="560" y="12" width="320" height="30" rx="15" fill="#eceff1" stroke="#90a4ae"/>
+<use href="#acPub" x="575" y="17"/>
+<text x="626" y="32" font-size="12" fill="#263238">public key of Ben</text>
+<use href="#acPriv" x="730" y="17"/>
+<text x="781" y="32" font-size="12" fill="#263238">private key</text>
+
+<!-- ===== Row 1: encryption ===== -->
+<rect x="20" y="56" width="860" height="155" rx="10" fill="#fafafa" stroke="#90a4ae"/>
+<text x="36" y="80" font-size="14" font-weight="bold" fill="#263238">Encryption: anybody can write to Ben, only Ben can read</text>
+<!-- Ana -->
+<text x="80" y="110" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">Ana</text>
+<use href="#acDoc" x="63" y="120"/>
+<use href="#acPub" x="160" y="125"/>
+<rect x="150" y="150" width="70" height="26" rx="6" fill="#455a64"/>
+<text x="185" y="168" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">encrypt</text>
+<line x1="100" y1="141" x2="146" y2="160" stroke="#546e7a" stroke-width="2" marker-end="url(#acArr)"/>
+<line x1="224" y1="163" x2="400" y2="163" stroke="#546e7a" stroke-width="2.5" marker-end="url(#acArr)"/>
+<use href="#acCipher" x="410" y="140"/>
+<text x="427" y="198" font-size="11" text-anchor="middle" fill="#546e7a">ciphertext</text>
+<line x1="448" y1="163" x2="640" y2="163" stroke="#546e7a" stroke-width="2.5" marker-end="url(#acArr)"/>
+<use href="#acPriv" x="655" y="125"/>
+<rect x="645" y="150" width="70" height="26" rx="6" fill="#455a64"/>
+<text x="680" y="168" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">decrypt</text>
+<line x1="719" y1="163" x2="778" y2="150" stroke="#546e7a" stroke-width="2" marker-end="url(#acArr)"/>
+<text x="800" y="110" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">Ben</text>
+<use href="#acDoc" x="783" y="120"/>
+<text x="300" y="150" font-size="11" text-anchor="middle" fill="#2e7d32">with the PUBLIC key of Ben</text>
+<text x="545" y="150" font-size="11" text-anchor="middle" fill="#455a64">only the PRIVATE key</text>
+
+<!-- ===== Row 2: signature ===== -->
+<rect x="20" y="225" width="860" height="160" rx="10" fill="#fafafa" stroke="#90a4ae"/>
+<text x="36" y="249" font-size="14" font-weight="bold" fill="#263238">Signature: only Ben can sign, anybody can check</text>
+<text x="80" y="279" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">Ben</text>
+<use href="#acDoc" x="63" y="289"/>
+<use href="#acPriv" x="160" y="294"/>
+<rect x="150" y="319" width="70" height="26" rx="6" fill="#455a64"/>
+<text x="185" y="337" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">sign</text>
+<line x1="100" y1="310" x2="146" y2="329" stroke="#546e7a" stroke-width="2" marker-end="url(#acArr)"/>
+<line x1="224" y1="332" x2="390" y2="332" stroke="#546e7a" stroke-width="2.5" marker-end="url(#acArr)"/>
+<use href="#acDoc" x="400" y="309"/>
+<rect x="440" y="318" width="64" height="28" rx="5" fill="#e8f5e9" stroke="#43a047"/>
+<text x="472" y="337" font-size="11" font-weight="bold" text-anchor="middle" fill="#2e7d32">signature</text>
+<text x="452" y="370" font-size="11" text-anchor="middle" fill="#546e7a">document + signature</text>
+<line x1="508" y1="332" x2="640" y2="332" stroke="#546e7a" stroke-width="2.5" marker-end="url(#acArr)"/>
+<use href="#acPub" x="655" y="294"/>
+<rect x="645" y="319" width="70" height="26" rx="6" fill="#455a64"/>
+<text x="680" y="337" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">verify</text>
+<line x1="719" y1="332" x2="770" y2="332" stroke="#546e7a" stroke-width="2" marker-end="url(#acArr)"/>
+<text x="810" y="300" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">anybody</text>
+<circle cx="810" cy="332" r="14" fill="#43a047"/><path d="M 803.5 332 L 808 337 L 817 327" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="810" y="364" font-size="11" text-anchor="middle" fill="#2e7d32">it is from Ben</text>
+<text x="810" y="378" font-size="11" text-anchor="middle" fill="#2e7d32">and unchanged</text>
+<text x="300" y="319" font-size="11" text-anchor="middle" fill="#455a64">with his PRIVATE key</text>
+<text x="575" y="319" font-size="11" text-anchor="middle" fill="#2e7d32">PUBLIC key of Ben</text>
+</svg>

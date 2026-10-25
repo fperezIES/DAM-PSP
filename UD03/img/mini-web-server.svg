@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Structure of the mini web server. Clients, a browser and MiniCurl, connect to port 8080. The main thread of WebServer accepts the connections and gives each one to a thread of the executor: single, pool or virtual. Each thread reads the request with HttpRequest.read, decides the response with respond, and writes it with HttpResponse.writeTo. To decide the response, respond uses StaticFiles.resolve, which finds the file inside the www folder, or ServerStats for the /status page. Every thread updates the shared ServerStats and prints a line in the AccessLog. The numbers show the level of the assignment where each part is written.">
+<defs>
+  <marker id="mwArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#546e7a"/></marker>
+  <marker id="mwArrB" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <g id="mwThread">
+    <rect x="0" y="0" width="150" height="30" rx="15" fill="#fb8c00"/>
+    <path d="M 12 15 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="mwLevel"><circle cx="0" cy="0" r="10" fill="#455a64"/></g>
+  <g id="mwClient">
+    <circle cx="0" cy="0" r="20" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <rect x="-9" y="-8" width="18" height="12" rx="1.5" fill="#ffffff" stroke="#1565c0" stroke-width="1.6"/>
+    <line x1="-5" y1="9" x2="5" y2="9" stroke="#1565c0" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="440" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">The mini web server, piece by piece</text>
+
+<!-- Clients -->
+<use href="#mwClient" x="60" y="120"/>
+<text x="60" y="158" font-size="12" text-anchor="middle" fill="#263238">browser</text>
+<use href="#mwClient" x="60" y="230"/>
+<text x="60" y="268" font-size="12" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#263238">MiniCurl</text>
+<use href="#mwLevel" x="86" y="212"/><text x="86" y="216" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<g stroke="#1e88e5" stroke-width="2.5">
+  <line x1="82" y1="125" x2="160" y2="160" marker-end="url(#mwArrB)"/>
+  <line x1="82" y1="225" x2="160" y2="190" marker-end="url(#mwArrB)"/>
+</g>
+<text x="120" y="120" font-size="11" fill="#1565c0">:8080</text>
+
+<!-- Server card -->
+<rect x="165" y="50" width="715" height="375" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 165 60 Q 165 50 175 50 L 870 50 Q 880 50 880 60 L 880 80 L 165 80 Z" fill="#455a64"/>
+<text x="181" y="70" font-size="13" font-weight="bold" fill="#ffffff" font-family="Consolas, Menlo, monospace">WebServer</text>
+
+<!-- main thread accept -->
+<use href="#mwThread" x="186" y="160"/>
+<text x="216" y="180" font-size="12" font-weight="bold" fill="#ffffff">main: accept()</text>
+<use href="#mwLevel" x="182" y="150"/><text x="182" y="154" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+
+<!-- executor -->
+<rect x="350" y="95" width="210" height="190" rx="8" fill="#ffffff" stroke="#fb8c00" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="462" y="115" font-size="11" font-weight="bold" text-anchor="middle" fill="#e65100">executor: single, pool or virtual</text>
+<use href="#mwLevel" x="362" y="110"/><text x="362" y="114" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<use href="#mwThread" x="380" y="130"/>
+<use href="#mwThread" x="380" y="175"/>
+<use href="#mwThread" x="380" y="220"/>
+<g font-size="12" font-weight="bold" fill="#ffffff" font-family="Consolas, Menlo, monospace">
+  <text x="414" y="150">handle(client)</text>
+  <text x="414" y="195">handle(client)</text>
+  <text x="414" y="240">handle(client)</text>
+</g>
+<text x="455" y="272" font-size="11" text-anchor="middle" fill="#546e7a">one connection each, read timeout</text>
+<line x1="338" y1="175" x2="374" y2="175" stroke="#546e7a" stroke-width="2.5" marker-end="url(#mwArr)"/>
+
+<!-- Steps of handle -->
+<g font-size="12" fill="#263238">
+  <rect x="600" y="95" width="265" height="40" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+  <text x="614" y="120"><tspan font-weight="bold">1.</tspan> <tspan font-family="Consolas, Menlo, monospace">HttpRequest.read(in)</tspan></text>
+  <rect x="600" y="145" width="265" height="40" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+  <text x="614" y="170"><tspan font-weight="bold">2.</tspan> <tspan font-family="Consolas, Menlo, monospace">respond(request)</tspan></text>
+  <rect x="600" y="195" width="265" height="40" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+  <text x="614" y="220"><tspan font-weight="bold">3.</tspan> <tspan font-family="Consolas, Menlo, monospace">response.writeTo(out)</tspan></text>
+  <rect x="600" y="245" width="265" height="40" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+  <text x="614" y="270"><tspan font-weight="bold">4.</tspan> <tspan font-family="Consolas, Menlo, monospace">AccessLog.request(...)</tspan></text>
+</g>
+<g font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">
+  <use href="#mwLevel" x="852" y="115"/><text x="852" y="119">1</text>
+  <use href="#mwLevel" x="852" y="165"/><text x="852" y="169">1</text>
+  <use href="#mwLevel" x="852" y="215"/><text x="852" y="219">1</text>
+</g>
+<line x1="564" y1="190" x2="596" y2="190" stroke="#546e7a" stroke-width="2.5" marker-end="url(#mwArr)"/>
+
+<!-- respond targets -->
+<rect x="350" y="310" width="210" height="100" rx="8" fill="#ffffff" stroke="#90a4ae"/>
+<text x="366" y="332" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">StaticFiles.resolve()</text>
+<text x="366" y="352" font-size="11" fill="#546e7a">/img/logo.svg → www/img/logo.svg</text>
+<text x="366" y="370" font-size="11" fill="#546e7a">/ → www/index.html · missing → 404</text>
+<text x="366" y="390" font-size="11" fill="#c62828">/../secret → 403 (path traversal)</text>
+<use href="#mwLevel" x="550" y="310"/><text x="550" y="314" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<use href="#mwLevel" x="528" y="310"/><text x="528" y="314" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+
+<rect x="600" y="310" width="265" height="100" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<text x="616" y="332" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#1565c0">ServerStats</text>
+<text x="616" y="352" font-size="11" fill="#263238">shared by all the threads:</text>
+<text x="616" y="370" font-size="11" fill="#263238">requests, bytes, connections, codes</text>
+<text x="616" y="390" font-size="11" fill="#263238">shown in <tspan font-family="Consolas, Menlo, monospace">/status</tspan></text>
+<use href="#mwLevel" x="852" y="326"/><text x="852" y="330" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+
+<!-- www folder -->
+<path d="M 185 330 L 215 330 L 222 338 L 300 338 L 300 400 L 185 400 Z" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+<text x="242" y="366" font-size="13" font-weight="bold" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#263238">www/</text>
+<text x="242" y="386" font-size="11" text-anchor="middle" fill="#546e7a">html · css · png</text>
+<line x1="346" y1="360" x2="304" y2="360" stroke="#546e7a" stroke-width="2" marker-end="url(#mwArr)"/>
+
+</svg>

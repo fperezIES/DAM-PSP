@@ -1,0 +1,3 @@
+This is a plain text file.
+The server must send it with Content-Type: text/plain; charset=utf-8
+Ñandú, pingüino, acción.

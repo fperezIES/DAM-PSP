@@ -1,0 +1,5 @@
+{
+  "server": "MiniWebServer",
+  "version": "1.0",
+  "levels": ["static files", "MiniCurl", "many clients", "status and security"]
+}

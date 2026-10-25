@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Unit 3 slides (2/2): Cryptography and TLS</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #e53935 0%, #b71c1c 100%)" -->
+
+<div class="box-title">
+<div class="unit">Service and Process Programming · Unit 3 · Slides 2/2</div>
+<h1>Cryptography and TLS</h1>
+<p class="subtitle">Protect what travels through the network: hashes, encryption, signatures, certificates and secure sockets.</p>
+<div class="lo">
+<div><b>LO 5 · Security (b, f, g)</b>Protects applications and data by applying security criteria in the transmission of information.</div>
+</div>
+</div>
+
+--
+
+## Roadmap
+
+<div class="cols">
+<div class="card red">
+<h4><span class="ms">key</span> 5. Cryptography</h4>
+Hash, HMAC, AES-GCM, RSA and elliptic curves, digital signatures, certificates and PKI.
+</div>
+<div class="card green">
+<h4><span class="ms">lock</span> 6. Secure sockets with TLS</h4>
+The handshake, keystores and truststores, <code>SSLSocket</code>, debugging and real deployments.
+</div>
+</div>
+
+<div class="callout">Unit 3 has two presentations: <a href="sockets.slides.html">1 · Sockets</a> and <a href="security.slides.html">2 · Cryptography and TLS</a>.</div>
+
+--
+
+## How to use these slides
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> next / previous slide
+- <kbd>↓</kbd> / <kbd>↑</kbd> inside a section
+- <kbd>Esc</kbd> overview of all the slides
+- <kbd>F</kbd> full screen
+- <kbd>Alt</kbd> + click to zoom
+
+</div>
+<div>
+
+<div class="callout tip">Each section is a <b>column</b> of slides. Press <kbd>Esc</kbd> to see all the columns and jump to any slide.</div>
+
+<div class="callout">The slides are a summary. The details, the exercises and their solutions are in the <a href="index.html">notes of the unit</a>. The <span class="ms">menu_book</span> link at the bottom of each slide opens the part of the notes that it summarizes.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="5 · Cryptography" data-background-gradient="linear-gradient(135deg, #e53935 0%, #b71c1c 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #b71c1c;">5</div>
+<h2>Cryptography</h2>
+<p class="lead">The tools that protect data from somebody in the middle.</p>
+<div class="chips"><span>Security goals</span><span>SHA-256</span><span>HMAC</span><span>AES-GCM</span><span>RSA and EC</span><span>Hybrid encryption</span><span>Signatures</span><span>Certificates</span><span>PKI</span></div>
+<a class="notes-link" href="5.cryptography.html" style="color: #b71c1c;"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#51-what-cryptography-protects" data-ref-title="5.1 What Cryptography Protects" -->
+
+## 5.1 What cryptography protects
+
+<div class="cols c4">
+<div class="card red"><span class="ms big-icon">visibility_off</span><b>Confidentiality</b><br>Nobody else can read it.<br><span class="muted">Encryption</span></div>
+<div class="card red"><span class="ms big-icon">verified</span><b>Integrity</b><br>Any change is detected.<br><span class="muted">Hash, MAC</span></div>
+<div class="card red"><span class="ms big-icon">badge</span><b>Authenticity</b><br>You know who sent it.<br><span class="muted">MAC, signatures</span></div>
+<div class="card red"><span class="ms big-icon">gavel</span><b>Non-repudiation</b><br>The sender cannot deny it.<br><span class="muted">Signatures</span></div>
+</div>
+
+<div class="cols">
+<div class="callout danger"><b>Never invent your own algorithms.</b> Security depends on the <b>key</b>, not on a secret algorithm.</div>
+<div class="callout"><b>Base64 and hex</b> only turn bytes into text. They protect nothing.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#52-hash-functions" data-ref-title="5.2 Hash Functions" -->
+
+## 5.2 Hash functions
+
+<img class="fig short" src="img/hash-function.svg" alt="A hash function converts inputs of any size into a digest of fixed size; the text Hola and the text hola, which differ in one letter, produce completely different SHA-256 digests; it is impossible to get the input back from the digest">
+
+<div class="cols">
+<div>
+
+```java
+byte[] hash = MessageDigest.getInstance("SHA-256")
+        .digest(text.getBytes(UTF_8));
+HexFormat.of().formatHex(hash);
+```
+
+</div>
+<div class="small">
+
+| Algorithm | Status |
+| :--- | :--- |
+| MD5, SHA-1 | <span class="bad">Broken</span> |
+| SHA-256, SHA-512, SHA3-256 | <span class="ok">Secure</span> |
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#53-message-authentication-codes-hmac" data-ref-title="5.3 Message Authentication Codes (HMAC)" -->
+
+## 5.3 HMAC: a hash with a secret key
+
+<div class="cols">
+<div>
+
+```java
+Mac mac = Mac.getInstance("HmacSHA256");
+mac.init(new SecretKeySpec(secret, "HmacSHA256"));
+byte[] expected = mac.doFinal(body);
+
+boolean ok = MessageDigest.isEqual(expected, received);
+```
+
+<div class="callout warning"><code>MessageDigest.isEqual()</code>: constant time. <code>Arrays.equals()</code> lets an attacker guess byte by byte.</div>
+
+</div>
+<div>
+
+<div class="card grey">
+<h4><span class="ms">webhook</span> Webhooks</h4>
+GitHub, Stripe and Slack sign their requests:
+
+<code>X-Hub-Signature-256: sha256=7571...</code>
+
+Your server calculates the HMAC of the <b>exact bytes</b> of the body and compares.
+</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#54-symmetric-encryption" data-ref-title="5.4 Symmetric Encryption" -->
+
+## 5.4 Symmetric encryption: AES-GCM
+
+<img class="fig short" src="img/symmetric-encryption.svg" alt="Symmetric encryption with AES-GCM: the sender encrypts the plaintext with the secret key and a random IV, and gets the ciphertext and an authentication tag; the receiver uses the same key and the same IV to decrypt; if anybody changed the ciphertext, the tag does not match and decryption fails">
+
+```java
+Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(128, iv));  // new IV each time
+byte[] ciphertext = cipher.doFinal(plaintext);
+```
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#54-symmetric-encryption" data-ref-title="5.4 Symmetric Encryption" -->
+
+## Common errors with AES
+
+<div class="cols">
+<div class="card red"><h4><span class="ms">grid_on</span> ECB mode</h4><code>Cipher.getInstance("AES")</code> is ECB: equal blocks, equal ciphertext. Write <code>"AES/GCM/NoPadding"</code>.</div>
+<div class="card red"><h4><span class="ms">repeat</span> Repeated IV</h4>The same IV with the same key breaks GCM completely.</div>
+<div class="card red"><h4><span class="ms">casino</span> <code>Random</code></h4>Predictable. Keys and IVs come from <code>SecureRandom</code>.</div>
+<div class="card red"><h4><span class="ms">code</span> Key in the code</h4>Anybody with the <code>.jar</code> reads it. Use a protected file or an environment variable.</div>
+</div>
+
+<div class="callout key">The big problem: how do two programs agree on a secret key over an insecure network? → <b>asymmetric cryptography</b>.</div>
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#55-asymmetric-encryption" data-ref-title="5.5 Asymmetric Encryption" -->
+
+## 5.5 Asymmetric cryptography
+
+<img class="fig" src="img/asymmetric-crypto.svg" alt="Asymmetric cryptography: to encrypt, Ana uses the public key of Ben and only the private key of Ben can decrypt the message; to sign, Ben uses his own private key and anybody can check the signature with the public key of Ben">
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#hybrid-encryption" data-ref-title="5.5 Hybrid encryption" -->
+
+## Hybrid encryption
+
+<div class="steps">
+<div><b>1. Session key</b>A random AES key.</div>
+<div><b>2. Data</b>Encrypted with AES: fast.</div>
+<div><b>3. Session key</b>Encrypted with the public key: slow, but short.</div>
+<div><b>4. Receiver</b>Private key → session key → data.</div>
+</div>
+
+<div class="cols">
+<div class="callout"><b>RSA/EC</b> ~1,000 times slower than AES, and only a few hundred bytes. <b>AES</b> alone has the key distribution problem.</div>
+<div class="callout key"><b>TLS 1.3</b> goes further: <b>ECDHE</b> calculates a new key for each connection, and the key never travels.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#56-digital-signatures" data-ref-title="5.6 Digital Signatures" -->
+
+## 5.6 Digital signatures
+
+<div class="cols">
+<div>
+
+```java
+Signature signer = Signature.getInstance("Ed25519");
+signer.initSign(keys.getPrivate());
+signer.update(document);
+byte[] signature = signer.sign();      // 64 bytes
+
+Signature verifier = Signature.getInstance("Ed25519");
+verifier.initVerify(keys.getPublic());
+verifier.update(document);
+verifier.verify(signature);            // true / false
+```
+
+</div>
+<div class="small">
+
+- <span class="ms">system_update</span> Software updates, apps, <code>.jar</code> files
+- <span class="ms">commit</span> Git commits and releases
+- <span class="ms">description</span> Invoices and official documents (DNIe, FNMT)
+- <span class="ms">token</span> Tokens (JWT, Unit 4)
+- <span class="ms">workspace_premium</span> **Certificates**
+
+<div class="callout tip">vs HMAC: the verifier needs <b>no secret</b>, and the signer cannot deny it.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#57-certificates-and-public-key-infrastructure" data-ref-title="5.7 Certificates and Public Key Infrastructure" -->
+
+## 5.7 Certificates and the chain of trust
+
+<img class="fig" src="img/certificate-chain.svg" alt="Chain of trust of www.boe.es: the certificate of *.boe.es is signed by the intermediate CA AC Componentes Informáticos of the FNMT, which is signed by the root CA AC RAIZ FNMT-RCM; the root certificate is in the trust store of the browser, the operating system and the JDK, so the whole chain is trusted">
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#57-certificates-and-public-key-infrastructure" data-ref-title="5.7 Certificates and Public Key Infrastructure" -->
+
+## Certificates in practice
+
+<div class="cols">
+<div>
+
+```bash
+keytool -printcert -sslserver www.boe.es:443
+```
+
+```text
+Owner: CN=*.boe.es, O=AGENCIA ESTATAL ...
+Issuer: OU=AC Componentes Informáticos,
+        O=FNMT-RCM, C=ES
+Valid from: ... 2026 until: ... 2027
+```
+
+</div>
+<div>
+
+<div class="card green"><h4><span class="ms">volunteer_activism</span> Let's Encrypt</h4>Free certificates for 90 days, renewed automatically with <b>ACME</b>.</div>
+<p></p>
+<div class="card grey"><h4><span class="ms">person</span> Self-signed</h4>Fine for tests. Nobody trusts it automatically.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.cryptography.html#58-good-and-bad-practices" data-ref-title="5.8 Good and Bad Practices" -->
+
+## 5.8 Do and don't
+
+| Do | Don't |
+| :--- | :--- |
+| SHA-256, SHA-3 | MD5, SHA-1 |
+| HMAC-SHA256 | `hash(secret + message)` |
+| AES-GCM, new random IV | `Cipher.getInstance("AES")` (ECB), repeated IV |
+| RSA-OAEP 3072, Ed25519, ECDH | `PKCS1Padding`, RSA 1024 |
+| `SecureRandom` | `Random`, `Math.random()` |
+| Keys in protected files or environment variables | Keys in the code or in Git |
+| TLS for connections | Your own encrypted protocol |
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="6 · Secure Sockets with TLS" data-background-gradient="linear-gradient(135deg, #43a047 0%, #1b5e20 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #1b5e20;">6</div>
+<h2>Secure Sockets with TLS</h2>
+<p class="lead">All the tools of cryptography, combined in one protocol: the "S" of HTTPS.</p>
+<div class="chips"><span>Why TLS</span><span>Handshake</span><span>Keystore and truststore</span><span>keytool</span><span>SSLServerSocket</span><span>SSLSocket</span><span>Hostname check</span><span>openssl s_client</span><span>Wireshark</span><span>mkcert</span><span>mTLS</span></div>
+<a class="notes-link" href="6.secure.sockets.html" style="color: #1b5e20;"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.secure.sockets.html#61-why-tls" data-ref-title="6.1 Why TLS?" -->
+
+## 6.1 Why TLS?
+
+<img class="fig short" src="img/plain-vs-tls-capture.svg" alt="Wireshark capture of the same session with a plain TCP socket and with TLS: with TCP the commands SET password hunter2 and the response OK are readable; with TLS only random bytes of encrypted records are visible">
+
+<div class="cols c3">
+<div class="card green"><span class="ms big-icon">visibility_off</span><b>Confidentiality</b><br>Only random bytes.</div>
+<div class="card green"><span class="ms big-icon">verified</span><b>Integrity</b><br>A change closes the connection.</div>
+<div class="card green"><span class="ms big-icon">badge</span><b>Server authentication</b><br>The certificate proves who it is.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.secure.sockets.html#62-how-a-tls-connection-starts" data-ref-title="6.2 How a TLS Connection Starts" -->
+
+## 6.2 The TLS 1.3 handshake
+
+<div class="steps green">
+<div><b>ClientHello</b>Versions, cipher suites, half of the key exchange.</div>
+<div><b>ServerHello</b>Choice + its half. Both calculate the session keys (<b>ECDHE</b>).</div>
+<div><b>Certificate</b>Chain + signature with the private key.</div>
+<div><b>Verification</b>Chain, dates and <b>name</b> of the server.</div>
+<div><b>Finished</b>Data encrypted with <b>AES-GCM</b>.</div>
+</div>
+
+<div class="cols">
+<div class="callout key"><code>TLS_AES_256_GCM_SHA384</code>: AES-256 in GCM mode to protect the data, SHA-384 to derive the keys.</div>
+<div class="callout warning">SSL, TLS 1.0 and 1.1 are insecure. Use <b>TLS 1.3</b> (or 1.2). The name "SSL" survives in the Java classes.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.secure.sockets.html#63-keystores-and-truststores" data-ref-title="6.3 Keystores and Truststores" -->
+
+## 6.3 Keystores and truststores
+
+<img class="fig short" src="img/keystore-truststore.svg" alt="The server keystore contains the private key and the certificate of the server; the server sends the certificate during the handshake; the client checks it against its truststore, which contains the certificates it trusts: by default the root CAs of the JDK, or the self-signed certificate of the server">
+
+```bash
+keytool -genkeypair -alias server -keyalg EC -groupname secp256r1 -validity 365 \
+    -dname "CN=localhost" -ext "SAN=dns:localhost,ip:127.0.0.1" \
+    -keystore server.p12 -storetype PKCS12 -storepass changeit
+```
+
+--
+
+<!-- .slide: data-ref="6.secure.sockets.html#64-a-tls-server-and-client-in-java" data-ref-title="6.4 A TLS Server and Client in Java" -->
+
+## 6.4 A TLS server
+
+```java [1-3|4-6|8-10]
+KeyStore ks = KeyStore.getInstance("PKCS12");
+ks.load(Files.newInputStream(Path.of("server.p12")), password);
+KeyManagerFactory kmf = KeyManagerFactory.getInstance(
+        KeyManagerFactory.getDefaultAlgorithm());
+kmf.init(ks, password);
+SSLContext context = SSLContext.getInstance("TLS");
+context.init(kmf.getKeyManagers(), null, null);
+
+SSLServerSocket server = (SSLServerSocket)
+        context.getServerSocketFactory().createServerSocket(5443);
+server.setEnabledProtocols(new String[] {"TLSv1.3", "TLSv1.2"});
+```
+
+<div class="callout tip">After this, <code>accept()</code> and the streams work <b>exactly</b> as before: TLS is invisible for your protocol.</div>
+
+--
+
+<!-- .slide: data-ref="6.secure.sockets.html#the-client" data-ref-title="6.4 The client" -->
+
+## The client must check the name
+
+```java
+SSLSocket socket = (SSLSocket) context.getSocketFactory().createSocket(host, 5443);
+SSLParameters params = socket.getSSLParameters();
+params.setEndpointIdentificationAlgorithm("HTTPS");    // check the name!
+socket.setSSLParameters(params);
+socket.startHandshake();
+```
+
+<div class="callout danger"><code>SSLSocket</code> does <b>not</b> check the name of the server by default. Without that line, any certificate that the client trusts is accepted for your server. <code>HttpClient</code> and browsers always check it.</div>
+
+--
+
+<!-- .slide: data-ref="6.secure.sockets.html#65-checking-and-debugging-tls" data-ref-title="6.5 Checking and Debugging TLS" -->
+
+## 6.5 Checking and debugging TLS
+
+<div class="cols">
+<div>
+
+```bash
+openssl s_client -connect localhost:5443 \
+        -CAfile server.crt
+# New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+# Verify return code: 0 (ok)
+
+java -Djavax.net.debug=ssl:handshake Client
+```
+
+<div class="callout tip"><b>Wireshark</b> on loopback: plain TCP shows the text, TLS shows <code>Application Data</code>.</div>
+
+</div>
+<div class="small">
+
+| Error | Cause |
+| :--- | :--- |
+| `PKIX path building failed` | Certificate not in the truststore |
+| `No subject alternative ... matching` | Name not in the SAN |
+| `Unsupported or unrecognized SSL message` | Plain TCP to a TLS port |
+| `keystore password was incorrect` | Wrong password |
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.secure.sockets.html#common-errors" data-ref-title="6.5 Common errors" -->
+
+## Never accept every certificate
+
+<div class="cols middle">
+<div class="card red">
+<h4><span class="ms">dangerous</span> The "solution" from the Internet</h4>
+
+A `TrustManager` that accepts everything, or a `HostnameVerifier` that always returns `true`.
+
+The connection works... and an attacker in the middle can read everything.
+</div>
+<div class="card green">
+<h4><span class="ms">build</span> The real solution</h4>
+
+Put the right certificate (or its CA) in the **truststore**, and create the certificate with the right **SAN**.
+
+Security audits look for this code.
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.secure.sockets.html#66-tls-in-the-real-world" data-ref-title="6.6 TLS in the Real World" -->
+
+## 6.6 TLS in the real world
+
+<img class="fig short" src="img/tls-termination.svg" alt="TLS termination: browsers connect with HTTPS to a reverse proxy, which has the certificate and decrypts the traffic; the proxy sends the requests to several instances of the Java application through the internal network, with plain HTTP or with TLS again">
+
+<div class="cols c3 small">
+<div class="card green"><h4>mkcert</h4>A local CA for development: padlock on <code>localhost</code>.</div>
+<div class="card green"><h4>Let's Encrypt</h4>Certificates in production, renewed by Certbot or Caddy.</div>
+<div class="card green"><h4>Mutual TLS</h4>The client also has a certificate: services, IoT, banks.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Summary" data-background-gradient="linear-gradient(135deg, #e53935 0%, #b71c1c 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Summary</h2>
+<p class="lead">The ideas you must take with you.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Back to the notes</a>
+</div>
+
+--
+
+## Key ideas
+
+<div class="cols c3">
+<div class="card red"><h4><span class="ms">fingerprint</span> Hash and HMAC</h4>SHA-256 detects changes. With a secret key (HMAC), it also proves who sent it.</div>
+<div class="card red"><h4><span class="ms">key</span> AES-GCM</h4>Fast symmetric encryption with integrity. New random IV for every message.</div>
+<div class="card red"><h4><span class="ms">key_vertical</span> Key pairs</h4>Public to encrypt and verify, private to decrypt and sign. Hybrid in practice.</div>
+<div class="card red"><h4><span class="ms">workspace_premium</span> Certificates</h4>A public key signed by a CA. Check chain, dates and name.</div>
+<div class="card green"><h4><span class="ms">lock</span> TLS</h4><code>SSLContext</code> + keystore in the server, truststore and name check in the client.</div>
+<div class="card green"><h4><span class="ms">gpp_good</span> Never</h4>Accept every certificate, invent algorithms or put keys in the code.</div>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Notes of the unit</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    center: false,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    hash: true,
+    // Left/right arrows go through every slide, including the vertical ones
+    navigationMode: 'linear',
+    // Esc (or O) opens the overview of all the slides
+    overview: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes]
+  });
+
+  // The footer shows the title of the current section (data-section of the first slide of each stack)
+  // and a link to the part of the notes that the slide summarizes (data-ref and data-ref-title of the slide)
+  function updateFooter(event) {
+    const slide = event.currentSlide;
+    const stack = slide.parentElement.closest('section') || slide;
+    const first = stack.querySelector('section[data-section]') || stack;
+    document.querySelector('.deck-section').textContent = first.dataset.section || '';
+    const link = document.querySelector('.deck-ref');
+    link.href = slide.dataset.ref || 'index.html';
+    document.querySelector('.deck-ref-title').textContent = slide.dataset.refTitle || 'Notes of the unit';
+  }
+  Reveal.on('ready', updateFooter);
+  Reveal.on('slidechanged', updateFooter);
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · MiniWebServer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<img src="/img/logo.svg" alt="">
+<h1>MiniWebServer</h1>
+</header>
+<nav><a href="/">Home</a><a href="/gallery.html">Gallery</a><a href="/about.html">About</a><a href="/blog/">Blog</a><a href="/status">Status</a></nav>
+<main>
+<h2>It works!</h2>
+<p>If you can read this page in your browser, your web server can read an HTTP request,
+find a file and send it back with the right headers.</p>
+<ul>
+<li><a href="/gallery.html">Gallery</a>: one page with 12 images. The browser requests them at the same time.</li>
+<li><a href="/about.html">About</a>: text with accents, to check <code>Content-Length</code>.</li>
+<li><a href="/blog/">Blog</a>: a folder, served with its <code>index.html</code>.</li>
+<li><a href="/data.json">data.json</a> and <a href="/notes.txt">notes.txt</a>: other content types.</li>
+<li><a href="/no-such-page.html">A page that does not exist</a>: the 404 error.</li>
+<li><a href="/status">Status</a>: the statistics of the server (level 4).</li>
+</ul>
+</main>
+<footer>Served by your own Java web server.</footer>
+</body>
+</html>

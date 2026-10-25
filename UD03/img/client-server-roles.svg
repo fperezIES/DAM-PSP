@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="A browser and a mobile app are clients: they send HTTP requests to a web server and receive pages or JSON. The web server is a server for them and, at the same time, a client of a database server: it sends SQL queries and receives rows.">
+<defs>
+  <marker id="csArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <marker id="csArrG" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#546e7a"/></marker>
+  <g id="csClientPill">
+    <rect x="0" y="0" width="64" height="22" rx="11" fill="#e3f2fd" stroke="#1e88e5"/>
+    <text x="32" y="15" font-size="12" font-weight="bold" text-anchor="middle" fill="#1565c0">client</text>
+  </g>
+  <g id="csServerPill">
+    <rect x="0" y="0" width="64" height="22" rx="11" fill="#455a64"/>
+    <text x="32" y="15" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">server</text>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="350" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">One program, two roles</text>
+
+<!-- Browser card -->
+<rect x="30" y="55" width="200" height="115" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 30 65 Q 30 55 40 55 L 220 55 Q 230 55 230 65 L 230 85 L 30 85 Z" fill="#455a64"/>
+<text x="44" y="75" font-size="14" font-weight="bold" fill="#ffffff">Browser</text>
+<rect x="50" y="98" width="62" height="46" rx="4" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<line x1="50" y1="108" x2="112" y2="108" stroke="#546e7a" stroke-width="2"/>
+<circle cx="56" cy="103" r="1.8" fill="#e53935"/><circle cx="62" cy="103" r="1.8" fill="#fb8c00"/><circle cx="68" cy="103" r="1.8" fill="#43a047"/>
+<rect x="57" y="115" width="30" height="5" rx="2" fill="#90caf9"/>
+<rect x="57" y="125" width="46" height="5" rx="2" fill="#cfd8dc"/>
+<rect x="57" y="134" width="38" height="5" rx="2" fill="#cfd8dc"/>
+<use href="#csClientPill" x="140" y="110"/>
+
+<!-- Mobile app card -->
+<rect x="30" y="200" width="200" height="115" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 30 210 Q 30 200 40 200 L 220 200 Q 230 200 230 210 L 230 230 L 30 230 Z" fill="#455a64"/>
+<text x="44" y="220" font-size="14" font-weight="bold" fill="#ffffff">Mobile app</text>
+<rect x="66" y="240" width="32" height="56" rx="6" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<rect x="71" y="248" width="22" height="34" rx="2" fill="#e3f2fd"/>
+<circle cx="82" cy="289" r="2.5" fill="#546e7a"/>
+<use href="#csClientPill" x="140" y="256"/>
+
+<!-- Web server card -->
+<rect x="350" y="115" width="200" height="150" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 350 125 Q 350 115 360 115 L 540 115 Q 550 115 550 125 L 550 145 L 350 145 Z" fill="#455a64"/>
+<text x="364" y="135" font-size="14" font-weight="bold" fill="#ffffff">Web server</text>
+<g>
+  <rect x="420" y="158" width="60" height="18" rx="3" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+  <rect x="420" y="180" width="60" height="18" rx="3" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+  <rect x="420" y="202" width="60" height="18" rx="3" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+  <circle cx="430" cy="167" r="3" fill="#43a047"/><circle cx="430" cy="189" r="3" fill="#43a047"/><circle cx="430" cy="211" r="3" fill="#43a047"/>
+  <line x1="442" y1="167" x2="470" y2="167" stroke="#90a4ae" stroke-width="2"/>
+  <line x1="442" y1="189" x2="470" y2="189" stroke="#90a4ae" stroke-width="2"/>
+  <line x1="442" y1="211" x2="470" y2="211" stroke="#90a4ae" stroke-width="2"/>
+</g>
+<use href="#csServerPill" x="362" y="232"/>
+<use href="#csClientPill" x="474" y="232"/>
+
+<!-- Database card -->
+<rect x="670" y="115" width="200" height="150" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 670 125 Q 670 115 680 115 L 860 115 Q 870 115 870 125 L 870 145 L 670 145 Z" fill="#455a64"/>
+<text x="684" y="135" font-size="14" font-weight="bold" fill="#ffffff">Database server</text>
+<g fill="#e3f2fd" stroke="#1e88e5" stroke-width="2">
+  <path d="M 745 165 L 745 213 A 25 8 0 0 0 795 213 L 795 165"/>
+  <ellipse cx="770" cy="165" rx="25" ry="8"/>
+  <path d="M 745 181 A 25 8 0 0 0 795 181 M 745 197 A 25 8 0 0 0 795 197" fill="none"/>
+</g>
+<use href="#csServerPill" x="738" y="232"/>
+
+<!-- Browser <-> web server -->
+<line x1="232" y1="100" x2="346" y2="158" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#csArr)"/>
+<line x1="346" y1="176" x2="232" y2="118" stroke="#546e7a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#csArrG)"/>
+<text x="250" y="92" font-size="12" fill="#1565c0" transform="rotate(27 250 92)">HTTP request</text>
+<!-- Phone <-> web server -->
+<line x1="232" y1="252" x2="346" y2="200" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#csArr)"/>
+<line x1="346" y1="218" x2="232" y2="270" stroke="#546e7a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#csArrG)"/>
+<text x="252" y="292" font-size="12" fill="#546e7a" transform="rotate(-24 252 292)">page / JSON</text>
+
+<!-- Web server <-> database -->
+<line x1="552" y1="172" x2="666" y2="172" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#csArr)"/>
+<line x1="666" y1="198" x2="552" y2="198" stroke="#546e7a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#csArrG)"/>
+<text x="609" y="164" font-size="12" text-anchor="middle" fill="#1565c0">SQL query</text>
+<text x="609" y="216" font-size="12" text-anchor="middle" fill="#546e7a">rows</text>
+
+<!-- Caption -->
+<text x="450" y="300" font-size="13" text-anchor="middle" fill="#263238">The web server is a <tspan font-weight="bold">server</tspan> for the browsers</text>
+<text x="450" y="318" font-size="13" text-anchor="middle" fill="#263238">and a <tspan font-weight="bold" fill="#1565c0">client</tspan> of the database.</text>
+</svg>

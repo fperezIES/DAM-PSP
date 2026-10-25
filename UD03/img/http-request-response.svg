@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Anatomy of an HTTP exchange. The request from the browser has a request line, GET /index.html HTTP/1.1; headers such as Host, User-Agent and Accept; and an empty line. The response from the server has a status line, HTTP/1.1 200 OK; headers such as Content-Type, Content-Length and Connection; an empty line; and the body with the HTML page.">
+<defs>
+  <marker id="hrArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+</defs>
+<rect x="0" y="0" width="900" height="400" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Anatomy of an HTTP exchange</text>
+
+<!-- ===== Request ===== -->
+<rect x="20" y="50" width="420" height="335" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 20 60 Q 20 50 30 50 L 430 50 Q 440 50 440 60 L 440 82 L 20 82 Z" fill="#455a64"/>
+<text x="36" y="72" font-size="14" font-weight="bold" fill="#ffffff">Request · browser → server</text>
+<!-- labels -->
+<g font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">
+  <rect x="34" y="98" width="86" height="24" rx="4" fill="#1e88e5"/><text x="77" y="114">request line</text>
+  <rect x="34" y="132" width="86" height="76" rx="4" fill="#90a4ae"/><text x="77" y="174">headers</text>
+  <rect x="34" y="218" width="86" height="24" rx="4" fill="#546e7a"/><text x="77" y="234">empty line</text>
+</g>
+<g font-family="Consolas, Menlo, monospace" font-size="13" fill="#263238">
+  <rect x="130" y="98" width="296" height="24" rx="4" fill="#ffffff"/>
+  <text x="138" y="115"><tspan font-weight="bold" fill="#1565c0">GET</tspan> /index.html <tspan fill="#546e7a">HTTP/1.1</tspan></text>
+  <rect x="130" y="132" width="296" height="76" rx="4" fill="#ffffff"/>
+  <text x="138" y="151">Host: localhost:8080</text>
+  <text x="138" y="174">User-Agent: Firefox/140</text>
+  <text x="138" y="197">Accept: text/html</text>
+  <rect x="130" y="218" width="296" height="24" rx="4" fill="#ffffff" stroke="#546e7a" stroke-dasharray="4 3"/>
+  <text x="138" y="235" fill="#546e7a">\r\n</text>
+</g>
+<g font-size="12" fill="#263238">
+  <text x="34" y="275"><tspan font-weight="bold">Method:</tspan> what to do (GET reads a resource)</text>
+  <text x="34" y="297"><tspan font-weight="bold">Path:</tspan> which resource</text>
+  <text x="34" y="319"><tspan font-weight="bold">Host:</tspan> which site (required in HTTP/1.1)</text>
+  <text x="34" y="341"><tspan font-weight="bold">Empty line:</tspan> end of the request</text>
+</g>
+<text x="34" y="368" font-size="12" fill="#546e7a">Every line ends with \r\n</text>
+
+<!-- arrow -->
+<line x1="444" y1="200" x2="456" y2="200" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#hrArr)"/>
+
+<!-- ===== Response ===== -->
+<rect x="460" y="50" width="420" height="335" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 460 60 Q 460 50 470 50 L 870 50 Q 880 50 880 60 L 880 82 L 460 82 Z" fill="#455a64"/>
+<text x="476" y="72" font-size="14" font-weight="bold" fill="#ffffff">Response · server → browser</text>
+<g font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">
+  <rect x="474" y="98" width="86" height="24" rx="4" fill="#43a047"/><text x="517" y="114">status line</text>
+  <rect x="474" y="132" width="86" height="76" rx="4" fill="#90a4ae"/><text x="517" y="174">headers</text>
+  <rect x="474" y="218" width="86" height="24" rx="4" fill="#546e7a"/><text x="517" y="234">empty line</text>
+  <rect x="474" y="252" width="86" height="52" rx="4" fill="#1e88e5"/><text x="517" y="282">body</text>
+</g>
+<g font-family="Consolas, Menlo, monospace" font-size="12.5" fill="#263238">
+  <rect x="570" y="98" width="296" height="24" rx="4" fill="#ffffff"/>
+  <text x="578" y="115"><tspan fill="#546e7a">HTTP/1.1</tspan> <tspan font-weight="bold" fill="#2e7d32">200 OK</tspan></text>
+  <rect x="570" y="132" width="296" height="76" rx="4" fill="#ffffff"/>
+  <text x="578" y="151">Content-Type: text/html</text>
+  <text x="578" y="174">Content-Length: <tspan font-weight="bold" fill="#1565c0">76</tspan></text>
+  <text x="578" y="197">Connection: close</text>
+  <rect x="570" y="218" width="296" height="24" rx="4" fill="#ffffff" stroke="#546e7a" stroke-dasharray="4 3"/>
+  <text x="578" y="235" fill="#546e7a">\r\n</text>
+  <rect x="570" y="252" width="296" height="52" rx="4" fill="#e3f2fd" stroke="#1e88e5"/>
+  <text x="578" y="273">&lt;!doctype html&gt;</text>
+  <text x="578" y="294">&lt;h1&gt;Hello&lt;/h1&gt; ...</text>
+</g>
+<g font-size="12" fill="#263238">
+  <text x="474" y="330"><tspan font-weight="bold">Status code:</tspan> 200 OK, 404 Not Found, 500 Error...</text>
+  <text x="474" y="352"><tspan font-weight="bold">Content-Length:</tspan> size of the body in <tspan font-weight="bold">bytes</tspan></text>
+</g>
+<text x="474" y="374" font-size="12" fill="#546e7a">The body can be text or binary (images)</text>
+</svg>

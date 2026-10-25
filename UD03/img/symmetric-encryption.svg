@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Symmetric encryption with AES-GCM. The sender encrypts the plaintext Meet me at 10:00 with the secret key and a random IV, and gets the ciphertext and a tag. The IV, the ciphertext and the tag travel through the network; an attacker sees only unreadable bytes. The receiver uses the same secret key and the IV to decrypt and gets the plaintext. If anybody changed the ciphertext on the way, the tag does not match and decryption fails.">
+<defs>
+  <marker id="seArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#546e7a"/></marker>
+  <g id="seKey">
+    <circle cx="10" cy="10" r="8" fill="none" stroke="#455a64" stroke-width="3.5"/>
+    <path d="M 18 10 L 44 10 M 36 10 L 36 18 M 42 10 L 42 16" fill="none" stroke="#455a64" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="360" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Symmetric encryption: the same secret key on both sides</text>
+
+<!-- Sender -->
+<rect x="20" y="50" width="250" height="230" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 20 60 Q 20 50 30 50 L 260 50 Q 270 50 270 60 L 270 80 L 20 80 Z" fill="#455a64"/>
+<text x="36" y="70" font-size="13" font-weight="bold" fill="#ffffff">Sender · encrypt</text>
+<rect x="36" y="96" width="218" height="36" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<text x="145" y="119" font-size="13" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#1565c0">Meet me at 10:00</text>
+<text x="145" y="148" font-size="11" text-anchor="middle" fill="#546e7a">plaintext</text>
+<use href="#seKey" x="40" y="166"/>
+<text x="92" y="181" font-size="12" font-weight="bold" fill="#263238">secret key</text>
+<rect x="170" y="166" width="84" height="26" rx="5" fill="#ffffff" stroke="#90a4ae"/>
+<text x="212" y="184" font-size="12" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#263238">IV random</text>
+<rect x="36" y="210" width="218" height="54" rx="8" fill="#455a64"/>
+<text x="145" y="234" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">AES-GCM</text>
+<text x="145" y="252" font-size="11" text-anchor="middle" fill="#cfd8dc">encrypt + calculate tag</text>
+
+<!-- Network -->
+<line x1="274" y1="237" x2="620" y2="237" stroke="#546e7a" stroke-width="2.5" marker-end="url(#seArr)"/>
+<g font-family="Consolas, Menlo, monospace" font-size="12">
+  <rect x="300" y="200" width="70" height="28" rx="4" fill="#ffffff" stroke="#90a4ae"/>
+  <text x="335" y="219" text-anchor="middle" fill="#263238">IV</text>
+  <rect x="376" y="200" width="140" height="28" rx="4" fill="#cfd8dc" stroke="#78909c"/>
+  <text x="446" y="219" text-anchor="middle" fill="#263238">9f3a1c7e0b...</text>
+  <rect x="522" y="200" width="70" height="28" rx="4" fill="#e8f5e9" stroke="#43a047"/>
+  <text x="557" y="219" text-anchor="middle" fill="#2e7d32">tag</text>
+</g>
+<text x="446" y="192" font-size="11" text-anchor="middle" fill="#546e7a">ciphertext</text>
+<text x="446" y="262" font-size="12" text-anchor="middle" fill="#546e7a">network</text>
+<!-- Attacker -->
+<circle cx="446" cy="110" r="22" fill="#ffebee" stroke="#e53935" stroke-width="2"/>
+<circle cx="438" cy="106" r="3" fill="#c62828"/><circle cx="454" cy="106" r="3" fill="#c62828"/>
+<path d="M 436 118 Q 446 112 456 118" fill="none" stroke="#c62828" stroke-width="2" stroke-linecap="round"/>
+<line x1="446" y1="134" x2="446" y2="182" stroke="#e53935" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="476" y="102" font-size="12" font-weight="bold" fill="#c62828">attacker</text>
+<text x="476" y="118" font-size="11" fill="#c62828">sees only random bytes;</text>
+<text x="476" y="132" font-size="11" fill="#c62828">a change breaks the tag</text>
+
+<!-- Receiver -->
+<rect x="630" y="50" width="250" height="230" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 630 60 Q 630 50 640 50 L 870 50 Q 880 50 880 60 L 880 80 L 630 80 Z" fill="#455a64"/>
+<text x="646" y="70" font-size="13" font-weight="bold" fill="#ffffff">Receiver · decrypt</text>
+<rect x="646" y="210" width="218" height="54" rx="8" fill="#455a64"/>
+<text x="755" y="234" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">AES-GCM</text>
+<text x="755" y="252" font-size="11" text-anchor="middle" fill="#cfd8dc">check tag + decrypt</text>
+<use href="#seKey" x="650" y="166"/>
+<text x="702" y="181" font-size="12" font-weight="bold" fill="#263238">same secret key</text>
+<rect x="646" y="96" width="218" height="36" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<text x="755" y="119" font-size="13" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#1565c0">Meet me at 10:00</text>
+<circle cx="852" cy="148" r="10" fill="#43a047"/><path d="M 847.5 148 L 850.5 151.5 L 856.5 144.5" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="836" y="152" font-size="11" text-anchor="end" fill="#2e7d32">tag OK</text>
+
+<!-- Bottom notes -->
+<rect x="20" y="296" width="860" height="50" rx="8" fill="#fff3e0" stroke="#fb8c00"/>
+<text x="36" y="317" font-size="12" fill="#263238"><tspan font-weight="bold">The IV is not secret,</tspan> but it must be new for every message. <tspan font-weight="bold">The key is secret,</tspan> and both sides need it before they talk:</text>
+<text x="36" y="335" font-size="12" fill="#263238">how do they share it through an insecure network? That is the <tspan font-weight="bold">key distribution problem</tspan>.</text>
+</svg>

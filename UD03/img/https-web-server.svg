@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="HTTPS for the mini web server. The browser and MiniCurl connect to port 8443 with TLS. SecureWebServer creates an SSLServerSocket with the SSLContext of TlsConfig, which loads the private key and the certificate of the keystore server.p12, and gives the connections to the same WebServer of 3.T1. A browser that follows an old link to port 8080 with plain HTTP is answered by RedirectServer with 301 Moved Permanently and Location https://localhost:8443 followed by the same path, and then connects again with HTTPS.">
+<defs>
+  <marker id="hwArrG" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#43a047"/></marker>
+  <marker id="hwArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#78909c"/></marker>
+  <marker id="hwArrO" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#fb8c00"/></marker>
+  <g id="hwLock">
+    <path d="M -5 -1 L -5 -5 A 5 5 0 0 1 5 -5 L 5 -1" fill="none" stroke="#2e7d32" stroke-width="2"/>
+    <rect x="-7.5" y="-1" width="15" height="11" rx="2" fill="#43a047"/>
+  </g>
+  <g id="hwClient">
+    <circle cx="0" cy="0" r="20" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <rect x="-9" y="-8" width="18" height="12" rx="1.5" fill="#ffffff" stroke="#1565c0" stroke-width="1.6"/>
+    <line x1="-5" y1="9" x2="5" y2="9" stroke="#1565c0" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="hwKey">
+    <circle cx="7" cy="7" r="5.5" fill="none" stroke="#455a64" stroke-width="3"/>
+    <path d="M 12.5 7 L 30 7 M 25 7 L 25 12 M 29 7 L 29 11" fill="none" stroke="#455a64" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="380" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">HTTPS for the mini web server</text>
+
+<!-- Clients -->
+<use href="#hwClient" x="50" y="110"/>
+<text x="50" y="148" font-size="12" text-anchor="middle" fill="#263238">browser</text>
+<use href="#hwClient" x="50" y="200"/>
+<text x="50" y="238" font-size="12" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#263238">MiniCurl</text>
+<use href="#hwClient" x="50" y="300"/>
+<text x="50" y="338" font-size="12" text-anchor="middle" fill="#263238">old link</text>
+
+<!-- HTTPS arrows -->
+<g stroke="#43a047" stroke-width="2.5">
+  <line x1="74" y1="112" x2="266" y2="148" marker-end="url(#hwArrG)"/>
+  <line x1="74" y1="198" x2="266" y2="166" marker-end="url(#hwArrG)"/>
+</g>
+<use href="#hwLock" x="150" y="114"/>
+<text x="112" y="164" font-size="12" font-weight="bold" fill="#2e7d32">HTTPS :8443</text>
+
+<!-- HTTP 8080 and redirect -->
+<line x1="74" y1="292" x2="266" y2="292" stroke="#78909c" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#hwArr)"/>
+<text x="96" y="284" font-size="12" fill="#546e7a">HTTP :8080</text>
+<path d="M 266 318 L 76 318" fill="none" stroke="#fb8c00" stroke-width="2.2" marker-end="url(#hwArrO)"/>
+<text x="96" y="336" font-size="11" fill="#e65100">301 + Location: https://...</text>
+
+<!-- Server card -->
+<rect x="270" y="50" width="610" height="315" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 270 60 Q 270 50 280 50 L 870 50 Q 880 50 880 60 L 880 80 L 270 80 Z" fill="#455a64"/>
+<text x="286" y="70" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#ffffff">SecureWebServer</text>
+
+<!-- SSLServerSocket -->
+<rect x="286" y="100" width="210" height="110" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<use href="#hwLock" x="304" y="118"/>
+<text x="318" y="124" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">SSLServerSocket</text>
+<text x="302" y="146" font-size="12" fill="#263238">port 8443</text>
+<text x="302" y="166" font-size="12" fill="#263238">TLS 1.3 and 1.2 only</text>
+<text x="302" y="186" font-size="11" fill="#546e7a">handshake on the first read</text>
+
+<!-- RedirectServer -->
+<rect x="286" y="245" width="210" height="105" rx="8" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+<text x="302" y="268" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">RedirectServer</text>
+<text x="302" y="288" font-size="12" fill="#263238">plain ServerSocket, port 8080</text>
+<text x="302" y="306" font-size="12" fill="#263238">every request → 301 to the</text>
+<text x="302" y="322" font-size="12" fill="#263238">same path on HTTPS</text>
+<text x="302" y="340" font-size="11" fill="#c62828">fixed host · no control characters</text>
+
+<!-- WebServer of 3.T1 -->
+<rect x="530" y="100" width="335" height="110" rx="8" fill="#ffffff" stroke="#90a4ae"/>
+<text x="546" y="124" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">WebServer.serve(server, ...)</text>
+<text x="546" y="146" font-size="12" fill="#263238">the same server of 3.T1: threads,</text>
+<text x="546" y="166" font-size="12" fill="#263238">handle(), StaticFiles, /status</text>
+<text x="546" y="188" font-size="11" fill="#546e7a">an SSLSocket is a Socket: HTTP does not change</text>
+<line x1="500" y1="155" x2="526" y2="155" stroke="#43a047" stroke-width="2.5" marker-end="url(#hwArrG)"/>
+
+<!-- TlsConfig and keystore -->
+<rect x="530" y="245" width="160" height="105" rx="8" fill="#ffffff" stroke="#90a4ae"/>
+<text x="546" y="268" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">TlsConfig</text>
+<text x="546" y="290" font-size="11" fill="#546e7a">serverContext()</text>
+<text x="546" y="308" font-size="11" fill="#546e7a">→ SSLContext</text>
+<rect x="710" y="245" width="155" height="105" rx="8" fill="#ffffff" stroke="#455a64" stroke-width="2"/>
+<use href="#hwKey" x="726" y="262"/>
+<text x="726" y="300" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#263238">server.p12</text>
+<text x="726" y="318" font-size="11" fill="#546e7a">private key</text>
+<text x="726" y="334" font-size="11" fill="#546e7a">+ certificate</text>
+<line x1="708" y1="297" x2="694" y2="297" stroke="#78909c" stroke-width="2" marker-end="url(#hwArr)"/>
+<path d="M 560 243 L 500 212" fill="none" stroke="#78909c" stroke-width="2" marker-end="url(#hwArr)"/>
+</svg>

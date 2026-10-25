@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Two Wireshark captures of the same MiniKV session. With a plain TCP socket on port 6060, the bytes show the readable text SET password hunter2 and OK. With TLS on port 6443, the capture shows the Client Hello and Server Hello of the handshake and then Application Data records full of random bytes.">
+<defs>
+  <g id="pcEye">
+    <path d="M -12 0 Q 0 -10 12 0 Q 0 10 -12 0 Z" fill="none" stroke="#c62828" stroke-width="2"/>
+    <circle cx="0" cy="0" r="3.5" fill="#c62828"/>
+  </g>
+  <g id="pcLock">
+    <path d="M -6 -2 L -6 -7 A 6 6 0 0 1 6 -7 L 6 -2" fill="none" stroke="#2e7d32" stroke-width="2.2"/>
+    <rect x="-9" y="-2" width="18" height="13" rx="2" fill="#43a047"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="340" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">What an attacker sees in a network capture</text>
+
+<!-- ===== Plain ===== -->
+<rect x="20" y="50" width="420" height="275" rx="10" fill="#263238"/>
+<rect x="20" y="50" width="420" height="34" rx="10" fill="#ffebee"/>
+<rect x="20" y="70" width="420" height="14" fill="#ffebee"/>
+<use href="#pcEye" x="44" y="67"/>
+<text x="66" y="72" font-size="13" font-weight="bold" fill="#c62828">Plain TCP · tcp.port == 6060</text>
+<g font-family="Consolas, Menlo, monospace" font-size="12">
+  <text x="36" y="110" fill="#90a4ae">No.</text><text x="76" y="110" fill="#90a4ae">Info</text>
+  <text x="36" y="132" fill="#eceff1">1</text><text x="76" y="132" fill="#eceff1">52814 → 6060 [SYN]</text>
+  <text x="36" y="152" fill="#eceff1">4</text><text x="76" y="152" fill="#eceff1">6060 → 52814 Len=17</text>
+  <text x="36" y="172" fill="#eceff1">6</text><text x="76" y="172" fill="#eceff1">52814 → 6060 Len=21</text>
+  <text x="36" y="192" fill="#eceff1">8</text><text x="76" y="192" fill="#eceff1">6060 → 52814 Len=3</text>
+  <line x1="36" y1="206" x2="424" y2="206" stroke="#546e7a"/>
+  <text x="36" y="226" fill="#90a4ae">Follow TCP Stream</text>
+  <text x="36" y="250" fill="#90caf9">HELLO MiniKV 1.0</text>
+  <text x="36" y="272" fill="#ffcdd2" font-weight="bold">SET password hunter2</text>
+  <text x="36" y="294" fill="#90caf9">OK</text>
+</g>
+<rect x="250" y="56" width="176" height="22" rx="11" fill="#e53935"/>
+<text x="338" y="71" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">readable by anybody</text>
+
+<!-- ===== TLS ===== -->
+<rect x="460" y="50" width="420" height="275" rx="10" fill="#263238"/>
+<rect x="460" y="50" width="420" height="34" rx="10" fill="#e8f5e9"/>
+<rect x="460" y="70" width="420" height="14" fill="#e8f5e9"/>
+<use href="#pcLock" x="484" y="67"/>
+<text x="506" y="72" font-size="13" font-weight="bold" fill="#2e7d32">TLS · tcp.port == 6443</text>
+<g font-family="Consolas, Menlo, monospace" font-size="12">
+  <text x="476" y="110" fill="#90a4ae">No.</text><text x="516" y="110" fill="#90a4ae">Info</text>
+  <text x="476" y="132" fill="#eceff1">4</text><text x="516" y="132" fill="#eceff1">Client Hello</text>
+  <text x="476" y="152" fill="#eceff1">6</text><text x="516" y="152" fill="#eceff1">Server Hello, Change Cipher Spec</text>
+  <text x="476" y="172" fill="#eceff1">8</text><text x="516" y="172" fill="#eceff1">Application Data</text>
+  <text x="476" y="192" fill="#eceff1">10</text><text x="516" y="192" fill="#eceff1">Application Data</text>
+  <line x1="476" y1="206" x2="864" y2="206" stroke="#546e7a"/>
+  <text x="476" y="226" fill="#90a4ae">Application Data (bytes)</text>
+  <text x="476" y="250" fill="#a5d6a7">17 03 03 00 2a 9f 3a 1c 7e 0b d4 51</text>
+  <text x="476" y="272" fill="#a5d6a7">c8 22 e6 90 4b 7f 13 aa 05 6d e1 38</text>
+  <text x="476" y="294" fill="#a5d6a7">f1 0c 5e 92 bd 47 88 21 c3 0a 6e ...</text>
+</g>
+<rect x="716" y="56" width="150" height="22" rx="11" fill="#43a047"/>
+<text x="791" y="71" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">random bytes</text>
+</svg>

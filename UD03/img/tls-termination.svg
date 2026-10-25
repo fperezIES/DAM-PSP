@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="TLS termination. Browsers and mobile apps on the Internet connect with HTTPS to a reverse proxy, which has the certificate and decrypts the traffic. The proxy sends the requests through the internal network to three instances of the Java application, with plain HTTP or with TLS again. The Java application connects to its database with TLS.">
+<defs>
+  <marker id="ttArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#43a047"/></marker>
+  <marker id="ttArrG" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#78909c"/></marker>
+  <g id="ttLock">
+    <path d="M -5 -1 L -5 -5 A 5 5 0 0 1 5 -5 L 5 -1" fill="none" stroke="#2e7d32" stroke-width="2"/>
+    <rect x="-7.5" y="-1" width="15" height="11" rx="2" fill="#43a047"/>
+  </g>
+  <g id="ttClient">
+    <circle cx="0" cy="0" r="18" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <rect x="-8" y="-7" width="16" height="11" rx="1.5" fill="#ffffff" stroke="#1565c0" stroke-width="1.5"/>
+    <line x1="-4" y1="8" x2="4" y2="8" stroke="#1565c0" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g id="ttApp">
+    <rect x="0" y="0" width="150" height="40" rx="8" fill="#455a64"/>
+    <text x="75" y="25" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">Java application</text>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="330" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">TLS termination in a reverse proxy</text>
+
+<!-- Internet zone -->
+<rect x="20" y="50" width="200" height="265" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-dasharray="5 4"/>
+<text x="36" y="72" font-size="12" font-weight="bold" fill="#546e7a">Internet</text>
+<use href="#ttClient" x="80" y="120"/>
+<use href="#ttClient" x="80" y="185"/>
+<use href="#ttClient" x="80" y="250"/>
+<g font-size="12" fill="#263238"><text x="106" y="124">browser</text><text x="106" y="189">mobile app</text><text x="106" y="254">browser</text></g>
+
+<!-- HTTPS arrows -->
+<g stroke="#43a047" stroke-width="2.5">
+  <line x1="180" y1="120" x2="286" y2="170" marker-end="url(#ttArr)"/>
+  <line x1="190" y1="185" x2="286" y2="185" marker-end="url(#ttArr)"/>
+  <line x1="180" y1="250" x2="286" y2="200" marker-end="url(#ttArr)"/>
+</g>
+<use href="#ttLock" x="236" y="140"/>
+<text x="236" y="285" font-size="12" font-weight="bold" text-anchor="middle" fill="#2e7d32">HTTPS</text>
+
+<!-- Proxy -->
+<rect x="290" y="120" width="170" height="130" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<text x="375" y="146" font-size="13" font-weight="bold" text-anchor="middle" fill="#263238">Reverse proxy</text>
+<text x="375" y="164" font-size="11" text-anchor="middle" fill="#546e7a">Nginx · Caddy · load balancer</text>
+<rect x="310" y="178" width="130" height="26" rx="5" fill="#ffffff" stroke="#43a047"/>
+<text x="375" y="195" font-size="11" text-anchor="middle" fill="#2e7d32">certificate + private key</text>
+<text x="375" y="230" font-size="11" text-anchor="middle" fill="#263238">decrypts and forwards</text>
+
+<!-- Internal network -->
+<rect x="490" y="50" width="390" height="265" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-dasharray="5 4"/>
+<text x="506" y="72" font-size="12" font-weight="bold" fill="#546e7a">Internal network</text>
+<use href="#ttApp" x="540" y="90"/>
+<use href="#ttApp" x="540" y="165"/>
+<use href="#ttApp" x="540" y="240"/>
+<g stroke="#78909c" stroke-width="2.2" stroke-dasharray="6 4">
+  <line x1="462" y1="170" x2="536" y2="112" marker-end="url(#ttArrG)"/>
+  <line x1="462" y1="185" x2="536" y2="185" marker-end="url(#ttArrG)"/>
+  <line x1="462" y1="200" x2="536" y2="258" marker-end="url(#ttArrG)"/>
+</g>
+<text x="506" y="298" font-size="11" fill="#546e7a">HTTP, or TLS again if the internal network is not trusted</text>
+
+<!-- Database -->
+<g fill="#e3f2fd" stroke="#1e88e5" stroke-width="2">
+  <path d="M 790 160 L 790 206 A 30 9 0 0 0 850 206 L 850 160"/>
+  <ellipse cx="820" cy="160" rx="30" ry="9"/>
+  <path d="M 790 176 A 30 9 0 0 0 850 176 M 790 192 A 30 9 0 0 0 850 192" fill="none"/>
+</g>
+<text x="820" y="236" font-size="12" text-anchor="middle" fill="#263238">database</text>
+<g stroke="#43a047" stroke-width="2.2">
+  <line x1="692" y1="112" x2="786" y2="168" marker-end="url(#ttArr)"/>
+  <line x1="692" y1="185" x2="786" y2="185" marker-end="url(#ttArr)"/>
+  <line x1="692" y1="258" x2="786" y2="202" marker-end="url(#ttArr)"/>
+</g>
+<use href="#ttLock" x="742" y="128"/>
+<text x="745" y="262" font-size="11" font-weight="bold" fill="#2e7d32">TLS</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="TCP is a stream of bytes. The client writes two messages: SET city Alicante followed by a newline, and GET city followed by a newline. TCP can deliver the bytes in three pieces that do not match the messages: SET ci, then ty Alicante newline GE, then T city newline. readLine joins the pieces and cuts them at each newline, so the server gets the two original messages.">
+<defs>
+  <marker id="sfArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#546e7a"/></marker>
+  <g id="sfNl">
+    <rect x="0" y="0" width="26" height="22" rx="4" fill="#455a64"/>
+    <text x="13" y="16" font-size="12" font-weight="bold" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#ffffff">\n</text>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="360" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">TCP is a stream of bytes, not of messages</text>
+
+<!-- Row labels -->
+<g font-size="13" font-weight="bold" fill="#263238">
+  <text x="20" y="82">The client writes</text>
+  <text x="20" y="182">TCP delivers</text>
+  <text x="20" y="282">readLine() returns</text>
+</g>
+<g font-size="12" fill="#546e7a">
+  <text x="20" y="100">two messages</text>
+  <text x="20" y="200">pieces of any size</text>
+  <text x="20" y="300">complete lines</text>
+</g>
+
+<!-- Row 1: two messages -->
+<g font-family="Consolas, Menlo, monospace" font-size="14" fill="#263238">
+  <rect x="190" y="65" width="250" height="40" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="204" y="90">SET city Alicante</text>
+  <use href="#sfNl" x="404" y="74"/>
+  <rect x="460" y="65" width="140" height="40" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="474" y="90">GET city</text>
+  <use href="#sfNl" x="564" y="74"/>
+</g>
+
+<line x1="395" y1="112" x2="395" y2="156" stroke="#546e7a" stroke-width="2" marker-end="url(#sfArr)"/>
+
+<!-- Row 2: pieces -->
+<g font-family="Consolas, Menlo, monospace" font-size="14" fill="#263238">
+  <rect x="190" y="165" width="80" height="40" rx="6" fill="#ffffff" stroke="#1e88e5" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="202" y="190">SET ci</text>
+  <rect x="285" y="165" width="200" height="40" rx="6" fill="#ffffff" stroke="#1e88e5" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="297" y="190">ty Alicante</text>
+  <use href="#sfNl" x="401" y="174"/>
+  <text x="434" y="190">GE</text>
+  <rect x="500" y="165" width="120" height="40" rx="6" fill="#ffffff" stroke="#1e88e5" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="512" y="190">T city</text>
+  <use href="#sfNl" x="580" y="174"/>
+</g>
+<g font-size="11" fill="#546e7a" text-anchor="middle">
+  <text x="230" y="222">piece 1</text>
+  <text x="385" y="222">piece 2</text>
+  <text x="560" y="222">piece 3</text>
+</g>
+
+<line x1="395" y1="232" x2="395" y2="256" stroke="#546e7a" stroke-width="2" marker-end="url(#sfArr)"/>
+
+<!-- Row 3: lines -->
+<g font-family="Consolas, Menlo, monospace" font-size="14" fill="#263238">
+  <rect x="190" y="265" width="250" height="40" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="204" y="290">"SET city Alicante"</text>
+  <rect x="460" y="265" width="140" height="40" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="474" y="290">"GET city"</text>
+</g>
+
+<!-- Side explanation -->
+<rect x="650" y="65" width="230" height="240" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<text x="666" y="92" font-size="13" font-weight="bold" fill="#263238">Framing with a delimiter</text>
+<g font-size="12" fill="#263238">
+  <text x="666" y="120">Each message ends with</text>
+  <text x="666" y="138">a newline.</text>
+  <text x="666" y="168">The pieces depend on the</text>
+  <text x="666" y="186">network, not on your code.</text>
+  <text x="666" y="216"><tspan font-family="Consolas, Menlo, monospace">readLine()</tspan> waits until</text>
+  <text x="666" y="234">a full line has arrived</text>
+  <text x="666" y="252">and removes the newline.</text>
+</g>
+<use href="#sfNl" x="666" y="270"/>
+<text x="700" y="286" font-size="12" fill="#546e7a">= end of message</text>
+<text x="20" y="340" font-size="12" fill="#546e7a">The pieces in this figure are an example: the same two messages can arrive in one piece or in many.</text>
+</svg>

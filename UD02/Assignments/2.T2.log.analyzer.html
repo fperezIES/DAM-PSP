@@ -774,23 +774,54 @@
 <p>The project uses Java 21 or later. It does not need any external library. You need about 200 MB of free disk space for the log.</p>
 </div>
 <h3 id="22-generate-your-log">⁠2.2. Generate your log<a class="headerlink" href="#22-generate-your-log" title="Permanent link">&para;</a></h3>
-<p>Each student analyzes a <strong>different log</strong>. The class <code>LogGenerator</code> creates it from a number called the <strong>seed</strong>: the same seed always generates exactly the same file. Use as seed <strong>your number in the class list</strong> (your teacher publishes it in Aules).</p>
-<p>From a terminal, in the <code>log-analyzer</code> folder (replace <code>17</code> with your number):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;17&quot;</span>
+<p>Each student analyzes a <strong>different log</strong>. The class <code>LogGenerator</code> creates it from a number called the <strong>seed</strong>: the same seed always generates exactly the same file. Use as seed <strong>your NIA</strong> (<em>Número de Identificación del Alumnado</em>, the student identification number), for example <code>10976831</code>.</p>
+<p>Run it with Maven (replace <code>10976831</code> with your NIA):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">IntelliJ IDEA</label><label for="__tabbed_1_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Open the <strong>Maven</strong> window (the <strong>m</strong> icon on the right) and click <strong>Execute Maven Goal</strong> (or press <span class="keys"><kbd class="key-control">Ctrl</kbd></span> twice). Write this command and press <span class="keys"><kbd class="key-enter">Enter</kbd></span>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn compile exec:java -Dexec.args=10976831
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>access.log: 2,000,000 lines, 173 MB, generated in 768 ms (seed 17)
+<p>IntelliJ IDEA uses its own Maven and the JDK of the project, so you do not need to install anything else. The command runs in the <code>log-analyzer</code> folder.</p>
+</div>
+<div class="tabbed-block">
+<p>You need Maven installed and Java in the <code>PATH</code> (or <code>JAVA_HOME</code> set). In the <code>log-analyzer</code> folder:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;10976831&quot;</span>
+</span></code></pre></div>
+<p>In <strong>PowerShell</strong> (the default terminal in Windows and in IntelliJ IDEA), put quotes around the whole argument, or PowerShell splits it at the dot:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">mvn</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.args=10976831&quot;</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>The output is similar to this one:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>access.log: 2,000,000 lines, 173 MB, generated in 992 ms (seed 10976831)
 </span></code></pre></div>
 <p>The file <code>access.log</code> appears in the project folder. Open it with a text editor that can open big files (or look at the first lines with <code>head access.log</code> in Linux and macOS).</p>
 <div class="admonition tip">
 <p class="admonition-title">Running the other classes</p>
 <p>All the commands of this assignment run from the <code>log-analyzer</code> folder, because the programs look for <code>access.log</code> in the current folder. To run another class with <code>main()</code>, add <code>-Dexec.mainClass</code>, and to give it arguments, add <code>-Dexec.args</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.logs.ChunkAnalyzer<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;4 unsafe&quot;</span>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">IntelliJ IDEA</label><label for="__tabbed_2_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>In <strong>Execute Maven Goal</strong>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mvn compile exec:java -Dexec.mainClass=psp.logs.ChunkAnalyzer -Dexec.args=&quot;4 unsafe&quot;
 </span></code></pre></div>
-<p>In IntelliJ IDEA, you can also run the class with the green arrow and write the arguments in <strong>Run → Edit Configurations… → Program arguments</strong>. Check that the <strong>Working directory</strong> is the <code>log-analyzer</code> folder.</p>
+<p>You can also run the class with the green arrow and write the arguments in <strong>Run → Edit Configurations… → Program arguments</strong>. Check that the <strong>Working directory</strong> is the <code>log-analyzer</code> folder.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.logs.ChunkAnalyzer<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;4 unsafe&quot;</span>
+</span></code></pre></div>
+<p>In PowerShell:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">mvn</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.mainClass=psp.logs.ChunkAnalyzer&quot;</span> <span class="s2">&quot;-Dexec.args=4 unsafe&quot;</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
 </div>
 <h3 id="23-format-of-the-log">⁠2.3. Format of the log<a class="headerlink" href="#23-format-of-the-log" title="Permanent link">&para;</a></h3>
 <p>Each line of <code>access.log</code> is a request. The format is similar to the <em>Common Log Format</em> of Apache and Nginx, with the response time at the end:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>49.169.199.18 - - [12/Oct/2026:00:00:03 +0200] &quot;GET /login HTTP/1.1&quot; 200 27443 143
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>49.169.199.18 - - [12/Oct/2026:00:00:03 +0200] &quot;GET /login HTTP/1.1&quot; 200 27443 143
 </span></code></pre></div>
 <table>
 <thead>
@@ -936,21 +967,21 @@
 </li>
 <li>
 <p><strong>Get the correct result.</strong> Run <code>SequentialAnalyzer</code>. It analyzes the log with only one thread, prints the statistics and saves them in <code>expected.txt</code>. The concurrent versions compare their result with this file.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Lines:            2,000,000
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Requests:         1,998,005
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Malformed lines:  1,995
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Bytes sent:       69,406,846,257
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Slowest request:  29,680 ms
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>Status codes:     200=1,732,384 302=3,359 304=199,620 401=3,352 403=7,996 404=46,898 500=4,396
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>Requests per hour:
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  00h    34,285  01h    22,725  02h    11,343  03h    11,478  04h    11,357  05h    11,339
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>  ...
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>Top 5 IPs:
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>  186.203.178.5    117,112
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>  ...
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>Correct result saved in expected.txt
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>Reading: 199 ms | processing: 1,374 ms | total: 1,573 ms
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Lines:            2,000,000
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Requests:         1,998,005
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Malformed lines:  1,995
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Bytes sent:       69,406,846,257
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Slowest request:  29,680 ms
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>Status codes:     200=1,732,384 302=3,359 304=199,620 401=3,352 403=7,996 404=46,898 500=4,396
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>Requests per hour:
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>  00h    34,285  01h    22,725  02h    11,343  03h    11,478  04h    11,357  05h    11,339
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>  ...
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>Top 5 IPs:
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>  186.203.178.5    117,112
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>  ...
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>Correct result saved in expected.txt
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>Reading: 199 ms | processing: 1,374 ms | total: 1,573 ms
 </span></code></pre></div>
 <p>Your numbers are different: your log is different. Write down the processing time: you will compare it with the concurrent versions.</p>
 </li>
@@ -969,17 +1000,17 @@
 <p>The threads only <strong>read</strong> the list <code>lines</code>: nobody changes it while they work. Shared data that nobody changes is always thread-safe. The same happens with <code>LogParser</code>: it has no attributes that change, and the classes that it uses (<code>Pattern</code> and <code>DateTimeFormatter</code>) are thread-safe. The problem is the <strong>statistics</strong>: all the threads change them.</p>
 </div>
 <p><strong>Check:</strong> run <code>ChunkAnalyzer</code> with the arguments <code>4 unsafe</code> (4 threads and <code>UnsafeStats</code>). The program is faster, but the result is wrong. You will probably see exceptions like this one, and a long list of differences:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Analyzing 2,000,000 lines with 4 threads and unsafe stats
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Exception in thread &quot;Worker-2&quot; java.util.ConcurrentModificationException
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    at java.base/java.util.HashMap.merge(HashMap.java:1394)
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    at psp.logs.UnsafeStats.add(UnsafeStats.java:26)
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    ...
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>15:29:29.856 [Worker-4  ] processed 500,000 lines
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>Check: the result is different from the sequential version -&gt; ERROR
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>  expected: Lines:            2,000,000
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>  actual:   Lines:            500,919
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>  ...
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Analyzing 2,000,000 lines with 4 threads and unsafe stats
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Exception in thread &quot;Worker-2&quot; java.util.ConcurrentModificationException
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    at java.base/java.util.HashMap.merge(HashMap.java:1394)
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    at psp.logs.UnsafeStats.add(UnsafeStats.java:26)
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    ...
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>15:29:29.856 [Worker-4  ] processed 500,000 lines
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>Check: the result is different from the sequential version -&gt; ERROR
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>  expected: Lines:            2,000,000
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  actual:   Lines:            500,919
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>  ...
 </span></code></pre></div>
 <p>Run it several times, also with 2 threads. Save some of these outputs for the documentation.</p>
 <h3 id="32-level-2-thread-safe-statistics">⁠3.2. Level 2: Thread-safe statistics<a class="headerlink" href="#32-level-2-thread-safe-statistics" title="Permanent link">&para;</a></h3>
@@ -1026,14 +1057,14 @@
 <p><code>process(line)</code> (in <code>Stats</code>) first parses the line and then calls <code>add()</code>. Parsing is the slow part, and it does not use shared data, so it runs <strong>outside</strong> the lock. Do not make <code>process()</code> synchronized, and do not parse inside <code>add()</code>: the threads would wait for each other all the time, and the program would be as slow as with one thread.</p>
 </div>
 <p><strong>Check:</strong> with both types of statistics, the result is the same as the sequential version:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Analyzing 2,000,000 lines with 4 threads and sync stats
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>15:29:30.790 [Worker-3  ] processed 500,000 lines
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>15:29:30.790 [Worker-2  ] processed 500,000 lines
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>15:29:30.790 [Worker-4  ] processed 500,000 lines
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>15:29:30.790 [Worker-1  ] processed 500,000 lines
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>...
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>Check: same result as the sequential version -&gt; OK
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>Reading: 204 ms | processing: 674 ms | total: 878 ms
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Analyzing 2,000,000 lines with 4 threads and sync stats
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>15:29:30.790 [Worker-3  ] processed 500,000 lines
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>15:29:30.790 [Worker-2  ] processed 500,000 lines
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>15:29:30.790 [Worker-4  ] processed 500,000 lines
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>15:29:30.790 [Worker-1  ] processed 500,000 lines
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>...
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>Check: same result as the sequential version -&gt; OK
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>Reading: 204 ms | processing: 674 ms | total: 878 ms
 </span></code></pre></div>
 <h3 id="33-level-3-a-producer-consumer-pipeline">⁠3.3. Level 3: A producer-consumer pipeline<a class="headerlink" href="#33-level-3-a-producer-consumer-pipeline" title="Permanent link">&para;</a></h3>
 <p><code>ChunkAnalyzer</code> reads the whole file in memory before it starts. With 173 MB it works, but a real log can have 50 GB. A <strong>pipeline</strong> solves it: one thread reads the file line by line and sends the lines to the workers through a queue with limited space, while the workers analyze them. It is the producer-consumer pattern of <a href="../4.thread.synchronization.html#45-coordinating-threads-wait-and-notify">section 4.5</a>.</p>
@@ -1087,30 +1118,30 @@
 <p>If the reader cannot read the file and finishes without sending them, the workers wait in <code>take()</code> forever, and the program never ends. A producer must always tell the consumers that it has finished.</p>
 </div>
 <p><strong>Check:</strong> run <code>PipelineAnalyzer</code> with <code>4 sync</code>. The result is <code>OK</code>, and the output is similar to this one:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>15:29:38.085 [main      ] analyzing access.log with 4 workers and sync stats (delay: 0 ms, limit: 60 s)
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>15:29:38.595 [main      ] read 1,386,000 | analyzed 1,374,526 | buffer 10/10 | Reader RUNNABLE | workers: RUNNABLE=3 BLOCKED=1
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>15:29:38.735 [Reader    ] finished: 2,000,000 lines read
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>15:29:38.736 [Worker-3  ] no more lines: 502,000 lines processed
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>15:29:38.737 [Worker-2  ] no more lines: 502,000 lines processed
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>15:29:38.737 [Worker-4  ] no more lines: 495,000 lines processed
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>15:29:38.737 [Worker-1  ] no more lines: 501,000 lines processed
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>Worker-1 processed 501,000 lines
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>Worker-2 processed 502,000 lines
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>Worker-3 processed 502,000 lines
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>Worker-4 processed 495,000 lines
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>The reader waited 967 times (buffer full) and the workers waited 11 times (buffer empty)
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>...
-</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>Check: same result as the sequential version -&gt; OK
-</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>Total: 670 ms
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>15:29:38.085 [main      ] analyzing access.log with 4 workers and sync stats (delay: 0 ms, limit: 60 s)
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>15:29:38.595 [main      ] read 1,386,000 | analyzed 1,374,526 | buffer 10/10 | Reader RUNNABLE | workers: RUNNABLE=3 BLOCKED=1
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>15:29:38.735 [Reader    ] finished: 2,000,000 lines read
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>15:29:38.736 [Worker-3  ] no more lines: 502,000 lines processed
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>15:29:38.737 [Worker-2  ] no more lines: 502,000 lines processed
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>15:29:38.737 [Worker-4  ] no more lines: 495,000 lines processed
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>15:29:38.737 [Worker-1  ] no more lines: 501,000 lines processed
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>Worker-1 processed 501,000 lines
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>Worker-2 processed 502,000 lines
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>Worker-3 processed 502,000 lines
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>Worker-4 processed 495,000 lines
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>The reader waited 967 times (buffer full) and the workers waited 11 times (buffer empty)
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>...
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>Check: same result as the sequential version -&gt; OK
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>Total: 670 ms
 </span></code></pre></div>
 <p>Now check the cancellation: run it with <code>4 sync 10 1</code> (each worker waits 10 ms after each batch, and the limit is 1 second). The program must finish by itself in about one second:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>15:35:28.299 [main      ] read 282,000 | analyzed 272,000 | buffer 10/10 | Reader WAITING | workers: TIMED_WAITING=4
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>15:35:28.300 [main      ] time limit reached: cancelling the analysis
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>15:35:28.300 [Worker-4  ] interrupted while waiting or sleeping, after 67,000 lines
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>15:35:28.301 [Reader    ] interrupted after reading 282,000 lines
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>...
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>CANCELLED after 1,039 ms: only 272,000 lines analyzed
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>15:35:28.299 [main      ] read 282,000 | analyzed 272,000 | buffer 10/10 | Reader WAITING | workers: TIMED_WAITING=4
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>15:35:28.300 [main      ] time limit reached: cancelling the analysis
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>15:35:28.300 [Worker-4  ] interrupted while waiting or sleeping, after 67,000 lines
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>15:35:28.301 [Reader    ] interrupted after reading 282,000 lines
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>...
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>CANCELLED after 1,039 ms: only 272,000 lines analyzed
 </span></code></pre></div>
 <h3 id="34-level-4-optional-other-solutions">⁠3.4. Level 4 (optional): Other solutions<a class="headerlink" href="#34-level-4-optional-other-solutions" title="Permanent link">&para;</a></h3>
 <p>Choose one or both:</p>
@@ -1168,14 +1199,14 @@
 <li>Run <code>PipelineAnalyzer</code> three times with <code>8 sync</code> and three times with <code>8 concurrent</code>, and look at the progress lines. How many workers are <code>BLOCKED</code> in each case? With <code>concurrent</code> stats there are fewer, but there are some: which other locks do the workers share?</li>
 <li>
 <p>Run it with <code>4 sync 10</code>. Now it takes several seconds. While it runs, get a thread dump:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">IntelliJ IDEA</label><label for="__tabbed_1_2">Terminal</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">IntelliJ IDEA</label><label for="__tabbed_3_2">Terminal</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>In the <strong>Run</strong> window, click <strong>Dump Threads</strong> (the camera icon; in the new UI it may be inside the <strong>⋮</strong> menu).</p>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>jps<span class="w"> </span>-l<span class="w">                    </span><span class="c1"># find the PID of psp.logs.PipelineAnalyzer (or of Maven)</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>jcmd<span class="w"> </span><span class="m">12345</span><span class="w"> </span>Thread.print<span class="w">   </span><span class="c1"># replace 12345 with that PID</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>jps<span class="w"> </span>-l<span class="w">                    </span><span class="c1"># find the PID of psp.logs.PipelineAnalyzer (or of Maven)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>jcmd<span class="w"> </span><span class="m">12345</span><span class="w"> </span>Thread.print<span class="w">   </span><span class="c1"># replace 12345 with that PID</span>
 </span></code></pre></div>
 </div>
 </div>

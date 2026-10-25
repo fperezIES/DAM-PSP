@@ -1,0 +1,1096 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD03/Assignments/3.T2.https.web.server.html">
+      
+      
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+    
+    
+      
+        <title>⁠Assignment 3.T2: HTTPS for the Mini Web Server - Service and Process Programming</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#assignment-3t2-https-for-the-mini-web-server" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Service and Process Programming" class="md-header__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Service and Process Programming
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠Assignment 3.T2: HTTPS for the Mini Web Server
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Service and Process Programming" class="md-nav__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Service and Process Programming
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DAM - Service and Process Programming
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD01
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            UD01
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Initial Setup: Preparing Your Development Environment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Functional Programming in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Managing Collections with Streams
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    4.JavaFX
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            4.JavaFX
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. First steps with JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. JavaFX application development
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Building complex JavaFX applications
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD02
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            UD02
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Introduction to Concurrent Programming
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. Process Management in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Threads in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. Thread Synchronization
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Modern Concurrency in Java
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Concurrency in JavaFX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="assignment-3t2-https-for-the-mini-web-server">⁠Assignment 3.T2: HTTPS for the Mini Web Server<a class="headerlink" href="#assignment-3t2-https-for-the-mini-web-server" title="Permanent link">&para;</a></h1>
+<p>In <a href="3.T1.mini.web.server.html">assignment 3.T1</a> you wrote a web server that any browser can use. But everything it sends travels as plain text: anybody on the same Wi-Fi network can read the pages and change them on the way. Today no public website works like that: browsers mark HTTP pages as <em>Not secure</em>, and many features only work with HTTPS.</p>
+<p>In this assignment you will add <strong>TLS</strong> to your server and to MiniCurl. You will create certificates, configure keystores, redirect HTTP to HTTPS, and check with real tools that the connection is really protected. You will also analyse which cryptographic algorithms protect each connection.</p>
+<p>This assignment is based on the notes <a href="../5.cryptography.html">5. Cryptography</a> and <a href="../6.secure.sockets.html">6. Secure Sockets with TLS</a>.</p>
+<p><img alt="HTTPS for the mini web server: the browser and MiniCurl connect to port 8443 with TLS, using the certificate and the private key of the keystore; a browser that connects to port 8080 with plain HTTP receives a redirect 301 to the same path over HTTPS" src="../img/https-web-server.svg" /></p>
+<h2 id="1-learning-goals">⁠1. Learning Goals<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
+<p>When you finish this assignment you will be able to:</p>
+<ul>
+<li>Create a key pair and a certificate with <code>keytool</code>, with the right names (SAN), and store them in a PKCS12 keystore.</li>
+<li>Protect a TCP server with TLS using <code>SSLContext</code> and <code>SSLServerSocket</code>, and accept only modern versions of the protocol.</li>
+<li>Write a TLS client that checks the certificate <strong>and</strong> the name of the server.</li>
+<li>Explain the warnings of the browser with a self-signed certificate, and get a trusted certificate for development with <code>mkcert</code>.</li>
+<li>Redirect HTTP to HTTPS without opening new security holes.</li>
+<li>Check that a connection is encrypted with <code>openssl s_client</code>, Wireshark and the developer tools of the browser, and identify the cryptographic algorithms of a TLS connection.</li>
+</ul>
+<h2 id="2-starting-point">⁠2. Starting Point<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
+<p>Continue with your project of <strong>3.T1</strong> (the levels 1 to 4 must work). If you could not finish it, ask your teacher for the solution of 3.T1 and start from it.</p>
+<p>Download these two files and add them to <code>src/main/java/psp/web</code>:</p>
+<ul>
+<li><a href="assets/https-web-server/TlsConfig.java"><code>TlsConfig.java</code></a>: creates the TLS contexts. The method for the clients is already written; you write the one for the server.</li>
+<li><a href="assets/https-web-server/TlsCheck.java"><code>TlsCheck.java</code></a>: checks your HTTPS server and your redirect, like <code>ServerCheck</code> did in 3.T1.</li>
+</ul>
+<p>You will also need:</p>
+<ul>
+<li><strong>OpenSSL</strong>, to inspect TLS connections. It is installed on Linux and macOS. On Windows, use the <em>Git Bash</em> terminal of Git for Windows, which includes it.</li>
+<li><strong>Wireshark</strong> (<a href="https://www.wireshark.org/download.html">wireshark.org</a>), for the experiments. On Windows, install Npcap with the option <em>Support loopback traffic</em>.</li>
+<li><strong>mkcert</strong> (<a href="https://github.com/FiloSottile/mkcert">github.com/FiloSottile/mkcert</a>), for level 4. On Windows you can install it with <code>winget install FiloSottile.mkcert</code>, on macOS with <code>brew install mkcert</code>, and on Linux download the binary from its <em>Releases</em> page.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Keys out of the repository</p>
+<p>The keystore contains the <strong>private key</strong> of your server. Add these lines to the <code>.gitignore</code> of your project, and never upload or submit <code>.p12</code> files:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>*.p12
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>*.pem
+</span></code></pre></div>
+</div>
+<h2 id="3-tasks">⁠3. Tasks<a class="headerlink" href="#3-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="31-level-1-the-server-over-https">⁠3.1. Level 1: The server over HTTPS<a class="headerlink" href="#31-level-1-the-server-over-https" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Certificate</strong> (TODO 1.1). From the folder of the project, create the keystore of the server and export its certificate, as in <a href="../6.secure.sockets.html#63-keystores-and-truststores">section 6.3 of the notes</a>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>keytool<span class="w"> </span>-genkeypair<span class="w"> </span>-alias<span class="w"> </span>server<span class="w"> </span>-keyalg<span class="w"> </span>EC<span class="w"> </span>-groupname<span class="w"> </span>secp256r1<span class="w"> </span>-validity<span class="w"> </span><span class="m">365</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">        </span>-dname<span class="w"> </span><span class="s2">&quot;CN=localhost&quot;</span><span class="w"> </span>-ext<span class="w"> </span><span class="s2">&quot;SAN=dns:localhost,ip:127.0.0.1&quot;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span>-keystore<span class="w"> </span>server.p12<span class="w"> </span>-storetype<span class="w"> </span>PKCS12<span class="w"> </span>-storepass<span class="w"> </span>changeit
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>keytool<span class="w"> </span>-exportcert<span class="w"> </span>-alias<span class="w"> </span>server<span class="w"> </span>-keystore<span class="w"> </span>server.p12<span class="w"> </span>-storepass<span class="w"> </span>changeit<span class="w"> </span>-rfc<span class="w"> </span>-file<span class="w"> </span>server.crt
+</span></code></pre></div>
+<p>Look at the certificate with <code>keytool -printcert -file server.crt</code> and find the owner, the issuer, the dates and the SAN.</p>
+</li>
+<li>
+<p><strong><code>TlsConfig.serverContext()</code></strong> (TODO 1.2). Load the keystore and create the <code>SSLContext</code> of the server.</p>
+</li>
+<li>
+<p><strong><code>WebServer.serve()</code></strong> (TODO 1.3). Change <code>WebServer</code> so that it can accept connections from a server socket that somebody else has created (a normal one or an <code>SSLServerSocket</code>):</p>
+<ul>
+<li>Add a method <code>public void serve(ServerSocket server, String mode, String url)</code> with the loop of <code>start()</code>. It closes the server socket at the end, and it prints the URL in the first line of the log.</li>
+<li><code>start(port, mode)</code> now only creates a normal <code>ServerSocket</code> and calls <code>serve()</code>.</li>
+</ul>
+<p><code>handle()</code> does not change at all: an <code>SSLSocket</code> is a <code>Socket</code>. TLS is invisible for HTTP.</p>
+</li>
+<li>
+<p><strong><code>SecureWebServer</code></strong> (TODO 1.4). A new class with a <code>main()</code> that:</p>
+<ul>
+<li>Reads the arguments: the HTTPS port (8443), the HTTP port (8080, for level 3), the folder (<code>www</code>) and the mode (<code>virtual</code>).</li>
+<li>Reads the path of the keystore from the environment variable <code>KEYSTORE</code> and its password from <code>KEYSTORE_PASSWORD</code>, with the default values <code>server.p12</code> and <code>changeit</code>. Never write a real password in the code.</li>
+<li>Creates the <code>SSLServerSocket</code> with the context of <code>TlsConfig</code> and accepts only <code>TlsConfig.PROTOCOLS</code> (TLS 1.3 and 1.2).</li>
+<li>Registers the shutdown hook (as in <code>WebServer</code>) and calls <code>serve()</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Check:</strong> start <code>SecureWebServer</code> and test it:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.SecureWebServer
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-v<span class="w"> </span>--cacert<span class="w"> </span>server.crt<span class="w"> </span>https://localhost:8443/
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>localhost:8443<span class="w"> </span>-CAfile<span class="w"> </span>server.crt
+</span></code></pre></div>
+<p><code>curl</code> must show the TLS handshake and the page, and <code>openssl</code> must end with <code>Verify return code: 0 (ok)</code> (type <code>GET / HTTP/1.0</code> and two <span class="keys"><kbd class="key-enter">Enter</kbd></span> to get a page, or <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> to quit). On Windows, write <code>curl.exe</code>.</p>
+<p>Then open <a href="https://localhost:8443/">https://localhost:8443/</a> in your browser. It shows a warning such as <em>Your connection is not private</em> (<code>NET::ERR_CERT_AUTHORITY_INVALID</code>). Take a screenshot, look at the details of the certificate, and continue to the page. Look at the console of the server: what did the browser do the first time?</p>
+<p>Finally, run <code>TlsCheck</code>: the checks of level 1 must pass.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.TlsCheck<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;8443 8080 server.crt&quot;</span>
+</span></code></pre></div>
+<h3 id="32-level-2-minicurl-over-https">⁠3.2. Level 2: MiniCurl over HTTPS<a class="headerlink" href="#32-level-2-minicurl-over-https" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong><code>https://</code> URLs</strong> (TODO 2.1). Accept the scheme <code>https</code>, with 443 as the default port.</li>
+<li><strong>Option <code>--cacert file</code></strong> (TODO 2.2). Like <code>curl --cacert</code>: the client trusts only the certificate of that PEM file. Without the option, it trusts the root CAs of the JDK. <code>TlsConfig.clientContext()</code> does both.</li>
+<li>
+<p><strong>TLS on the connection</strong> (TODO 2.3). After connecting the TCP socket with its timeout, start TLS on top of it:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">SSLSocket</span><span class="w"> </span><span class="n">ssl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">SSLSocket</span><span class="p">)</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSocketFactory</span><span class="p">().</span><span class="na">createSocket</span><span class="p">(</span><span class="n">tcp</span><span class="p">,</span><span class="w"> </span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+</span></code></pre></div>
+<p>With this method, Java sends the name of the host in the handshake (<strong>SNI</strong>, Server Name Indication), so that a server with many websites can choose the right certificate. Check the name of the server with <code>setEndpointIdentificationAlgorithm("HTTPS")</code> (review <a href="../6.secure.sockets.html#64-a-tls-server-and-client-in-java">section 6.4</a>) and call <code>startHandshake()</code>. Then use the <code>SSLSocket</code> instead of the TCP socket.
+4. <strong>Summary</strong> (TODO 2.4). Add the protocol and the cipher suite to the summary: <code>200 OK, 125 bytes in 31 ms (TLSv1.3, TLS_AES_256_GCM_SHA384)</code>. Catch <code>SSLException</code> in <code>main()</code> and print <code>TLS error:</code> and its message, without a stack trace.</p>
+</li>
+</ol>
+<p><strong>Check:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--cacert server.crt https://localhost:8443/notes.txt&quot;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;https://localhost:8443/notes.txt&quot;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;https://www.boe.es/&quot;</span>
+</span></code></pre></div>
+<p>The first command works. The second fails with <code>TLS error: ... PKIX path building failed</code>: without <code>--cacert</code>, MiniCurl does not trust your self-signed certificate. The third works without <code>--cacert</code>, because the CA of the BOE is in the truststore of the JDK. With Internet access, try also these sites, which have broken certificates on purpose, and write down the error of each one:</p>
+<ul>
+<li><code>https://expired.badssl.com/</code></li>
+<li><code>https://wrong.host.badssl.com/</code></li>
+<li><code>https://self-signed.badssl.com/</code></li>
+</ul>
+<h3 id="33-level-3-redirect-http-to-https">⁠3.3. Level 3: Redirect HTTP to HTTPS<a class="headerlink" href="#33-level-3-redirect-http-to-https" title="Permanent link">&para;</a></h3>
+<p>Users write <code>localhost:8080</code> or follow old links with <code>http://</code>. A secure website answers every HTTP request with a <strong>redirect</strong> to the same address with HTTPS.</p>
+<ol>
+<li>
+<p><strong><code>RedirectServer</code></strong> (TODO 3.1). A new class with a plain <code>ServerSocket</code> on the HTTP port (8080) that answers every request with <code>301 Moved Permanently</code> and the header <code>Location</code> with the same target over HTTPS:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>GET /gallery.html?x=1 HTTP/1.1          (port 8080)
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>HTTP/1.1 301 Moved Permanently
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Location: https://localhost:8443/gallery.html?x=1
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Content-Type: text/html; charset=utf-8
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>...
+</span></code></pre></div>
+<p>Reuse <code>HttpRequest</code>, <code>HttpResponse</code> and <code>AccessLog</code>, and attend each connection in a virtual thread, with a read timeout. The body is a small page with a link to the new address, for very old clients.</p>
+</li>
+<li>
+<p><strong>Secure programming</strong> (TODO 3.2). The target and the headers come from the client, so an attacker controls them:</p>
+<ul>
+<li><strong>Do not build the address with the <code>Host</code> header.</strong> An attacker could send <code>Host: evil.example</code> and use your server to redirect people to another site. Use a fixed name (<code>localhost</code>), received in the constructor.</li>
+<li><strong>Reject control characters.</strong> The target goes into a header of the response. If it contained the character <code>\r</code>, an attacker could add their own headers to your response (<em>HTTP response splitting</em>). A target that does not start with <code>/</code> or that has a character below <code>0x20</code> (or <code>0x7f</code>) is a 400 error.</li>
+</ul>
+</li>
+<li>
+<p><strong>Start both servers</strong> (TODO 3.3). <code>SecureWebServer</code> starts the <code>RedirectServer</code> in its own thread before calling <code>serve()</code>, and the shutdown hook stops both.</p>
+</li>
+</ol>
+<p><strong>Check:</strong> open <a href="http://localhost:8080/about.html">http://localhost:8080/about.html</a> in the browser: the address bar must change to <code>https://localhost:8443/about.html</code>. Check it with <code>curl -v http://localhost:8080/about.html</code> and with MiniCurl <code>-i</code>. All the checks of <code>TlsCheck</code> up to level 3 must pass.</p>
+<h3 id="34-level-4-a-trusted-certificate-with-mkcert">⁠3.4. Level 4: A trusted certificate with <code>mkcert</code><a class="headerlink" href="#34-level-4-a-trusted-certificate-with-mkcert" title="Permanent link">&para;</a></h3>
+<p>The browser warns because nobody trusts a self-signed certificate. For development, <code>mkcert</code> creates a <strong>local CA</strong>, installs it in the trust stores of your computer and issues certificates signed by it (<a href="../6.secure.sockets.html#66-tls-in-the-real-world">section 6.6</a>).</p>
+<ol>
+<li>
+<p>Install the local CA (once). If you want Java to trust it too, the environment variable <code>JAVA_HOME</code> must point to your JDK when you run it:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>mkcert<span class="w"> </span>-install
+</span></code></pre></div>
+</li>
+<li>
+<p>Create a keystore for <code>localhost</code>. <code>mkcert</code> creates the file <code>localhost+2.p12</code> with the password <code>changeit</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>mkcert<span class="w"> </span>-pkcs12<span class="w"> </span>localhost<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>::1
+</span></code></pre></div>
+</li>
+<li>
+<p>Start the server with that keystore, without changing the code:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nv">KEYSTORE</span><span class="o">=</span>localhost+2.p12<span class="w"> </span>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.SecureWebServer
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$env:KEYSTORE</span><span class="p">=</span><span class="s2">&quot;localhost+2.p12&quot;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">mvn</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.mainClass=psp.web.SecureWebServer&quot;</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Open <a href="https://localhost:8443/">https://localhost:8443/</a>: the browser shows the padlock, without warnings. Take a screenshot of the page and of the details of the certificate (who issued it?). Close the browser completely and open it again if it remembers the old certificate.</p>
+</li>
+</ol>
+<p><strong>Check:</strong> run <code>TlsCheck</code> with the root certificate of mkcert, the file <code>rootCA.pem</code> of the folder that <code>mkcert -CAROOT</code> shows. If <code>mkcert -install</code> found your JDK, the check of level 4 passes too.</p>
+<div class="admonition warning">
+<p class="admonition-title">The local CA is yours only</p>
+<p>The CA of <code>mkcert</code> is trusted only on <strong>your</strong> computer: other people's browsers would show the same warning as before. And its private key (<code>rootCA-key.pem</code>, in the folder of <code>mkcert -CAROOT</code>) can sign certificates for <strong>any</strong> website that your computer will trust. Never share it, and never copy it to another computer. When you finish the course, you can remove it with <code>mkcert -uninstall</code>.</p>
+</div>
+<h3 id="35-level-5-optional-improvements">⁠3.5. Level 5 (optional): Improvements<a class="headerlink" href="#35-level-5-optional-improvements" title="Permanent link">&para;</a></h3>
+<p>Choose one or more:</p>
+<ol>
+<li><strong><code>ETag</code> with SHA-256.</strong> Add to each file response the header <code>ETag: "&lt;SHA-256 of the file in hexadecimal&gt;"</code>. When a request has the header <code>If-None-Match</code> with the same value, answer <code>304 Not Modified</code> without a body. Check it in the <em>Network</em> tab of the browser (reload the page) and explain why the hash works as a version of the file.</li>
+<li><strong><code>/status</code> only for the administrator, with mutual TLS.</strong> Create a client certificate for <code>CN=admin</code> and a truststore for the server with it. Call <code>setWantClientAuth(true)</code> on the server socket (the client certificate is optional) and answer <code>/status</code> only if the client sent a certificate with that name (<code>getSession().getPeerPrincipal()</code>), and 403 if not. Test it with <code>curl --cert</code> (convert the key with <code>openssl pkcs12</code>) or with a client in Java. Review <a href="../6.secure.sockets.html#66-tls-in-the-real-world">exercise 3 of file 6</a>.</li>
+<li><strong>HSTS.</strong> Add the header <code>Strict-Transport-Security: max-age=300</code> to the HTTPS responses. Find out what it does, why websites use it, and why <code>max-age</code> should be short while you test.</li>
+</ol>
+<h2 id="4-experiments">⁠4. Experiments<a class="headerlink" href="#4-experiments" title="Permanent link">&para;</a></h2>
+<p>Do these experiments with the finished program (level 3 at least). You need the results for the documentation.</p>
+<ol>
+<li>
+<p><strong>What can an attacker see?</strong> Capture with Wireshark the loopback interface while you load <code>/about.html</code> with MiniCurl, first over HTTP with the <code>WebServer</code> of 3.T1 on port 8080, and then over HTTPS with <code>SecureWebServer</code> on port 8443. Do not run both at the same time: the redirect of <code>SecureWebServer</code> also uses port 8080. Use the display filters <code>tcp.port == 8080</code> and <code>tcp.port == 8443</code>. Take screenshots of <em>Follow &gt; TCP Stream</em> in both cases. Can you read the page? Can you see the name <code>localhost</code> in the HTTPS capture? (Look at the <code>Client Hello</code>: it is the SNI.)</p>
+</li>
+<li>
+<p><strong>The handshake.</strong> Run <code>openssl s_client -connect localhost:8443 -CAfile server.crt -brief</code> and write down the protocol, the cipher suite, the key exchange (the line <em>Peer Temp Key</em>, for example <code>X25519</code>) and the signature type. Run MiniCurl with the option <code>-Djavax.net.debug=ssl:handshake</code> of the JVM and find in the output the <code>ClientHello</code> and the <code>ServerHello</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nv">MAVEN_OPTS</span><span class="o">=</span><span class="s2">&quot;-Djavax.net.debug=ssl:handshake&quot;</span><span class="w"> </span>mvn<span class="w"> </span>-q<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--cacert server.crt https://localhost:8443/&quot;</span>
+</span></code></pre></div>
+<p>On Windows PowerShell, first run <code>$env:MAVEN_OPTS="-Djavax.net.debug=ssl:handshake"</code>.</p>
+</li>
+<li>
+<p><strong>Errors.</strong> Provoke these errors, and write down the message and the side (client or server) where it appears:</p>
+<ol>
+<li>MiniCurl to <code>https://localhost:8443/</code> without <code>--cacert</code>.</li>
+<li>MiniCurl with <code>--cacert server.crt</code> to <code>https://&lt;name of your computer&gt;:8443/</code> (the result of the command <code>hostname</code>).</li>
+<li>MiniCurl with <code>http://localhost:8443/</code> (plain HTTP to the HTTPS port).</li>
+<li><code>SecureWebServer</code> with <code>KEYSTORE_PASSWORD=wrong</code>.</li>
+<li>The three sites of <code>badssl.com</code> of level 2.</li>
+</ol>
+</li>
+<li>
+<p><strong>The browser.</strong> In the developer tools, tab <em>Security</em> (Chrome) or by clicking the padlock (Firefox), find the protocol, the key exchange and the cipher of the connection with the certificate of <code>mkcert</code>. Are they the same as in experiment 2?</p>
+</li>
+</ol>
+<h2 id="5-documentation">⁠5. Documentation<a class="headerlink" href="#5-documentation" title="Permanent link">&para;</a></h2>
+<p>Add a section <em>HTTPS</em> to the <code>README.md</code> of your project with:</p>
+<ol>
+<li>The output of <code>keytool -printcert -file server.crt</code> (the first lines, until the extensions) and of <code>TlsCheck</code>.</li>
+<li>The outputs of MiniCurl of level 2, including the errors of <code>badssl.com</code>.</li>
+<li>The screenshots: the warning of the browser with the self-signed certificate, the redirect of level 3, and the padlock with <code>mkcert</code> (level 4).</li>
+<li>The results of the experiments: the Wireshark screenshots, the data of the handshake and the table of errors.</li>
+<li>Short answers to these questions:<ol>
+<li>Explain each part of the cipher suite of your connection (for example <code>TLS_AES_256_GCM_SHA384</code>), and say which tool of file 5 each part is: what encrypts the data, what protects its integrity, and what derives the keys.</li>
+<li>The cipher suite does not say how the keys were exchanged and who signed what. Which algorithms did your connection use for the <strong>key exchange</strong> and for the <strong>signature</strong> of the server (experiment 2)? Why is the session key never sent through the network?</li>
+<li>Why did the browser show a warning with the certificate of <code>keytool</code>, but not with the one of <code>mkcert</code>? What did <code>mkcert -install</code> change in your computer?</li>
+<li>What would happen if MiniCurl did not call <code>setEndpointIdentificationAlgorithm("HTTPS")</code>? And if it used a <code>TrustManager</code> that accepts every certificate? Describe an attack in each case.</li>
+<li>Why must the redirect server not use the <code>Host</code> header, and why must it reject control characters?</li>
+<li>HTTPS hides the content, but not everything. Using your Wireshark captures, say what an attacker on the same network can still know about your visit to a website.</li>
+<li>Where is the private key of your server, and who can read it? How would you protect it in a real server?</li>
+</ol>
+</li>
+</ol>
+<h2 id="6-submission-and-evaluation">⁠6. Submission and Evaluation<a class="headerlink" href="#6-submission-and-evaluation" title="Permanent link">&para;</a></h2>
+<p>Submit a <code>.zip</code> file with the project folder, <strong>without</strong> the <code>target</code> folder and <strong>without</strong> any <code>.p12</code> or <code>.pem</code> file. Include <code>server.crt</code> (it is public).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criteria</th>
+<th style="text-align: left;">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Level 1:</strong> correct certificate (with SAN), <code>TlsConfig.serverContext()</code>, <code>serve()</code> and <code>SecureWebServer</code>, only TLS 1.2 and 1.3, password from an environment variable.</td>
+<td style="text-align: left;">25%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 2:</strong> MiniCurl with HTTPS, <code>--cacert</code>, SNI and check of the name; clear TLS errors.</td>
+<td style="text-align: left;">20%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 3:</strong> redirect with the right <code>Location</code>, fixed host, control characters rejected; both servers stop in order.</td>
+<td style="text-align: left;">15%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 4:</strong> trusted certificate with <code>mkcert</code>, used without changing the code.</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Experiments and documentation:</strong> README with the outputs, screenshots and answers, especially the analysis of the cryptography of the connection.</td>
+<td style="text-align: left;">20%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Code quality:</strong> clear names, no repeated code, no passwords or keys in the code or in the <code>.zip</code>.</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Optional level 5</strong></td>
+<td style="text-align: left;">up to +10%</td>
+</tr>
+</tbody>
+</table>
+<p>A submission with a private key (a <code>.p12</code> or <code>.pem</code> file other than <code>server.crt</code>) loses the 10% of code quality: in a real project, that key would have to be revoked.</p>
+<h2 id="7-references">⁠7. References<a class="headerlink" href="#7-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../5.cryptography.html">5. Cryptography</a> and <a href="../6.secure.sockets.html">6. Secure Sockets with TLS</a> (unit notes)</li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/security/java-secure-socket-extension-jsse-reference-guide.html">Oracle: JSSE Reference Guide</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/net/ssl/SSLSocketFactory.html">Java API: <code>SSLSocketFactory.createSocket(Socket, String, int, boolean)</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/keytool.html">Oracle: <code>keytool</code> command</a></li>
+<li><a href="https://github.com/FiloSottile/mkcert">mkcert</a></li>
+<li><a href="https://docs.openssl.org/master/man1/openssl-s_client/">OpenSSL: <code>s_client</code></a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections">MDN: Redirections in HTTP</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security">MDN: Strict-Transport-Security</a></li>
+<li><a href="https://owasp.org/www-community/attacks/HTTP_Response_Splitting">OWASP: HTTP Response Splitting</a></li>
+<li><a href="https://badssl.com/">badssl.com</a></li>
+<li><a href="https://tls13.xargs.org/">The Illustrated TLS 1.3 Connection</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

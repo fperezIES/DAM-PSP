@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Unit 3 slides (1/2): Sockets</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-title">
+<div class="unit">Service and Process Programming · Unit 3 · Slides 1/2</div>
+<h1>Sockets</h1>
+<p class="subtitle">Programs that talk through a network: clients and servers with TCP and UDP, protocols, and servers for many clients at the same time.</p>
+<div class="lo">
+<div><b>LO 3 · Sockets</b>Programs network communication mechanisms using sockets, analysing the execution scenario.</div>
+</div>
+</div>
+
+--
+
+## Roadmap
+
+<div class="cols c4">
+<div class="card blue">
+<h4><span class="ms">lan</span> 1. Network communication</h4>
+Client and server, IP and ports, tools, communication models.
+</div>
+<div class="card blue">
+<h4><span class="ms">cable</span> 2. TCP sockets</h4>
+<code>Socket</code>, <code>ServerSocket</code>, text protocols, framing, HTTP by hand.
+</div>
+<div class="card orange">
+<h4><span class="ms">groups</span> 3. Multithreaded servers</h4>
+One thread per client, pools, virtual threads, shared data.
+</div>
+<div class="card blue">
+<h4><span class="ms">mail</span> 4. UDP sockets</h4>
+Datagrams, timeouts and retries, broadcast and multicast.
+</div>
+</div>
+
+<div class="callout">Unit 3 has two presentations: <a href="sockets.slides.html">1 · Sockets</a> and <a href="security.slides.html">2 · Cryptography and TLS</a>.</div>
+
+--
+
+## How to use these slides
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> next / previous slide
+- <kbd>↓</kbd> / <kbd>↑</kbd> inside a section
+- <kbd>Esc</kbd> overview of all the slides
+- <kbd>F</kbd> full screen
+- <kbd>Alt</kbd> + click to zoom
+
+</div>
+<div>
+
+<div class="callout tip">Each section is a <b>column</b> of slides. Press <kbd>Esc</kbd> to see all the columns and jump to any slide.</div>
+
+<div class="callout">The slides are a summary. The details, the exercises and their solutions are in the <a href="index.html">notes of the unit</a>. The <span class="ms">menu_book</span> link at the bottom of each slide opens the part of the notes that it summarizes.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="1 · Network Communication" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #0d47a1;">1</div>
+<h2>Network Communication</h2>
+<p class="lead">What you need to know before writing any network code.</p>
+<div class="chips"><span>Scenarios</span><span>Client and server</span><span>IP addresses</span><span>Ports</span><span>DNS</span><span>TCP and UDP</span><span>Firewall and NAT</span><span>nc</span><span>Communication models</span><span>java.net</span></div>
+<a class="notes-link" href="1.network.communication.html" style="color: #0d47a1;"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#11-why-applications-talk-over-a-network" data-ref-title="1.1 Why Applications Talk over a Network" -->
+
+## 1.1 Why applications talk over a network
+
+<div class="cols c4">
+<div class="card blue"><span class="ms big-icon">smartphone</span><b>Web and mobile</b><br>The app asks a server for data in JSON.</div>
+<div class="card blue"><span class="ms big-icon">database</span><b>Databases</b><br>JDBC opens a socket to port 5432 or 3306.</div>
+<div class="card blue"><span class="ms big-icon">sports_esports</span><b>Games</b><br>Positions and actions, many times per second.</div>
+<div class="card blue"><span class="ms big-icon">sensors</span><b>IoT</b><br>Sensors that send measurements to the cloud.</div>
+</div>
+
+<div class="cols c3">
+<div class="callout warning"><b>Slow:</b> milliseconds, not nanoseconds.</div>
+<div class="callout warning"><b>Unreliable:</b> computers and networks fail.</div>
+<div class="callout warning"><b>Bytes only:</b> both sides must agree on a format.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#12-client-and-server-roles" data-ref-title="1.2 Client and Server Roles" -->
+
+## 1.2 Client and server
+
+<img class="fig" src="img/client-server-roles.svg" alt="A browser and a mobile app are clients of a web server; the web server is at the same time a client of a database server">
+
+<div class="cols">
+<div class="callout key"><b>Server:</b> waits on a known port, always running, many clients.</div>
+<div class="callout key"><b>Client:</b> starts the conversation, knows the address of the server.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#13-network-basics-for-programmers" data-ref-title="1.3 Network Basics for Programmers" -->
+
+## 1.3 IP addresses and ports
+
+<img class="fig short" src="img/ip-and-port.svg" alt="The IP address finds the computer and the port finds the program; a connection is identified by the client address and port and the server address and port">
+
+<div class="cols c3 small">
+<div class="card grey"><h4><code>localhost</code></h4><code>127.0.0.1</code> · <code>::1</code>: this computer. The data never leaves it.</div>
+<div class="card grey"><h4>Private</h4><code>192.168.x.x</code>, <code>10.x.x.x</code>: only inside the local network.</div>
+<div class="card grey"><h4>Ports</h4>Servers: fixed (80, 443, 5432). Clients: ephemeral, chosen by the OS.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#tcp-and-udp" data-ref-title="1.3 TCP and UDP" -->
+
+## TCP and UDP
+
+| | TCP | UDP |
+| :--- | :--- | :--- |
+| Connection | <span class="ok">Yes</span>, like a phone call | <span class="bad">No</span>, like letters |
+| Reliability | Complete and in order, or an error | Lost, duplicated, out of order |
+| Data | A **stream** of bytes | Independent **datagrams** |
+| Used by | Web, email, databases, SSH | DNS, games, video calls, metrics |
+
+<div class="callout">Programs do not send IP packets: they use one of these two <b>transport protocols</b> of the operating system, through a <b>socket</b>.</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#where-can-a-client-reach-your-server" data-ref-title="1.3 Where can a client reach your server?" -->
+
+## Where can a client reach your server?
+
+<img class="fig" src="img/server-reachability.svg" alt="A client on the same computer reaches the server through localhost; a client on the same local network needs the firewall to allow the port; a client on the Internet is blocked by the router unless port forwarding is configured">
+
+<div class="callout warning">Works with <code>localhost</code> but not from another computer? It is almost always the <b>network</b> (firewall, Wi-Fi isolation, wrong IP), not your code.</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#14-tools-to-inspect-the-network" data-ref-title="1.4 Tools to Inspect the Network" -->
+
+## 1.4 Tools to inspect the network
+
+<div class="cols">
+<div>
+
+```bash
+ip -brief address      # Linux: my IPs
+ipconfig               # Windows
+nslookup www.boe.es    # DNS
+sudo ss -tlnp          # Linux: who listens
+lsof -iTCP -sTCP:LISTEN -n -P   # macOS
+nc -zv localhost 8080  # is the port open?
+```
+
+</div>
+<div>
+
+#### <span class="ms">terminal</span> `nc`: the universal client
+
+```bash
+nc -l 5050             # terminal 1: server
+nc localhost 5050      # terminal 2: client
+```
+
+<div class="callout tip">A TCP chat without code. On Windows, install <b>Ncat</b> (with Nmap) and use <code>ncat</code>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#15-communication-models" data-ref-title="1.5 Communication Models" -->
+
+## 1.5 Communication models
+
+<img class="fig short" src="img/communication-models.svg" alt="Three communication models: client-server, where many clients talk to one server; peer-to-peer, where every node talks to the others; and publish-subscribe, where publishers send messages to a broker that delivers them to the subscribers of each topic">
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">swap_horiz</span> Request-response</h4>The client asks, the server answers. The web.</div>
+<div class="card blue"><h4><span class="ms">notifications_active</span> Push</h4>Any side sends at any moment. A chat. Without it: <b>polling</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#16-networking-in-java" data-ref-title="1.6 Networking in Java" -->
+
+## 1.6 Networking in Java
+
+<div class="cols middle">
+<div>
+<img class="fig" src="img/java-network-libraries.svg" alt="Java networking libraries by level: application protocol libraries such as HttpClient, JDBC drivers and Jakarta Mail; secure sockets in javax.net.ssl; TCP and UDP sockets in java.net; and the TCP and UDP implementation of the operating system">
+</div>
+<div>
+
+```java
+var all = InetAddress.getAllByName("www.boe.es");
+for (InetAddress a : all) {
+    System.out.println(a.getHostAddress());
+}
+```
+
+<div class="callout small">Every library (JDBC, <code>HttpClient</code>...) is built on sockets. Knowing them helps you to <b>debug</b> and to write protocols that have no library.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="2 · TCP Sockets" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #0d47a1;">2</div>
+<h2>TCP Sockets</h2>
+<p class="lead">A reliable connection between two programs, and a protocol to understand each other.</p>
+<div class="chips"><span>Socket and ServerSocket</span><span>accept()</span><span>Streams and UTF-8</span><span>No serialization</span><span>Framing</span><span>Application protocols</span><span>Timeouts</span><span>Exceptions</span><span>HTTP</span></div>
+<a class="notes-link" href="2.tcp.sockets.html" style="color: #0d47a1;"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#the-life-of-a-tcp-connection" data-ref-title="2.1 The life of a TCP connection" -->
+
+## 2.1 The life of a TCP connection
+
+<img class="fig" src="img/tcp-socket-lifecycle.svg" alt="Life of a TCP connection: the server creates a ServerSocket, which binds to a port and listens, and calls accept, which blocks; the client creates a Socket, which connects; accept returns a new Socket; both sides exchange data through their input and output streams and finally close their sockets">
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#22-a-first-tcp-server" data-ref-title="2.2 A First TCP Server" -->
+
+## 2.2 An echo server
+
+```java [1|3|4-7|9-11]
+try (ServerSocket server = new ServerSocket(5050)) {
+    while (true) {
+        try (Socket client = server.accept();
+             BufferedReader in = new BufferedReader(new InputStreamReader(
+                     client.getInputStream(), StandardCharsets.UTF_8));
+             PrintWriter out = new PrintWriter(
+                     client.getOutputStream(), true, StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = in.readLine()) != null) {   // null: client closed
+                out.println("ECHO " + line);
+            }
+        }
+    }
+}
+```
+
+<div class="callout tip">Test the server with <code>nc localhost 5050</code> <b>before</b> writing the client.</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#23-a-first-tcp-client" data-ref-title="2.3 A First TCP Client" -->
+
+## 2.3 The client
+
+<div class="cols">
+<div>
+
+```java
+try (Socket socket = new Socket("localhost", 5050);
+     /* in, out: as in the server */) {
+    out.println("hello");          // request
+    String reply = in.readLine();  // response
+    System.out.println(reply);     // ECHO hello
+}
+```
+
+</div>
+<div>
+
+<div class="callout danger"><b>No autoflush, no data.</b> <code>println()</code> stays in a buffer: client and server wait for each other forever.</div>
+
+<div class="callout warning"><b>Always UTF-8.</b> Without a charset, <code>¿qué?</code> can arrive as <code>Â¿quÃ©?</code> on another computer.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#24-bytes-text-and-streams" data-ref-title="2.4 Bytes, Text and Streams" -->
+
+## 2.4 Don't send Java objects
+
+<div class="cols c3">
+<div class="card red"><span class="ms big-icon">code_off</span><b>Only Java</b><br>A client in Python or JavaScript cannot read <code>ObjectOutputStream</code>.</div>
+<div class="card red"><span class="ms big-icon">sync_problem</span><b>Same classes</b><br>Add a field in the server and the old clients fail.</div>
+<div class="card red"><span class="ms big-icon">gpp_bad</span><b>Dangerous</b><br>Deserializing data from the network has caused serious security holes.</div>
+</div>
+
+<div class="callout key">Real protocols use <b>text</b> (lines, JSON) or a <b>binary format documented byte by byte</b>.</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#25-where-does-a-message-end" data-ref-title="2.5 Where Does a Message End?" -->
+
+## 2.5 Where does a message end?
+
+<img class="fig" src="img/tcp-stream-framing.svg" alt="The client writes two messages, SET city Alicante and GET city, each ending with a newline; TCP delivers the bytes in pieces that do not match the messages; readLine joins the pieces and splits them at each newline, so the server gets the two original messages">
+
+<div class="cols c3 small">
+<div class="card grey"><h4>Delimiter</h4><code>\n</code> at the end. SMTP, Redis, HTTP headers.</div>
+<div class="card grey"><h4>Length prefix</h4>Length first. <code>Content-Length</code>, HTTP/2.</div>
+<div class="card grey"><h4>Close</h4>End of stream = end of message. HTTP/1.0.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#26-designing-an-application-protocol" data-ref-title="2.6 Designing an Application Protocol" -->
+
+## 2.6 An application protocol: MiniKV
+
+<div class="cols">
+<div>
+
+```text
+S: HELLO MiniKV 1.0
+C: SET city Alicante
+S: OK
+C: GET city
+S: VALUE Alicante
+C: GET country
+S: NOT_FOUND
+C: SET name
+S: ERROR usage: SET <key> <value>
+C: QUIT
+S: BYE
+```
+
+</div>
+<div>
+
+<ul>
+<li class="fragment"><b>Who speaks first:</b> a greeting with name and version.</li>
+<li class="fragment"><b>Requests:</b> command and arguments.</li>
+<li class="fragment"><b>Responses:</b> clear success or error.</li>
+<li class="fragment"><b>End:</b> a command, or closing.</li>
+</ul>
+
+<div class="callout tip">Keep the protocol logic (<code>process(line)</code>) apart from the sockets: easier to read and to test.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#27-timeouts-errors-and-closing" data-ref-title="2.7 Timeouts, Errors and Closing" -->
+
+## 2.7 Timeouts and errors
+
+```java
+Socket socket = new Socket();
+socket.connect(new InetSocketAddress("localhost", 6060), 3000);  // connect: 3 s
+socket.setSoTimeout(5000);                                        // each read: 5 s
+```
+
+| Exception | Usual cause |
+| :--- | :--- |
+| `ConnectException: Connection refused` | Nobody listens on that port |
+| `SocketTimeoutException: Connect timed out` | Computer off, or firewall drops packets |
+| `SocketTimeoutException: Read timed out` | Connected, but no data in time |
+| `SocketException: Connection reset` | The other side died |
+| `BindException: Address already in use` | The port is taken |
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#28-a-real-text-protocol-http" data-ref-title="2.8 A Real Text Protocol: HTTP" -->
+
+## 2.8 HTTP is a text protocol over TCP
+
+<img class="fig" src="img/http-request-response.svg" alt="Anatomy of an HTTP exchange: the request has a request line with method, path and version, headers such as Host, and an empty line; the response has a status line with version, code and reason, headers such as Content-Type and Content-Length, an empty line and the body with the HTML">
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#a-web-server-in-30-lines" data-ref-title="2.8 A web server in 30 lines" -->
+
+## A web server in 30 lines
+
+```java
+byte[] body = "<h1>Hello from Java! ¡Hola!</h1>".getBytes(UTF_8);
+String head = "HTTP/1.1 200 OK\r\n"
+        + "Content-Type: text/html; charset=utf-8\r\n"
+        + "Content-Length: " + body.length + "\r\n"     // BYTES
+        + "Connection: close\r\n"
+        + "\r\n";
+OutputStream out = client.getOutputStream();
+out.write(head.getBytes(US_ASCII));
+out.write(body);
+```
+
+<div class="cols">
+<div class="callout warning"><code>\r\n</code> at the end of each line, and read the request <b>only until the empty line</b>.</div>
+<div class="callout tip">Open <code>http://localhost:8080</code>: the browser also asks for <code>/favicon.ico</code>.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="3 · Multithreaded Servers" data-background-gradient="linear-gradient(135deg, #fb8c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #e65100;">3</div>
+<h2>Multithreaded Servers</h2>
+<p class="lead">Hundreds of clients at the same time: the threads of Unit 2, now in a server.</p>
+<div class="chips"><span>One thread per client</span><span>ConcurrentHashMap</span><span>compute()</span><span>Pools</span><span>Virtual threads</span><span>Chat and broadcast</span><span>Shutdown hook</span><span>Load tests</span></div>
+<a class="notes-link" href="3.multithreaded.servers.html" style="color: #e65100;"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#31-one-client-at-a-time" data-ref-title="3.1 One Client at a Time" -->
+
+## 3.1 How a server attends its clients
+
+<img class="fig" src="img/server-thread-models.svg" alt="Three ways to attend clients: a sequential server attends one client while the others wait in the queue; a server with one thread per client attends all of them at the same time; a server with a pool of two threads attends two clients and the third waits until a thread is free">
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#32-one-thread-per-client" data-ref-title="3.2 One Thread per Client" -->
+
+## 3.2 One thread per client
+
+```java
+Thread.Builder threads = Thread.ofPlatform().name("client-", 0);
+while (true) {
+    Socket client = server.accept();         // main thread: only accepts
+    threads.start(() -> handle(client));      // a new thread talks to it
+}
+```
+
+<div class="callout danger">All the threads use the <b>same</b> <code>Map</code>. A <code>HashMap</code> is not thread-safe: use <code>ConcurrentHashMap</code>.</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#thread-safe-data-concurrenthashmap" data-ref-title="3.2 Thread-safe data: ConcurrentHashMap" -->
+
+## A race condition in `INCR`
+
+<img class="fig short" src="img/kv-lost-update.svg" alt="Race condition in INCR: two client threads read the value 41 at the same time, both calculate 42 and both write 42, so one increment is lost">
+
+<div class="cols">
+<div>
+
+```java
+data.compute(key, (k, old) -> String.valueOf(
+        Long.parseLong(old == null ? "0" : old) + 1));
+```
+
+</div>
+<div class="bars">
+<div class="bar-row"><span>get() + put()</span><div class="bar red" style="width: 82%;">8,234</div></div>
+<div class="bar-row"><span>compute()</span><div class="bar green" style="width: 100%;">10,000</div></div>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#33-thread-pools-and-virtual-threads" data-ref-title="3.3 Thread Pools and Virtual Threads" -->
+
+## 3.3 Pools and virtual threads
+
+```java
+try (ServerSocket server = new ServerSocket(PORT);
+     ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
+    while (true) {
+        Socket client = server.accept();
+        pool.submit(() -> handle(client));      // handle() does not change
+    }
+}
+```
+
+<p class="small">100 clients that wait 10 ms after each of their 100 requests:</p>
+
+<div class="bars">
+<div class="bar-row"><span>Thread per client</span><div class="bar orange" style="width: 11%;">1,602 ms</div></div>
+<div class="bar-row"><span>Fixed pool of 10</span><div class="bar red" style="width: 100%;">14,456 ms</div></div>
+<div class="bar-row"><span>Virtual threads</span><div class="bar green" style="width: 12%;">1,670 ms</div></div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#34-sending-to-all-clients-a-chat-server" data-ref-title="3.4 Sending to All Clients: a Chat Server" -->
+
+## 3.4 A chat: sending to all the clients
+
+<img class="fig short" src="img/chat-broadcast.svg" alt="Chat server: each client is attended by its own thread; the threads share a set with the writers of all the clients; when Ana sends a message, her thread writes it to every writer of the set, so Ben and Carla receive it">
+
+<div class="cols">
+<div class="callout tip"><code>ConcurrentHashMap.newKeySet()</code> keeps the writers. The client needs <b>two threads</b>: keyboard and socket.</div>
+<div class="callout warning">A client that does not read <b>blocks</b> the sender. Real servers give each client its own queue.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#35-stopping-a-server-in-an-orderly-way" data-ref-title="3.5 Stopping a Server in an Orderly Way" -->
+
+## 3.5 Orderly shutdown
+
+<div class="steps orange">
+<div><b>1. Close the ServerSocket</b><code>accept()</code> throws: no more clients.</div>
+<div><b>2. Close the clients</b>Their <code>readLine()</code> ends.</div>
+<div><b>3. Wait</b><code>close()</code> of the executor waits for the tasks.</div>
+<div><b>4. Free resources</b>Save data, write the last log line.</div>
+</div>
+
+```java
+Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+    server.stop();               // Ctrl+C or SIGTERM run this
+    mainThread.join(5000);       // the JVM ends when the hook ends
+}));
+```
+
+<div class="callout">Docker, systemd and Kubernetes send <code>SIGTERM</code> and wait a few seconds: that is the time to stop in order.</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#36-testing-a-server-with-many-clients" data-ref-title="3.6 Testing a Server with Many Clients" -->
+
+## 3.6 Load tests
+
+<div class="cols">
+<div>
+
+```java
+try (ExecutorService pool =
+        Executors.newVirtualThreadPerTaskExecutor()) {
+    for (int i = 0; i < 100; i++) {
+        pool.submit(() -> {
+            // connect, 100 × INCR counter, QUIT
+        });
+    }
+}
+// Expected: 10000, VALUE 10000
+```
+
+</div>
+<div>
+
+<div class="callout tip">Race conditions only appear with <b>many clients</b> at the same time. One <code>nc</code> is not a test.</div>
+
+```bash
+jps -l
+jcmd <pid> Thread.print
+```
+
+<p class="small">Professional tools: JMeter, k6, oha, wrk.</p>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="4 · UDP Sockets" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #0d47a1;">4</div>
+<h2>UDP Sockets</h2>
+<p class="lead">Fast messages without a connection and without guarantees.</p>
+<div class="chips"><span>Datagrams</span><span>When to use UDP</span><span>DatagramSocket</span><span>DatagramPacket</span><span>Metrics</span><span>Timeouts and retries</span><span>DNS</span><span>Broadcast</span><span>Multicast</span></div>
+<a class="notes-link" href="4.udp.sockets.html" style="color: #0d47a1;"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#41-datagrams" data-ref-title="4.1 Datagrams" -->
+
+## 4.1 Datagrams
+
+<img class="fig" src="img/tcp-vs-udp.svg" alt="TCP versus UDP: with TCP the client and the server first connect and then exchange a stream of bytes that arrives complete and in order; with UDP the client sends independent datagrams 1, 2, 3 and 4, and the server may receive 1, 3 and 2, in a different order, while datagram 4 is lost">
+
+<div class="callout warning">On <code>localhost</code> nothing is lost, so everything seems to work. On Wi-Fi, losing 1% is normal: <b>design for loss</b>.</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#42-when-to-use-udp" data-ref-title="4.2 When to Use UDP" -->
+
+## 4.2 When to use UDP
+
+<div class="cols c3">
+<div class="card blue"><span class="ms big-icon">dns</span><b>DNS</b><br>One short question, one short answer. Ask again if lost.</div>
+<div class="card blue"><span class="ms big-icon">videocam</span><b>Video and voice</b><br>A late frame is useless: skip it.</div>
+<div class="card blue"><span class="ms big-icon">sports_esports</span><b>Games</b><br>The next position replaces the lost one.</div>
+<div class="card blue"><span class="ms big-icon">monitoring</span><b>Metrics</b><br>The app never waits for the collector.</div>
+<div class="card blue"><span class="ms big-icon">travel_explore</span><b>Discovery</b><br>"Is there a printer here?"</div>
+<div class="card blue"><span class="ms big-icon">bolt</span><b>HTTP/3</b><br>QUIC builds its own reliability on UDP.</div>
+</div>
+
+<div class="callout key">Adding confirmations, resending and ordering? You are rebuilding TCP: <b>use TCP</b>.</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#43-datagramsocket-and-datagrampacket" data-ref-title="4.3 DatagramSocket and DatagramPacket" -->
+
+## 4.3 `DatagramSocket` and `DatagramPacket`
+
+<div class="cols">
+<div>
+
+```java
+// Client: send and forget
+byte[] data = "page.views:1|c".getBytes(UTF_8);
+socket.send(new DatagramPacket(
+        data, data.length, collector, 8125));
+```
+
+```java
+// Server: receive one datagram
+var p = new DatagramPacket(buf, buf.length);
+socket.receive(p);
+String text = new String(p.getData(),
+        p.getOffset(), p.getLength(), UTF_8);
+```
+
+</div>
+<div>
+
+<img class="fig xshort" src="img/udp-metrics.svg" alt="Three applications send metrics as small UDP datagrams to a collector on port 8125, without waiting for an answer; the collector adds them up and prints a summary every 5 seconds; one datagram is lost and nobody waits for it">
+
+<div class="callout warning small">Use <code>getLength()</code>, not the whole buffer. Create a new packet for each <code>receive()</code>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#44-requests-and-responses-over-udp" data-ref-title="4.4 Requests and Responses over UDP" -->
+
+## 4.4 Requests and responses over UDP
+
+<div class="cols c3">
+<div class="card grey"><h4><span class="ms">timer</span> Timeout</h4><code>setSoTimeout(500)</code>: never wait forever.</div>
+<div class="card grey"><h4><span class="ms">replay</span> Retry</h4>Send again, up to N times. Better with <b>exponential backoff</b>.</div>
+<div class="card grey"><h4><span class="ms">tag</span> Identifier</h4><code>PING 7</code> → <code>PONG 7</code>: ignore late answers.</div>
+</div>
+
+```text
+PING 3: timeout (attempt 1)
+PING 3: 0.95 ms (attempt 2)
+PING 4: timeout (attempt 1)
+PING 4: timeout (attempt 2)
+PING 4: 0.94 ms (attempt 3)
+```
+
+<div class="callout tip">A real DNS query is a binary datagram to UDP port 53 (exercise 2). Some networks block it.</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#45-broadcast-and-multicast" data-ref-title="4.5 Broadcast and Multicast" -->
+
+## 4.5 Broadcast and multicast
+
+<img class="fig short" src="img/unicast-broadcast-multicast.svg" alt="Unicast sends a datagram to one computer; broadcast sends it to every computer of the local network; multicast sends it only to the computers that have joined a group, and routers only forward it if they are configured for it">
+
+<div class="callout danger"><b>They depend on the network:</b> only the local network, routers do not forward them, Wi-Fi and VMs often block them, the right interface, the firewall. Used for <b>discovery</b> (DHCP, mDNS), then unicast.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Summary" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Summary</h2>
+<p class="lead">The ideas you must take with you.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Back to the notes</a>
+</div>
+
+--
+
+## Key ideas
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">lan</span> The network</h4>IP finds the computer, the port finds the program. Check the network before your code.</div>
+<div class="card blue"><h4><span class="ms">cable</span> TCP</h4>A stream of bytes: you need framing. Always UTF-8, flush and timeouts.</div>
+<div class="card blue"><h4><span class="ms">description</span> Protocols</h4>Text or documented binary, never Java serialization. HTTP is just text over TCP.</div>
+<div class="card orange"><h4><span class="ms">groups</span> Many clients</h4>One (virtual) thread per client. Shared data with atomic operations.</div>
+<div class="card orange"><h4><span class="ms">power_settings_new</span> Shutdown</h4>Close the server socket, the clients, and wait for the threads.</div>
+<div class="card blue"><h4><span class="ms">mail</span> UDP</h4>Fast, no guarantees: timeouts, retries and identifiers. Multicast needs the network.</div>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Notes of the unit</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    center: false,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    hash: true,
+    // Left/right arrows go through every slide, including the vertical ones
+    navigationMode: 'linear',
+    // Esc (or O) opens the overview of all the slides
+    overview: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes]
+  });
+
+  // The footer shows the title of the current section (data-section of the first slide of each stack)
+  // and a link to the part of the notes that the slide summarizes (data-ref and data-ref-title of the slide)
+  function updateFooter(event) {
+    const slide = event.currentSlide;
+    const stack = slide.parentElement.closest('section') || slide;
+    const first = stack.querySelector('section[data-section]') || stack;
+    document.querySelector('.deck-section').textContent = first.dataset.section || '';
+    const link = document.querySelector('.deck-ref');
+    link.href = slide.dataset.ref || 'index.html';
+    document.querySelector('.deck-ref-title').textContent = slide.dataset.refTitle || 'Notes of the unit';
+  }
+  Reveal.on('ready', updateFooter);
+  Reveal.on('slidechanged', updateFooter);
+</script>
+</body>
+</html>

@@ -13,9 +13,9 @@ import java.util.Random;
 /**
  * Generates the file {@code access.log} with the access log of an online shop during one week.
  * <p>
- * Arguments: the seed (your number in the class list) and the number of lines (default 2,000,000).
+ * Arguments: the seed (your NIA, the student identification number) and the number of lines (default 2,000,000).
  * The same seed always generates the same file.
- * <pre>mvn compile exec:java -Dexec.args="17"</pre>
+ * <pre>mvn compile exec:java -Dexec.args="10976831"</pre>
  */
 public class LogGenerator {
 
@@ -53,7 +53,7 @@ public class LogGenerator {
     public static void main(String[] args) throws IOException {
         if (args.length == 0) {
             System.out.println("Usage: LogGenerator <seed> [lines]");
-            System.out.println("Example: mvn compile exec:java -Dexec.args=\"17\"");
+            System.out.println("Example: mvn compile exec:java -Dexec.args=\"10976831\"");
             return;
         }
         long seed = Long.parseLong(args[0]);

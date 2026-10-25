@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Chat server. Ana, Ben and Carla are connected, and each one is attended by its own thread in the server. The threads share a set with the writers of all the clients. Ana sends the message hi. Her thread receives it and calls broadcast, which writes Ana: hi to every writer of the set, so Ana, Ben and Carla receive it.">
+<defs>
+  <marker id="cbArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <g id="cbLaptop">
+    <rect x="8" y="0" width="54" height="36" rx="3" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+    <rect x="13" y="5" width="44" height="26" fill="#e3f2fd"/>
+    <path d="M 0 42 L 70 42 L 64 48 L 6 48 Z" fill="#90a4ae"/>
+  </g>
+  <g id="cbThread">
+    <rect x="0" y="0" width="120" height="30" rx="15" fill="#fb8c00"/>
+    <path d="M 12 15 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="cbWriter">
+    <rect x="0" y="0" width="100" height="28" rx="5" fill="#ffffff" stroke="#1e88e5" stroke-width="1.5"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="430" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Chat server: one thread per client, one shared set of writers</text>
+
+<!-- Clients -->
+<g font-size="13" font-weight="bold" fill="#263238" text-anchor="middle">
+  <text x="160" y="56">Ana</text><text x="450" y="56">Ben</text><text x="740" y="56">Carla</text>
+</g>
+<use href="#cbLaptop" x="125" y="62"/>
+<use href="#cbLaptop" x="415" y="62"/>
+<use href="#cbLaptop" x="705" y="62"/>
+<!-- message bubble on Ana's screen -->
+<rect x="62" y="68" width="54" height="22" rx="6" fill="#e3f2fd" stroke="#1e88e5"/>
+<text x="89" y="83" font-size="12" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#1565c0">hi</text>
+
+<!-- Server card -->
+<rect x="20" y="140" width="860" height="275" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 20 150 Q 20 140 30 140 L 870 140 Q 880 140 880 150 L 880 166 L 20 166 Z" fill="#455a64"/>
+<text x="36" y="159" font-size="13" font-weight="bold" fill="#ffffff">ChatServer</text>
+
+<!-- Threads -->
+<use href="#cbThread" x="70" y="190"/>
+<use href="#cbThread" x="360" y="190"/>
+<use href="#cbThread" x="650" y="190"/>
+<g font-size="12" font-weight="bold" fill="#ffffff">
+  <text x="108" y="210">thread Ana</text>
+  <text x="398" y="210">thread Ben</text>
+  <text x="688" y="210">thread Carla</text>
+</g>
+
+<!-- Ana -> her thread -->
+<line x1="135" y1="112" x2="135" y2="186" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#cbArr)"/>
+<text x="128" y="128" font-size="12" text-anchor="end" font-family="Consolas, Menlo, monospace" fill="#1565c0">hi</text>
+<!-- idle reading threads -->
+<line x1="425" y1="112" x2="425" y2="186" stroke="#90a4ae" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="715" y1="112" x2="715" y2="186" stroke="#90a4ae" stroke-width="2" stroke-dasharray="4 4"/>
+
+<!-- Shared set -->
+<rect x="50" y="265" width="800" height="135" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<use href="#cbWriter" x="165" y="285"/>
+<use href="#cbWriter" x="455" y="285"/>
+<use href="#cbWriter" x="745" y="285"/>
+<g font-size="12" font-family="Consolas, Menlo, monospace" fill="#263238">
+  <text x="180" y="304">out Ana</text>
+  <text x="470" y="304">out Ben</text>
+  <text x="760" y="304">out Carla</text>
+</g>
+<text x="450" y="388" font-size="12" text-anchor="middle" fill="#1565c0"><tspan font-family="Consolas, Menlo, monospace" font-weight="bold">Set&lt;PrintWriter&gt; clients</tspan> · shared by all the threads</text>
+
+<!-- Ana's thread -> broadcast -->
+<path d="M 135 222 L 135 350 L 795 350" fill="none" stroke="#fb8c00" stroke-width="2.5"/>
+<text x="143" y="246" font-size="12" font-family="Consolas, Menlo, monospace" fill="#e65100">broadcast("Ana: hi")</text>
+<g stroke="#fb8c00" stroke-width="2.5">
+  <line x1="215" y1="350" x2="215" y2="317" marker-end="url(#cbArr)"/>
+  <line x1="505" y1="350" x2="505" y2="317" marker-end="url(#cbArr)"/>
+  <line x1="795" y1="350" x2="795" y2="317" marker-end="url(#cbArr)"/>
+</g>
+
+<!-- Writers -> clients -->
+<g stroke="#1e88e5" stroke-width="2.5">
+  <line x1="215" y1="283" x2="215" y2="116" marker-end="url(#cbArr)"/>
+  <line x1="505" y1="283" x2="505" y2="116" marker-end="url(#cbArr)"/>
+  <line x1="795" y1="283" x2="795" y2="116" marker-end="url(#cbArr)"/>
+</g>
+<g font-size="12" font-family="Consolas, Menlo, monospace" fill="#1565c0">
+  <text x="223" y="128">Ana: hi</text>
+  <text x="513" y="128">Ana: hi</text>
+  <text x="803" y="128">Ana: hi</text>
+</g>
+</svg>

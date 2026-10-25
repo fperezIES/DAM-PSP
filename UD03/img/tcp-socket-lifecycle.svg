@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Life of a TCP connection. Server: 1, new ServerSocket on port 5050 binds the port and listens. 2, accept blocks while it waits. Client: 3, new Socket to localhost port 5050 connects with the three-way handshake. Server: 4, accept returns a new Socket for that client, and the ServerSocket keeps listening. 5, both sides read and write bytes through getInputStream and getOutputStream. 6, both sides close their sockets.">
+<defs>
+  <marker id="tlArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <marker id="tlArrG" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#546e7a"/></marker>
+  <g id="tlNum"><circle cx="0" cy="0" r="12" fill="#455a64"/></g>
+</defs>
+<rect x="0" y="0" width="900" height="440" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Life of a TCP connection</text>
+
+<!-- Column headers -->
+<rect x="40" y="48" width="340" height="30" rx="8" fill="#455a64"/>
+<text x="210" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Server</text>
+<rect x="520" y="48" width="340" height="30" rx="8" fill="#455a64"/>
+<text x="690" y="68" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">Client</text>
+<line x1="210" y1="78" x2="210" y2="420" stroke="#cfd8dc" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="690" y1="78" x2="690" y2="420" stroke="#cfd8dc" stroke-width="2" stroke-dasharray="4 4"/>
+
+<!-- 1 ServerSocket -->
+<rect x="40" y="92" width="340" height="46" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<use href="#tlNum" x="62" y="115"/><text x="62" y="120" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+<text x="84" y="112" font-size="13" font-family="Consolas, Menlo, monospace" font-weight="bold" fill="#263238">new ServerSocket(5050)</text>
+<text x="84" y="130" font-size="12" fill="#546e7a">binds the port and listens</text>
+
+<!-- 2 accept blocks -->
+<rect x="40" y="152" width="340" height="46" rx="8" fill="#eceff1" stroke="#78909c" stroke-dasharray="5 3"/>
+<use href="#tlNum" x="62" y="175"/><text x="62" y="180" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+<text x="84" y="172" font-size="13" font-family="Consolas, Menlo, monospace" font-weight="bold" fill="#263238">server.accept()</text>
+<text x="84" y="190" font-size="12" fill="#546e7a">blocks: waits for a client</text>
+<!-- hourglass -->
+<g transform="translate(350 175)" fill="none" stroke="#78909c" stroke-width="2" stroke-linejoin="round">
+  <path d="M -8 -11 L 8 -11 M -8 11 L 8 11 M -6 -11 L 6 -11 L 0 0 L 6 11 L -6 11 L 0 0 Z"/>
+</g>
+
+<!-- 3 client connects -->
+<rect x="520" y="152" width="340" height="46" rx="8" fill="#e3f2fd" stroke="#1e88e5"/>
+<use href="#tlNum" x="542" y="175"/><text x="542" y="180" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+<text x="564" y="172" font-size="13" font-family="Consolas, Menlo, monospace" font-weight="bold" fill="#263238">new Socket("localhost", 5050)</text>
+<text x="564" y="190" font-size="12" fill="#546e7a">connects to the server</text>
+<line x1="518" y1="186" x2="384" y2="226" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#tlArr)"/>
+<text x="452" y="196" font-size="12" text-anchor="middle" fill="#1565c0">three-way</text>
+<text x="452" y="234" font-size="12" text-anchor="middle" fill="#1565c0">handshake</text>
+
+<!-- 4 accept returns -->
+<rect x="40" y="212" width="340" height="62" rx="8" fill="#e8f5e9" stroke="#43a047"/>
+<use href="#tlNum" x="62" y="235"/><text x="62" y="240" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">4</text>
+<text x="84" y="232" font-size="13" font-family="Consolas, Menlo, monospace" font-weight="bold" fill="#263238">Socket client = accept()</text>
+<text x="84" y="250" font-size="12" fill="#263238">a new socket for this client</text>
+<text x="84" y="266" font-size="12" fill="#546e7a">the ServerSocket keeps listening</text>
+
+<!-- 5 streams -->
+<rect x="40" y="290" width="340" height="56" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<use href="#tlNum" x="62" y="318"/><text x="62" y="323" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<text x="84" y="313" font-size="13" font-family="Consolas, Menlo, monospace" fill="#263238">getInputStream()</text>
+<text x="84" y="333" font-size="13" font-family="Consolas, Menlo, monospace" fill="#263238">getOutputStream()</text>
+<rect x="520" y="290" width="340" height="56" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<use href="#tlNum" x="542" y="318"/><text x="542" y="323" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+<text x="564" y="313" font-size="13" font-family="Consolas, Menlo, monospace" fill="#263238">getOutputStream()</text>
+<text x="564" y="333" font-size="13" font-family="Consolas, Menlo, monospace" fill="#263238">getInputStream()</text>
+<line x1="384" y1="306" x2="516" y2="306" stroke="#1e88e5" stroke-width="2.5" marker-start="url(#tlArr)" marker-end="url(#tlArr)"/>
+<line x1="384" y1="330" x2="516" y2="330" stroke="#1e88e5" stroke-width="2.5" marker-start="url(#tlArr)" marker-end="url(#tlArr)"/>
+<text x="450" y="322" font-size="12" font-weight="bold" text-anchor="middle" fill="#1565c0">bytes</text>
+
+<!-- 6 close -->
+<rect x="40" y="362" width="340" height="46" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<use href="#tlNum" x="62" y="385"/><text x="62" y="390" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<text x="84" y="382" font-size="13" font-family="Consolas, Menlo, monospace" font-weight="bold" fill="#263238">client.close()</text>
+<text x="84" y="400" font-size="12" fill="#546e7a">frees this connection</text>
+<rect x="520" y="362" width="340" height="46" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<use href="#tlNum" x="542" y="385"/><text x="542" y="390" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+<text x="564" y="382" font-size="13" font-family="Consolas, Menlo, monospace" font-weight="bold" fill="#263238">socket.close()</text>
+<text x="564" y="400" font-size="12" fill="#546e7a">the other side reads the end</text>
+<line x1="516" y1="385" x2="384" y2="385" stroke="#546e7a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#tlArrG)"/>
+<text x="450" y="378" font-size="12" text-anchor="middle" fill="#546e7a">end of stream</text>
+</svg>

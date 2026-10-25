@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · MiniWebServer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<img src="/img/logo.svg" alt="">
+<h1>MiniWebServer</h1>
+</header>
+<nav><a href="/">Home</a><a href="/gallery.html">Gallery</a><a href="/about.html">About</a><a href="/blog/">Blog</a><a href="/status">Status</a></nav>
+<main>
+<h2>About this site</h2>
+<p>This page has characters that take more than one byte in UTF-8:
+«¿Qué tal, señor Muñoz? ¡Qué día más bonito en Alicante!», café, niño, acción, €, 日本語 and 🚀.</p>
+<p>If the <code>Content-Length</code> of your server counts characters instead of bytes,
+the end of this page is cut, or the browser keeps waiting for more data.</p>
+<p>The last word of this page must be visible: <strong>fin</strong>.</p>
+</main>
+<footer>Served by your own Java web server.</footer>
+</body>
+</html>

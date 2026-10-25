@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Where can a client reach your server? On the same computer, the client connects to localhost and it always works. On the same local network, the client connects to the private IP of the server; it works only if the firewall allows the port and the Wi-Fi does not isolate the devices. From the Internet, the router of the network uses NAT and blocks incoming connections, unless port forwarding is configured or the server runs in the cloud.">
+<defs>
+  <marker id="srArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <!-- Laptop icon, 70 x 50 -->
+  <g id="srLaptop">
+    <rect x="8" y="0" width="54" height="36" rx="3" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+    <rect x="13" y="5" width="44" height="26" fill="#e3f2fd"/>
+    <path d="M 0 42 L 70 42 L 64 48 L 6 48 Z" fill="#90a4ae"/>
+  </g>
+  <!-- Router icon, 60 x 40 -->
+  <g id="srRouter">
+    <line x1="14" y1="16" x2="8" y2="0" stroke="#546e7a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="46" y1="16" x2="52" y2="0" stroke="#546e7a" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="0" y="16" width="60" height="22" rx="5" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+    <circle cx="12" cy="27" r="2.5" fill="#43a047"/><circle cx="21" cy="27" r="2.5" fill="#43a047"/><circle cx="30" cy="27" r="2.5" fill="#43a047"/>
+  </g>
+  <!-- Status icons -->
+  <g id="srOk"><circle cx="0" cy="0" r="11" fill="#43a047"/><path d="M -5 0 L -1.5 4 L 5.5 -4" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="srWarn"><path d="M 0 -11 L 11 9 L -11 9 Z" fill="#fb8c00" stroke="#fb8c00" stroke-width="2" stroke-linejoin="round"/><text x="0" y="7" font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">!</text></g>
+  <g id="srBad"><circle cx="0" cy="0" r="11" fill="#e53935"/><path d="M -4.5 -4.5 L 4.5 4.5 M 4.5 -4.5 L -4.5 4.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></g>
+</defs>
+<rect x="0" y="0" width="900" height="420" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Where can a client reach your server?</text>
+
+<!-- ===== Column 1: same computer ===== -->
+<rect x="20" y="50" width="275" height="355" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 20 60 Q 20 50 30 50 L 285 50 Q 295 50 295 60 L 295 82 L 20 82 Z" fill="#455a64"/>
+<text x="36" y="72" font-size="14" font-weight="bold" fill="#ffffff">1 · Same computer</text>
+<rect x="60" y="100" width="195" height="140" rx="10" fill="#ffffff" stroke="#90a4ae" stroke-dasharray="5 4"/>
+<text x="157" y="120" font-size="12" text-anchor="middle" fill="#546e7a">your laptop</text>
+<rect x="75" y="140" width="70" height="34" rx="6" fill="#e3f2fd" stroke="#1e88e5"/>
+<text x="110" y="162" font-size="13" text-anchor="middle" fill="#263238">client</text>
+<rect x="170" y="140" width="70" height="34" rx="6" fill="#455a64"/>
+<text x="205" y="162" font-size="13" text-anchor="middle" fill="#ffffff">server</text>
+<line x1="147" y1="157" x2="166" y2="157" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#srArr)"/>
+<text x="157" y="205" font-size="12" text-anchor="middle" fill="#546e7a">data never leaves</text>
+<text x="157" y="221" font-size="12" text-anchor="middle" fill="#546e7a">the computer</text>
+<text x="157" y="268" font-size="13" font-weight="bold" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#1565c0">localhost:5050</text>
+<rect x="35" y="290" width="245" height="100" rx="8" fill="#e8f5e9" stroke="#43a047"/>
+<use href="#srOk" x="58" y="315"/>
+<text x="77" y="320" font-size="14" font-weight="bold" fill="#2e7d32">Always works</text>
+<text x="50" y="348" font-size="12" fill="#263238">Use it to develop and test</text>
+<text x="50" y="366" font-size="12" fill="#263238">all your programs.</text>
+
+<!-- ===== Column 2: same local network ===== -->
+<rect x="312" y="50" width="275" height="355" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 312 60 Q 312 50 322 50 L 577 50 Q 587 50 587 60 L 587 82 L 312 82 Z" fill="#455a64"/>
+<text x="328" y="72" font-size="14" font-weight="bold" fill="#ffffff">2 · Same local network</text>
+<use href="#srLaptop" x="330" y="150"/>
+<use href="#srRouter" x="420" y="110"/>
+<use href="#srLaptop" x="500" y="150"/>
+<text x="365" y="218" font-size="12" text-anchor="middle" fill="#546e7a">client</text>
+<text x="535" y="218" font-size="12" text-anchor="middle" fill="#546e7a">server</text>
+<path d="M 378 160 Q 420 175 442 152" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+<path d="M 458 152 Q 478 172 496 170" fill="none" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#srArr)"/>
+<!-- firewall on the server -->
+<rect x="490" y="146" width="8" height="40" fill="#fb8c00"/>
+<line x1="490" y1="156" x2="498" y2="156" stroke="#ffffff" stroke-width="1"/>
+<line x1="490" y1="166" x2="498" y2="166" stroke="#ffffff" stroke-width="1"/>
+<line x1="490" y1="176" x2="498" y2="176" stroke="#ffffff" stroke-width="1"/>
+<text x="510" y="140" font-size="11" fill="#e65100">firewall</text>
+<text x="450" y="268" font-size="13" font-weight="bold" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#1565c0">192.168.1.35:5050</text>
+<rect x="327" y="290" width="245" height="100" rx="8" fill="#fff3e0" stroke="#fb8c00"/>
+<use href="#srWarn" x="350" y="315"/>
+<text x="369" y="320" font-size="14" font-weight="bold" fill="#e65100">Works if...</text>
+<text x="342" y="348" font-size="12" fill="#263238">• the firewall allows the port</text>
+<text x="342" y="366" font-size="12" fill="#263238">• the Wi-Fi does not isolate</text>
+<text x="352" y="382" font-size="12" fill="#263238">the devices</text>
+
+<!-- ===== Column 3: Internet ===== -->
+<rect x="605" y="50" width="275" height="355" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 605 60 Q 605 50 615 50 L 870 50 Q 880 50 880 60 L 880 82 L 605 82 Z" fill="#455a64"/>
+<text x="621" y="72" font-size="14" font-weight="bold" fill="#ffffff">3 · Internet</text>
+<!-- cloud with client -->
+<path d="M 630 175 Q 618 175 618 162 Q 618 148 634 150 Q 638 132 658 136 Q 670 124 684 138 Q 702 136 702 154 Q 714 158 708 172 Q 704 177 694 175 Z" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<text x="661" y="164" font-size="12" text-anchor="middle" fill="#263238">client</text>
+<!-- router with NAT wall -->
+<use href="#srRouter" x="740" y="120"/>
+<rect x="728" y="122" width="10" height="56" fill="#e53935"/>
+<g stroke="#ffffff" stroke-width="1"><line x1="728" y1="136" x2="738" y2="136"/><line x1="728" y1="150" x2="738" y2="150"/><line x1="728" y1="164" x2="738" y2="164"/></g>
+<text x="770" y="180" font-size="11" text-anchor="middle" fill="#c62828">NAT</text>
+<use href="#srLaptop" x="805" y="140"/>
+<text x="840" y="208" font-size="12" text-anchor="middle" fill="#546e7a">server</text>
+<line x1="706" y1="150" x2="724" y2="150" stroke="#1e88e5" stroke-width="2.5" marker-end="url(#srArr)"/>
+<use href="#srBad" x="716" y="196"/>
+<text x="742" y="268" font-size="13" font-weight="bold" text-anchor="middle" font-family="Consolas, Menlo, monospace" fill="#c62828">public IP:5050 ?</text>
+<rect x="620" y="290" width="245" height="100" rx="8" fill="#ffebee" stroke="#e53935"/>
+<use href="#srBad" x="643" y="315"/>
+<text x="662" y="320" font-size="14" font-weight="bold" fill="#c62828">Blocked by the router</text>
+<text x="635" y="348" font-size="12" fill="#263238">Needs port forwarding in the</text>
+<text x="635" y="366" font-size="12" fill="#263238">router, or a server in the cloud.</text>
+<text x="635" y="382" font-size="12" fill="#546e7a">Not done in this course.</text>
+</svg>

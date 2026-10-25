@@ -1,0 +1,12 @@
+/* Styles of the sample site of MiniWebServer */
+:root { --blue: #1e88e5; --text: #263238; --grey: #eceff1; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+       max-width: 860px; margin: 0 auto; padding: 0 16px 40px; line-height: 1.5; }
+header { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 2px solid var(--grey); }
+header img { width: 48px; height: 48px; }
+header h1 { margin: 0; font-size: 1.6rem; }
+nav a { margin-right: 16px; color: var(--blue); text-decoration: none; font-weight: 600; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.gallery img { width: 100%; border-radius: 8px; display: block; }
+code { background: var(--grey); padding: 1px 4px; border-radius: 4px; }
+footer { margin-top: 40px; color: #546e7a; font-size: 0.9rem; }

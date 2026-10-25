@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · MiniWebServer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<img src="/img/logo.svg" alt="">
+<h1>MiniWebServer</h1>
+</header>
+<nav><a href="/">Home</a><a href="/gallery.html">Gallery</a><a href="/about.html">About</a><a href="/blog/">Blog</a><a href="/status">Status</a></nav>
+<main>
+<h2>Gallery</h2>
+<p>This page has 12 images. Open the developer tools of the browser (F12, <em>Network</em> tab) and reload: you will see 15 requests (the page, the style sheet, the logo and the 12 images). Compare the timeline with the <code>single</code> and the <code>virtual</code> modes of the server.</p>
+<div class="gallery">
+<img src="/img/photo-01.png" alt="Photo 01">
+<img src="/img/photo-02.png" alt="Photo 02">
+<img src="/img/photo-03.png" alt="Photo 03">
+<img src="/img/photo-04.png" alt="Photo 04">
+<img src="/img/photo-05.png" alt="Photo 05">
+<img src="/img/photo-06.png" alt="Photo 06">
+<img src="/img/photo-07.png" alt="Photo 07">
+<img src="/img/photo-08.png" alt="Photo 08">
+<img src="/img/photo-09.png" alt="Photo 09">
+<img src="/img/photo-10.png" alt="Photo 10">
+<img src="/img/photo-11.png" alt="Photo 11">
+<img src="/img/photo-12.png" alt="Photo 12">
+</div>
+</main>
+<footer>Served by your own Java web server.</footer>
+</body>
+</html>
