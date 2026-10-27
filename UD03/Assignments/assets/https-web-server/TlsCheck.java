@@ -20,7 +20,7 @@ import javax.net.ssl.SSLSocket;
  * Arguments: the HTTPS port (8443), the HTTP port (8080) and the certificate that the client
  * trusts (server.crt). With a certificate of mkcert, use the root certificate of mkcert:
  * the file rootCA.pem of the folder that {@code mkcert -CAROOT} shows.
- * <pre>mvn -q compile exec:java -Dexec.mainClass=psp.web.TlsCheck -Dexec.args="8443 8080 server.crt"</pre>
+ * <pre>mvn -q compile exec:java -Dexec.mainClass=psp.web.TlsCheck -Dexec.arguments=8443,8080,server.crt</pre>
  */
 public class TlsCheck {
 

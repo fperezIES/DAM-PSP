@@ -15,7 +15,7 @@ import java.util.Random;
  * <p>
  * Arguments: the seed (your NIA, the student identification number) and the number of lines (default 2,000,000).
  * The same seed always generates the same file.
- * <pre>mvn compile exec:java -Dexec.args="10976831"</pre>
+ * <pre>mvn compile exec:java -Dexec.arguments=10976831</pre>
  */
 public class LogGenerator {
 
@@ -53,7 +53,7 @@ public class LogGenerator {
     public static void main(String[] args) throws IOException {
         if (args.length == 0) {
             System.out.println("Usage: LogGenerator <seed> [lines]");
-            System.out.println("Example: mvn compile exec:java -Dexec.args=\"10976831\"");
+            System.out.println("Example: ./mvnw compile exec:java -Dexec.arguments=10976831");
             return;
         }
         long seed = Long.parseLong(args[0]);

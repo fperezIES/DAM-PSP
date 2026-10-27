@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="What happens when you run the Maven Wrapper. Step 1: you run ./mvnw compile in a terminal, or .\mvnw.cmd compile in Windows PowerShell. Step 2: the wrapper reads .mvn/wrapper/maven-wrapper.properties and gets Maven 3.10.0 into the folder ~/.m2/wrapper. Step 3: Maven runs on the JDK of JAVA_HOME, reads pom.xml and gets the libraries into ~/.m2/repository. Steps 2 and 3 download from Maven Central on the Internet only the first time. Step 4: the compiled .class files are in target/classes and Maven prints BUILD SUCCESS. If there is no JDK in JAVA_HOME or in the PATH, the wrapper stops with the error The JAVA_HOME environment variable is not defined correctly. In IntelliJ IDEA, the Maven window does steps 2 to 4 for you with the JDK of the project.">
+<defs>
+  <marker id="mwGrey" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#607d8b"/></marker>
+  <marker id="mwBlue" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#1e88e5"/></marker>
+  <marker id="mwRed" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#e53935"/></marker>
+  <g id="mwCard">
+    <rect x="0" y="0" width="190" height="190" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+    <rect x="0" y="0" width="190" height="28" rx="8" fill="#455a64"/>
+    <rect x="0" y="18" width="190" height="10" fill="#455a64"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="430" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">What happens when you run the Maven Wrapper</text>
+
+<!-- Maven Central cloud -->
+<g fill="#e3f2fd" stroke="#1e88e5" stroke-width="2">
+  <path d="M 330 112 a 22 22 0 0 1 4 -43 a 30 30 0 0 1 52 -14 a 38 38 0 0 1 66 -2 a 30 30 0 0 1 56 10 a 24 24 0 0 1 22 49 z"/>
+</g>
+<text x="455" y="85" font-size="13" font-weight="bold" text-anchor="middle" fill="#1565c0">Maven Central (Internet)</text>
+<text x="455" y="102" font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#1565c0">repo.maven.apache.org</text>
+<g stroke="#1e88e5" stroke-width="2" stroke-dasharray="6 4" fill="none">
+  <line x1="365" y1="114" x2="340" y2="156" marker-end="url(#mwBlue)"/>
+  <line x1="545" y1="114" x2="570" y2="156" marker-end="url(#mwBlue)"/>
+</g>
+<text x="455" y="142" font-size="12" font-style="italic" text-anchor="middle" fill="#546e7a">downloads only the first time</text>
+
+<!-- Cards -->
+<use href="#mwCard" x="20" y="160"/>
+<use href="#mwCard" x="240" y="160"/>
+<use href="#mwCard" x="460" y="160"/>
+<use href="#mwCard" x="680" y="160"/>
+<rect x="680" y="160" width="190" height="28" rx="8" fill="#43a047"/>
+<rect x="680" y="178" width="190" height="10" fill="#43a047"/>
+<g font-size="13" font-weight="bold" text-anchor="middle" fill="#ffffff">
+  <text x="115" y="179">1 · You run</text>
+  <text x="335" y="179">2 · Maven Wrapper</text>
+  <text x="555" y="179">3 · Maven</text>
+  <text x="775" y="179">4 · Result</text>
+</g>
+<g stroke="#607d8b" stroke-width="2.5">
+  <line x1="212" y1="255" x2="236" y2="255" marker-end="url(#mwGrey)"/>
+  <line x1="432" y1="255" x2="456" y2="255" marker-end="url(#mwGrey)"/>
+  <line x1="652" y1="255" x2="676" y2="255" marker-end="url(#mwGrey)"/>
+</g>
+
+<!-- 1: terminal -->
+<rect x="85" y="198" width="60" height="42" rx="6" fill="#263238"/>
+<path d="M 95 209 l 9 8 l -9 8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="109" y1="228" x2="124" y2="228" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<text x="115" y="270" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#263238">./mvnw compile</text>
+<text x="115" y="297" font-size="11" text-anchor="middle" fill="#546e7a">in Windows PowerShell:</text>
+<text x="115" y="315" font-size="12" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#263238">.\mvnw.cmd compile</text>
+
+<!-- 2: wrapper properties -->
+<path d="M 320 198 h 20 l 10 10 v 32 h -30 z" fill="#ffffff" stroke="#546e7a" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 340 198 v 10 h 10" fill="none" stroke="#546e7a" stroke-width="1.8" stroke-linejoin="round"/>
+<g stroke="#90a4ae" stroke-width="2" stroke-linecap="round">
+  <line x1="326" y1="216" x2="343" y2="216"/>
+  <line x1="326" y1="224" x2="343" y2="224"/>
+  <line x1="326" y1="232" x2="338" y2="232"/>
+</g>
+<text x="335" y="262" font-size="12" text-anchor="middle" fill="#263238">reads</text>
+<g font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#263238">
+  <text x="335" y="279">.mvn/wrapper/</text>
+  <text x="335" y="294">maven-wrapper.properties</text>
+</g>
+<text x="335" y="317" font-size="12" text-anchor="middle" fill="#263238">gets Maven 3.10.0 into</text>
+<text x="335" y="334" font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#1565c0">~/.m2/wrapper</text>
+
+<!-- 3: Maven on the JDK -->
+<path d="M 545 199 q -4 -5 0 -10 M 555 199 q -4 -5 0 -10" fill="none" stroke="#90a4ae" stroke-width="2" stroke-linecap="round"/>
+<path d="M 537 204 h 34 v 18 a 13 13 0 0 1 -13 13 h -8 a 13 13 0 0 1 -13 -13 z" fill="#ffffff" stroke="#455a64" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 571 209 a 7 7 0 0 1 0 14" fill="none" stroke="#455a64" stroke-width="2"/>
+<line x1="532" y1="240" x2="578" y2="240" stroke="#455a64" stroke-width="2" stroke-linecap="round"/>
+<text x="555" y="262" font-size="12" text-anchor="middle" fill="#263238">runs on the JDK of</text>
+<text x="555" y="280" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#2e7d32">JAVA_HOME</text>
+<text x="555" y="301" font-size="12" text-anchor="middle" fill="#263238">reads <tspan font-family="Consolas, Menlo, monospace">pom.xml</tspan> and gets</text>
+<text x="555" y="318" font-size="12" text-anchor="middle" fill="#263238">the libraries into</text>
+<text x="555" y="334" font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#1565c0">~/.m2/repository</text>
+
+<!-- 4: result -->
+<path d="M 752 206 h 16 l 5 6 h 25 v 28 h -46 z" fill="#e8f5e9" stroke="#43a047" stroke-width="2" stroke-linejoin="round"/>
+<text x="775" y="270" font-size="12" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#263238">target/classes</text>
+<text x="775" y="289" font-size="12" text-anchor="middle" fill="#263238">compiled .class files</text>
+<text x="775" y="318" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#2e7d32">BUILD SUCCESS</text>
+
+<!-- IntelliJ note -->
+<rect x="20" y="370" width="405" height="44" rx="8" fill="#eceff1" stroke="#90a4ae"/>
+<text x="36" y="388" font-size="12" font-weight="bold" fill="#263238">In IntelliJ IDEA</text>
+<text x="36" y="405" font-size="12" fill="#546e7a">the Maven window does steps 2–4 with the JDK of the project.</text>
+
+<!-- Error -->
+<line x1="555" y1="351" x2="555" y2="366" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#mwRed)"/>
+<rect x="445" y="370" width="435" height="44" rx="8" fill="#ffcdd2" stroke="#e53935"/>
+<circle cx="465" cy="392" r="10" fill="#e53935"/>
+<path d="M 460 387 l 10 10 M 470 387 l -10 10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+<text x="484" y="388" font-size="12" font-weight="bold" fill="#c62828">No JDK in JAVA_HOME or in the PATH:</text>
+<text x="484" y="405" font-size="10.5" font-family="Consolas, Menlo, monospace" fill="#263238">The JAVA_HOME environment variable is not defined correctly</text>
+</svg>

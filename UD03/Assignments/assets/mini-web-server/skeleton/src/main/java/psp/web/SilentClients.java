@@ -11,7 +11,7 @@ import java.util.List;
  * Run it, and while it runs, load a page in the browser.
  * <p>
  * Arguments: the number of connections (5), the seconds to keep them open (20) and the port (8080).
- * <pre>mvn -q compile exec:java -Dexec.mainClass=psp.web.SilentClients -Dexec.args="5 20"</pre>
+ * <pre>mvn -q compile exec:java -Dexec.mainClass=psp.web.SilentClients -Dexec.arguments=5,20</pre>
  */
 public class SilentClients {
 

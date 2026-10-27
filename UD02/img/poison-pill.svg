@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Poison pill with three consumers. When the producer has put the last orders, order-8 and order-9, in the BlockingQueue, it puts three poison pills, END, one for each consumer. Each consumer takes elements with take(); when it takes an END, it finishes, and join() returns. If the producer puts only one END, the first consumer that takes it finishes and the other two wait in take() forever.">
+<defs>
+  <marker id="ppOrange" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#fb8c00"/></marker>
+  <g id="ppBadge">
+    <rect x="0" y="0" width="160" height="40" rx="20" fill="#fb8c00"/>
+    <path d="M 16 20 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="ppDoc">
+    <path d="M 0 0 H 14 L 20 6 V 26 H 0 Z" fill="#ffffff" stroke="#1e88e5" stroke-width="1.5"/>
+    <path d="M 14 0 V 6 H 20" fill="none" stroke="#1e88e5" stroke-width="1.5"/>
+    <path d="M 4 12 H 16 M 4 16 H 16 M 4 20 H 12" stroke="#90caf9" stroke-width="1.5"/>
+  </g>
+  <g id="ppPill">
+    <path d="M 20 0 H 11 A 11 11 0 0 0 11 22 H 20 Z" fill="#e53935"/>
+    <path d="M 20 0 H 29 A 11 11 0 0 1 29 22 H 20 Z" fill="#ffffff" stroke="#e53935" stroke-width="1.8"/>
+    <path d="M 11 0 A 11 11 0 0 0 11 22" fill="none" stroke="#e53935" stroke-width="1.8"/>
+    <line x1="20" y1="0" x2="20" y2="22" stroke="#e53935" stroke-width="1.8"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="330" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Poison pill: one for each consumer</text>
+
+<!-- Producer -->
+<use href="#ppBadge" x="20" y="125"/>
+<text x="58" y="150" font-size="14" font-weight="bold" fill="#ffffff">Producer</text>
+<line x1="182" y1="145" x2="246" y2="145" stroke="#fb8c00" stroke-width="2.5" marker-end="url(#ppOrange)"/>
+<text x="214" y="135" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#e65100">put()</text>
+
+<!-- Queue -->
+<text x="446" y="92" font-size="13" font-weight="bold" text-anchor="middle" fill="#1565c0">BlockingQueue</text>
+<rect x="250" y="102" width="392" height="86" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<g fill="#ffffff" stroke="#1e88e5">
+  <rect x="262" y="114" width="66" height="62" rx="6"/>
+  <rect x="336" y="114" width="66" height="62" rx="6"/>
+  <rect x="410" y="114" width="66" height="62" rx="6"/>
+  <rect x="484" y="114" width="66" height="62" rx="6"/>
+  <rect x="558" y="114" width="66" height="62" rx="6"/>
+</g>
+<use href="#ppPill" x="275" y="124"/>
+<use href="#ppPill" x="349" y="124"/>
+<use href="#ppPill" x="423" y="124"/>
+<use href="#ppDoc" x="507" y="120"/>
+<use href="#ppDoc" x="581" y="120"/>
+<g font-size="11" font-family="Consolas, Menlo, monospace" text-anchor="middle">
+  <text x="295" y="164" font-weight="bold" fill="#c62828">END</text>
+  <text x="369" y="164" font-weight="bold" fill="#c62828">END</text>
+  <text x="443" y="164" font-weight="bold" fill="#c62828">END</text>
+  <text x="517" y="164" fill="#263238">order-9</text>
+  <text x="591" y="164" fill="#263238">order-8</text>
+</g>
+<text x="406" y="206" font-size="12" font-style="italic" text-anchor="middle" fill="#546e7a">after the last order, the producer puts one END for each consumer</text>
+
+<!-- Consumers -->
+<g fill="none" stroke="#fb8c00" stroke-width="2.5">
+  <path d="M 644 145 C 680 145, 680 80, 716 80" marker-end="url(#ppOrange)"/>
+  <line x1="644" y1="145" x2="716" y2="145" marker-end="url(#ppOrange)"/>
+  <path d="M 644 145 C 680 145, 680 210, 716 210" marker-end="url(#ppOrange)"/>
+</g>
+<text x="680" y="137" font-size="13" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#e65100">take()</text>
+<use href="#ppBadge" x="720" y="60"/>
+<text x="758" y="85" font-size="14" font-weight="bold" fill="#ffffff">Consumer 1</text>
+<use href="#ppBadge" x="720" y="125"/>
+<text x="758" y="150" font-size="14" font-weight="bold" fill="#ffffff">Consumer 2</text>
+<use href="#ppBadge" x="720" y="190"/>
+<text x="758" y="215" font-size="14" font-weight="bold" fill="#ffffff">Consumer 3</text>
+
+<!-- Rules -->
+<rect x="20" y="240" width="420" height="66" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+<circle cx="44" cy="273" r="11" fill="#43a047"/>
+<path d="M 38 273 l 4 4 l 8 -8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="266" font-size="13" font-weight="bold" fill="#2e7d32">3 consumers, 3 pills</text>
+<text x="64" y="285" font-size="12" fill="#263238">Each consumer takes one <tspan font-family="Consolas, Menlo, monospace">END</tspan> and finishes:</text>
+<text x="64" y="300" font-size="12" fill="#263238"><tspan font-family="Consolas, Menlo, monospace">join()</tspan> returns and the program ends.</text>
+
+<rect x="460" y="240" width="420" height="66" rx="8" fill="#ffcdd2" stroke="#e53935" stroke-width="2"/>
+<circle cx="484" cy="273" r="11" fill="#e53935"/>
+<path d="M 479 268 l 10 10 M 489 268 l -10 10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+<text x="504" y="266" font-size="13" font-weight="bold" fill="#c62828">3 consumers, only 1 pill</text>
+<text x="504" y="285" font-size="12" fill="#263238">The first consumer finishes. The other two wait</text>
+<text x="504" y="300" font-size="12" fill="#263238">in <tspan font-family="Consolas, Menlo, monospace">take()</tspan> forever: the program never ends.</text>
+</svg>

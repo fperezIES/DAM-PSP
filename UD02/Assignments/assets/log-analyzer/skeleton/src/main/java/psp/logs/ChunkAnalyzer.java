@@ -11,7 +11,7 @@ import java.util.Locale;
  * parts (chunks) as threads, and each thread analyzes its part.
  * <p>
  * Arguments: the number of threads and the type of stats (unsafe, sync or concurrent).
- * <pre>mvn compile exec:java -Dexec.mainClass=psp.logs.ChunkAnalyzer -Dexec.args="4 unsafe"</pre>
+ * <pre>mvn compile exec:java -Dexec.mainClass=psp.logs.ChunkAnalyzer -Dexec.arguments=4,unsafe</pre>
  */
 public class ChunkAnalyzer {
 

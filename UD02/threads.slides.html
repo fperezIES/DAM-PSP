@@ -862,6 +862,50 @@ Thread consumer = new Thread(() -> {
 
 --
 
+<!-- .slide: data-ref="4.thread.synchronization.html#stopping-the-consumers-the-poison-pill" data-ref-title="4.7 Stopping the consumers: the poison pill" -->
+
+## Stopping the consumers: the poison pill
+
+<img class="fig short" src="img/poison-pill.svg" alt="Poison pill with three consumers: after the last orders, the producer puts three END pills in the queue, one for each consumer, and each consumer finishes when it takes one. With only one pill, the other two consumers wait in take() forever">
+
+<div class="cols">
+<div class="callout key">A <b>special value</b> that is never real data: <code>static final String END = new String("END");</code> and compare with <code>==</code>.</div>
+<div class="callout warning"><b>One pill per consumer</b>, and send them <b>even after an error</b>. If not, <code>take()</code> waits forever.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.thread.synchronization.html#poison-pill-or-interrupt" data-ref-title="4.7 Poison pill or interrupt()?" -->
+
+## Poison pill or `interrupt()`?
+
+<div class="cols">
+<div class="card green">
+<h4><span class="ms">medication</span> Poison pill</h4>
+<b>"No more work"</b>: an orderly stop.<br>
+The consumers finish the elements of the queue first.<br>
+<span class="muted">The normal end of the data.</span>
+</div>
+<div class="card red">
+<h4><span class="ms">cancel</span> <code>interrupt()</code></h4>
+<b>"Stop now"</b>: a cancellation.<br>
+The elements in the queue are lost.<br>
+<span class="muted">Time limit, <i>Cancel</i> button, closing the program.</span>
+</div>
+</div>
+
+```java
+while (true) {
+    String order = queue.take();   // throws InterruptedException
+    if (order == END) break;       // the poison pill
+    process(order);
+}
+```
+
+<div class="callout tip">A robust consumer supports both. Executors too: <code>shutdown()</code> ≈ pill, <code>shutdownNow()</code> = interrupt.</div>
+
+--
+
 <!-- .slide: data-ref="4.thread.synchronization.html#which-tool-should-i-use" data-ref-title="4.7 Which tool should I use?" -->
 
 ## Which tool should I use?

@@ -780,16 +780,16 @@
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Open the <strong>Maven</strong> window (the <strong>m</strong> icon on the right) and click <strong>Execute Maven Goal</strong> (or press <span class="keys"><kbd class="key-control">Ctrl</kbd></span> twice). Write this command and press <span class="keys"><kbd class="key-enter">Enter</kbd></span>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn compile exec:java -Dexec.args=10976831
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn compile exec:java -Dexec.arguments=10976831
 </span></code></pre></div>
-<p>IntelliJ IDEA uses its own Maven and the JDK of the project, so you do not need to install anything else. The command runs in the <code>log-analyzer</code> folder.</p>
+<p>IntelliJ IDEA runs Maven (the Maven Wrapper of the project) with the JDK of the project, so you do not need to install or configure anything else. The command runs in the <code>log-analyzer</code> folder.</p>
 </div>
 <div class="tabbed-block">
-<p>You need Maven installed and Java in the <code>PATH</code> (or <code>JAVA_HOME</code> set). In the <code>log-analyzer</code> folder:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;10976831&quot;</span>
+<p>The project includes the Maven Wrapper (<code>mvnw</code>), so you do not need to install Maven, but you need <code>JAVA_HOME</code> set (see <a href="../../UD01/1.Initial.IDE.setup.html#14-the-build-tool-maven">section 1.4 of Unit 1</a>). In the <code>log-analyzer</code> folder:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./mvnw<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.arguments<span class="o">=</span><span class="m">10976831</span>
 </span></code></pre></div>
 <p>In <strong>PowerShell</strong> (the default terminal in Windows and in IntelliJ IDEA), put quotes around the whole argument, or PowerShell splits it at the dot:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">mvn</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.args=10976831&quot;</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.arguments=10976831&quot;</span>
 </span></code></pre></div>
 </div>
 </div>
@@ -800,24 +800,25 @@
 <p>The file <code>access.log</code> appears in the project folder. Open it with a text editor that can open big files (or look at the first lines with <code>head access.log</code> in Linux and macOS).</p>
 <div class="admonition tip">
 <p class="admonition-title">Running the other classes</p>
-<p>All the commands of this assignment run from the <code>log-analyzer</code> folder, because the programs look for <code>access.log</code> in the current folder. To run another class with <code>main()</code>, add <code>-Dexec.mainClass</code>, and to give it arguments, add <code>-Dexec.args</code>:</p>
+<p>All the commands of this assignment run from the <code>log-analyzer</code> folder, because the programs look for <code>access.log</code> in the current folder. To run another class with <code>main()</code>, add <code>-Dexec.mainClass</code>, and to give it arguments, add <code>-Dexec.arguments</code> with the arguments separated by commas, without spaces:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">IntelliJ IDEA</label><label for="__tabbed_2_2">Terminal</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>In <strong>Execute Maven Goal</strong>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mvn compile exec:java -Dexec.mainClass=psp.logs.ChunkAnalyzer -Dexec.args=&quot;4 unsafe&quot;
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mvn compile exec:java -Dexec.mainClass=psp.logs.ChunkAnalyzer -Dexec.arguments=4,unsafe
 </span></code></pre></div>
 <p>You can also run the class with the green arrow and write the arguments in <strong>Run → Edit Configurations… → Program arguments</strong>. Check that the <strong>Working directory</strong> is the <code>log-analyzer</code> folder.</p>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.logs.ChunkAnalyzer<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;4 unsafe&quot;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./mvnw<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.logs.ChunkAnalyzer<span class="w"> </span>-Dexec.arguments<span class="o">=</span><span class="m">4</span>,unsafe
 </span></code></pre></div>
 <p>In PowerShell:</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">mvn</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.mainClass=psp.logs.ChunkAnalyzer&quot;</span> <span class="s2">&quot;-Dexec.args=4 unsafe&quot;</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.mainClass=psp.logs.ChunkAnalyzer&quot;</span> <span class="s2">&quot;-Dexec.arguments=4,unsafe&quot;</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
+<p>When this assignment says <em>run <code>ChunkAnalyzer</code> with <code>4 sync</code></em>, write the arguments separated by commas and without spaces: <code>-Dexec.arguments=4,sync</code>. (With the green arrow, write them with spaces in <strong>Program arguments</strong>.)</p>
 </div>
 <h3 id="23-format-of-the-log">⁠2.3. Format of the log<a class="headerlink" href="#23-format-of-the-log" title="Permanent link">&para;</a></h3>
 <p>Each line of <code>access.log</code> is a request. The format is similar to the <em>Common Log Format</em> of Apache and Nginx, with the response time at the end:</p>
@@ -1012,6 +1013,10 @@
 </span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  actual:   Lines:            500,919
 </span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>  ...
 </span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title"><code>[WARNING]</code> and <code>BUILD FAILURE</code> with Maven</p>
+<p>With Maven, the exceptions of the workers appear as <code>[WARNING] java.util.ConcurrentModificationException</code>, and Maven ends with <code>BUILD FAILURE</code>: <code>exec:java</code> fails when a thread of the program finishes with an exception. At this level it is the expected result. Each worker that dies leaves its part of the log without analyzing, so the numbers can be much smaller than expected (for example, a quarter if 3 of 4 workers die). From level 2 on, the build must end with <code>BUILD SUCCESS</code>.</p>
+</div>
 <p>Run it several times, also with 2 threads. Save some of these outputs for the documentation.</p>
 <h3 id="32-level-2-thread-safe-statistics">⁠3.2. Level 2: Thread-safe statistics<a class="headerlink" href="#32-level-2-thread-safe-statistics" title="Permanent link">&para;</a></h3>
 <p>You will write two thread-safe versions of the statistics. Both must give exactly the same result as the sequential version. Review <a href="../4.thread.synchronization.html#42-race-conditions">Race Conditions</a> and <a href="../4.thread.synchronization.html#check-then-act">Check-then-act</a>.</p>
@@ -1070,7 +1075,7 @@
 <p><code>ChunkAnalyzer</code> reads the whole file in memory before it starts. With 173 MB it works, but a real log can have 50 GB. A <strong>pipeline</strong> solves it: one thread reads the file line by line and sends the lines to the workers through a queue with limited space, while the workers analyze them. It is the producer-consumer pattern of <a href="../4.thread.synchronization.html#45-coordinating-threads-wait-and-notify">section 4.5</a>.</p>
 <ul>
 <li>The <strong>producer</strong> is <code>LineReader</code> (it is already written: read its code). It sends the lines in <strong>batches</strong> of 1,000 lines. Each <code>put()</code> and <code>take()</code> uses the lock of the queue: with batches, the threads use the lock 1,000 times less.</li>
-<li>At the end of the file, the reader sends one <strong>poison pill</strong> to each worker: the special batch <code>BatchQueue.END</code>. A worker that receives it knows that there are no more lines.</li>
+<li>At the end of the file, the reader sends one <strong>poison pill</strong> to each worker: the special batch <code>BatchQueue.END</code>. A worker that receives it knows that there are no more lines. Review <a href="../4.thread.synchronization.html#stopping-the-consumers-the-poison-pill">the poison pill</a>.</li>
 <li>The <strong>consumers</strong> are the <code>LineWorker</code> threads.</li>
 <li>
 <p>The <strong>main</strong> thread starts everybody and shows the progress. If the analysis takes too long, it cancels it with <code>interrupt()</code>.</p>

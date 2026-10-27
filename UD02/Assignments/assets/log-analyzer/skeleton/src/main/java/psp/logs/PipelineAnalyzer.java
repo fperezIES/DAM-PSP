@@ -13,7 +13,7 @@ import java.util.TreeMap;
  * <p>
  * Arguments: the number of workers, the type of stats (sync or concurrent), the delay of the
  * workers after each batch in milliseconds (default 0) and the time limit in seconds (default 60).
- * <pre>mvn compile exec:java -Dexec.mainClass=psp.logs.PipelineAnalyzer -Dexec.args="4 concurrent"</pre>
+ * <pre>mvn compile exec:java -Dexec.mainClass=psp.logs.PipelineAnalyzer -Dexec.arguments=4,concurrent</pre>
  */
 public class PipelineAnalyzer {
 

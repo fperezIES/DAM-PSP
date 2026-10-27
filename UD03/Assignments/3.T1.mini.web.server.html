@@ -774,14 +774,33 @@
 <p class="admonition-title">Requirements</p>
 <p>The project uses Java 21 or later, and it does not need any external library. Everything works on your own computer, with <code>localhost</code>: you do not need Internet access, except for one optional test of MiniCurl.</p>
 </div>
-<p>All the commands of this assignment run from the <code>mini-web-server</code> folder, because the server looks for the <code>www</code> folder there. To run a class, use Maven (or the green arrow of IntelliJ IDEA, with the <strong>Working directory</strong> set to the <code>mini-web-server</code> folder):</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># The server: port, folder and mode (single, pool or virtual)</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;8080 www virtual&quot;</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Any other class, in a second terminal</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.ServerCheck
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;-i http://localhost:8080/&quot;</span>
+<p>All the commands of this assignment run from the <code>mini-web-server</code> folder, because the server looks for the <code>www</code> folder there. Run the classes with Maven, from IntelliJ IDEA or from a terminal (<a href="../../UD01/1.Initial.IDE.setup.html#14-the-build-tool-maven">section 1.4 of Unit 1</a>):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">IntelliJ IDEA</label><label for="__tabbed_1_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Open the <strong>Maven</strong> window (the <strong>m</strong> icon on the right) and click <strong>Execute Maven Goal</strong> (or press <span class="keys"><kbd class="key-control">Ctrl</kbd></span> twice). Write each command and press <span class="keys"><kbd class="key-enter">Enter</kbd></span>. Each command opens its own tab in the <strong>Run</strong> window, so the server keeps running while you run the other classes:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn compile exec:java -Dexec.arguments=8080,www,virtual
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.ServerCheck
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=-i,http://localhost:8080/
 </span></code></pre></div>
+<p>The first command starts the server (port, folder and mode: <code>single</code>, <code>pool</code> or <code>virtual</code>). Stop it with the red square of its tab. You can also run a class with the green arrow, with the arguments in <strong>Run → Edit Configurations… → Program arguments</strong> and the <strong>Working directory</strong> set to the <code>mini-web-server</code> folder.</p>
+</div>
+<div class="tabbed-block">
+<p>Use the Maven Wrapper of the project. It needs <code>JAVA_HOME</code> set. In the <code>mini-web-server</code> folder:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># The server: port, folder and mode (single, pool or virtual)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>./mvnw<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.arguments<span class="o">=</span><span class="m">8080</span>,www,virtual
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Any other class, in a second terminal</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.ServerCheck
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>-i,http://localhost:8080/
+</span></code></pre></div>
+<p>In <strong>PowerShell</strong> (the default terminal in Windows and in IntelliJ IDEA), write <code>.\mvnw.cmd</code> instead of <code>./mvnw</code>, and put quotes around each <code>-D</code> option, or PowerShell splits it at the dot:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">-q</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.mainClass=psp.web.MiniCurl&quot;</span> <span class="s2">&quot;-Dexec.arguments=-i,http://localhost:8080/&quot;</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>The arguments of the program go in <code>-Dexec.arguments</code>, separated by commas and without spaces. When this assignment says <em>run <code>SilentClients</code> with the arguments <code>3 30</code></em>, write <code>-Dexec.arguments=3,30</code> (with the green arrow, write <code>3 30</code> in <strong>Program arguments</strong>). The rest of the assignment shows the commands in these two tabs. The command is the same in both: only the beginning changes.</p>
 <h3 id="22-the-sample-website">⁠2.2. The sample website<a class="headerlink" href="#22-the-sample-website" title="Permanent link">&para;</a></h3>
 <p>The folder <code>www</code> contains a small website to test your server:</p>
 <table>
@@ -912,13 +931,13 @@
 </li>
 <li>
 <p><strong><code>HttpResponse.writeTo()</code></strong> (TODO 1.3). Write the status line, the headers of the map, <code>Content-Length</code>, <code>Server</code> and <code>Connection: close</code>, an empty line and the body. Review <a href="../2.tcp.sockets.html#28-a-real-text-protocol-http">section 2.8 of the notes</a>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>HTTP/1.1 200 OK
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Content-Type: text/html; charset=utf-8
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Content-Length: 989
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Server: MiniWebServer/1.0
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Connection: close
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>&lt;!doctype html&gt;...
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>HTTP/1.1 200 OK
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Content-Type: text/html; charset=utf-8
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Content-Length: 989
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Server: MiniWebServer/1.0
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Connection: close
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>&lt;!doctype html&gt;...
 </span></code></pre></div>
 </li>
 <li>
@@ -940,23 +959,23 @@
 </li>
 </ol>
 <p><strong>Check:</strong> start the server and open <a href="http://localhost:8080/">http://localhost:8080/</a> in your browser. Visit all the pages of the menu, except <em>Status</em>. Then run <code>ServerCheck</code>: all the checks of level 1 must pass.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>== Level 1: static files
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  PASS GET / is index.html
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  PASS text with accents (Content-Length in bytes)
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  PASS CSS file
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  PASS binary file (PNG)
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  PASS folder -&gt; its index.html
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  PASS query is ignored
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  PASS missing file -&gt; 404
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  PASS POST -&gt; 405 with Allow: GET
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>  PASS malformed request line -&gt; 400
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>  PASS Connection: close
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>== Level 1: static files
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  PASS GET / is index.html
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  PASS text with accents (Content-Length in bytes)
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  PASS CSS file
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  PASS binary file (PNG)
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  PASS folder -&gt; its index.html
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  PASS query is ignored
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  PASS missing file -&gt; 404
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>  PASS POST -&gt; 405 with Allow: GET
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>  PASS malformed request line -&gt; 400
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>  PASS Connection: close
 </span></code></pre></div>
 <p>Look at the console of the server too. The browser asks for files that you did not expect, such as <code>/favicon.ico</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>16:02:11.417 [main      ] 127.0.0.1 &quot;GET / HTTP/1.1&quot; 200 1,281 B 3 ms
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>16:02:11.452 [main      ] 127.0.0.1 &quot;GET /style.css HTTP/1.1&quot; 200 884 B 1 ms
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>16:02:11.455 [main      ] 127.0.0.1 &quot;GET /img/logo.svg HTTP/1.1&quot; 200 385 B 0 ms
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>16:02:11.502 [main      ] 127.0.0.1 &quot;GET /favicon.ico HTTP/1.1&quot; 404 481 B 1 ms
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>16:02:11.417 [main      ] 127.0.0.1 &quot;GET / HTTP/1.1&quot; 200 1,281 B 3 ms
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>16:02:11.452 [main      ] 127.0.0.1 &quot;GET /style.css HTTP/1.1&quot; 200 884 B 1 ms
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>16:02:11.455 [main      ] 127.0.0.1 &quot;GET /img/logo.svg HTTP/1.1&quot; 200 385 B 0 ms
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>16:02:11.502 [main      ] 127.0.0.1 &quot;GET /favicon.ico HTTP/1.1&quot; 404 481 B 1 ms
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Talk to your server by hand</p>
@@ -977,34 +996,46 @@
 <p>With HTTP/1.1, many servers send the body in pieces of variable size (<em>chunked transfer encoding</em>) when they do not know its length in advance. With HTTP/1.0 they must send it in one piece and close the connection at the end, which is much easier to read.</p>
 </div>
 <p><strong>Check:</strong> with your server running:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;-i http://localhost:8080/notes.txt&quot;</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;-o photo.png http://localhost:8080/img/photo-03.png&quot;</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;http://localhost:8080/no-such-page&quot;</span>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">IntelliJ IDEA</label><label for="__tabbed_2_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=-i,http://localhost:8080/notes.txt
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=-o,photo.png,http://localhost:8080/img/photo-03.png
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=http://localhost:8080/no-such-page
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>HTTP/1.1 200 OK
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Content-Type: text/plain; charset=utf-8
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Content-Length: 125
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Server: MiniWebServer/1.0
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>Connection: close
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>This is a plain text file.
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>The server must send it with Content-Type: text/plain; charset=utf-8
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>Ñandú, pingüino, acción.
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>200 OK, 125 bytes in 4 ms
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>-i,http://localhost:8080/notes.txt
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>-o,photo.png,http://localhost:8080/img/photo-03.png
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>http://localhost:8080/no-such-page
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>HTTP/1.1 200 OK
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Content-Type: text/plain; charset=utf-8
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Content-Length: 125
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Server: MiniWebServer/1.0
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Connection: close
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>This is a plain text file.
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>The server must send it with Content-Type: text/plain; charset=utf-8
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>Ñandú, pingüino, acción.
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>200 OK, 125 bytes in 4 ms
 </span></code></pre></div>
 <p>The file <code>photo.png</code> must be <strong>identical</strong> to <code>www/img/photo-03.png</code>: open it, and compare both files with <code>cmp photo.png www/img/photo-03.png</code> (Linux, macOS) or <code>fc /b photo.png www\img\photo-03.png</code> (Windows): no output means that they are equal. The third command must end with exit code 1.</p>
-<p>If you have Internet access, try also a real server: <code>-i http://example.com/</code>. And stop your server and check that MiniCurl prints a clear error, not a stack trace.</p>
+<p>If you have Internet access, try also a real server: <code>-Dexec.arguments=-i,http://example.com/</code>. And stop your server and check that MiniCurl prints a clear error, not a stack trace.</p>
 <h3 id="33-level-3-many-clients-at-the-same-time">⁠3.3. Level 3: Many clients at the same time<a class="headerlink" href="#33-level-3-many-clients-at-the-same-time" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Modes</strong> (TODO 3.1). Write <code>createExecutor(mode)</code>: <code>single</code> (one thread), <code>pool</code> (a fixed pool of 4 threads) and <code>virtual</code> (one virtual thread per connection). In <code>start()</code>, give each connection to the executor instead of calling <code>handle()</code> directly. Review <a href="../3.multithreaded.servers.html#33-thread-pools-and-virtual-threads">section 3.3</a>.</li>
 <li><strong>Timeout</strong> (TODO 3.2). A client that connects and sends nothing must not keep a thread forever. Set a read timeout of <code>READ_TIMEOUT_MS</code> (5 seconds). If it expires, close the connection without a response and without an error message: browsers open connections in advance that they sometimes do not use, so this is normal.</li>
 <li><strong>Shared data.</strong> Several threads now run <code>handle()</code> at the same time. Check that the classes you wrote do not share data that changes: <code>StaticFiles</code> only reads its <code>root</code>, and each request has its own <code>HttpRequest</code> and <code>HttpResponse</code> objects.</li>
-<li><strong>Orderly shutdown</strong> (TODO 3.4). Follow <a href="../3.multithreaded.servers.html#35-stopping-a-server-in-an-orderly-way">section 3.5</a>: keep the open sockets in <code>openSockets</code>, write <code>stop()</code>, and register a shutdown hook in <code>main()</code>. When you press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>, the server must close every connection, print <code>Server stopped after N requests</code> and finish, even if a client is connected.</li>
+<li><strong>Orderly shutdown</strong> (TODO 3.4). Follow <a href="../3.multithreaded.servers.html#35-stopping-a-server-in-an-orderly-way">section 3.5</a>: keep the open sockets in <code>openSockets</code>, write <code>stop()</code>, and register a shutdown hook in <code>main()</code>. When you press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> (in IntelliJ IDEA, click once the red square of the server tab), the server must close every connection, print <code>Server stopped after N requests</code> and finish, even if a client is connected.</li>
 </ol>
 <p><strong>Check:</strong> <code>ServerCheck</code> must pass the checks of level 3 with the <code>pool</code> and <code>virtual</code> modes. With the <code>single</code> mode, the check <em>a silent client does not block the others</em> fails: you will see why in the experiments.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>== Level 3: many clients
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  PASS 20 requests at the same time
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  PASS a silent client does not block the others
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>== Level 3: many clients
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  PASS 20 requests at the same time
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  PASS a silent client does not block the others
 </span></code></pre></div>
 <h3 id="34-level-4-status-page-and-security">⁠3.4. Level 4: Status page and security<a class="headerlink" href="#34-level-4-status-page-and-security" title="Permanent link">&para;</a></h3>
 <ol>
@@ -1016,9 +1047,20 @@
 </li>
 <li>
 <p><strong>Path traversal</strong> (TODO 4.3). Before you change <code>StaticFiles</code>, try this attack against your server:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span>--path-as-is<span class="w"> </span>http://localhost:8080/../pom.xml
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;http://localhost:8080/%2e%2e/pom.xml&quot;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>curl<span class="w"> </span>--path-as-is<span class="w"> </span>http://localhost:8080/../pom.xml
 </span></code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">IntelliJ IDEA</label><label for="__tabbed_3_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=http://localhost:8080/%2e%2e/pom.xml
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>http://localhost:8080/%2e%2e/pom.xml
+</span></code></pre></div>
+</div>
+</div>
+</div>
 <p>If the first command shows the content of <code>pom.xml</code>, your server gives files <strong>outside</strong> <code>www</code> to anybody. With more <code>../</code>, an attacker could read any file of the computer: passwords, keys, source code. This attack is called <strong>path traversal</strong>, and it is still one of the most common vulnerabilities of web applications. The second command does not work yet, because your server does not decode the <code>%</code>-escapes. But it must decode them (browsers send a space as <code>%20</code>), and as soon as it does, <code>%2e%2e</code> becomes <code>..</code>.</p>
 <p>Protect <code>resolve()</code>:
 * Decode the <code>%</code>-escapes, because <code>%2e%2e</code> is <code>..</code> and <code>%2f</code> is <code>/</code>.
@@ -1028,15 +1070,15 @@
 </li>
 </ol>
 <p><strong>Check:</strong> all the checks of <code>ServerCheck</code> pass with the <code>virtual</code> mode:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>== Level 4: status page and security
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  PASS /status shows the requests
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  PASS path traversal with .. -&gt; 400, 403 or 404
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  PASS path traversal with %2e%2e -&gt; 400, 403 or 404
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  PASS path traversal with %2f -&gt; 400, 403 or 404
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  PASS absolute path -&gt; 400, 403 or 404
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>  PASS character \0 in the path -&gt; 400
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>18 passed, 0 failed
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>== Level 4: status page and security
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  PASS /status shows the requests
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  PASS path traversal with .. -&gt; 400, 403 or 404
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  PASS path traversal with %2e%2e -&gt; 400, 403 or 404
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>  PASS path traversal with %2f -&gt; 400, 403 or 404
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>  PASS absolute path -&gt; 400, 403 or 404
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>  PASS character \0 in the path -&gt; 400
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>18 passed, 0 failed
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Text from the client inside a page</p>
@@ -1057,8 +1099,18 @@
 </li>
 <li>
 <p><strong>The danger of a slow client.</strong> <code>LoadTester</code> simulates 20 users that load the gallery (260 requests), after opening some <strong>silent</strong> connections that never send a request. The second argument is the number of silent connections. Fill in this table with the total time, in each mode:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.LoadTester<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;20 0&quot;</span>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">IntelliJ IDEA</label><label for="__tabbed_4_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.LoadTester -Dexec.arguments=20,0
 </span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.LoadTester<span class="w"> </span>-Dexec.arguments<span class="o">=</span><span class="m">20</span>,0
+</span></code></pre></div>
+</div>
+</div>
+</div>
 <table>
 <thead>
 <tr>

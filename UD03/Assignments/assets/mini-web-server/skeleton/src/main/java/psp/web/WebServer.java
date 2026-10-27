@@ -13,7 +13,7 @@ import java.util.concurrent.ExecutorService;
  * <p>
  * Arguments: the port (8080), the folder (www) and the mode: single (one thread), pool (a pool
  * of 4 threads) or virtual (one virtual thread per connection).
- * <pre>mvn compile exec:java -Dexec.args="8080 www virtual"</pre>
+ * <pre>mvn compile exec:java -Dexec.arguments=8080,www,virtual</pre>
  */
 public class WebServer {
 

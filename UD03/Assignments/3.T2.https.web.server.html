@@ -764,7 +764,7 @@
 <li>Check that a connection is encrypted with <code>openssl s_client</code>, Wireshark and the developer tools of the browser, and identify the cryptographic algorithms of a TLS connection.</li>
 </ul>
 <h2 id="2-starting-point">⁠2. Starting Point<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
-<p>Continue with your project of <strong>3.T1</strong> (the levels 1 to 4 must work). If you could not finish it, ask your teacher for the solution of 3.T1 and start from it.</p>
+<p>Continue with your project of <strong>3.T1</strong> (the levels 1 to 4 must work). If you could not finish it, ask your teacher for the solution of 3.T1 and start from it. Run the Maven commands as in 3.T1: in <strong>Execute Maven Goal</strong> of IntelliJ IDEA (tab <strong>IntelliJ IDEA</strong>) or with the Maven Wrapper in a terminal (tab <strong>Terminal</strong>; in PowerShell, <code>.\mvnw.cmd</code> and quotes around each <code>-D</code> option).</p>
 <p>Download these two files and add them to <code>src/main/java/psp/web</code>:</p>
 <ul>
 <li><a href="assets/https-web-server/TlsConfig.java"><code>TlsConfig.java</code></a>: creates the TLS contexts. The method for the clients is already written; you write the one for the server.</li>
@@ -817,32 +817,66 @@
 </li>
 </ol>
 <p><strong>Check:</strong> start <code>SecureWebServer</code> and test it:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.SecureWebServer
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span>-v<span class="w"> </span>--cacert<span class="w"> </span>server.crt<span class="w"> </span>https://localhost:8443/
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>localhost:8443<span class="w"> </span>-CAfile<span class="w"> </span>server.crt
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">IntelliJ IDEA</label><label for="__tabbed_1_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mvn compile exec:java -Dexec.mainClass=psp.web.SecureWebServer
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./mvnw<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.SecureWebServer
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Then, in a terminal in the project folder:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-v<span class="w"> </span>--cacert<span class="w"> </span>server.crt<span class="w"> </span>https://localhost:8443/
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>localhost:8443<span class="w"> </span>-CAfile<span class="w"> </span>server.crt
 </span></code></pre></div>
 <p><code>curl</code> must show the TLS handshake and the page, and <code>openssl</code> must end with <code>Verify return code: 0 (ok)</code> (type <code>GET / HTTP/1.0</code> and two <span class="keys"><kbd class="key-enter">Enter</kbd></span> to get a page, or <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> to quit). On Windows, write <code>curl.exe</code>.</p>
 <p>Then open <a href="https://localhost:8443/">https://localhost:8443/</a> in your browser. It shows a warning such as <em>Your connection is not private</em> (<code>NET::ERR_CERT_AUTHORITY_INVALID</code>). Take a screenshot, look at the details of the certificate, and continue to the page. Look at the console of the server: what did the browser do the first time?</p>
 <p>Finally, run <code>TlsCheck</code>: the checks of level 1 must pass.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.TlsCheck<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;8443 8080 server.crt&quot;</span>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">IntelliJ IDEA</label><label for="__tabbed_2_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.TlsCheck -Dexec.arguments=8443,8080,server.crt
 </span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.TlsCheck<span class="w"> </span>-Dexec.arguments<span class="o">=</span><span class="m">8443</span>,8080,server.crt
+</span></code></pre></div>
+</div>
+</div>
+</div>
 <h3 id="32-level-2-minicurl-over-https">⁠3.2. Level 2: MiniCurl over HTTPS<a class="headerlink" href="#32-level-2-minicurl-over-https" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong><code>https://</code> URLs</strong> (TODO 2.1). Accept the scheme <code>https</code>, with 443 as the default port.</li>
 <li><strong>Option <code>--cacert file</code></strong> (TODO 2.2). Like <code>curl --cacert</code>: the client trusts only the certificate of that PEM file. Without the option, it trusts the root CAs of the JDK. <code>TlsConfig.clientContext()</code> does both.</li>
 <li>
 <p><strong>TLS on the connection</strong> (TODO 2.3). After connecting the TCP socket with its timeout, start TLS on top of it:</p>
-<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">SSLSocket</span><span class="w"> </span><span class="n">ssl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">SSLSocket</span><span class="p">)</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSocketFactory</span><span class="p">().</span><span class="na">createSocket</span><span class="p">(</span><span class="n">tcp</span><span class="p">,</span><span class="w"> </span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">SSLSocket</span><span class="w"> </span><span class="n">ssl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">SSLSocket</span><span class="p">)</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="na">getSocketFactory</span><span class="p">().</span><span class="na">createSocket</span><span class="p">(</span><span class="n">tcp</span><span class="p">,</span><span class="w"> </span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
 </span></code></pre></div>
 <p>With this method, Java sends the name of the host in the handshake (<strong>SNI</strong>, Server Name Indication), so that a server with many websites can choose the right certificate. Check the name of the server with <code>setEndpointIdentificationAlgorithm("HTTPS")</code> (review <a href="../6.secure.sockets.html#64-a-tls-server-and-client-in-java">section 6.4</a>) and call <code>startHandshake()</code>. Then use the <code>SSLSocket</code> instead of the TCP socket.
 4. <strong>Summary</strong> (TODO 2.4). Add the protocol and the cipher suite to the summary: <code>200 OK, 125 bytes in 31 ms (TLSv1.3, TLS_AES_256_GCM_SHA384)</code>. Catch <code>SSLException</code> in <code>main()</code> and print <code>TLS error:</code> and its message, without a stack trace.</p>
 </li>
 </ol>
 <p><strong>Check:</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--cacert server.crt https://localhost:8443/notes.txt&quot;</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;https://localhost:8443/notes.txt&quot;</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>mvn<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;https://www.boe.es/&quot;</span>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">IntelliJ IDEA</label><label for="__tabbed_3_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=--cacert,server.crt,https://localhost:8443/notes.txt
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=https://localhost:8443/notes.txt
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=https://www.boe.es/
 </span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>--cacert,server.crt,https://localhost:8443/notes.txt
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>https://localhost:8443/notes.txt
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>https://www.boe.es/
+</span></code></pre></div>
+</div>
+</div>
+</div>
 <p>The first command works. The second fails with <code>TLS error: ... PKIX path building failed</code>: without <code>--cacert</code>, MiniCurl does not trust your self-signed certificate. The third works without <code>--cacert</code>, because the CA of the BOE is in the truststore of the JDK. With Internet access, try also these sites, which have broken certificates on purpose, and write down the error of each one:</p>
 <ul>
 <li><code>https://expired.badssl.com/</code></li>
@@ -854,12 +888,12 @@
 <ol>
 <li>
 <p><strong><code>RedirectServer</code></strong> (TODO 3.1). A new class with a plain <code>ServerSocket</code> on the HTTP port (8080) that answers every request with <code>301 Moved Permanently</code> and the header <code>Location</code> with the same target over HTTPS:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>GET /gallery.html?x=1 HTTP/1.1          (port 8080)
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>HTTP/1.1 301 Moved Permanently
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Location: https://localhost:8443/gallery.html?x=1
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Content-Type: text/html; charset=utf-8
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>...
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>GET /gallery.html?x=1 HTTP/1.1          (port 8080)
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>HTTP/1.1 301 Moved Permanently
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Location: https://localhost:8443/gallery.html?x=1
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>Content-Type: text/html; charset=utf-8
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>...
 </span></code></pre></div>
 <p>Reuse <code>HttpRequest</code>, <code>HttpResponse</code> and <code>AccessLog</code>, and attend each connection in a virtual thread, with a read timeout. The body is a small page with a link to the new address, for very old clients.</p>
 </li>
@@ -880,25 +914,28 @@
 <ol>
 <li>
 <p>Install the local CA (once). If you want Java to trust it too, the environment variable <code>JAVA_HOME</code> must point to your JDK when you run it:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>mkcert<span class="w"> </span>-install
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>mkcert<span class="w"> </span>-install
 </span></code></pre></div>
 </li>
 <li>
 <p>Create a keystore for <code>localhost</code>. <code>mkcert</code> creates the file <code>localhost+2.p12</code> with the password <code>changeit</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>mkcert<span class="w"> </span>-pkcs12<span class="w"> </span>localhost<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>::1
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>mkcert<span class="w"> </span>-pkcs12<span class="w"> </span>localhost<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>::1
 </span></code></pre></div>
 </li>
 <li>
 <p>Start the server with that keystore, without changing the code:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">IntelliJ IDEA</label><label for="__tabbed_4_2">Terminal (Linux / macOS)</label><label for="__tabbed_4_3">Terminal (PowerShell)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nv">KEYSTORE</span><span class="o">=</span>localhost+2.p12<span class="w"> </span>mvn<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.SecureWebServer
+<p>Stop the server. Choose <strong>Run → Edit Configurations…</strong>, select the Maven configuration of <code>SecureWebServer</code> (the one that <strong>Execute Maven Goal</strong> created) and add <code>KEYSTORE=localhost+2.p12</code> in <strong>Environment variables</strong> (if you do not see the field, look in <strong>Modify options</strong>). Run that configuration again.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nv">KEYSTORE</span><span class="o">=</span>localhost+2.p12<span class="w"> </span>./mvnw<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.SecureWebServer
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$env:KEYSTORE</span><span class="p">=</span><span class="s2">&quot;localhost+2.p12&quot;</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">mvn</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.mainClass=psp.web.SecureWebServer&quot;</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nv">$env:KEYSTORE</span><span class="p">=</span><span class="s2">&quot;localhost+2.p12&quot;</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">&quot;-Dexec.mainClass=psp.web.SecureWebServer&quot;</span>
 </span></code></pre></div>
 </div>
 </div>
@@ -928,9 +965,18 @@
 </li>
 <li>
 <p><strong>The handshake.</strong> Run <code>openssl s_client -connect localhost:8443 -CAfile server.crt -brief</code> and write down the protocol, the cipher suite, the key exchange (the line <em>Peer Temp Key</em>, for example <code>X25519</code>) and the signature type. Run MiniCurl with the option <code>-Djavax.net.debug=ssl:handshake</code> of the JVM and find in the output the <code>ClientHello</code> and the <code>ServerHello</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nv">MAVEN_OPTS</span><span class="o">=</span><span class="s2">&quot;-Djavax.net.debug=ssl:handshake&quot;</span><span class="w"> </span>mvn<span class="w"> </span>-q<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.args<span class="o">=</span><span class="s2">&quot;--cacert server.crt https://localhost:8443/&quot;</span>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">IntelliJ IDEA</label><label for="__tabbed_5_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>mvn -q exec:java -Dexec.mainClass=psp.web.MiniCurl -Djavax.net.debug=ssl:handshake -Dexec.arguments=--cacert,server.crt,https://localhost:8443/
 </span></code></pre></div>
-<p>On Windows PowerShell, first run <code>$env:MAVEN_OPTS="-Djavax.net.debug=ssl:handshake"</code>.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Djavax.net.debug<span class="o">=</span>ssl:handshake<span class="w"> </span>-Dexec.arguments<span class="o">=</span>--cacert,server.crt,https://localhost:8443/
+</span></code></pre></div>
+</div>
+</div>
+</div>
 </li>
 <li>
 <p><strong>Errors.</strong> Provoke these errors, and write down the message and the side (client or server) where it appears:</p>

@@ -17,7 +17,7 @@ import java.nio.file.Path;
  *     <li>{@code -i}: print the status line and the headers before the body.</li>
  *     <li>{@code -o file}: save the body in a file instead of printing it.</li>
  * </ul>
- * <pre>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.args="-i http://localhost:8080/"</pre>
+ * <pre>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=-i,http://localhost:8080/</pre>
  * The exit code is 0 if the status is lower than 400, 1 if it is an HTTP error and 2 if there is
  * a network error.
  */

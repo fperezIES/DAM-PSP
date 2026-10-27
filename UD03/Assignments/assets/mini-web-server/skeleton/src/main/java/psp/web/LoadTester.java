@@ -21,7 +21,7 @@ import java.util.stream.IntStream;
  * connections that browsers open in advance or a client with a very bad network.
  * <p>
  * Arguments: the number of users (20), the number of silent connections (0) and the port (8080).
- * <pre>mvn -q compile exec:java -Dexec.mainClass=psp.web.LoadTester -Dexec.args="20 2"</pre>
+ * <pre>mvn -q compile exec:java -Dexec.mainClass=psp.web.LoadTester -Dexec.arguments=20,2</pre>
  */
 public class LoadTester {
 
