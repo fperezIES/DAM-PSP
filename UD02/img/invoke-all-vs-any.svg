@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" width="900" height="530" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="invokeAll versus invokeAny with three tasks. Top: with invokeAll the main thread waits until the three tasks have finished, even though task 2 ends much earlier. When the slowest task ends, invokeAll returns the list of the three Futures in the order of the tasks. Bottom: with invokeAny task 1 fails and is ignored, task 2 is the first one that finishes correctly, so invokeAny returns its result at once and task 3, which is still running, is cancelled by interrupting its thread.">
+<defs>
+  <marker id="iaGreen" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#43a047"/></marker>
+  <marker id="iaTime" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,1 L12,6 L0,11 z" fill="#607d8b"/></marker>
+  <path id="iaWave" d="M 0 0 q 4 -7 8 0 t 8 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <g id="iaOk">
+    <circle cx="0" cy="0" r="10" fill="#43a047"/>
+    <path d="M -5 0 L -1.5 4 L 5 -4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="iaFail">
+    <circle cx="0" cy="0" r="10" fill="#e53935"/>
+    <path d="M -4 -4 L 4 4 M 4 -4 L -4 4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g id="iaPause">
+    <rect x="0" y="0" width="5" height="16" rx="1" fill="#546e7a"/>
+    <rect x="9" y="0" width="5" height="16" rx="1" fill="#546e7a"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="530" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">invokeAll() waits for every task; invokeAny() returns the first correct result</text>
+
+<!-- ============ invokeAll ============ -->
+<rect x="20" y="48" width="860" height="200" rx="8" fill="#e3f2fd" fill-opacity="0.35" stroke="#90caf9"/>
+<text x="36" y="72" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#1565c0">invokeAll(tasks)</text>
+<text x="190" y="72" font-size="13" fill="#546e7a">all the results, in the order of the tasks</text>
+
+<g font-size="13" font-weight="bold" fill="#263238">
+  <text x="36" y="104">main</text>
+  <text x="36" y="149">task 1</text>
+  <text x="36" y="184">task 2</text>
+  <text x="36" y="219">task 3</text>
+</g>
+
+<!-- main -->
+<rect x="130" y="86" width="480" height="26" rx="4" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="5 3"/>
+<use href="#iaPause" x="146" y="91"/>
+<text x="170" y="104" font-size="12" font-weight="bold" fill="#546e7a">waiting in <tspan font-family="Consolas, Menlo, monospace">invokeAll()</tspan> until all have finished</text>
+<rect x="612" y="86" width="250" height="26" rx="4" fill="#43a047"/>
+<text x="737" y="104" font-size="12" font-weight="bold" font-family="Consolas, Menlo, monospace" text-anchor="middle" fill="#ffffff">[future1, future2, future3]</text>
+
+<!-- tasks -->
+<rect x="130" y="131" width="480" height="26" rx="4" fill="#fb8c00"/>
+<use href="#iaWave" x="142" y="144"/>
+<text x="166" y="148" font-size="12" font-weight="bold" fill="#ffffff">slowest task</text>
+<rect x="130" y="166" width="170" height="26" rx="4" fill="#fb8c00"/>
+<use href="#iaWave" x="142" y="179"/>
+<use href="#iaOk" x="314" y="179"/>
+<text x="332" y="183" font-size="12" fill="#546e7a">done early, but <tspan font-family="Consolas, Menlo, monospace">invokeAll()</tspan> keeps waiting</text>
+<rect x="130" y="201" width="330" height="26" rx="4" fill="#fb8c00"/>
+<use href="#iaWave" x="142" y="214"/>
+<use href="#iaOk" x="474" y="214"/>
+<text x="492" y="218" font-size="12" fill="#546e7a">done</text>
+<use href="#iaOk" x="624" y="144"/>
+<line x1="611" y1="132" x2="611" y2="116" stroke="#43a047" stroke-width="2" marker-end="url(#iaGreen)"/>
+<text x="642" y="148" font-size="12" fill="#2e7d32">the last one ends → <tspan font-family="Consolas, Menlo, monospace">invokeAll()</tspan> returns</text>
+
+<!-- ============ invokeAny ============ -->
+<rect x="20" y="260" width="860" height="200" rx="8" fill="#fff3e0" fill-opacity="0.45" stroke="#ffcc80"/>
+<text x="36" y="284" font-size="14" font-weight="bold" font-family="Consolas, Menlo, monospace" fill="#e65100">invokeAny(tasks)</text>
+<text x="190" y="284" font-size="13" fill="#546e7a">one result: the first task that finishes correctly</text>
+
+<g font-size="13" font-weight="bold" fill="#263238">
+  <text x="36" y="316">main</text>
+  <text x="36" y="361">task 1</text>
+  <text x="36" y="396">task 2</text>
+  <text x="36" y="431">task 3</text>
+</g>
+
+<!-- main -->
+<rect x="130" y="298" width="320" height="26" rx="4" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="5 3"/>
+<use href="#iaPause" x="146" y="303"/>
+<text x="170" y="316" font-size="12" font-weight="bold" fill="#546e7a">waiting in <tspan font-family="Consolas, Menlo, monospace">invokeAny()</tspan></text>
+<rect x="452" y="298" width="410" height="26" rx="4" fill="#43a047"/>
+<text x="657" y="316" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">result of task 2 (the value, not a <tspan font-family="Consolas, Menlo, monospace">Future</tspan>)</text>
+
+<!-- tasks -->
+<rect x="130" y="343" width="130" height="26" rx="4" fill="#fb8c00"/>
+<use href="#iaWave" x="142" y="356"/>
+<use href="#iaFail" x="274" y="356"/>
+<text x="292" y="360" font-size="12" fill="#c62828">fails → ignored</text>
+<rect x="130" y="378" width="320" height="26" rx="4" fill="#fb8c00"/>
+<use href="#iaWave" x="142" y="391"/>
+<text x="166" y="395" font-size="12" font-weight="bold" fill="#ffffff">first correct result</text>
+<use href="#iaOk" x="464" y="391"/>
+<line x1="451" y1="379" x2="451" y2="328" stroke="#43a047" stroke-width="2" marker-end="url(#iaGreen)"/>
+<rect x="130" y="413" width="320" height="26" rx="4" fill="#fb8c00"/>
+<use href="#iaWave" x="142" y="426"/>
+<rect x="452" y="413" width="250" height="26" rx="4" fill="#ffffff" stroke="#e53935" stroke-dasharray="5 3"/>
+<text x="577" y="431" font-size="12" font-weight="bold" text-anchor="middle" fill="#c62828">cancelled: its thread is interrupted</text>
+
+<!-- Time axis -->
+<line x1="130" y1="478" x2="860" y2="478" stroke="#607d8b" stroke-width="2" marker-end="url(#iaTime)"/>
+<text x="860" y="496" font-size="12" text-anchor="end" fill="#607d8b">time</text>
+
+<!-- Legend -->
+<g font-size="12" fill="#263238">
+  <rect x="130" y="502" width="14" height="14" rx="3" fill="#fb8c00"/>
+  <text x="150" y="514">task running</text>
+  <rect x="245" y="502" width="14" height="14" rx="3" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="3 2"/>
+  <text x="265" y="514">thread waiting</text>
+  <rect x="370" y="502" width="14" height="14" rx="3" fill="#43a047"/>
+  <text x="390" y="514">result available</text>
+  <rect x="500" y="502" width="14" height="14" rx="3" fill="#ffffff" stroke="#e53935" stroke-dasharray="3 2"/>
+  <text x="520" y="514">cancelled</text>
+</g>
+</svg>

@@ -992,18 +992,60 @@ try (ExecutorService pool = Executors.newFixedThreadPool(3)) {
 
 <!-- .slide: data-ref="5.modern.concurrency.html#52-tasks-with-a-result-callable-and-future" data-ref-title="5.2 Tasks with a Result: Callable and Future" -->
 
-## 5.2 `Callable` and `Future`
+## 5.2 `Runnable` vs `Callable`
 
-<img class="fig short" src="img/callable-future.svg" alt="The main thread calls submit() and gets an empty Future at once. It keeps working and then waits in get() until a pool thread finishes call() and stores 42 in the Future">
+<div class="cols">
+<div class="card grey"><h4><span class="ms">directions_run</span> <code>Runnable</code></h4><code>void run()</code><br><span class="bad">✗</span> No result: shared variables + <code>join()</code><br><span class="bad">✗</span> No checked exceptions: <code>try</code> inside<br><span class="bad">✗</span> Errors stay in the pool thread</div>
+<div class="card green"><h4><span class="ms">output</span> <code>Callable&amp;lt;V&amp;gt;</code></h4><code>V call() throws Exception</code><br><span class="ok">✓</span> Returns a value of type <code>V</code><br><span class="ok">✓</span> Can throw <code>IOException</code>, <code>InterruptedException</code>…<br><span class="ok">✓</span> Errors reach whoever calls <code>get()</code></div>
+</div>
+
+<div class="cols">
+<div>
 
 ```java
-Future<Integer> future = pool.submit(() -> {   // returns a value: Callable
-    Thread.sleep(1000);
-    return 42;
+pool.execute(() -> {           // Runnable
+    try {
+        Thread.sleep(1000);
+    } catch (InterruptedException e) {
+        return;
+    }
+    shared.set(42);   // no return value
 });
-System.out.println("The task is running...");
-int result = future.get();                     // waits for the result
 ```
+
+</div>
+<div>
+
+```java
+Future<Integer> f = pool.submit(() -> {
+    Thread.sleep(1000);        // no try
+    return 42;                 // Callable
+});
+int result = f.get();          // 42
+```
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.modern.concurrency.html#52-tasks-with-a-result-callable-and-future" data-ref-title="5.2 Tasks with a Result: Callable and Future" -->
+
+## 5.2 `Callable` and `Future`
+
+<img class="fig" src="img/callable-future.svg" alt="The main thread calls submit() and gets an empty Future at once. It keeps working and then waits in get() until a pool thread finishes call() and stores 42 in the Future">
+
+<div class="cols wide-left middle">
+<div>
+
+```java
+Future<Integer> future = pool.submit(task);  // at once
+int result = future.get();                   // waits
+```
+
+</div>
+<div class="callout key">A <code>Future</code> is a box for a result that <b>does not exist yet</b>.</div>
+</div>
 
 --
 
@@ -1039,11 +1081,63 @@ try {
 }
 ```
 
-<div class="callout"><code>get(time, unit)</code>, <code>isDone()</code>, <code>cancel(true)</code>, <code>invokeAll(tasks)</code>, <code>invokeAny(tasks)</code>.</div>
+<div class="callout">Also in <code>Future</code>: <code>get(time, unit)</code>, <code>isDone()</code>, <code>cancel(true)</code>.</div>
 
 <div class="callout warning"><code>submit()</code> without <code>get()</code>: exceptions are <b>lost silently</b>. Use <code>execute()</code> if you do not need the result.</div>
 
 </div>
+</div>
+
+--
+
+<!-- .slide: data-ref="5.modern.concurrency.html#invokeall" data-ref-title="5.2 invokeAll() and invokeAny()" -->
+
+## `invokeAll()` and `invokeAny()`
+
+<img class="fig tall" src="img/invoke-all-vs-any.svg" alt="invokeAll waits until the three tasks have finished and returns the three Futures in order. invokeAny returns the result of the first task that finishes correctly, ignores a task that fails and cancels the slowest one">
+
+--
+
+<!-- .slide: data-ref="5.modern.concurrency.html#invokeall" data-ref-title="5.2 invokeAll() and invokeAny()" -->
+
+## `invokeAll()` and `invokeAny()` in code
+
+<div class="cols">
+<div>
+<div class="card blue"><h4><span class="ms">done_all</span> <code>invokeAll(tasks)</code></h4>Waits for <b>all</b> → <code>List&amp;lt;Future&amp;gt;</code> in task order.<br><span class="muted">Split a job, combine every result.</span></div>
+
+```java
+List<Callable<Long>> tasks = List.of(
+    () -> countPrimes(0, 5_000_000),
+    () -> countPrimes(5_000_000, 10_000_000));
+
+List<Future<Long>> all = pool.invokeAll(tasks);
+long total = 0;
+for (Future<Long> f : all) {
+    total += f.get();   // all done: no wait
+}
+```
+
+</div>
+<div>
+<div class="card orange"><h4><span class="ms">bolt</span> <code>invokeAny(tasks)</code></h4>First <b>correct</b> result → the value. Cancels the rest.<br><span class="muted">Several mirrors: the fastest wins.</span></div>
+
+```java
+List<Callable<String>> mirrors = List.of(
+    () -> download("mirror-spain"),
+    () -> download("mirror-france"),
+    () -> download("mirror-usa"));
+
+String winner = pool.invokeAny(mirrors);
+System.out.println("Using " + winner);
+```
+
+</div>
+</div>
+
+<div class="cols">
+<div class="callout warning"><b>Both block</b> the caller, like <code>get()</code>. Never in the JavaFX thread.</div>
+<div class="callout tip"><code>invokeAny()</code> ignores failed tasks. <code>ExecutionException</code> only if <b>all</b> fail.</div>
 </div>
 
 --
@@ -1126,27 +1220,31 @@ System.out.println("The main thread is free");
 
 ## Example: comparing flight prices
 
-<div class="cols wide-left middle">
-<div>
+<p class="small muted">A travel website asks 4 airlines <b>at the same time</b> and shows the cheapest offer. It waits <b>1 s at most</b>: slow or failing airlines are skipped.</p>
 
 ```java
+// 1. Ask all the airlines at once: 1 s max, errors become null
 List<CompletableFuture<Offer>> requests = airlines.stream()
     .map(a -> CompletableFuture.supplyAsync(() -> askPrice(a))
-            .orTimeout(1, TimeUnit.SECONDS)
-            .exceptionally(e -> null))
+            .orTimeout(1, TimeUnit.SECONDS)      // too slow → error
+            .exceptionally(e -> null))           // error → null
     .toList();
-
+// 2. Wait until all have finished (1 s at most)
 CompletableFuture.allOf(requests.toArray(new CompletableFuture[0])).join();
+// 3. Choose the cheapest one: join() does not wait anymore
+requests.stream().map(CompletableFuture::join)
+    .filter(Objects::nonNull)
+    .min(Comparator.comparingInt(Offer::price));
 ```
 
+<div class="cols wide-left middle">
+<div class="bars" style="margin: 0;">
+<div class="bar-row" style="grid-template-columns: 120px 1fr; margin: 6px 0;"><span>Vueling</span><div class="bar green" style="width: 40%; height: 32px; line-height: 32px;">400 ms · 120 €</div></div>
+<div class="bar-row" style="grid-template-columns: 120px 1fr; margin: 6px 0;"><span>Iberia</span><div class="bar green" style="width: 80%; height: 32px; line-height: 32px;">800 ms · 145 €</div></div>
+<div class="bar-row" style="grid-template-columns: 120px 1fr; margin: 6px 0;"><span>Ryanair</span><div class="bar red" style="width: 100%; height: 32px; line-height: 32px;">needs 3 s → timeout at 1 s</div></div>
+<div class="bar-row" style="grid-template-columns: 120px 1fr; margin: 6px 0;"><span>AirEuropa</span><div class="bar red" style="width: 30%; height: 32px; line-height: 32px;">exception</div></div>
 </div>
-<div class="small">
-<p><span class="pill green">Vueling</span> 400 ms · 120 €</p>
-<p><span class="pill blue">Iberia</span> 800 ms · 145 €</p>
-<p><span class="pill red">Ryanair</span> 3 s → timeout</p>
-<p><span class="pill red">AirEuropa</span> error</p>
-<p><b>Best offer: Vueling, 120 €<br>Total time: ~1 s</b> (not 4+ s)</p>
-</div>
+<div class="callout key"><b>Best offer:</b> Vueling, 120 €<br><b>Total time: ~1 s</b>, not 4+ s one after another.</div>
 </div>
 
 --
@@ -1208,14 +1306,11 @@ try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
 
 <!-- .slide: data-ref="5.modern.concurrency.html#parallel-streams" data-ref-title="5.6 Parallel streams" -->
 
-## 5.6 Parallel streams and Fork/Join
-
-<div class="cols">
-<div>
+## 5.6 Parallel streams
 
 ```java
 long primes = LongStream.range(0, 20_000_000)
-        .parallel()
+        .parallel()                // the only change
         .filter(Primes::isPrime)
         .count();
 ```
@@ -1225,13 +1320,22 @@ long primes = LongStream.range(0, 20_000_000)
 <div class="bar-row" style="grid-template-columns: 140px 1fr;"><span>Parallel</span><div class="bar green" style="width: 20%;">690 ms</div></div>
 </div>
 
+<div class="cols">
+<div class="callout tip"><code>.parallel()</code> splits the data between the cores. Good for <b>CPU-bound</b> work on <b>big</b> collections.</div>
 <div class="callout warning">No shared state: never <code>forEach(list::add)</code> in a parallel stream. Use <code>toList()</code>.</div>
+</div>
 
-</div>
-<div>
+--
+
+<!-- .slide: data-ref="5.modern.concurrency.html#the-forkjoin-framework" data-ref-title="5.6 The Fork/Join framework" -->
+
+## 5.6 Fork/Join: what parallel streams use inside
+
 <img class="fig" src="img/fork-join.svg" alt="A task that sums 50 million numbers splits into halves and then quarters, which are summed directly and joined on the way up. An idle worker steals a subtask from the queue of a busy worker">
-<p class="small"><b>Fork/Join:</b> divide and conquer with <code>RecursiveTask</code>. Idle threads <b>steal</b> work from busy ones.</p>
-</div>
+
+<div class="cols">
+<div class="callout"><b>Divide and conquer:</b> a <code>RecursiveTask</code> splits with <code>fork()</code> until it is small, then joins with <code>join()</code>.</div>
+<div class="callout key"><b>Work stealing:</b> an idle thread takes subtasks from the queue of a busy one.</div>
 </div>
 
 --
