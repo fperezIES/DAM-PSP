@@ -139,8 +139,6 @@ new Thread(() ->
 
 ## 6.2 `Platform.runLater()`
 
-<img class="fig xshort" src="img/fx-frozen-vs-runlater.svg" alt="Above, the copy runs in the handler and blocks the FX thread for 5 seconds. Below, a worker thread does the copy and sends a short setText() to the FX thread every half second with runLater(), so the FX thread is free the rest of the time">
-
 ```java
 Thread worker = new Thread(() -> {
     for (int i = 1; i <= 10; i++) {
@@ -152,6 +150,16 @@ Thread worker = new Thread(() -> {
 worker.setDaemon(true);
 worker.start();
 ```
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#62-platformrunlater" data-ref-title="6.2 Platform.runLater()" -->
+
+## 6.2 `runLater()`: the FX thread stays free
+
+<img class="fig medium" src="img/fx-frozen-vs-runlater.svg" alt="Above, the copy runs in the handler and blocks the FX thread for 5 seconds. Below, a worker thread does the copy and sends a short setText() to the FX thread every half second with runLater(), so the FX thread is free the rest of the time">
+
+<div class="callout warning">Every <code>runLater()</code> is work for the FX thread. Long code inside it, or thousands of calls per second, can <b>saturate the FX thread</b>, and the window freezes again.</div>
 
 --
 
@@ -257,9 +265,10 @@ new Thread(task).start();
 
 ## 6.4 `Service` and `ScheduledService`
 
+<img class="fig short" src="img/service-tasks.svg" alt="Each time the Service starts it calls createTask(): Task 1 succeeded, Task 2 was cancelled by restart() and Task 3 is running. The progress bar is bound once to the service">
+
 <div class="cols">
 <div>
-<img class="fig" src="img/service-tasks.svg" alt="Each time the Service starts it calls createTask(): Task 1 succeeded, Task 2 was cancelled by restart() and Task 3 is running. The progress bar is bound once to the service">
 
 ```java
 Service<Long> service = new Service<>() {
@@ -271,12 +280,10 @@ startButton.setOnAction(e -> service.restart());
 ```
 
 </div>
-<div>
+<div class="small">
 
-<div class="card blue"><h4><span class="ms">replay</span> Service</h4>Reusable: creates a new <code>Task</code> each time. Bind the controls <b>once</b>. Daemon threads by default.</div>
-<p></p>
-<div class="card blue"><h4><span class="ms">update</span> ScheduledService</h4>Runs the task periodically: <code>setPeriod(Duration.seconds(2))</code>. Handlers in the FX thread.</div>
-
+<div class="callout"><b>Service</b>: reusable, creates a new <code>Task</code> each time. Bind the controls <b>once</b>. Daemon threads by default.</div>
+<div class="callout"><b>ScheduledService</b>: runs the task periodically with <code>setPeriod(Duration.seconds(2))</code>. Handlers in the FX thread.</div>
 <div class="callout warning"><code>javafx.util.Duration</code>, not <code>java.time.Duration</code>.</div>
 
 </div>
