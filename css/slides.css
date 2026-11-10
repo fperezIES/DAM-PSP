@@ -451,8 +451,12 @@
 }
 
 .reveal img.fig.tall { max-height: 540px; }
+.reveal img.fig.medium { max-height: 430px; }
 .reveal img.fig.short { max-height: 330px; }
 .reveal img.fig.xshort { max-height: 250px; }
+
+/* Space between a figure and the row of cards or code below it */
+.reveal img.fig + .cols { margin-top: 16px; }
 
 /* ---------- Tables ---------- */
 

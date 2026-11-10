@@ -1215,7 +1215,7 @@
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>$ java DnsQuery.java no.such.name.invalid
 </span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>Error code 3 (3 = the name does not exist)
 </span></code></pre></div>
-<p>Java bytes and shorts are signed, so <code>&amp; 0xFF</code> and <code>&amp; 0xFFFF</code> convert them to positive values. The <strong>TTL</strong> (time to live) is how many seconds the answer can be kept in a cache: this is the cache you saw in <a href="1.network.communication.html#16-networking-in-java">exercise 5 of file 1</a>. The identifier protects the client from late or fake responses: a response with another identifier is rejected.</p>
+<p>Java bytes and shorts are signed, so <code>&amp; 0xFF</code> and <code>&amp; 0xFFFF</code> convert them to positive values. The <strong>TTL</strong> (time to live) is how many seconds the answer can be kept in a cache: this is the cache you saw in <a href="1.network.communication.html#16-networking-in-java">exercise 6 of file 1</a>. The identifier protects the client from late or fake responses: a response with another identifier is rejected.</p>
 </details>
 <h2 id="45-broadcast-and-multicast">⁠4.5. Broadcast and Multicast<a class="headerlink" href="#45-broadcast-and-multicast" title="Permanent link">&para;</a></h2>
 <p>Until now, each datagram had one destination (<strong>unicast</strong>). UDP can also send one datagram to many computers at once:</p>

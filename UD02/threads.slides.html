@@ -1331,7 +1331,7 @@ long primes = LongStream.range(0, 20_000_000)
 
 ## 5.6 Fork/Join: what parallel streams use inside
 
-<img class="fig" src="img/fork-join.svg" alt="A task that sums 50 million numbers splits into halves and then quarters, which are summed directly and joined on the way up. An idle worker steals a subtask from the queue of a busy worker">
+<img class="fig medium" src="img/fork-join.svg" alt="A task that sums 50 million numbers splits into halves and then quarters, which are summed directly and joined on the way up. An idle worker steals a subtask from the queue of a busy worker">
 
 <div class="cols">
 <div class="callout"><b>Divide and conquer:</b> a <code>RecursiveTask</code> splits with <code>fork()</code> until it is small, then joins with <code>join()</code>.</div>

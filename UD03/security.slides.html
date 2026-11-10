@@ -110,7 +110,7 @@ The handshake, keystores and truststores, <code>SSLSocket</code>, debugging and 
 
 ## 5.2 Hash functions
 
-<img class="fig short" src="img/hash-function.svg" alt="A hash function converts inputs of any size into a digest of fixed size; the text Hola and the text hola, which differ in one letter, produce completely different SHA-256 digests; it is impossible to get the input back from the digest">
+<img class="fig medium" src="img/hash-function.svg" alt="A hash function converts inputs of any size into a digest of fixed size; the text Hola and the text hola, which differ in one letter, produce completely different SHA-256 digests; it is impossible to get the input back from the digest">
 
 <div class="cols">
 <div>
@@ -172,7 +172,7 @@ Your server calculates the HMAC of the <b>exact bytes</b> of the body and compar
 
 ## 5.4 Symmetric encryption: AES-GCM
 
-<img class="fig short" src="img/symmetric-encryption.svg" alt="Symmetric encryption with AES-GCM: the sender encrypts the plaintext with the secret key and a random IV, and gets the ciphertext and an authentication tag; the receiver uses the same key and the same IV to decrypt; if anybody changed the ciphertext, the tag does not match and decryption fails">
+<img class="fig medium" src="img/symmetric-encryption.svg" alt="Symmetric encryption with AES-GCM: the sender encrypts the plaintext with the secret key and a random IV, and gets the ciphertext and an authentication tag; the receiver uses the same key and the same IV to decrypt; if anybody changed the ciphertext, the tag does not match and decryption fails">
 
 ```java
 Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
@@ -201,7 +201,7 @@ byte[] ciphertext = cipher.doFinal(plaintext);
 
 ## 5.5 Asymmetric cryptography
 
-<img class="fig" src="img/asymmetric-crypto.svg" alt="Asymmetric cryptography: to encrypt, Ana uses the public key of Ben and only the private key of Ben can decrypt the message; to sign, Ben uses his own private key and anybody can check the signature with the public key of Ben">
+<img class="fig tall" src="img/asymmetric-crypto.svg" alt="Asymmetric cryptography: to encrypt, Ana uses the public key of Ben and only the private key of Ben can decrypt the message; to sign, Ben uses his own private key and anybody can check the signature with the public key of Ben">
 
 --
 
@@ -262,7 +262,7 @@ verifier.verify(signature);            // true / false
 
 ## 5.7 Certificates and the chain of trust
 
-<img class="fig" src="img/certificate-chain.svg" alt="Chain of trust of www.boe.es: the certificate of *.boe.es is signed by the intermediate CA AC Componentes Informáticos of the FNMT, which is signed by the root CA AC RAIZ FNMT-RCM; the root certificate is in the trust store of the browser, the operating system and the JDK, so the whole chain is trusted">
+<img class="fig tall" src="img/certificate-chain.svg" alt="Chain of trust of www.boe.es: the certificate of *.boe.es is signed by the intermediate CA AC Componentes Informáticos of the FNMT, which is signed by the root CA AC RAIZ FNMT-RCM; the root certificate is in the trust store of the browser, the operating system and the JDK, so the whole chain is trusted">
 
 --
 
@@ -342,13 +342,7 @@ Valid from: ... 2026 until: ... 2027
 
 ## 6.2 The TLS 1.3 handshake
 
-<div class="steps green">
-<div><b>ClientHello</b>Versions, cipher suites, half of the key exchange.</div>
-<div><b>ServerHello</b>Choice + its half. Both calculate the session keys (<b>ECDHE</b>).</div>
-<div><b>Certificate</b>Chain + signature with the private key.</div>
-<div><b>Verification</b>Chain, dates and <b>name</b> of the server.</div>
-<div><b>Finished</b>Data encrypted with <b>AES-GCM</b>.</div>
-</div>
+<img class="fig medium" src="img/tls-handshake.svg" alt="TLS 1.3 handshake over an open TCP connection: 1 ClientHello with versions, cipher suites and half of the key exchange; 2 ServerHello with the chosen suite and the other half; both sides calculate the same session keys with ECDHE; from here everything is encrypted: 3 Certificate, signature and Finished; 4 the client checks the chain, the dates and the name; 5 Finished; then the application data travels encrypted with AES-GCM. One round trip">
 
 <div class="cols">
 <div class="callout key"><code>TLS_AES_256_GCM_SHA384</code>: AES-256 in GCM mode to protect the data, SHA-384 to derive the keys.</div>
@@ -361,7 +355,7 @@ Valid from: ... 2026 until: ... 2027
 
 ## 6.3 Keystores and truststores
 
-<img class="fig short" src="img/keystore-truststore.svg" alt="The server keystore contains the private key and the certificate of the server; the server sends the certificate during the handshake; the client checks it against its truststore, which contains the certificates it trusts: by default the root CAs of the JDK, or the self-signed certificate of the server">
+<img class="fig medium" src="img/keystore-truststore.svg" alt="The server keystore contains the private key and the certificate of the server; the server sends the certificate during the handshake; the client checks it against its truststore, which contains the certificates it trusts: by default the root CAs of the JDK, or the self-signed certificate of the server">
 
 ```bash
 keytool -genkeypair -alias server -keyalg EC -groupname secp256r1 -validity 365 \
@@ -469,7 +463,7 @@ Security audits look for this code.
 
 ## 6.6 TLS in the real world
 
-<img class="fig short" src="img/tls-termination.svg" alt="TLS termination: browsers connect with HTTPS to a reverse proxy, which has the certificate and decrypts the traffic; the proxy sends the requests to several instances of the Java application through the internal network, with plain HTTP or with TLS again">
+<img class="fig medium" src="img/tls-termination.svg" alt="TLS termination: browsers connect with HTTPS to a reverse proxy, which has the certificate and decrypts the traffic; the proxy sends the requests to several instances of the Java application through the internal network, with plain HTTP or with TLS again">
 
 <div class="cols c3 small">
 <div class="card green"><h4>mkcert</h4>A local CA for development: padlock on <code>localhost</code>.</div>

@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Unit 4 slides (2/3): REST Services, Concurrency and Availability</title>
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #43a047 0%, #1b5e20 100%)" -->
+
+<div class="box-title">
+<div class="unit">Service and Process Programming · Unit 4 · Slides 2/3</div>
+<h1>REST Services, Concurrency and Availability</h1>
+<p class="subtitle">Build a REST service with Javalin and SQLite, make it correct with many clients, and check that it keeps working.</p>
+<div class="lo">
+<div><b>LO 4 · Network services (c–h)</b>Libraries, developing and testing services, simultaneous clients, availability, debugging and documentation.</div>
+</div>
+</div>
+
+--
+
+## Roadmap
+
+<div class="cols">
+<div class="card green">
+<h4><span class="ms">api</span> 3. REST services</h4>
+Javalin: routes and handlers, JSON, layers, validation and errors, SQLite, testing.
+</div>
+<div class="card orange">
+<h4><span class="ms">groups</span> 4. Concurrent clients and availability</h4>
+Threads, shared data, the database, limits, health checks, metrics, load tests, shutdown.
+</div>
+</div>
+
+<div class="callout">Unit 4 has three presentations: <a href="http.slides.html">1 · HTTP clients</a>, <a href="services.slides.html">2 · REST services</a> and <a href="security.slides.html">3 · Secure services</a>.</div>
+
+--
+
+## How to use these slides
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> next / previous slide
+- <kbd>↓</kbd> / <kbd>↑</kbd> inside a section
+- <kbd>Esc</kbd> overview of all the slides
+- <kbd>F</kbd> full screen
+- <kbd>Alt</kbd> + click to zoom
+
+</div>
+<div>
+
+<div class="callout tip">Each section is a <b>column</b> of slides. Press <kbd>Esc</kbd> to see all the columns and jump to any slide.</div>
+
+<div class="callout">The slides are a summary. The details, the exercises and their solutions are in the <a href="index.html">notes of the unit</a>. The <span class="ms">menu_book</span> link at the bottom of each slide opens the part of the notes that it summarizes.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="3 · REST Services" data-background-gradient="linear-gradient(135deg, #43a047 0%, #1b5e20 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #1b5e20;">3</div>
+<h2>Developing REST Services</h2>
+<p class="lead">The other side: writing the service.</p>
+<div class="chips"><span>JDK HttpServer</span><span>Javalin 7</span><span>Routes</span><span>Context</span><span>JSON</span><span>Layers</span><span>Validation</span><span>Errors</span><span>SQLite</span><span>Tests</span></div>
+<a class="notes-link" href="3.rest.services.html" style="color: #1b5e20;"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#31-from-sockets-to-a-library" data-ref-title="3.1 From Sockets to a Library" -->
+
+## 3.1 From sockets to a library
+
+<div class="cols">
+<div>
+
+```java
+HttpServer server = HttpServer.create(
+        new InetSocketAddress(7070), 0);
+server.createContext("/hello", ex -> {
+    byte[] body = json.getBytes(UTF_8);
+    ex.getResponseHeaders()
+      .add("Content-Type", "application/json");
+    ex.sendResponseHeaders(200, body.length);
+    try (OutputStream out = ex.getResponseBody()) {
+        out.write(body);
+    }
+});
+```
+
+</div>
+<div>
+
+<div class="card grey"><h4><span class="ms">construction</span> The JDK server</h4>No sockets and no parsing... but paths, methods and JSON by hand. For tests and small tools.</div>
+
+<div class="callout"><b>Library:</b> code that you call. <b>Framework:</b> code that calls <b>your</b> handlers.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#32-a-first-service-with-javalin" data-ref-title="3.2 A First Service with Javalin" -->
+
+## 3.2 A first service with Javalin
+
+```java
+Javalin app = Javalin.create(config -> {
+    config.routes.get("/hello", ctx -> ctx.result("Hello, world"));
+    config.routes.get("/hello/{name}",
+            ctx -> ctx.result("Hello, " + ctx.pathParam("name")));
+});
+app.start(7070);
+```
+
+<div class="cols">
+<div class="callout key">Dependencies: <code>io.javalin:javalin</code> (with Jetty), <code>jackson-databind</code>, <code>slf4j-simple</code>.</div>
+<div class="callout warning"><b>Javalin 7:</b> routes inside <code>config.routes</code>. The old <code>app.get(...)</code> of many examples does not compile.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#33-routes-and-handlers" data-ref-title="3.3 Routes and Handlers" -->
+
+## 3.3 Routes and the `Context`
+
+<div class="cols">
+<div>
+
+```java
+var r = config.routes;     // c: the controller
+r.get("/contacts", c::list);
+r.post("/contacts", c::create);
+r.get("/contacts/{id}", c::get);
+r.put("/contacts/{id}", c::update);
+r.delete("/contacts/{id}", c::delete);
+config.http.prefer405over404 = true;
+```
+
+</div>
+<div class="small">
+
+| `ctx.` | |
+| :--- | :--- |
+| `pathParamAsClass("id", Long.class)` | `400` if not a number |
+| `queryParam("name")` | or `null` |
+| `bodyAsClass(NewContact.class)` | JSON → object |
+| `status(201)` | default `200` |
+| `header("Location", url)` | |
+| `json(object)` | object → JSON |
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#34-json-in-and-out" data-ref-title="3.4 JSON In and Out" -->
+
+## 3.4 JSON in and out
+
+```java
+NewContact data = ctx.bodyAsClass(NewContact.class);     // no id
+Contact contact = repository.create(data);               // with id
+ctx.status(HttpStatus.CREATED)
+        .header("Location", "/contacts/" + contact.id())
+        .json(contact);
+```
+
+```txt
+HTTP/1.1 201 Created
+Location: /contacts/1
+{"id":1,"name":"Ana García","phone":"600 111 222","email":"ana@example.com"}
+```
+
+<div class="callout warning"><b>Mass assignment:</b> separate records for what you receive and what you return. The client must not choose the <code>id</code> or the <code>role</code>.</div>
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#35-organizing-the-code" data-ref-title="3.5 Organizing the Code" -->
+
+## 3.5 Layers
+
+<img class="fig" src="img/service-layers.svg" alt="Layers of the contacts service: Javalin receives the HTTP request and calls a handler of ContactController, which reads the JSON, validates it and decides the status code; the controller calls the ContactRepository interface, which has two implementations, one with a map in memory and one with a SQLite database; the controller never knows which one it uses">
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#36-validation-and-errors" data-ref-title="3.6 Validation and Errors" -->
+
+## 3.6 Validation and errors
+
+<div class="cols">
+<div>
+
+```java
+var r = config.routes;
+r.exception(HttpResponseException.class,
+    (e, ctx) -> ctx.status(e.getStatus()).json(
+        new ApiError(e.getStatus(), e.getMessage())));
+r.exception(JacksonException.class,
+    (e, ctx) -> ctx.status(400).json(...));
+r.exception(Exception.class, (e, ctx) -> {
+    e.printStackTrace();           // server log
+    ctx.status(500).json(new ApiError(500,
+        "Internal server error"));
+});
+```
+
+</div>
+<div>
+
+- <span class="ms">rule</span> Never trust the client: format, required, limits, patterns, business rules
+- <span class="ms">list</span> Report **all** the problems at once
+- <span class="ms">error</span> `throw new NotFoundResponse(...)`, `BadRequestResponse`, `ConflictResponse`
+
+<div class="callout danger">Never send the <b>stack trace</b> to the client.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#37-storing-data-with-sqlite" data-ref-title="3.7 Storing Data with SQLite" -->
+
+## 3.7 Storing data with SQLite
+
+<div class="cols">
+<div>
+
+```java
+String sql = "INSERT INTO contacts"
+        + " (name, phone, email) VALUES (?, ?, ?)"
+        + " RETURNING id";
+try (Connection c = connect();
+     PreparedStatement ps = c.prepareStatement(sql)) {
+    ps.setString(1, data.name());
+    ps.setString(2, data.phone());
+    ps.setString(3, data.email());
+    try (ResultSet rs = ps.executeQuery()) {
+        rs.next();
+        return new Contact(rs.getLong("id"), ...);
+    }
+}
+```
+
+</div>
+<div>
+
+<div class="card blue"><h4><span class="ms">database</span> SQLite</h4>A whole SQL database in <b>one file</b>, no server. <code>jdbc:sqlite:contacts.db</code></div>
+
+<div class="callout danger">Never <code>"... WHERE name = '" + name + "'"</code>: SQL injection. Always <code>?</code></div>
+
+<div class="callout tip">Same JDBC with PostgreSQL or MySQL.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#38-testing-the-service" data-ref-title="3.8 Testing the Service" -->
+
+## 3.8 Testing the service
+
+<div class="cols c3">
+<div class="card grey"><h4><span class="ms">terminal</span> By hand</h4>A script with <code>curl</code>: every operation and every <b>error</b>.</div>
+<div class="card grey"><h4><span class="ms">web</span> Graphical clients</h4>Postman, Bruno, <code>.http</code> files of IntelliJ IDEA.</div>
+<div class="card green"><h4><span class="ms">check_circle</span> Automatic</h4><code>HttpClient</code> that prints <code>PASS</code>/<code>FAIL</code> (JUnit in companies).</div>
+</div>
+
+<div class="cols">
+<div class="callout">A browser is another client: <code>config.staticFiles.add("public", Location.EXTERNAL)</code> and <code>fetch("/contacts")</code>.</div>
+<div class="callout tip">A page from another origin needs <b>CORS</b>. <code>curl</code> and apps ignore it.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="4 · Concurrency and Availability" data-background-gradient="linear-gradient(135deg, #fb8c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #e65100;">4</div>
+<h2>Concurrent Clients and Availability</h2>
+<p class="lead">Correct with many clients, and always working.</p>
+<div class="chips"><span>Virtual threads</span><span>Shared data</span><span>UNIQUE</span><span>Atomic UPDATE</span><span>SQLite WAL</span><span>Limits</span><span>/health</span><span>Metrics</span><span>Percentiles</span><span>Shutdown</span></div>
+<a class="notes-link" href="4.concurrency.availability.html" style="color: #e65100;"><span class="ms">menu_book</span> Open the notes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#41-every-request-in-its-own-thread" data-ref-title="4.1 Every Request in Its Own Thread" -->
+
+## 4.1 Every request in its own thread
+
+<div class="cols">
+<div>
+
+```java
+Javalin.create(config -> {
+    config.concurrency.useVirtualThreads = true;
+});
+```
+
+<div class="callout">Default: a pool of up to <b>250</b> platform threads.</div>
+
+</div>
+<div>
+
+<div class="bars">
+<div class="bar-row"><span>Pool, 500</span><div class="bar red" style="width: 60%;">3.1 s</div></div>
+<div class="bar-row"><span>Virtual, 500</span><div class="bar green" style="width: 27%;">1.4 s</div></div>
+<div class="bar-row"><span>Pool, 1,000</span><div class="bar red" style="width: 100%;">5.1 s</div></div>
+<div class="bar-row"><span>Virtual, 1,000</span><div class="bar green" style="width: 24%;">1.2 s</div></div>
+</div>
+<p class="small muted">Requests of 1 s at the same time.</p>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#42-shared-data-in-a-service" data-ref-title="4.2 Shared Data in a Service" -->
+
+## 4.2 Shared data in a service
+
+<div class="cols">
+<div>
+
+```java
+private static int visits = 0;
+config.routes.get("/visit", ctx -> {
+    visits++;                  // read, add, write
+});
+```
+
+<div class="callout danger">3 × 1,000 requests → <b>2,829</b> instead of 3,000.</div>
+
+```java
+static final AtomicLong visits =
+        new AtomicLong();
+visits.incrementAndGet();
+```
+
+</div>
+<div>
+
+- <span class="ms">person_off</span> Handlers **without state**: only `final` references
+- <span class="ms">lock</span> Records: immutable
+- <span class="ms">exposure_plus_1</span> `AtomicLong`, `LongAdder`, `ConcurrentHashMap` with `merge()`, `compute()`
+- <span class="ms">block</span> Never `HashMap`, `ArrayList` or `int` shared
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#43-the-database-is-shared-too" data-ref-title="4.3 The Database Is Shared Too" -->
+
+## 4.3 The database is shared too
+
+<img class="fig" src="img/db-check-then-act.svg" alt="Check-then-act in a database: two request threads check at the same time that the phone 600 111 222 is free, both see that it is, and both insert a contact, so the phone is duplicated; with a UNIQUE index, the database accepts the first INSERT and rejects the second one, and the service answers 201 to one client and 409 Conflict to the other">
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#counters-an-atomic-update" data-ref-title="4.3 Counters: an atomic UPDATE" -->
+
+## Atomic changes in SQL
+
+<div class="cols">
+<div>
+
+```sql
+-- One per slot
+CREATE UNIQUE INDEX one_per_slot
+    ON bookings(room_id, date, slot);
+INSERT ... ON CONFLICT DO NOTHING
+    RETURNING id;          -- no row: 409
+
+-- Counters: the condition in the WHERE
+UPDATE events SET free_seats = free_seats - 1
+ WHERE id = ? AND free_seats > 0;
+```
+
+</div>
+<div>
+
+<div class="callout danger">SELECT + UPDATE in Java: 300 buyers, 100 seats → <b>298</b> tickets and still 25 free.</div>
+
+<div class="card blue"><h4><span class="ms">database</span> SQLite</h4>One writer at a time:<br><code>PRAGMA busy_timeout = 5000</code><br><code>PRAGMA journal_mode = WAL</code></div>
+
+<div class="callout tip">Several statements: a <b>transaction</b>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#44-protecting-the-service-limits-and-timeouts" data-ref-title="4.4 Protecting the Service: Limits and Timeouts" -->
+
+## 4.4 Limits and timeouts
+
+<div class="small">
+
+| Problem | Protection |
+| :--- | :--- |
+| Huge body | `config.http.maxRequestSize` → `413` |
+| Silent client | Idle timeout of Jetty (30 s) |
+| Thousands of requests | `RateLimitPlugin` → `429` |
+| Slow service that you call | Timeouts of `HttpClient` → `503` |
+| Slow query | `setQueryTimeout()` |
+| A million results | Pages: `?page=2&size=50` |
+
+</div>
+
+<div class="callout warning">Every protection with a clear status (and <code>Retry-After</code>): not a cut connection.</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#45-availability-and-health-checks" data-ref-title="4.5 Availability and Health Checks" -->
+
+## 4.5 Availability and health checks
+
+<img class="fig short" src="img/availability-health-checks.svg" alt="A monitor calls GET /health of two copies of the service every few seconds and alerts the team when one fails; a load balancer sends the requests of the clients only to the copies that answer 200, so when copy B answers 503 because it cannot reach its database, the clients keep working with copy A">
+
+<div class="cols c4 small">
+<div class="card grey"><b>99%</b><br>3.65 days/year</div>
+<div class="card grey"><b>99.9%</b><br>8.8 hours/year</div>
+<div class="card green"><b>99.99%</b><br>52.6 min/year</div>
+<div class="card green"><b>99.999%</b><br>5.3 min/year</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#46-monitoring-logs-and-metrics" data-ref-title="4.6 Monitoring: Logs and Metrics" -->
+
+## 4.6 Logs and metrics
+
+<img class="fig xshort" src="img/javalin-request-lifecycle.svg" alt="Life of a request in Javalin: the before handlers run for every request; then the router finds the endpoint and the beforeMatched handlers run, where the roles are checked; then the endpoint handler; if any of them throws an exception, the exception handler writes the error response; the after handlers run at the end, and the request logger runs when the response has been sent, with the time that it took">
+
+```java
+config.routes.before(ctx -> stats.begin());
+config.requestLogger.http((ctx, millis) -> {
+    stats.record(ctx.status().getCode(), millis);       // metrics
+    AccessLog.print(ctx, millis);                       // log
+});
+```
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#47-load-testing" data-ref-title="4.7 Load Testing" -->
+
+## 4.7 Load testing: percentiles
+
+<img class="fig short" src="img/latency-percentiles.svg" alt="Distribution of the latencies of 2,000 requests: most of them take between 2 and 10 milliseconds, and a few take more than 150 milliseconds; the median p50 is 7.3 ms, p95 is 23.7 ms and p99 is 176.3 ms, while the average, 13 ms, does not describe any real user">
+
+<div class="cols">
+<div class="callout"><b>Throughput</b> (requests/s) and <b>latency</b> (p50, p95, p99), and the errors.</div>
+<div class="callout tip">Professional tools: <b>oha</b>, <b>k6</b>, <b>JMeter</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#48-stopping-the-service-in-an-orderly-way" data-ref-title="4.8 Stopping the Service in an Orderly Way" -->
+
+## 4.8 Orderly shutdown
+
+<div class="cols">
+<div>
+
+```java
+Javalin app = Javalin.create(config -> {
+    config.jetty.modifyServer(
+        server -> server.setStopTimeout(5_000));
+    config.events.serverStopped(
+        () -> System.out.println("Stopped"));
+});
+Runtime.getRuntime()
+       .addShutdownHook(new Thread(app::stop));
+```
+
+</div>
+<div>
+
+<div class="steps">
+<div><b>1</b>No new requests</div>
+<div><b>2</b>Finish the ones in progress</div>
+<div><b>3</b>Close resources</div>
+</div>
+
+<div class="callout danger">Jetty's stop timeout is <b>0</b> by default: the requests in progress are cut.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#49-more-than-one-server" data-ref-title="4.9 More Than One Server" -->
+
+## 4.9 More than one server
+
+<div class="cols c3">
+<div class="card orange"><h4><span class="ms">content_copy</span> Horizontal scaling</h4>Several copies behind a load balancer.</div>
+<div class="card blue"><h4><span class="ms">database</span> Shared database</h4>PostgreSQL or MySQL, not a map or a local file.</div>
+<div class="card green"><h4><span class="ms">token</span> Stateless</h4>The client sends its token in every request: any copy can attend it.</div>
+</div>
+
+<div class="callout key">Design every service so that it <b>could</b> run in several copies.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Summary" data-background-gradient="linear-gradient(135deg, #43a047 0%, #1b5e20 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Summary</h2>
+<p class="lead">The ideas you must take with you.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Back to the notes</a>
+</div>
+
+--
+
+## Key ideas
+
+<div class="cols c3">
+<div class="card green"><h4><span class="ms">api</span> Javalin</h4>Routes in <code>config.routes</code>, handlers with a <code>Context</code>, JSON with Jackson.</div>
+<div class="card green"><h4><span class="ms">layers</span> Layers</h4>Controller (HTTP) and repository (data), with an interface.</div>
+<div class="card green"><h4><span class="ms">error</span> Errors</h4>Validate everything, one JSON format, never a stack trace.</div>
+<div class="card orange"><h4><span class="ms">bolt</span> Many clients</h4>Virtual threads; shared data thread-safe, also in the database.</div>
+<div class="card orange"><h4><span class="ms">monitor_heart</span> Availability</h4><code>/health</code>, logs and metrics, percentiles in load tests.</div>
+<div class="card orange"><h4><span class="ms">power_settings_new</span> Shutdown</h4>Stop timeout + shutdown hook: no request is cut.</div>
+</div>
+</textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Notes of the unit</span></a></div>
+</div>
+
+<script src="../reveal/dist/reveal.js"></script>
+<script src="../reveal/plugin/zoom/zoom.js"></script>
+<script src="../reveal/plugin/markdown/markdown.js"></script>
+<script src="../reveal/plugin/highlight/highlight.js"></script>
+<script src="../reveal/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    center: false,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    hash: true,
+    // Left/right arrows go through every slide, including the vertical ones
+    navigationMode: 'linear',
+    // Esc (or O) opens the overview of all the slides
+    overview: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes]
+  });
+
+  // The footer shows the title of the current section (data-section of the first slide of each stack)
+  // and a link to the part of the notes that the slide summarizes (data-ref and data-ref-title of the slide)
+  function updateFooter(event) {
+    const slide = event.currentSlide;
+    const stack = slide.parentElement.closest('section') || slide;
+    const first = stack.querySelector('section[data-section]') || stack;
+    document.querySelector('.deck-section').textContent = first.dataset.section || '';
+    const link = document.querySelector('.deck-ref');
+    link.href = slide.dataset.ref || 'index.html';
+    document.querySelector('.deck-ref-title').textContent = slide.dataset.refTitle || 'Notes of the unit';
+  }
+  Reveal.on('ready', updateFooter);
+  Reveal.on('slidechanged', updateFooter);
+</script>
+</body>
+</html>

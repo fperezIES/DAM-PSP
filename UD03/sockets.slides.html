@@ -128,11 +128,21 @@ Datagrams, timeouts and retries, broadcast and multicast.
 
 --
 
-<!-- .slide: data-ref="1.network.communication.html#13-network-basics-for-programmers" data-ref-title="1.3 Network Basics for Programmers" -->
+<!-- .slide: data-ref="1.network.communication.html#layers-where-your-program-works" data-ref-title="1.3 Layers: where your program works" -->
 
-## 1.3 IP addresses and ports
+## 1.3 Network layers
 
-<img class="fig short" src="img/ip-and-port.svg" alt="The IP address finds the computer and the port finds the program; a connection is identified by the client address and port and the server address and port">
+<img class="fig" src="img/network-layers.svg" alt="Three network models side by side: the 7 layers of OSI, the 4 layers of TCP/IP and the 5 layers used in practice; the socket API separates your program, in the application layer, from the operating system and the network card">
+
+<div class="callout key">You always work in the <b>application layer</b>. The <b>socket</b> hands your bytes to TCP or UDP; the OS and the network card do the rest.</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#ip-addresses" data-ref-title="1.3 IP addresses" -->
+
+## IP addresses and ports
+
+<img class="fig medium" src="img/ip-and-port.svg" alt="The IP address finds the computer and the port finds the program; a connection is identified by the client address and port and the server address and port">
 
 <div class="cols c3 small">
 <div class="card grey"><h4><code>localhost</code></h4><code>127.0.0.1</code> · <code>::1</code>: this computer. The data never leaves it.</div>
@@ -204,7 +214,7 @@ nc localhost 5050      # terminal 2: client
 
 ## 1.5 Communication models
 
-<img class="fig short" src="img/communication-models.svg" alt="Three communication models: client-server, where many clients talk to one server; peer-to-peer, where every node talks to the others; and publish-subscribe, where publishers send messages to a broker that delivers them to the subscribers of each topic">
+<img class="fig medium" src="img/communication-models.svg" alt="Three communication models: client-server, where many clients talk to one server; peer-to-peer, where every node talks to the others; and publish-subscribe, where publishers send messages to a broker that delivers them to the subscribers of each topic">
 
 <div class="cols">
 <div class="card blue"><h4><span class="ms">swap_horiz</span> Request-response</h4>The client asks, the server answers. The web.</div>
@@ -217,10 +227,9 @@ nc localhost 5050      # terminal 2: client
 
 ## 1.6 Networking in Java
 
+<img class="fig short" src="img/java-network-libraries.svg" alt="Java networking libraries by level: application protocol libraries such as HttpClient, JDBC drivers and Jakarta Mail; secure sockets in javax.net.ssl; TCP and UDP sockets in java.net; and the TCP and UDP implementation of the operating system">
+
 <div class="cols middle">
-<div>
-<img class="fig" src="img/java-network-libraries.svg" alt="Java networking libraries by level: application protocol libraries such as HttpClient, JDBC drivers and Jakarta Mail; secure sockets in javax.net.ssl; TCP and UDP sockets in java.net; and the TCP and UDP implementation of the operating system">
-</div>
 <div>
 
 ```java
@@ -230,9 +239,8 @@ for (InetAddress a : all) {
 }
 ```
 
-<div class="callout small">Every library (JDBC, <code>HttpClient</code>...) is built on sockets. Knowing them helps you to <b>debug</b> and to write protocols that have no library.</div>
-
 </div>
+<div class="callout small">Every library (JDBC, <code>HttpClient</code>...) is built on sockets. Knowing them helps you to <b>debug</b> and to write protocols that have no library.</div>
 </div>
 
 ---
@@ -253,7 +261,7 @@ for (InetAddress a : all) {
 
 ## 2.1 The life of a TCP connection
 
-<img class="fig" src="img/tcp-socket-lifecycle.svg" alt="Life of a TCP connection: the server creates a ServerSocket, which binds to a port and listens, and calls accept, which blocks; the client creates a Socket, which connects; accept returns a new Socket; both sides exchange data through their input and output streams and finally close their sockets">
+<img class="fig tall" src="img/tcp-socket-lifecycle.svg" alt="Life of a TCP connection: the server creates a ServerSocket, which binds to a port and listens, and calls accept, which blocks; the client creates a Socket, which connects; accept returns a new Socket; both sides exchange data through their input and output streams and finally close their sockets">
 
 --
 
@@ -400,7 +408,7 @@ socket.setSoTimeout(5000);                                        // each read: 
 
 ## 2.8 HTTP is a text protocol over TCP
 
-<img class="fig" src="img/http-request-response.svg" alt="Anatomy of an HTTP exchange: the request has a request line with method, path and version, headers such as Host, and an empty line; the response has a status line with version, code and reason, headers such as Content-Type and Content-Length, an empty line and the body with the HTML">
+<img class="fig tall" src="img/http-request-response.svg" alt="Anatomy of an HTTP exchange: the request has a request line with method, path and version, headers such as Host, and an empty line; the response has a status line with version, code and reason, headers such as Content-Type and Content-Length, an empty line and the body with the HTML">
 
 --
 
@@ -443,7 +451,7 @@ out.write(body);
 
 ## 3.1 How a server attends its clients
 
-<img class="fig" src="img/server-thread-models.svg" alt="Three ways to attend clients: a sequential server attends one client while the others wait in the queue; a server with one thread per client attends all of them at the same time; a server with a pool of two threads attends two clients and the third waits until a thread is free">
+<img class="fig tall" src="img/server-thread-models.svg" alt="Three ways to attend clients: a sequential server attends one client while the others wait in the queue; a server with one thread per client attends all of them at the same time; a server with a pool of two threads attends two clients and the third waits until a thread is free">
 
 --
 
@@ -514,7 +522,7 @@ try (ServerSocket server = new ServerSocket(PORT);
 
 ## 3.4 A chat: sending to all the clients
 
-<img class="fig short" src="img/chat-broadcast.svg" alt="Chat server: each client is attended by its own thread; the threads share a set with the writers of all the clients; when Ana sends a message, her thread writes it to every writer of the set, so Ben and Carla receive it">
+<img class="fig medium" src="img/chat-broadcast.svg" alt="Chat server: each client is attended by its own thread; the threads share a set with the writers of all the clients; when Ana sends a message, her thread writes it to every writer of the set, so Ben and Carla receive it">
 
 <div class="cols">
 <div class="callout tip"><code>ConcurrentHashMap.newKeySet()</code> keeps the writers. The client needs <b>two threads</b>: keyboard and socket.</div>
@@ -624,6 +632,8 @@ jcmd <pid> Thread.print
 
 ## 4.3 `DatagramSocket` and `DatagramPacket`
 
+<img class="fig xshort" src="img/udp-metrics.svg" alt="Three applications send metrics as small UDP datagrams to a collector on port 8125, without waiting for an answer; the collector adds them up and prints a summary every 5 seconds; one datagram is lost and nobody waits for it">
+
 <div class="cols">
 <div>
 
@@ -634,6 +644,9 @@ socket.send(new DatagramPacket(
         data, data.length, collector, 8125));
 ```
 
+</div>
+<div>
+
 ```java
 // Server: receive one datagram
 var p = new DatagramPacket(buf, buf.length);
@@ -643,14 +656,9 @@ String text = new String(p.getData(),
 ```
 
 </div>
-<div>
-
-<img class="fig xshort" src="img/udp-metrics.svg" alt="Three applications send metrics as small UDP datagrams to a collector on port 8125, without waiting for an answer; the collector adds them up and prints a summary every 5 seconds; one datagram is lost and nobody waits for it">
+</div>
 
 <div class="callout warning small">Use <code>getLength()</code>, not the whole buffer. Create a new packet for each <code>receive()</code>.</div>
-
-</div>
-</div>
 
 --
 
@@ -680,7 +688,7 @@ PING 4: 0.94 ms (attempt 3)
 
 ## 4.5 Broadcast and multicast
 
-<img class="fig short" src="img/unicast-broadcast-multicast.svg" alt="Unicast sends a datagram to one computer; broadcast sends it to every computer of the local network; multicast sends it only to the computers that have joined a group, and routers only forward it if they are configured for it">
+<img class="fig medium" src="img/unicast-broadcast-multicast.svg" alt="Unicast sends a datagram to one computer; broadcast sends it to every computer of the local network; multicast sends it only to the computers that have joined a group, and routers only forward it if they are configured for it">
 
 <div class="callout danger"><b>They depend on the network:</b> only the local network, routers do not forward them, Wi-Fi and VMs often block them, the right interface, the firewall. Used for <b>discovery</b> (DHCP, mDNS), then unicast.</div>
 

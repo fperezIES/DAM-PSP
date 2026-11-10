@@ -1236,8 +1236,8 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>updateProgress(done, total)</code></td>
-<td style="text-align: left;">Changes the <code>progress</code> property (a value between 0 and 1)</td>
+<td style="text-align: left;"><code>updateProgress(workDone, total)</code></td>
+<td style="text-align: left;">Changes the <code>progress</code> property to <code>workDone / total</code>, a value between 0 and 1. <code>workDone</code> is the amount of work already finished (a number, not a boolean), for example the numbers already checked</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>updateMessage(text)</code></td>
