@@ -2,182 +2,142 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/index.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/index.slides.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/index.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/1.Initial.IDE.setup.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/2.Functional.Programming.Lambdas.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/3.Streams.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/4.JavaFX/index.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/4.JavaFX/1.JavaFX.introduction.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/4.JavaFX/2.JavaFx.development.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD01/4.JavaFX/3.JavaFx.advanced.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/index.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/1.introduction.to.concurrency.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/2.process.management.java.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/3.threads.in.java.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/4.thread.synchronization.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/5.modern.concurrency.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/6.concurrency.javafx.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/javafx.slides.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/processes.slides.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/threads.slides.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.T1.task.manager.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.T2.log.analyzer.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD02/Assignments/2.T3.task.manager.threads.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/index.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
+    </url>
+    <url>
+         <loc>https://fperezies.github.com/DAM-PSP/UD03/0.tools.setup.html</loc>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/1.network.communication.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/2.tcp.sockets.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/3.multithreaded.servers.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/4.udp.sockets.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/5.cryptography.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/6.secure.sockets.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/security.slides.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/sockets.slides.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/Assignments/3.T1.mini.web.server.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
     <url>
          <loc>https://fperezies.github.com/DAM-PSP/UD03/Assignments/3.T2.https.web.server.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/index.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/1.network.services.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/2.http.clients.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/3.rest.services.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/4.concurrency.availability.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/5.secure.services.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/http.slides.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/security.slides.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/services.slides.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/Assignments/4.T1.room.booking.service.html</loc>
-         <lastmod>2026-11-10</lastmod>
-    </url>
-    <url>
-         <loc>https://fperezies.github.com/DAM-PSP/UD04/Assignments/4.T2.secure.booking.service.html</loc>
-         <lastmod>2026-11-10</lastmod>
+         <lastmod>2026-11-16</lastmod>
     </url>
 </urlset>

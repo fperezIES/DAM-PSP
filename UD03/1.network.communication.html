@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD03/1.network.communication.html">
       
       
+        <link rel="prev" href="0.tools.setup.html">
+      
+      
+        <link rel="next" href="2.tcp.sockets.html">
       
       
       <link rel="icon" href="../img/logo.png">
@@ -732,6 +736,489 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Sockets
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Sockets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠0. Tools for Units 3 and 4
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Network Communication
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="1.network.communication.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Network Communication
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-why-applications-talk-over-a-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.1. Why Applications Talk over a Network
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-client-and-server-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.2. Client and Server Roles
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-network-basics-for-programmers" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.3. Network Basics for Programmers
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.3. Network Basics for Programmers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layers-where-your-program-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      Layers: where your program works
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-each-layer-adds-a-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      Encapsulation: each layer adds a header
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ip-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      IP addresses
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-names-instead-of-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      DNS: names instead of numbers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ports
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp-and-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      TCP and UDP
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-can-a-client-reach-your-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where can a client reach your server?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-tools-to-inspect-the-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.4. Tools to Inspect the Network
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.4. Tools to Inspect the Network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nc-the-universal-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      nc, the universal client
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-communication-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.5. Communication Models
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.5. Communication Models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      Client-server
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#peer-to-peer-p2p" class="md-nav__link">
+    <span class="md-ellipsis">
+      Peer-to-peer (P2P)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publish-subscribe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Publish-subscribe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request-response-and-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      Request-response and push
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-networking-in-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.6. Networking in Java
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.6. Networking in Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#names-and-addresses-inetaddress" class="md-nav__link">
+    <span class="md-ellipsis">
+      Names and addresses: InetAddress
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠1.7. References
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. TCP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Multithreaded Servers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. UDP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Cryptography
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Secure Sockets with TLS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -936,7 +1423,7 @@
 <p>Wireshark, which you will use in <a href="6.secure.sockets.html#wireshark">file 6</a>, shows each captured packet as a tree with one line per layer: the frame, IP, TCP and, at the end, the data of your application.</p>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Exercise 2: Layers</p>
+<p class="admonition-title">Exercise 2 (optional): Layers</p>
 <p>Answer these questions:</p>
 <ol>
 <li>In which layer of the five-layer model is each one? HTTP, UDP, IP, DNS, Wi-Fi, a MAC address, a port number, and the protocol that a multiplayer game uses to send the positions of the players.</li>
@@ -946,7 +1433,7 @@
 </ol>
 </div>
 <details class="success">
-<summary>Solution: Exercise 2</summary>
+<summary>Solution: Exercise 2 (optional)</summary>
 <ol>
 <li><strong>Application:</strong> HTTP, DNS and the protocol of the game. <strong>Transport:</strong> UDP and the port number (ports are in the TCP or UDP header). <strong>Network:</strong> IP. <strong>Link:</strong> Wi-Fi and the MAC address. Wi-Fi also defines the physical layer: the radio signals.</li>
 <li>Your code works in the application layer: it decides the message (<code>Hello</code>) and its format (a text line), and it opens the socket with the address and port of the server. The operating system does the rest: TCP splits the data into segments, numbers them, and resends the lost ones; IP adds the addresses and sends the packets towards the server; the network card turns them into frames and signals.</li>
@@ -1121,7 +1608,7 @@
 </ol>
 </details>
 <h2 id="14-tools-to-inspect-the-network">⁠1.4. Tools to Inspect the Network<a class="headerlink" href="#14-tools-to-inspect-the-network" title="Permanent link">&para;</a></h2>
-<p>When a network program fails, the first step is to check the network itself: does the name resolve? Is the server listening? Is the port reachable? These commands answer those questions without writing any code.</p>
+<p>When a network program fails, the first step is to check the network itself: does the name resolve? Is the server listening? Is the port reachable? These commands answer those questions without writing any code. If a tool is missing on your computer, <a href="0.tools.setup.html">file 0</a> explains how to install all the tools of the unit and how to check them.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Windows (PowerShell)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1188,7 +1675,7 @@
 <p><strong>Netcat</strong> (<code>nc</code>) opens a TCP connection and connects it to your terminal: what you type is sent, and what arrives is printed. It can also act as a server. You will use it to test your servers before you write a Java client.</p>
 <ul>
 <li><strong>Linux and macOS:</strong> it is already installed.</li>
-<li><strong>Windows:</strong> install <strong>Ncat</strong>, which comes with <a href="https://nmap.org/download.html">Nmap</a>, and use the command <code>ncat</code> instead of <code>nc</code>. Use the same options.</li>
+<li><strong>Windows:</strong> install <strong>Ncat</strong>, which comes with <a href="https://nmap.org/download.html">Nmap</a>, and use the command <code>ncat</code> instead of <code>nc</code>, with the same options (<a href="0.tools.setup.html#02-installation">file 0</a>).</li>
 </ul>
 <div class="admonition example">
 <p class="admonition-title">A chat with two terminals</p>
@@ -1382,7 +1869,7 @@
 <p>Java represents IPv4 addresses with the subclass <code>Inet4Address</code> and IPv6 addresses with <code>Inet6Address</code>. You can check the type of an address with <code>instanceof</code>. In general, your code does not need to care: sockets accept both.</p>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Exercise 6: DNS lookup tool</p>
+<p class="admonition-title">Exercise 6 (optional): DNS lookup tool</p>
 <p>Write a program <code>DnsLookup</code> that receives one or more names as command line arguments. For each name, it prints:</p>
 <ul>
 <li>all its addresses, each one with its type (<code>IPv4</code> or <code>IPv6</code>),</li>
@@ -1393,7 +1880,7 @@
 <p>Try it with <code>localhost</code>, <code>www.boe.es</code>, <code>www.google.com</code> and a name that does not exist. Then pass the same name twice in one execution (<code>java DnsLookup.java www.wikipedia.org www.wikipedia.org</code>): is the second resolution faster? Why?</p>
 </div>
 <details class="success">
-<summary>Solution: Exercise 6</summary>
+<summary>Solution: Exercise 6 (optional)</summary>
 <div class="language-java highlight"><span class="filename">DnsLookup.java</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.Inet4Address</span><span class="p">;</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.InetAddress</span><span class="p">;</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.UnknownHostException</span><span class="p">;</span>

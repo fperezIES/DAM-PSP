@@ -732,6 +732,241 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Sockets
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Sockets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠0. Tools for Units 3 and 4
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Network Communication
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. TCP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Multithreaded Servers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. UDP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Cryptography
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Secure Sockets with TLS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -751,7 +986,7 @@
 <h1 id="assignment-3t1-mini-web-server">⁠Assignment 3.T1: Mini Web Server<a class="headerlink" href="#assignment-3t1-mini-web-server" title="Permanent link">&para;</a></h1>
 <p>Every time you open a web page, your browser opens a TCP connection to a web server, sends a few lines of text and receives a response. In this assignment you will write that server yourself, with <code>ServerSocket</code> and <code>Socket</code>: a real web server that any browser can use, without any library.</p>
 <p>You will also write <strong>MiniCurl</strong>, a small HTTP client like <code>curl</code>, and you will make the server attend many clients at the same time, show its own statistics and resist a classic attack.</p>
-<p>This assignment is based on the notes <a href="../2.tcp.sockets.html">2. TCP Sockets</a> and <a href="../3.multithreaded.servers.html">3. Multithreaded Servers</a>. The tools of <a href="../1.network.communication.html">1. Network Communication</a> will help you to debug it.</p>
+<p>This assignment is based on the notes <a href="../2.tcp.sockets.html">2. TCP Sockets</a> and <a href="../3.multithreaded.servers.html">3. Multithreaded Servers</a>. The tools of <a href="../1.network.communication.html">1. Network Communication</a> will help you to debug it. Levels 1 and 2 only need file 2, so you can start them at once; levels 3 and 4 need file 3.</p>
 <p><img alt="Structure of the mini web server: the main thread accepts the connections of the browser and of MiniCurl and gives each one to a thread of the executor; each thread reads the request, decides the response with StaticFiles or ServerStats, writes it and prints a line in the access log" src="../img/mini-web-server.svg" /></p>
 <h2 id="1-learning-goals">⁠1. Learning Goals<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
 <p>When you finish this assignment you will be able to:</p>
@@ -1029,7 +1264,7 @@
 <ol>
 <li><strong>Modes</strong> (TODO 3.1). Write <code>createExecutor(mode)</code>: <code>single</code> (one thread), <code>pool</code> (a fixed pool of 4 threads) and <code>virtual</code> (one virtual thread per connection). In <code>start()</code>, give each connection to the executor instead of calling <code>handle()</code> directly. Review <a href="../3.multithreaded.servers.html#33-thread-pools-and-virtual-threads">section 3.3</a>.</li>
 <li><strong>Timeout</strong> (TODO 3.2). A client that connects and sends nothing must not keep a thread forever. Set a read timeout of <code>READ_TIMEOUT_MS</code> (5 seconds). If it expires, close the connection without a response and without an error message: browsers open connections in advance that they sometimes do not use, so this is normal.</li>
-<li><strong>Shared data.</strong> Several threads now run <code>handle()</code> at the same time. Check that the classes you wrote do not share data that changes: <code>StaticFiles</code> only reads its <code>root</code>, and each request has its own <code>HttpRequest</code> and <code>HttpResponse</code> objects.</li>
+<li><strong>Shared data</strong> (no <code>TODO</code>: you only review your code). Several threads now run <code>handle()</code> at the same time. Check that the classes you wrote do not share data that changes: <code>StaticFiles</code> only reads its <code>root</code>, and each request has its own <code>HttpRequest</code> and <code>HttpResponse</code> objects.</li>
 <li><strong>Orderly shutdown</strong> (TODO 3.4). Follow <a href="../3.multithreaded.servers.html#35-stopping-a-server-in-an-orderly-way">section 3.5</a>: keep the open sockets in <code>openSockets</code>, write <code>stop()</code>, and register a shutdown hook in <code>main()</code>. When you press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> (in IntelliJ IDEA, click once the red square of the server tab), the server must close every connection, print <code>Server stopped after N requests</code> and finish, even if a client is connected.</li>
 </ol>
 <p><strong>Check:</strong> <code>ServerCheck</code> must pass the checks of level 3 with the <code>pool</code> and <code>virtual</code> modes. With the <code>single</code> mode, the check <em>a silent client does not block the others</em> fails: you will see why in the experiments.</p>

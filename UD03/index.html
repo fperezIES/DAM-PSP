@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD03/index.html">
       
       
+        <link rel="prev" href="../UD02/6.concurrency.javafx.html">
+      
+      
+        <link rel="next" href="0.tools.setup.html">
       
       
       <link rel="icon" href="../img/logo.png">
@@ -732,6 +736,243 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Sockets
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Sockets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠0. Tools for Units 3 and 4
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Network Communication
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. TCP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Multithreaded Servers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. UDP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Cryptography
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Secure Sockets with TLS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -749,6 +990,7 @@
 
 
 <h1 id="unit-3-network-communications-with-sockets">Unit 3: Network Communications with Sockets<a class="headerlink" href="#unit-3-network-communications-with-sockets" title="Permanent link">&para;</a></h1>
+<p><img alt="A client and a server joined by an ordered TCP ribbon that crosses a TLS tunnel, and by UDP datagrams that arrive out of order, one of them lost" src="img/ud03-cover.svg" /></p>
 <p>In this unit you will learn how applications communicate through a network, and how to program clients and servers in Java with TCP and UDP sockets. At the end, you will protect that communication with cryptography and TLS, the same technology that protects every HTTPS website.</p>
 <p><strong>Learning outcomes:</strong></p>
 <ul>
@@ -757,6 +999,9 @@
 </ul>
 <p><strong>Slides:</strong> <a href="sockets.slides.html">1 · Sockets</a> · <a href="security.slides.html">2 · Cryptography and TLS</a></p>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
+<p>Exercises marked <strong>(optional)</strong> are extra practice for when you have time. Do the other exercises every week: they are the ones that prepare the assignments.</p>
+<h3 id="0-tools-for-units-3-and-4"><a href="0.tools.setup.html">⁠0. Tools for Units 3 and 4</a><a class="headerlink" href="#0-tools-for-units-3-and-4" title="Permanent link">&para;</a></h3>
+<p>The command-line tools that you need in Units 3 and 4 (<code>nc</code>, <code>curl</code>, OpenSSL, Wireshark, mkcert), how to install them, especially on Windows, and how to check that they work. Do it before the first session of the unit.</p>
 <h3 id="1-network-communication"><a href="1.network.communication.html">⁠1. Network Communication</a><a class="headerlink" href="#1-network-communication" title="Permanent link">&para;</a></h3>
 <p>Why applications talk over a network, the roles of client and server, the network layers (OSI and TCP/IP), IP addresses, ports and DNS, the tools to inspect the network and the most common communication models.</p>
 <ul>

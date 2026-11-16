@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD03/4.udp.sockets.html">
       
       
+        <link rel="prev" href="3.multithreaded.servers.html">
+      
+      
+        <link rel="next" href="5.cryptography.html">
       
       
       <link rel="icon" href="../img/logo.png">
@@ -732,6 +736,378 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Sockets
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Sockets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠0. Tools for Units 3 and 4
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Network Communication
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. TCP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Multithreaded Servers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. UDP Sockets
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="4.udp.sockets.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. UDP Sockets
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-datagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠4.1. Datagrams
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-when-to-use-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠4.2. When to Use UDP
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-datagramsocket-and-datagrampacket" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠4.3. DatagramSocket and DatagramPacket
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠4.3. DatagramSocket and DatagramPacket">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-a-metrics-collector" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example: a metrics collector
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-requests-and-responses-over-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠4.4. Requests and Responses over UDP
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-broadcast-and-multicast" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠4.5. Broadcast and Multicast
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠4.5. Broadcast and Multicast">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-they-need-from-the-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      What they need from the network
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multicast-in-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      Multicast in Java
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠4.6. References
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Cryptography
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Secure Sockets with TLS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -904,20 +1280,26 @@
 </span><span id="__span-1-54"><a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-1-55"><a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a>
 </span><span id="__span-1-56"><a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">printSummary</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-57"><a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a><span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeMap</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">counters</span><span class="p">);</span>
-</span><span id="__span-1-58"><a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a><span class="w">        </span><span class="n">counters</span><span class="p">.</span><span class="na">clear</span><span class="p">();</span>
-</span><span id="__span-1-59"><a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="w">        </span><span class="n">snapshot</span><span class="p">.</span><span class="na">putAll</span><span class="p">(</span><span class="n">gauges</span><span class="p">);</span>
-</span><span id="__span-1-60"><a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;--- last 5 seconds ---&quot;</span><span class="p">);</span>
-</span><span id="__span-1-61"><a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a><span class="w">        </span><span class="n">snapshot</span><span class="p">.</span><span class="na">forEach</span><span class="p">((</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
-</span><span id="__span-1-62"><a id="__codelineno-1-62" name="__codelineno-1-62" href="#__codelineno-1-62"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">ROOT</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;%-20s %10.2f%n&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">));</span>
-</span><span id="__span-1-63"><a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-1-64"><a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a><span class="p">}</span>
+</span><span id="__span-1-57"><a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a><span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span id="__span-1-58"><a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">counters</span><span class="p">.</span><span class="na">keySet</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-59"><a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="w">            </span><span class="n">Double</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counters</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">name</span><span class="p">);</span><span class="w">                            </span><span class="c1">// (5)</span>
+</span><span id="__span-1-60"><a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-61"><a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a><span class="w">                </span><span class="n">snapshot</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+</span><span id="__span-1-62"><a id="__codelineno-1-62" name="__codelineno-1-62" href="#__codelineno-1-62"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-1-63"><a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-1-64"><a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a><span class="w">        </span><span class="n">snapshot</span><span class="p">.</span><span class="na">putAll</span><span class="p">(</span><span class="n">gauges</span><span class="p">);</span>
+</span><span id="__span-1-65"><a id="__codelineno-1-65" name="__codelineno-1-65" href="#__codelineno-1-65"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;--- last 5 seconds ---&quot;</span><span class="p">);</span>
+</span><span id="__span-1-66"><a id="__codelineno-1-66" name="__codelineno-1-66" href="#__codelineno-1-66"></a><span class="w">        </span><span class="n">snapshot</span><span class="p">.</span><span class="na">forEach</span><span class="p">((</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-1-67"><a id="__codelineno-1-67" name="__codelineno-1-67" href="#__codelineno-1-67"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="n">Locale</span><span class="p">.</span><span class="na">ROOT</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;%-20s %10.2f%n&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">));</span>
+</span><span id="__span-1-68"><a id="__codelineno-1-68" name="__codelineno-1-68" href="#__codelineno-1-68"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-69"><a id="__codelineno-1-69" name="__codelineno-1-69" href="#__codelineno-1-69"></a><span class="p">}</span>
 </span></code></pre></div>
 <ol>
 <li><code>receive()</code> blocks until a datagram arrives. There is no connection: datagrams from any application are received by the same socket, one by one.</li>
 <li>Use <strong>only</strong> the bytes that arrived: <code>getLength()</code> is the size of this datagram, not of the buffer.</li>
 <li><code>merge()</code> adds the value atomically. The summary runs in another thread (the scheduler), so the maps must be thread-safe.</li>
 <li>A server must not crash because of one wrong message. Here a wrong datagram is just ignored.</li>
+<li>The summary takes each counter out of the map with <code>remove()</code>, which returns its value and deletes it in one atomic step. Copying the map and then calling <code>clear()</code> would be a race condition: a metric that arrives between the copy and the <code>clear()</code> is deleted without being counted.</li>
 </ol>
 <p>Test it with <code>nc</code> in UDP mode (<code>-u</code>) before writing a client:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows</label></div>
@@ -992,7 +1374,7 @@
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">});</span>
 </span></code></pre></div>
-<p>And print and reset the timers in <code>printSummary()</code>. Each key is removed with <code>remove()</code>, which returns its statistics atomically, so a measurement that arrives at the same time goes either to this summary or to the next one, but it is never lost:</p>
+<p>And print and reset the timers in <code>printSummary()</code>. As with the counters, each key is removed with <code>remove()</code>, which returns its statistics atomically, so a measurement that arrives at the same time goes either to this summary or to the next one, but it is never lost:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeSet</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">timers</span><span class="p">.</span><span class="na">keySet</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">DoubleSummaryStatistics</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timers</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1007,6 +1389,10 @@
 </span></code></pre></div>
 </details>
 <h2 id="44-requests-and-responses-over-udp">⁠4.4. Requests and Responses over UDP<a class="headerlink" href="#44-requests-and-responses-over-udp" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Optional reading</p>
+<p>You do not need this section for the exercises without the <em>(optional)</em> mark or for the assignments of this unit. Read it as reference when you have time.</p>
+</div>
 <p>Metrics only go in one direction. When a client needs a <strong>response</strong> over UDP, like a DNS query, it must solve two problems that TCP solved for it:</p>
 <ol>
 <li><strong>The request or the response can be lost.</strong> The client must not wait forever: it sets a <strong>timeout</strong> and, when it expires, it sends the request again (a <strong>retry</strong>). After a few retries, it gives up.</li>
@@ -1093,7 +1479,7 @@
 <p>Real clients increase the waiting time after each failure (for example 0.5 s, 1 s, 2 s): this is called <strong>exponential backoff</strong>. If a server is overloaded and all its clients retry at once and very fast, they make the problem worse. DNS clients, cloud SDKs and mobile apps use backoff.</p>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Exercise 2: A real DNS query</p>
+<p class="admonition-title">Exercise 2 (optional): A real DNS query</p>
 <p>You do not need a library to ask a DNS server: DNS is a UDP protocol on port 53 with a binary format that is documented in <a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035</a>. Write a program <code>DnsQuery</code> that asks a public DNS server (<code>1.1.1.1</code> or <code>8.8.8.8</code>) for the IPv4 addresses of a name and prints them.</p>
 <p>The query is a binary datagram (use a <code>ByteBuffer</code> to build it):</p>
 <ul>
@@ -1107,7 +1493,7 @@
 </div>
 </div>
 <details class="success">
-<summary>Solution: Exercise 2</summary>
+<summary>Solution: Exercise 2 (optional)</summary>
 <div class="language-java highlight"><span class="filename">DnsQuery.java</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.DatagramPacket</span><span class="p">;</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.DatagramSocket</span><span class="p">;</span>
@@ -1218,6 +1604,10 @@
 <p>Java bytes and shorts are signed, so <code>&amp; 0xFF</code> and <code>&amp; 0xFFFF</code> convert them to positive values. The <strong>TTL</strong> (time to live) is how many seconds the answer can be kept in a cache: this is the cache you saw in <a href="1.network.communication.html#16-networking-in-java">exercise 6 of file 1</a>. The identifier protects the client from late or fake responses: a response with another identifier is rejected.</p>
 </details>
 <h2 id="45-broadcast-and-multicast">⁠4.5. Broadcast and Multicast<a class="headerlink" href="#45-broadcast-and-multicast" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Optional reading</p>
+<p>You do not need this section for the exercises without the <em>(optional)</em> mark or for the assignments of this unit. Read it as reference when you have time.</p>
+</div>
 <p>Until now, each datagram had one destination (<strong>unicast</strong>). UDP can also send one datagram to many computers at once:</p>
 <p><img alt="Unicast sends a datagram to one computer; broadcast sends it to every computer of the local network; multicast sends it only to the computers that have joined a group, and routers only forward it if they are configured for it" src="img/unicast-broadcast-multicast.svg" /></p>
 <ul>

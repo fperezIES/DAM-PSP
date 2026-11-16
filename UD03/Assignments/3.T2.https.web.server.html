@@ -732,6 +732,241 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Sockets
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Sockets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠0. Tools for Units 3 and 4
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Network Communication
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. TCP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Multithreaded Servers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. UDP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Cryptography
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Secure Sockets with TLS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -770,7 +1005,7 @@
 <li><a href="assets/https-web-server/TlsConfig.java"><code>TlsConfig.java</code></a>: creates the TLS contexts. The method for the clients is already written; you write the one for the server.</li>
 <li><a href="assets/https-web-server/TlsCheck.java"><code>TlsCheck.java</code></a>: checks your HTTPS server and your redirect, like <code>ServerCheck</code> did in 3.T1.</li>
 </ul>
-<p>You will also need:</p>
+<p>You will also need these tools (<a href="../0.tools.setup.html">file 0 of the notes</a> explains how to install and check them):</p>
 <ul>
 <li><strong>OpenSSL</strong>, to inspect TLS connections. It is installed on Linux and macOS. On Windows, use the <em>Git Bash</em> terminal of Git for Windows, which includes it.</li>
 <li><strong>Wireshark</strong> (<a href="https://www.wireshark.org/download.html">wireshark.org</a>), for the experiments. On Windows, install Npcap with the option <em>Support loopback traffic</em>.</li>
@@ -835,7 +1070,7 @@
 </span></code></pre></div>
 <p><code>curl</code> must show the TLS handshake and the page, and <code>openssl</code> must end with <code>Verify return code: 0 (ok)</code> (type <code>GET / HTTP/1.0</code> and two <span class="keys"><kbd class="key-enter">Enter</kbd></span> to get a page, or <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> to quit). On Windows, write <code>curl.exe</code>.</p>
 <p>Then open <a href="https://localhost:8443/">https://localhost:8443/</a> in your browser. It shows a warning such as <em>Your connection is not private</em> (<code>NET::ERR_CERT_AUTHORITY_INVALID</code>). Take a screenshot, look at the details of the certificate, and continue to the page. Look at the console of the server: what did the browser do the first time?</p>
-<p>Finally, run <code>TlsCheck</code>: the checks of level 1 must pass.</p>
+<p>Finally, run <code>TlsCheck</code>: the checks of level 1 must pass. The checks of level 3 fail until you write the redirect, and the check of level 4 shows <code>FAIL</code> until you use the certificate of <code>mkcert</code>: that is normal with a self-signed certificate.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">IntelliJ IDEA</label><label for="__tabbed_2_2">Terminal</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">

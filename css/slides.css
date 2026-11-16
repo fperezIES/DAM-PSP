@@ -278,6 +278,9 @@
 
 .reveal .cols > * { min-width: 0; }
 
+/* Cards in the same row share the height of the tallest one */
+.reveal .cols:not(.middle) > .card { align-self: stretch; }
+
 .reveal .card {
   padding: 14px 18px;
   font-size: 0.8em;

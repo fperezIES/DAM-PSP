@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/UD03/5.cryptography.html">
       
       
+        <link rel="prev" href="4.udp.sockets.html">
+      
+      
+        <link rel="next" href="6.secure.sockets.html">
       
       
       <link rel="icon" href="../img/logo.png">
@@ -732,6 +736,381 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    UD03. Sockets
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            UD03. Sockets
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠0. Tools for Units 3 and 4
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠1. Network Communication
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠2. TCP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠3. Multithreaded Servers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠4. UDP Sockets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Cryptography
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="5.cryptography.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠5. Cryptography
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-what-cryptography-protects" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠5.1. What Cryptography Protects
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-hash-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠5.2. Hash Functions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-message-authentication-codes-hmac" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠5.3. Message Authentication Codes (HMAC)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-symmetric-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠5.4. Symmetric Encryption
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-asymmetric-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠5.5. Asymmetric Encryption
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠5.5. Asymmetric Encryption">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hybrid-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hybrid encryption
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-digital-signatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠5.6. Digital Signatures
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-certificates-and-public-key-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠5.7. Certificates and Public Key Infrastructure
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-good-and-bad-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠5.8. Good and Bad Practices
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⁠5.9. References
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ⁠6. Secure Sockets with TLS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -951,7 +1330,7 @@
 <p><code>Arrays.equals()</code> and <code>String.equals()</code> stop at the first different byte, so they take a bit less time when the first bytes are wrong. Measuring that time, an attacker can guess a valid MAC byte by byte. <code>MessageDigest.isEqual()</code> always takes the same time (a <strong>constant-time</strong> comparison).</p>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Exercise 2: Verify a webhook</p>
+<p class="admonition-title">Exercise 2 (optional): Verify a webhook</p>
 <p>Your server receives this webhook. The secret configured in the platform is <code>It's a Secret to Everybody</code>, and the body is exactly <code>Hello, World!</code> (13 bytes, without a line break):</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>X-Hub-Signature-256: sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17
 </span></code></pre></div>
@@ -959,7 +1338,7 @@
 <p>You can check your result in a terminal with <code>printf 'Hello, World!' | openssl dgst -sha256 -hmac "It's a Secret to Everybody"</code>.</p>
 </div>
 <details class="success">
-<summary>Solution: Exercise 2</summary>
+<summary>Solution: Exercise 2 (optional)</summary>
 <div class="language-java highlight"><span class="filename">WebhookVerifier.java</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.charset.StandardCharsets</span><span class="p">;</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.security.GeneralSecurityException</span><span class="p">;</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.security.MessageDigest</span><span class="p">;</span>
@@ -1062,7 +1441,7 @@
 </div>
 <p>The big problem of symmetric encryption is the <strong>key distribution</strong>: how do the client and the server agree on a secret key if the network is not safe? Sending the key in plain text would be useless. Asymmetric cryptography solves this problem.</p>
 <div class="admonition question">
-<p class="admonition-title">Exercise 3: Encrypt files</p>
+<p class="admonition-title">Exercise 3 (optional): Encrypt files</p>
 <p>Write a program <code>FileCrypt</code> with three commands:</p>
 <ul>
 <li><code>java FileCrypt genkey key.txt</code>: generates a random AES-256 key and saves it in Base64 in <code>key.txt</code>.</li>
@@ -1072,7 +1451,7 @@
 <p>Check that a decrypted file is identical to the original (with your <code>Checksum</code> of exercise 1). Then change one byte of an encrypted file and try to decrypt it.</p>
 </div>
 <details class="success">
-<summary>Solution: Exercise 3</summary>
+<summary>Solution: Exercise 3 (optional)</summary>
 <div class="language-java highlight"><span class="filename">FileCrypt.java</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Files</span><span class="p">;</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Path</span><span class="p">;</span>
@@ -1181,7 +1560,7 @@
 </ol>
 <p>This is <strong>hybrid encryption</strong>. TLS, PGP email encryption and messaging apps like Signal or WhatsApp work this way. TLS 1.3 goes one step further: instead of encrypting the session key, client and server calculate it together with a <strong>key exchange</strong> algorithm (<strong>ECDHE</strong>), so that each connection has a different key that is never sent through the network.</p>
 <h2 id="56-digital-signatures">⁠5.6. Digital Signatures<a class="headerlink" href="#56-digital-signatures" title="Permanent link">&para;</a></h2>
-<p>A <strong>digital signature</strong> proves who wrote a message and that it has not changed. The signer calculates the hash of the message and transforms it with its <strong>private key</strong>. The verifier uses the <strong>public key</strong> of the signer to check it.</p>
+<p>A <strong>digital signature</strong> proves who wrote a message and that it has not changed. The signer calculates the signature from the message (in practice, from its hash) and its <strong>private key</strong>. The verifier uses the <strong>public key</strong> of the signer to check that the signature matches the message. The exact operation depends on the algorithm (RSA, ECDSA, Ed25519), but the idea is always the same: only the private key can create the signature, and anybody with the public key can check it.</p>
 <p>Compared with an HMAC, a signature has two advantages: the verifier does not need any secret (only the public key), and the signer cannot deny that it signed (non-repudiation), because only it has the private key.</p>
 <p>Signatures are everywhere:</p>
 <ul>
@@ -1224,7 +1603,7 @@
 </span></code></pre></div>
 <p><strong>Ed25519</strong> is a modern signature algorithm based on elliptic curves, available in Java since version 15. Other common algorithms are <code>SHA256withECDSA</code> and <code>SHA256withRSA</code>.</p>
 <div class="admonition question">
-<p class="admonition-title">Exercise 4: Signed releases</p>
+<p class="admonition-title">Exercise 4 (optional): Signed releases</p>
 <p>You publish a program, and you want your users to check that a download really comes from you. Write a program <code>ReleaseSigner</code> with three commands:</p>
 <ul>
 <li><code>genkeys</code>: generates an Ed25519 key pair and saves the private key in <code>release.key</code> and the public key in <code>release.pub</code>, both in Base64. Use <code>getEncoded()</code> to get the bytes of each key.</li>
@@ -1235,7 +1614,7 @@
 <p>Which of the two key files would you publish on your website, and which one must you protect?</p>
 </div>
 <details class="success">
-<summary>Solution: Exercise 4</summary>
+<summary>Solution: Exercise 4 (optional)</summary>
 <div class="language-java highlight"><span class="filename">ReleaseSigner.java</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Files</span><span class="p">;</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Path</span><span class="p">;</span>
@@ -1344,7 +1723,7 @@
 <ol>
 <li><code>www.boe.es</code> belongs to the <em>Agencia Estatal Boletín Oficial del Estado</em> and covers <code>boe.es</code> and <code>*.boe.es</code> (any subdomain of <code>boe.es</code>). The certificate of <code>www.google.com</code> only covers that name, and the one of <code>github.com</code> covers <code>github.com</code> and <code>www.github.com</code>. The certificates of Google and GitHub only show the domain as owner, because their CAs only checked that they control the domain (<em>domain validation</em>).</li>
 <li><code>www.boe.es</code> is issued by the FNMT (<em>AC Componentes Informáticos</em>), and the server sends two certificates: its own and the intermediate CA. Google uses its own CA (Google Trust Services) and GitHub uses Sectigo, a commercial CA; both send a chain of three certificates.</li>
-<li>The certificate of BOE is valid for one year. The ones of Google and GitHub, for about three months (84 and 90 days). The industry is reducing the maximum validity of certificates, so that a stolen key is useful for less time; this is only practical when the renewal is automatic.</li>
+<li>The certificate of BOE is valid for one year: it was issued in January 2026, before the new limits. The ones of Google and GitHub, for about three months (84 and 90 days). The industry is reducing the maximum validity of public certificates, so that a stolen key is useful for less time: <strong>200 days</strong> since 15 March 2026, <strong>100 days</strong> from March 2027 and <strong>47 days</strong> from March 2029 (rules of the CA/Browser Forum, the group of CAs and browsers). This is only practical when the renewal is automatic.</li>
 <li>BOE uses RSA of 2048 bits. Google and GitHub use EC (elliptic curve) keys of 256 bits, which are shorter and faster for the same security.</li>
 </ol>
 <p><code>expired.badssl.com</code> fails the check of the validity period, and <code>wrong.host.badssl.com</code> fails the check of the name: the certificate is valid, but for another domain.</p>
@@ -1404,6 +1783,7 @@
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html">OWASP: Cryptographic Storage Cheat Sheet</a></li>
 <li><a href="https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries">GitHub Docs: Validating webhook deliveries</a></li>
 <li><a href="https://letsencrypt.org/how-it-works/">Let's Encrypt: How It Works</a></li>
+<li><a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">CA/Browser Forum: Ballot SC-081</a>, the calendar that reduces the validity of public certificates to 47 days.</li>
 <li><a href="https://badssl.com/">badssl.com</a>: websites with broken certificates, for testing clients.</li>
 </ul>
 

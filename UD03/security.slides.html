@@ -146,7 +146,8 @@ Mac mac = Mac.getInstance("HmacSHA256");
 mac.init(new SecretKeySpec(secret, "HmacSHA256"));
 byte[] expected = mac.doFinal(body);
 
-boolean ok = MessageDigest.isEqual(expected, received);
+boolean ok = MessageDigest.isEqual(
+        expected, received);
 ```
 
 <div class="callout warning"><code>MessageDigest.isEqual()</code>: constant time. <code>Arrays.equals()</code> lets an attacker guess byte by byte.</div>
