@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
@@ -17,8 +17,15 @@
         <link rel="next" href="2.tcp.sockets.html">
       
       
+        
+          <link rel="alternate" href="1.network.communication.html" hreflang="en">
+        
+          <link rel="alternate" href="../es/UD03/1.network.communication.html" hreflang="es">
+        
+      
+      
       <link rel="icon" href="../img/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
     
     
       
@@ -26,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.7e37652d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -58,7 +65,6 @@
 
     
     
-    
   <meta name="robots" content="noindex, nofollow">
 
   </head>
@@ -81,7 +87,7 @@
       
         
         <a href="#1-network-communication" class="md-skip">
-          Saltar a contenido
+          Skip to content
         </a>
       
     </div>
@@ -95,7 +101,7 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+  <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../index.html" title="Service and Process Programming" class="md-header__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
       
   <img src="../img/logo.png" alt="logo">
@@ -152,6 +158,32 @@
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="1.network.communication.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../es/UD03/1.network.communication.html" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
     
       
       
@@ -163,16 +195,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Buscar">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -183,7 +215,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Inicializando búsqueda
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -219,7 +251,7 @@
 
   
 
-<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../index.html" title="Service and Process Programming" class="md-nav__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
       
@@ -243,9 +275,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     DAM - Service and Process Programming
+  
+
     
   </span>
+  
   
 
       </a>
@@ -291,9 +328,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     UD01. Advanced Java
+  
+
     
   </span>
+  
   
 
             </a>
@@ -308,7 +350,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
-            UD01. Advanced Java
+            
+  
+    UD01. Advanced Java
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -326,9 +372,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. Initial Setup: Preparing Your Development Environment
+  
+
     
   </span>
+  
   
 
       </a>
@@ -349,9 +400,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠2. Functional Programming in Java
+  
+
     
   </span>
+  
   
 
       </a>
@@ -372,9 +428,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠3. Managing Collections with Streams
+  
+
     
   </span>
+  
   
 
       </a>
@@ -419,9 +480,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     4.JavaFX
+  
+
     
   </span>
+  
   
 
             </a>
@@ -436,7 +502,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2_5">
             <span class="md-nav__icon md-icon"></span>
-            4.JavaFX
+            
+  
+    4.JavaFX
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -454,9 +524,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. First steps with JavaFX
+  
+
     
   </span>
+  
   
 
       </a>
@@ -477,9 +552,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠2. JavaFX application development
+  
+
     
   </span>
+  
   
 
       </a>
@@ -500,9 +580,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠3. Building complex JavaFX applications
+  
+
     
   </span>
+  
   
 
       </a>
@@ -568,9 +653,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     UD02. Processes and threads
+  
+
     
   </span>
+  
   
 
             </a>
@@ -585,7 +675,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            UD02. Processes and threads
+            
+  
+    UD02. Processes and threads
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -603,9 +697,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. Introduction to Concurrent Programming
+  
+
     
   </span>
+  
   
 
       </a>
@@ -626,9 +725,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠2. Process Management in Java
+  
+
     
   </span>
+  
   
 
       </a>
@@ -649,9 +753,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠3. Threads in Java
+  
+
     
   </span>
+  
   
 
       </a>
@@ -672,9 +781,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠4. Thread Synchronization
+  
+
     
   </span>
+  
   
 
       </a>
@@ -695,9 +809,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠5. Modern Concurrency in Java
+  
+
     
   </span>
+  
   
 
       </a>
@@ -718,9 +837,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠6. Concurrency in JavaFX
+  
+
     
   </span>
+  
   
 
       </a>
@@ -782,9 +906,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     UD03. Sockets
+  
+
     
   </span>
+  
   
 
             </a>
@@ -799,7 +928,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
-            UD03. Sockets
+            
+  
+    UD03. Sockets
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -817,9 +950,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠0. Tools for Units 3 and 4
+  
+
     
   </span>
+  
   
 
       </a>
@@ -849,9 +987,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. Network Communication
+  
+
     
   </span>
+  
   
 
           <span class="md-nav__icon md-icon"></span>
@@ -862,16 +1005,21 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. Network Communication
+  
+
     
   </span>
+  
   
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -880,14 +1028,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Tabla de contenidos
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#11-why-applications-talk-over-a-network" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠1.1. Why Applications Talk over a Network
+      
+        ⁠1.1. Why Applications Talk over a Network
+      
     </span>
   </a>
   
@@ -896,7 +1046,9 @@
         <li class="md-nav__item">
   <a href="#12-client-and-server-roles" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠1.2. Client and Server Roles
+      
+        ⁠1.2. Client and Server Roles
+      
     </span>
   </a>
   
@@ -905,7 +1057,9 @@
         <li class="md-nav__item">
   <a href="#13-network-basics-for-programmers" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠1.3. Network Basics for Programmers
+      
+        ⁠1.3. Network Basics for Programmers
+      
     </span>
   </a>
   
@@ -915,7 +1069,9 @@
           <li class="md-nav__item">
   <a href="#layers-where-your-program-works" class="md-nav__link">
     <span class="md-ellipsis">
-      Layers: where your program works
+      
+        Layers: where your program works
+      
     </span>
   </a>
   
@@ -924,7 +1080,9 @@
           <li class="md-nav__item">
   <a href="#encapsulation-each-layer-adds-a-header" class="md-nav__link">
     <span class="md-ellipsis">
-      Encapsulation: each layer adds a header
+      
+        Encapsulation: each layer adds a header
+      
     </span>
   </a>
   
@@ -933,7 +1091,9 @@
           <li class="md-nav__item">
   <a href="#ip-addresses" class="md-nav__link">
     <span class="md-ellipsis">
-      IP addresses
+      
+        IP addresses
+      
     </span>
   </a>
   
@@ -942,7 +1102,9 @@
           <li class="md-nav__item">
   <a href="#dns-names-instead-of-numbers" class="md-nav__link">
     <span class="md-ellipsis">
-      DNS: names instead of numbers
+      
+        DNS: names instead of numbers
+      
     </span>
   </a>
   
@@ -951,7 +1113,9 @@
           <li class="md-nav__item">
   <a href="#ports" class="md-nav__link">
     <span class="md-ellipsis">
-      Ports
+      
+        Ports
+      
     </span>
   </a>
   
@@ -960,7 +1124,9 @@
           <li class="md-nav__item">
   <a href="#tcp-and-udp" class="md-nav__link">
     <span class="md-ellipsis">
-      TCP and UDP
+      
+        TCP and UDP
+      
     </span>
   </a>
   
@@ -969,7 +1135,9 @@
           <li class="md-nav__item">
   <a href="#where-can-a-client-reach-your-server" class="md-nav__link">
     <span class="md-ellipsis">
-      Where can a client reach your server?
+      
+        Where can a client reach your server?
+      
     </span>
   </a>
   
@@ -983,7 +1151,9 @@
         <li class="md-nav__item">
   <a href="#14-tools-to-inspect-the-network" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠1.4. Tools to Inspect the Network
+      
+        ⁠1.4. Tools to Inspect the Network
+      
     </span>
   </a>
   
@@ -993,7 +1163,9 @@
           <li class="md-nav__item">
   <a href="#nc-the-universal-client" class="md-nav__link">
     <span class="md-ellipsis">
-      nc, the universal client
+      
+        nc, the universal client
+      
     </span>
   </a>
   
@@ -1007,7 +1179,9 @@
         <li class="md-nav__item">
   <a href="#15-communication-models" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠1.5. Communication Models
+      
+        ⁠1.5. Communication Models
+      
     </span>
   </a>
   
@@ -1017,7 +1191,9 @@
           <li class="md-nav__item">
   <a href="#client-server" class="md-nav__link">
     <span class="md-ellipsis">
-      Client-server
+      
+        Client-server
+      
     </span>
   </a>
   
@@ -1026,7 +1202,9 @@
           <li class="md-nav__item">
   <a href="#peer-to-peer-p2p" class="md-nav__link">
     <span class="md-ellipsis">
-      Peer-to-peer (P2P)
+      
+        Peer-to-peer (P2P)
+      
     </span>
   </a>
   
@@ -1035,7 +1213,9 @@
           <li class="md-nav__item">
   <a href="#publish-subscribe" class="md-nav__link">
     <span class="md-ellipsis">
-      Publish-subscribe
+      
+        Publish-subscribe
+      
     </span>
   </a>
   
@@ -1044,7 +1224,9 @@
           <li class="md-nav__item">
   <a href="#request-response-and-push" class="md-nav__link">
     <span class="md-ellipsis">
-      Request-response and push
+      
+        Request-response and push
+      
     </span>
   </a>
   
@@ -1058,7 +1240,9 @@
         <li class="md-nav__item">
   <a href="#16-networking-in-java" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠1.6. Networking in Java
+      
+        ⁠1.6. Networking in Java
+      
     </span>
   </a>
   
@@ -1068,7 +1252,9 @@
           <li class="md-nav__item">
   <a href="#names-and-addresses-inetaddress" class="md-nav__link">
     <span class="md-ellipsis">
-      Names and addresses: InetAddress
+      
+        Names and addresses: InetAddress
+      
     </span>
   </a>
   
@@ -1082,7 +1268,9 @@
         <li class="md-nav__item">
   <a href="#17-references" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠1.7. References
+      
+        ⁠1.7. References
+      
     </span>
   </a>
   
@@ -1109,9 +1297,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠2. TCP Sockets
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1132,9 +1325,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠3. Multithreaded Servers
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1155,9 +1353,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠4. UDP Sockets
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1178,9 +1381,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠5. Cryptography
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1201,9 +1409,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠6. Secure Sockets with TLS
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1229,6 +1442,7 @@
           
           
             <div class="md-content" data-md-component="content">
+              
               <article class="md-content__inner md-typeset">
                 
                   
@@ -1855,11 +2069,11 @@
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">InetAddress</span><span class="w"> </span><span class="n">address</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">InetAddress</span><span class="p">.</span><span class="na">getAllByName</span><span class="p">(</span><span class="s">&quot;www.boe.es&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">InetAddress</span><span class="w"> </span><span class="n">address</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">InetAddress</span><span class="p">.</span><span class="na">getAllByName</span><span class="p">(</span><span class="s">"www.boe.es"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="na">getHostAddress</span><span class="p">());</span>
 </span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">            </span><span class="p">}</span>
 </span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">UnknownHostException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Cannot resolve the name: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Cannot resolve the name: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
 </span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="p">}</span>
@@ -1889,7 +2103,7 @@
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">args</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Usage: java DnsLookup &lt;name&gt; [&lt;name&gt;...]&quot;</span><span class="p">);</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Usage: java DnsLookup &lt;name&gt; [&lt;name&gt;...]"</span><span class="p">);</span>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 </span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
@@ -1898,27 +2112,27 @@
 </span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">                </span><span class="n">InetAddress</span><span class="o">[]</span><span class="w"> </span><span class="n">addresses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InetAddress</span><span class="p">.</span><span class="na">getAllByName</span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
 </span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">                </span><span class="kt">long</span><span class="w"> </span><span class="n">millis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1_000_000</span><span class="p">;</span>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">&quot;%s (%d ms)%n&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">millis</span><span class="p">);</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%s (%d ms)%n"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">millis</span><span class="p">);</span>
 </span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">InetAddress</span><span class="w"> </span><span class="n">address</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">addresses</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">                    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">&quot;  %-40s %s%s%n&quot;</span><span class="p">,</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">                    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"  %-40s %s%s%n"</span><span class="p">,</span>
 </span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="w">                            </span><span class="n">address</span><span class="p">.</span><span class="na">getHostAddress</span><span class="p">(),</span>
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">                            </span><span class="n">address</span><span class="w"> </span><span class="k">instanceof</span><span class="w"> </span><span class="n">Inet4Address</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;IPv4&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;IPv6&quot;</span><span class="p">,</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">                            </span><span class="n">address</span><span class="w"> </span><span class="k">instanceof</span><span class="w"> </span><span class="n">Inet4Address</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"IPv4"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">"IPv6"</span><span class="p">,</span>
 </span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="w">                            </span><span class="n">describe</span><span class="p">(</span><span class="n">address</span><span class="p">));</span>
 </span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">                </span><span class="p">}</span>
 </span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">UnknownHostException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">&quot;%s: cannot resolve the name%n&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%s: cannot resolve the name%n"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
 </span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">            </span><span class="p">}</span>
 </span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>
 </span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">InetAddress</span><span class="w"> </span><span class="n">address</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="na">isLoopbackAddress</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">&quot; loopback&quot;</span><span class="p">;</span>
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">" loopback"</span><span class="p">;</span>
 </span><span id="__span-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="na">isSiteLocalAddress</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">&quot; private&quot;</span><span class="p">;</span>
+</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">" private"</span><span class="p">;</span>
 </span><span id="__span-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">;</span>
+</span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
 </span><span id="__span-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-6-40"><a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a><span class="p">}</span>
 </span></code></pre></div>
@@ -1963,7 +2177,7 @@
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  Volver al principio
+  Back to top
 </button>
         
       </main>
@@ -1998,10 +2212,11 @@
     
     
       
-      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.50899def.min.js"></script>
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
       
         <script src="../js/katex.js"></script>
       

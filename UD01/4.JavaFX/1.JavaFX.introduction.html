@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
@@ -17,8 +17,15 @@
         <link rel="next" href="2.JavaFx.development.html">
       
       
+        
+          <link rel="alternate" href="1.JavaFX.introduction.html" hreflang="en">
+        
+          <link rel="alternate" href="../../es/UD01/4.JavaFX/1.JavaFX.introduction.html" hreflang="es">
+        
+      
+      
       <link rel="icon" href="../../img/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.16">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
     
     
       
@@ -26,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -58,7 +65,6 @@
 
     
     
-    
   <meta name="robots" content="noindex, nofollow">
 
   </head>
@@ -81,7 +87,7 @@
       
         
         <a href="#1-first-steps-with-javafx" class="md-skip">
-          Saltar a contenido
+          Skip to content
         </a>
       
     </div>
@@ -95,7 +101,7 @@
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+  <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../index.html" title="Service and Process Programming" class="md-header__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
       
   <img src="../../img/logo.png" alt="logo">
@@ -152,6 +158,32 @@
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="1.JavaFX.introduction.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../es/UD01/4.JavaFX/1.JavaFX.introduction.html" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
     
       
       
@@ -163,16 +195,16 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
         
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
       </label>
-      <nav class="md-search__options" aria-label="Buscar">
+      <nav class="md-search__options" aria-label="Search">
         
-        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
@@ -183,7 +215,7 @@
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Inicializando búsqueda
+            Initializing search
           </div>
           <ol class="md-search-result__list" role="presentation"></ol>
         </div>
@@ -219,7 +251,7 @@
 
   
 
-<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../../index.html" title="Service and Process Programming" class="md-nav__button md-logo" aria-label="Service and Process Programming" data-md-component="logo">
       
@@ -243,9 +275,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     DAM - Service and Process Programming
+  
+
     
   </span>
+  
   
 
       </a>
@@ -293,9 +330,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     UD01. Advanced Java
+  
+
     
   </span>
+  
   
 
             </a>
@@ -310,7 +352,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
-            UD01. Advanced Java
+            
+  
+    UD01. Advanced Java
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -328,9 +374,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. Initial Setup: Preparing Your Development Environment
+  
+
     
   </span>
+  
   
 
       </a>
@@ -351,9 +402,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠2. Functional Programming in Java
+  
+
     
   </span>
+  
   
 
       </a>
@@ -374,9 +430,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠3. Managing Collections with Streams
+  
+
     
   </span>
+  
   
 
       </a>
@@ -423,9 +484,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     4.JavaFX
+  
+
     
   </span>
+  
   
 
             </a>
@@ -440,7 +506,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2_5">
             <span class="md-nav__icon md-icon"></span>
-            4.JavaFX
+            
+  
+    4.JavaFX
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -467,9 +537,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. First steps with JavaFX
+  
+
     
   </span>
+  
   
 
           <span class="md-nav__icon md-icon"></span>
@@ -480,16 +555,21 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. First steps with JavaFX
+  
+
     
   </span>
+  
   
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
   
@@ -498,14 +578,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Tabla de contenidos
+      Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#11-creating-a-javafx-project-in-intellij" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠1.1. Creating a JavaFX project in IntelliJ
+      
+        ⁠1.1. Creating a JavaFX project in IntelliJ
+      
     </span>
   </a>
   
@@ -515,7 +597,9 @@
           <li class="md-nav__item">
   <a href="#javafx-project-structure" class="md-nav__link">
     <span class="md-ellipsis">
-      JavaFX project structure
+      
+        JavaFX project structure
+      
     </span>
   </a>
   
@@ -524,7 +608,9 @@
           <li class="md-nav__item">
   <a href="#important-files-in-the-project" class="md-nav__link">
     <span class="md-ellipsis">
-      Important files in the project
+      
+        Important files in the project
+      
     </span>
   </a>
   
@@ -533,7 +619,9 @@
           <li class="md-nav__item">
   <a href="#running-the-project" class="md-nav__link">
     <span class="md-ellipsis">
-      Running the project
+      
+        Running the project
+      
     </span>
   </a>
   
@@ -547,7 +635,9 @@
         <li class="md-nav__item">
   <a href="#12-understanding-scene-builder" class="md-nav__link">
     <span class="md-ellipsis">
-      ⁠1.2. Understanding Scene Builder
+      
+        ⁠1.2. Understanding Scene Builder
+      
     </span>
   </a>
   
@@ -557,7 +647,9 @@
           <li class="md-nav__item">
   <a href="#using-scene-builder-integrated-with-intellij" class="md-nav__link">
     <span class="md-ellipsis">
-      Using Scene Builder integrated with IntelliJ
+      
+        Using Scene Builder integrated with IntelliJ
+      
     </span>
   </a>
   
@@ -566,7 +658,9 @@
           <li class="md-nav__item">
   <a href="#using-scene-builder-as-a-standalone-application" class="md-nav__link">
     <span class="md-ellipsis">
-      Using Scene Builder as a standalone application
+      
+        Using Scene Builder as a standalone application
+      
     </span>
   </a>
   
@@ -575,7 +669,9 @@
           <li class="md-nav__item">
   <a href="#scene-builder-main-window" class="md-nav__link">
     <span class="md-ellipsis">
-      Scene Builder main window
+      
+        Scene Builder main window
+      
     </span>
   </a>
   
@@ -589,7 +685,9 @@
         <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
-      References
+      
+        References
+      
     </span>
   </a>
   
@@ -616,9 +714,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠2. JavaFX application development
+  
+
     
   </span>
+  
   
 
       </a>
@@ -639,9 +742,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠3. Building complex JavaFX applications
+  
+
     
   </span>
+  
   
 
       </a>
@@ -707,9 +815,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     UD02. Processes and threads
+  
+
     
   </span>
+  
   
 
             </a>
@@ -724,7 +837,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            UD02. Processes and threads
+            
+  
+    UD02. Processes and threads
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -742,9 +859,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. Introduction to Concurrent Programming
+  
+
     
   </span>
+  
   
 
       </a>
@@ -765,9 +887,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠2. Process Management in Java
+  
+
     
   </span>
+  
   
 
       </a>
@@ -788,9 +915,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠3. Threads in Java
+  
+
     
   </span>
+  
   
 
       </a>
@@ -811,9 +943,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠4. Thread Synchronization
+  
+
     
   </span>
+  
   
 
       </a>
@@ -834,9 +971,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠5. Modern Concurrency in Java
+  
+
     
   </span>
+  
   
 
       </a>
@@ -857,9 +999,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠6. Concurrency in JavaFX
+  
+
     
   </span>
+  
   
 
       </a>
@@ -919,9 +1066,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     UD03. Sockets
+  
+
     
   </span>
+  
   
 
             </a>
@@ -936,7 +1088,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
-            UD03. Sockets
+            
+  
+    UD03. Sockets
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -954,9 +1110,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠0. Tools for Units 3 and 4
+  
+
     
   </span>
+  
   
 
       </a>
@@ -977,9 +1138,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠1. Network Communication
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1000,9 +1166,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠2. TCP Sockets
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1023,9 +1194,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠3. Multithreaded Servers
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1046,9 +1222,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠4. UDP Sockets
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1069,9 +1250,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠5. Cryptography
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1092,9 +1278,14 @@
   
   
   <span class="md-ellipsis">
+    
+  
     ⁠6. Secure Sockets with TLS
+  
+
     
   </span>
+  
   
 
       </a>
@@ -1120,6 +1311,7 @@
           
           
             <div class="md-content" data-md-component="content">
+              
               <article class="md-content__inner md-typeset">
                 
                   
@@ -1165,12 +1357,12 @@
 <li>Inside <strong>java</strong> folder there's a package with two Java files: one of them is the main application that will be run, and the other one is a <em>controller</em>, which is associated with the FXML file contained in the <em>resources</em> folder.</li>
 <li><strong>module-info.java</strong> is a Java modules configuration file, which is located in the main source folder (<em>java</em> folder, in this case). It contains a reference to the external libraries required in the code of our application, and the elements of our application that need to be open and/or exported in order to run them. These are the default contents of this file:</li>
 </ul>
-<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">module</span><span class="w"> </span><span class="n">example</span><span class="p">.</span><span class="na">myfirstjavafxproject</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">requires</span><span class="w"> </span><span class="n">javafx</span><span class="p">.</span><span class="na">controls</span><span class="p">;</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">requires</span><span class="w"> </span><span class="n">javafx</span><span class="p">.</span><span class="na">fxml</span><span class="p">;</span>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">module</span> <span class="nc">example</span><span class="p">.</span><span class="na">myfirstjavafxproject</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="kd">requires</span><span class="w"> </span><span class="n">javafx</span><span class="p">.</span><span class="na">controls</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kd">requires</span><span class="w"> </span><span class="n">javafx</span><span class="p">.</span><span class="na">fxml</span><span class="p">;</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">opens</span><span class="w"> </span><span class="n">example</span><span class="p">.</span><span class="na">myfirstjavafxproject</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">javafx</span><span class="p">.</span><span class="na">fxml</span><span class="p">;</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">exports</span><span class="w"> </span><span class="n">example</span><span class="p">.</span><span class="na">myfirstjavafxproject</span><span class="p">;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="kd">opens</span><span class="w"> </span><span class="n">example</span><span class="p">.</span><span class="na">myfirstjavafxproject</span><span class="w"> </span><span class="kd">to</span><span class="w"> </span><span class="n">javafx</span><span class="p">.</span><span class="na">fxml</span><span class="p">;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="kd">exports</span><span class="w"> </span><span class="n">example</span><span class="p">.</span><span class="na">myfirstjavafxproject</span><span class="p">;</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="running-the-project">Running the project<a class="headerlink" href="#running-the-project" title="Permanent link">&para;</a></h3>
@@ -1189,9 +1381,9 @@
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="n">Stage</span><span class="w"> </span><span class="n">stage</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="p">{</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="n">FXMLLoader</span><span class="w"> </span><span class="n">fxmlLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">FXMLLoader</span><span class="p">(</span><span class="n">HelloApplication</span><span class="p">.</span><span class="na">class</span><span class="p">.</span><span class="na">getResource</span><span class="p">(</span><span class="s">&quot;hello-view.fxml&quot;</span><span class="p">));</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">FXMLLoader</span><span class="p">(</span><span class="n">HelloApplication</span><span class="p">.</span><span class="na">class</span><span class="p">.</span><span class="na">getResource</span><span class="p">(</span><span class="s">"hello-view.fxml"</span><span class="p">));</span>
 </span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">        </span><span class="n">Scene</span><span class="w"> </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scene</span><span class="p">(</span><span class="n">fxmlLoader</span><span class="p">.</span><span class="na">load</span><span class="p">(),</span><span class="w"> </span><span class="mi">320</span><span class="p">,</span><span class="w"> </span><span class="mi">240</span><span class="p">);</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">        </span><span class="n">stage</span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">&quot;Hello!&quot;</span><span class="p">);</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">        </span><span class="n">stage</span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">"Hello!"</span><span class="p">);</span>
 </span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">        </span><span class="n">stage</span><span class="p">.</span><span class="na">setScene</span><span class="p">(</span><span class="n">scene</span><span class="p">);</span>
 </span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">        </span><span class="n">stage</span><span class="p">.</span><span class="na">show</span><span class="p">();</span>
 </span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="p">}</span>
@@ -1210,21 +1402,21 @@
 <p>Scene Builder is an external tool that can be integrated into IntelliJ to create our JavaFX graphical user interfaces (GUI). This tool lets us edit FXML files, making interface design much faster, and keeping the view separated from the rest of the code. </p>
 <h3 id="using-scene-builder-integrated-with-intellij">Using Scene Builder integrated with IntelliJ<a class="headerlink" href="#using-scene-builder-integrated-with-intellij" title="Permanent link">&para;</a></h3>
 <p>In order to use Scene Builder integrated with our IntelliJ IDE, we must double click on the FXML file that we want to edit. In the main area, we can switch between the text mode (in which we will just see the FXML contents) or the graphical mode through <em>Scene Builder</em> tab. This is what you see from the <em>Text</em> tab:</p>
-<div class="language-xml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="cp">&lt;?import javafx.geometry.Insets?&gt;</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="cp">&lt;?import javafx.scene.control.Label?&gt;</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="cp">&lt;?import javafx.scene.layout.VBox?&gt;</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="cp">&lt;?import javafx.scene.control.Button?&gt;</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nt">&lt;VBox</span><span class="w"> </span><span class="na">alignment=</span><span class="s">&quot;CENTER&quot;</span><span class="w"> </span><span class="na">spacing=</span><span class="s">&quot;20.0&quot;</span><span class="w"> </span><span class="na">xmlns:fx=</span><span class="s">&quot;http://javafx.com/fxml&quot;</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="na">fx:controller=</span><span class="s">&quot;example.myfirstjavafxproject.HelloController&quot;</span><span class="nt">&gt;</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nt">&lt;VBox</span><span class="w"> </span><span class="na">alignment=</span><span class="s">"CENTER"</span><span class="w"> </span><span class="na">spacing=</span><span class="s">"20.0"</span><span class="w"> </span><span class="na">xmlns:fx=</span><span class="s">"http://javafx.com/fxml"</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="na">fx:controller=</span><span class="s">"example.myfirstjavafxproject.HelloController"</span><span class="nt">&gt;</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nt">&lt;padding&gt;</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">        </span><span class="nt">&lt;Insets</span><span class="w"> </span><span class="na">bottom=</span><span class="s">&quot;20.0&quot;</span><span class="w"> </span><span class="na">left=</span><span class="s">&quot;20.0&quot;</span><span class="w"> </span><span class="na">right=</span><span class="s">&quot;20.0&quot;</span><span class="w"> </span><span class="na">top=</span><span class="s">&quot;20.0&quot;</span><span class="nt">/&gt;</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">        </span><span class="nt">&lt;Insets</span><span class="w"> </span><span class="na">bottom=</span><span class="s">"20.0"</span><span class="w"> </span><span class="na">left=</span><span class="s">"20.0"</span><span class="w"> </span><span class="na">right=</span><span class="s">"20.0"</span><span class="w"> </span><span class="na">top=</span><span class="s">"20.0"</span><span class="nt">/&gt;</span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="nt">&lt;/padding&gt;</span>
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nt">&lt;Label</span><span class="w"> </span><span class="na">fx:id=</span><span class="s">&quot;welcomeText&quot;</span><span class="nt">/&gt;</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="nt">&lt;Button</span><span class="w"> </span><span class="na">text=</span><span class="s">&quot;Hello!&quot;</span><span class="w"> </span><span class="na">onAction=</span><span class="s">&quot;#onHelloButtonClick&quot;</span><span class="nt">/&gt;</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nt">&lt;Label</span><span class="w"> </span><span class="na">fx:id=</span><span class="s">"welcomeText"</span><span class="nt">/&gt;</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="nt">&lt;Button</span><span class="w"> </span><span class="na">text=</span><span class="s">"Hello!"</span><span class="w"> </span><span class="na">onAction=</span><span class="s">"#onHelloButtonClick"</span><span class="nt">/&gt;</span>
 </span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nt">&lt;/VBox&gt;</span>
 </span></code></pre></div>
 <p>If you choose the <em>Scene Builder</em> tab, Scene Builder plugin will be opened with a default initial view. The first time that we click on this tab we may be asked to install Scene Builder kit, along with JavaFX components in IntelliJ:</p>
@@ -1279,7 +1471,7 @@
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
-  Volver al principio
+  Back to top
 </button>
         
       </main>
@@ -1314,10 +1506,11 @@
     
     
       
-      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.50899def.min.js"></script>
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
       
         <script src="../../js/katex.js"></script>
       

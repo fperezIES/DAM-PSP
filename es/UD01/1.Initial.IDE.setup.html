@@ -1,0 +1,1821 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/es/UD01/1.Initial.IDE.setup.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="2.Functional.Programming.Lambdas.html">
+      
+      
+        
+          <link rel="alternate" href="../../UD01/1.Initial.IDE.setup.html" hreflang="en">
+        
+          <link rel="alternate" href="1.Initial.IDE.setup.html" hreflang="es">
+        
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>⁠1. Configuración inicial: preparar tu entorno de desarrollo - Programación de Servicios y Procesos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-initial-setup-preparing-your-development-environment" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="Programación de Servicios y Procesos" class="md-header__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación de Servicios y Procesos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠1. Configuración inicial: preparar tu entorno de desarrollo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleccionar idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../UD01/1.Initial.IDE.setup.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="1.Initial.IDE.setup.html" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Programación de Servicios y Procesos" class="md-nav__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Programación de Servicios y Procesos
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAM - Service and Process Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD01. Java avanzado
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD01. Java avanzado
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Configuración inicial: preparar tu entorno de desarrollo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="1.Initial.IDE.setup.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Configuración inicial: preparar tu entorno de desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-the-ide-intellij-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.1. El IDE: IntelliJ IDEA
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.1. El IDE: IntelliJ IDEA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#educational-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack educativo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-the-engine-java-development-kit-jdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.2. El motor: Java Development Kit (JDK)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.2. El motor: Java Development Kit (JDK)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proveedores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-jdk-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.3. Gestión del JDK
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.3. Gestión del JDK">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ide-integrated-sdk-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestión del SDK integrada en el IDE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-the-build-tool-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.4. La herramienta de construcción: Maven
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.4. La herramienta de construcción: Maven">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-maven-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué hace Maven
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maven-in-intellij-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maven en IntelliJ IDEA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-maven-wrapper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El Maven Wrapper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-wrapper-from-a-terminal-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usar el wrapper desde un terminal (opcional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-maven-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalar Maven (opcional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Programación funcional en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Gestionar colecciones con Streams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.JavaFX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.JavaFX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Primeros pasos con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Desarrollo de aplicaciones con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Construir aplicaciones JavaFX complejas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD02. Procesos e hilos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD02. Procesos e hilos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción a la programación concurrente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Gestión de procesos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Hilos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sincronización de hilos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Concurrencia moderna en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Concurrencia en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/javafx.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 2 (3/3): Hilos en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD03. Sockets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD03. Sockets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD03/0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠0. Herramientas para las unidades 3 y 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD03/1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Comunicación en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD03/2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Sockets TCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD03/3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Servidores multihilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD03/4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sockets UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD03/5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Criptografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD03/6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Sockets seguros con TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD03/security.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (2/2): Criptografía y TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD03/sockets.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (1/2): Sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1-initial-setup-preparing-your-development-environment">⁠1. Configuración inicial: preparar tu entorno de desarrollo<a class="headerlink" href="#1-initial-setup-preparing-your-development-environment" title="Permanent link">&para;</a></h1>
+<p>¡Bienvenido al curso! Para que puedas trabajar con comodidad y de forma profesional, el primer paso es preparar tu espacio de trabajo. En este curso usaremos <strong>IntelliJ IDEA</strong>, uno de los entornos de desarrollo integrados (IDE) más potentes y utilizados en la industria Java.</p>
+<p>A continuación tienes una guía paso a paso para tenerlo todo funcionando.</p>
+<h2 id="11-the-ide-intellij-idea">⁠1.1. El IDE: IntelliJ IDEA<a class="headerlink" href="#11-the-ide-intellij-idea" title="Permanent link">&para;</a></h2>
+<p>Puedes descargar el instalador directamente desde la web oficial de JetBrains: <a href="https://www.jetbrains.com/idea/download/">https://www.jetbrains.com/idea/download/</a></p>
+<p><img alt="" src="../../UD01/img/IntelliJ_IDEA.svg" /></p>
+<p>Cuando visites la web, verás una única versión unificada del producto, con algunas funcionalidades avanzadas disponibles solo con suscripción. Buena noticia: ¡no tienes que pagar para desbloquearlas!</p>
+<h3 id="educational-pack">Pack educativo<a class="headerlink" href="#educational-pack" title="Permanent link">&para;</a></h3>
+<p>Como estudiante, tienes derecho a usar la <strong>edición Ultimate gratis</strong>. JetBrains apoya la educación ofreciendo un Student Pack.</p>
+<p>Solo tienes que registrarte con tu correo institucional (el del centro: @alu.edu.gva.es) en este enlace: <a href="https://www.jetbrains.com/academy/student-pack/">https://www.jetbrains.com/academy/student-pack/</a></p>
+<p>Cuando tu cuenta esté verificada, podrás iniciar sesión en IntelliJ IDEA y activar tu licencia profesional directamente dentro de la aplicación.</p>
+<h2 id="12-the-engine-java-development-kit-jdk">⁠1.2. El motor: Java Development Kit (JDK)<a class="headerlink" href="#12-the-engine-java-development-kit-jdk" title="Permanent link">&para;</a></h2>
+<p>Para escribir, compilar y ejecutar aplicaciones Java, necesitas instalar un <strong>JDK</strong> (<em>Java Development Kit</em>).</p>
+<p>En el ecosistema Java hay versiones normales y versiones <strong>LTS</strong> (<em>Long-Term Support</em>, soporte a largo plazo). En este curso, y en la industria del software en general, damos mucha prioridad a las versiones LTS (como Java 21 o <strong>Java 25</strong>), porque garantizan <strong>años de actualizaciones de seguridad</strong> y estabilidad.</p>
+<p>Puedes consultar el calendario oficial de soporte aquí: <a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html">https://www.oracle.com/java/technologies/java-se-support-roadmap.html</a></p>
+<h3 id="providers">Proveedores<a class="headerlink" href="#providers" title="Permanent link">&para;</a></h3>
+<p>Hoy en día el JDK no es exclusivo de una sola empresa. Hay varios proveedores que ofrecen sus propias distribuciones basadas en el estándar abierto.</p>
+<h4 id="eclipse-temurin-adoptium">Eclipse Temurin (Adoptium)<a class="headerlink" href="#eclipse-temurin-adoptium" title="Permanent link">&para;</a></h4>
+<p>Para nuestro curso, recomendamos usar la distribución <strong>Eclipse Temurin</strong>.</p>
+<p><img alt="" src="../../UD01/img/eclipse-temurin-adoptium.png" width="30%" /></p>
+<ul>
+<li><strong>Por qué es buena:</strong> Temurin es probablemente el JDK de propósito general e independiente de fabricante más popular hoy en día. Lo respalda la comunidad Adoptium y lo apoyan grandes empresas tecnológicas como Microsoft, Red Hat e IBM. Es de código abierto, muy seguro y fiable.</li>
+</ul>
+<h2 id="13-jdk-management">⁠1.3. Gestión del JDK<a class="headerlink" href="#13-jdk-management" title="Permanent link">&para;</a></h2>
+<p>Trabajar con distintas versiones de Java en varios proyectos puede ser un dolor de cabeza si se configura a mano. Por suerte, hay buenas herramientas que lo hacen transparente.</p>
+<p>Aunque en este curso nos apoyaremos sobre todo en las funcionalidades integradas del IDE, es muy recomendable saber gestionar los JDK a nivel del sistema operativo.</p>
+<p>Si usas <strong>Linux</strong> (o macOS), puedes usar una herramienta de línea de órdenes llamada <strong><a href="https://sdkman.io/">SDKMAN</a>!</strong> (<a href="https://sdkman.io/">https://sdkman.io/</a>). Permite instalar, gestionar y cambiar entre distintas versiones del JDK sin esfuerzo (por ejemplo, ejecutando simplemente <code>sdk install java 21.0.2-tem</code>).</p>
+<h3 id="ide-integrated-sdk-management">Gestión del SDK integrada en el IDE<a class="headerlink" href="#ide-integrated-sdk-management" title="Permanent link">&para;</a></h3>
+<p>La forma más sencilla de gestionar tu JDK es dejar que IntelliJ IDEA haga el trabajo pesado. Ni siquiera necesitas instalar Java antes en tu sistema.</p>
+<p>Cuando crees tu primer proyecto, sigue estos pasos:</p>
+<ol>
+<li>
+<p>Abre IntelliJ y haz clic en <strong>New Project</strong>.</p>
+</li>
+<li>
+<p>Busca el desplegable <strong>JDK</strong> y selecciona <strong>Download JDK...</strong></p>
+</li>
+<li>
+<p>Elige la versión LTS del curso (por ejemplo, <em>25</em>).</p>
+</li>
+<li>
+<p>En el desplegable <strong>Vendor</strong>, selecciona <strong>Eclipse Temurin</strong>.</p>
+</li>
+<li>
+<p>Haz clic en <strong>Download</strong>.</p>
+</li>
+</ol>
+<p>¡Y ya está! IntelliJ descargará automáticamente el JDK, lo guardará en tu equipo y lo vinculará a tu proyecto sin que tengas que tocar las variables de entorno del sistema. Solo las necesitas para usar Java desde un terminal, como verás en el siguiente apartado.</p>
+<h2 id="14-the-build-tool-maven">⁠1.4. La herramienta de construcción: Maven<a class="headerlink" href="#14-the-build-tool-maven" title="Permanent link">&para;</a></h2>
+<h3 id="what-maven-does">Qué hace Maven<a class="headerlink" href="#what-maven-does" title="Permanent link">&para;</a></h3>
+<p>Un proyecto Java real es algo más que unos cuantos ficheros <code>.java</code>. Usa <strong>librerías</strong> externas (código escrito por otras personas, como JavaFX), hay que compilarlo en el orden correcto y, al final, se empaqueta en un fichero que puedes ejecutar o entregar. Una <strong>herramienta de construcción</strong> (<em>build tool</em>) hace todas estas tareas con una sola orden.</p>
+<p><strong><a href="https://maven.apache.org/">Maven</a></strong> es la herramienta de construcción más usada en Java. Todos los proyectos de este curso la usan. Un proyecto Maven tiene:</p>
+<ul>
+<li><strong><code>pom.xml</code></strong> (<em>Project Object Model</em>): el fichero de configuración del proyecto. Contiene su nombre, la versión de Java y sus <strong>dependencias</strong>, las librerías que necesita el proyecto.</li>
+<li><strong><code>src/main/java</code></strong>: tu código fuente. <strong><code>src/main/resources</code></strong>: otros ficheros de la aplicación (vistas FXML, imágenes...).</li>
+<li><strong><code>target/</code></strong>: lo que genera Maven (clases compiladas, ficheros JAR). Lo crea Maven, así que nunca lo editas ni lo entregas.</li>
+</ul>
+<p>Maven descarga las dependencias de <strong><a href="https://central.sonatype.com/">Maven Central</a></strong>, un repositorio público en Internet, y guarda una copia en la carpeta <code>.m2/repository</code> de tu carpeta de usuario. La siguiente vez usa la copia local.</p>
+<p>Le dices a Maven qué hacer con <strong>objetivos</strong> (<em>goals</em>). Estos son los más habituales:</p>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compile</code></td>
+<td>Compila <code>src/main/java</code> en <code>target/classes</code>.</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td>Compila y ejecuta las pruebas.</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Crea el fichero JAR del proyecto en <code>target/</code>.</td>
+</tr>
+<tr>
+<td><code>clean</code></td>
+<td>Borra la carpeta <code>target/</code>.</td>
+</tr>
+<tr>
+<td><code>exec:java</code></td>
+<td>Ejecuta una clase con <code>main()</code> (necesita el plugin <code>exec</code> en el <code>pom.xml</code>). Elige la clase con <code>-Dexec.mainClass=...</code> y pásale argumentos, separados por comas, con <code>-Dexec.arguments=...</code>.</td>
+</tr>
+<tr>
+<td><code>javafx:run</code></td>
+<td>Ejecuta una aplicación JavaFX (necesita el plugin <code>javafx</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Puedes escribir varios objetivos en la misma orden: <code>clean compile</code> borra <code>target/</code> y vuelve a compilarlo todo. Más información en <a href="https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html">Introduction to the Build Lifecycle</a>.</p>
+<h3 id="maven-in-intellij-idea">Maven en IntelliJ IDEA<a class="headerlink" href="#maven-in-intellij-idea" title="Permanent link">&para;</a></h3>
+<p>IntelliJ IDEA ejecuta Maven por ti con el JDK del proyecto, el que descargaste en el apartado anterior. No necesitas instalar Maven ni configurar nada en el sistema operativo. <strong>Es la forma de trabajo recomendada en este curso.</strong></p>
+<ol>
+<li>Abre el proyecto con <strong>File → Open</strong>, selecciona su <strong><code>pom.xml</code></strong> y elige <strong>Open as Project</strong>.</li>
+<li>Abre la ventana <strong>Maven</strong> (el icono <strong>m</strong> de la derecha).</li>
+<li>Haz doble clic en un objetivo de <strong>Lifecycle</strong> (<code>clean</code>, <code>compile</code>, <code>package</code>...) o de <strong>Plugins</strong>.</li>
+<li>
+<p>Para escribir una orden completa, haz clic en <strong>Execute Maven Goal</strong> (o pulsa <span class="keys"><kbd class="key-control">Ctrl</kbd></span> dos veces), escríbela y pulsa <span class="keys"><kbd class="key-enter">Enter</kbd></span>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn clean compile
+</span></code></pre></div>
+</li>
+</ol>
+<p>La salida aparece en la ventana <strong>Run</strong>. Algunos detalles útiles:</p>
+<ul>
+<li><strong>Varios programas a la vez.</strong> Cada orden abre su propia pestaña en la ventana <strong>Run</strong>, así que puedes arrancar un servidor con una orden y un cliente con otra mientras el servidor sigue en marcha. Detén un programa con el cuadrado rojo de su pestaña.</li>
+<li><strong>Volver a ejecutarlo.</strong> IntelliJ IDEA guarda cada orden como una <strong>configuración de ejecución</strong> (<em>run configuration</em>, una forma guardada de ejecutar algo). Elígela en la lista de la parte superior de la ventana y haz clic en la flecha verde, en lugar de volver a escribirla.</li>
+<li><strong>Variables de entorno.</strong> Si un programa necesita una, elige <strong>Run → Edit Configurations…</strong>, selecciona la configuración de Maven y añádela en <strong>Environment variables</strong> (si no ves el campo, búscalo en <strong>Modify options</strong>).</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Argumentos con espacios</p>
+<p>En Internet encontrarás <code>-Dexec.args="4 unsafe"</code> para pasar dos argumentos a un programa. Evítalo: <strong>Execute Maven Goal</strong> pasa las comillas a Maven, y el programa recibe un único argumento, <code>4 unsafe</code>, en lugar de dos. Usa <code>-Dexec.arguments</code> con los argumentos separados por comas y sin espacios. Funciona igual en IntelliJ IDEA y en cualquier terminal:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mvn compile exec:java -Dexec.mainClass=com.example.Main -Dexec.arguments=4,unsafe
+</span></code></pre></div>
+</div>
+<p>Más información en <a href="https://www.jetbrains.com/help/idea/maven-support.html">Maven support in IntelliJ IDEA</a>.</p>
+<h3 id="the-maven-wrapper">El Maven Wrapper<a class="headerlink" href="#the-maven-wrapper" title="Permanent link">&para;</a></h3>
+<p>Los proyectos de este curso incluyen el <strong><a href="https://maven.apache.org/wrapper/">Maven Wrapper</a></strong>, un pequeño script que ejecuta Maven sin instalarlo:</p>
+<ul>
+<li><strong><code>mvnw</code></strong>: el script para Linux y macOS (y <em>Git Bash</em> en Windows).</li>
+<li><strong><code>mvnw.cmd</code></strong>: el script para Windows.</li>
+<li><strong><code>.mvn/wrapper/maven-wrapper.properties</code></strong>: la versión de Maven del proyecto.</li>
+</ul>
+<p>La primera vez que se ejecuta, el wrapper descarga esa versión de Maven en la carpeta <code>.m2/wrapper</code> de tu carpeta de usuario. A partir de ahí funciona sin conexión. Todas las personas que trabajan en el proyecto usan exactamente la misma versión de Maven, así que un proyecto que compila en tu ordenador también compila en el de tu profesor. Por eso la mayoría de los proyectos profesionales incluyen el wrapper en su repositorio Git.</p>
+<p>IntelliJ IDEA detecta el wrapper y lo usa automáticamente: puedes comprobarlo en <strong>Settings → Build, Execution, Deployment → Build Tools → Maven → Maven home path</strong>. Así que puedes seguir trabajando desde la ventana <strong>Maven</strong> como antes.</p>
+<p><img alt="El Maven Wrapper en cuatro pasos: ejecutas ./mvnw compile, el wrapper obtiene la versión de Maven de maven-wrapper.properties, Maven se ejecuta sobre el JDK de JAVA_HOME y obtiene las librerías del pom.xml, y las clases compiladas quedan en target/classes. Sin un JDK en JAVA_HOME o en el PATH, el wrapper se detiene con un error" src="../../UD01/img/maven-wrapper.svg" /></p>
+<p>Las tareas muestran cada orden de Maven en dos pestañas: <strong>IntelliJ IDEA</strong> (para <strong>Execute Maven Goal</strong>) y <strong>Terminal</strong> (con el wrapper). La orden es la misma: solo cambia el principio, <code>mvn</code> en IntelliJ IDEA y <code>./mvnw</code> en el terminal.</p>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: Un proyecto Maven con el wrapper</p>
+<ol>
+<li>En IntelliJ IDEA, crea un proyecto Java nuevo con <strong>Maven</strong> como sistema de construcción.</li>
+<li>Añádele el Maven Wrapper: en <strong>Execute Maven Goal</strong>, ejecuta <code>mvn wrapper:wrapper</code>. ¿Qué ficheros nuevos aparecen en el proyecto?</li>
+<li>Compila el proyecto desde la ventana <strong>Maven</strong>. ¿Dónde están las clases compiladas?</li>
+<li>Ejecuta <code>clean</code>. ¿Qué le pasa a la carpeta <code>target/</code>?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<ol>
+<li>IntelliJ IDEA crea el <code>pom.xml</code> y la carpeta <code>src/main/java</code> (con una clase <code>Main</code> si dejas marcada la opción <em>Add sample code</em>).</li>
+<li>
+<p>El objetivo <code>wrapper:wrapper</code> añade <code>mvnw</code>, <code>mvnw.cmd</code> y <code>.mvn/wrapper/maven-wrapper.properties</code>. El fichero de propiedades contiene la versión de Maven que ha usado IntelliJ IDEA, por ejemplo:</p>
+<div class="language-properties highlight"><span class="filename">.mvn/wrapper/maven-wrapper.properties</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">wrapperVersion</span><span class="o">=</span><span class="s">3.3.4</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">distributionType</span><span class="o">=</span><span class="s">only-script</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="na">distributionUrl</span><span class="o">=</span><span class="s">https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Haz doble clic en <strong>Lifecycle → compile</strong> (o ejecuta <code>mvn compile</code> en <strong>Execute Maven Goal</strong>). La salida termina con <code>BUILD SUCCESS</code>, y los ficheros <code>.class</code> están en <code>target/classes</code>.</p>
+</li>
+<li><code>clean</code> borra la carpeta <code>target/</code>. El siguiente <code>compile</code> la vuelve a crear.</li>
+</ol>
+</details>
+<h3 id="using-the-wrapper-from-a-terminal-optional">Usar el wrapper desde un terminal (opcional)<a class="headerlink" href="#using-the-wrapper-from-a-terminal-optional" title="Permanent link">&para;</a></h3>
+<p>Todo lo del curso se puede hacer desde IntelliJ IDEA. Pero si prefieres el terminal, o quieres construir un proyecto en un ordenador sin IntelliJ IDEA (un servidor, por ejemplo), puedes ejecutar el wrapper desde un terminal. Antes necesita algo de configuración.</p>
+<details class="note">
+<summary>Configurar Java para el terminal y ejecutar el wrapper</summary>
+<p><strong>Ejecutar el wrapper.</strong> Abre un terminal en la carpeta del proyecto, la que tiene el <code>pom.xml</code>:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux / macOS</label><label for="__tabbed_1_2">Windows (PowerShell)</label><label for="__tabbed_1_3">Windows (cmd)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./mvnw<span class="w"> </span>compile
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">compile</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>mvnw compile
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>El terminal de IntelliJ IDEA (<strong>View → Tool Windows → Terminal</strong>) se abre en la carpeta del proyecto, y en Windows usa PowerShell.</p>
+<div class="admonition warning">
+<p class="admonition-title">PowerShell y las opciones <code>-D</code></p>
+<p>Muchas órdenes de Maven pasan opciones con <code>-D</code>, como <code>-Dexec.mainClass=com.example.Main</code>. PowerShell parte estas opciones por el punto, y Maven recibe otra cosa. En PowerShell, pon comillas alrededor de cada opción <code>-D</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">"-Dexec.mainClass=com.example.Main"</span> <span class="s2">"-Dexec.arguments=8080,www"</span>
+</span></code></pre></div>
+</div>
+<p><strong><code>JAVA_HOME</code>.</strong> El wrapper no incluye Java. Busca el JDK en la <strong>variable de entorno</strong> <code>JAVA_HOME</code> (una variable de entorno es un valor que el sistema operativo da a todos los programas; <code>JAVA_HOME</code> contiene la carpeta del JDK) o, si no, usa la orden <code>java</code> del <code>PATH</code> (la lista de carpetas donde el terminal busca las órdenes).</p>
+<p>Si dejaste que IntelliJ IDEA descargara el JDK, ninguna de las dos está configurada: IntelliJ IDEA sabe dónde está el JDK, pero el terminal no. Puedes ver la carpeta del JDK en <strong>File → Project Structure → SDKs → JDK home path</strong>. Por defecto es:</p>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Carpeta del JDK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>C:\Users\&lt;user&gt;\.jdks\temurin-25.0.1</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>/Users/&lt;user&gt;/Library/Java/JavaVirtualMachines/temurin-25.0.1/Contents/Home</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>/home/&lt;user&gt;/.jdks/temurin-25.0.1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tu número de versión puede ser distinto. Fija <code>JAVA_HOME</code> a esa carpeta (no a su subcarpeta <code>bin</code>) y añade su subcarpeta <code>bin</code> al <code>PATH</code>:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">macOS</label><label for="__tabbed_2_3">Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Abre el menú <strong>Inicio</strong>, busca <em>variables de entorno</em> y elige <strong>Editar las variables de entorno de esta cuenta</strong>.</li>
+<li>En <strong>Variables de usuario</strong>, haz clic en <strong>Nueva...</strong>. Nombre: <code>JAVA_HOME</code>. Valor: la carpeta del JDK, por ejemplo <code>C:\Users\&lt;user&gt;\.jdks\temurin-25.0.1</code>.</li>
+<li>Selecciona la variable <strong>Path</strong>, haz clic en <strong>Editar... → Nuevo</strong> y escribe <code>%JAVA_HOME%\bin</code>.</li>
+<li>Haz clic en <strong>Aceptar</strong> en todas las ventanas.</li>
+</ol>
+<p>Si en su lugar instalas el JDK con el instalador (<code>.msi</code>) de <a href="https://adoptium.net/">Adoptium</a>, elige la opción <strong>Set JAVA_HOME variable</strong> durante la instalación y hará estos pasos por ti.</p>
+</div>
+<div class="tabbed-block">
+<p>La orden <code>/usr/libexec/java_home</code> encuentra los JDK instalados, incluidos los que descarga IntelliJ IDEA. Añade estas líneas al final del fichero <code>~/.zshrc</code> (la configuración del terminal):</p>
+<div class="language-bash highlight"><span class="filename">~/.zshrc</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">JAVA_HOME</span><span class="o">=</span><span class="k">$(</span>/usr/libexec/java_home<span class="w"> </span>-v<span class="w"> </span><span class="m">25</span><span class="k">)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$JAVA_HOME</span><span class="s2">/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Añade estas líneas al final del fichero <code>~/.bashrc</code> (la configuración del terminal), con la carpeta de tu JDK:</p>
+<div class="language-bash highlight"><span class="filename">~/.bashrc</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">JAVA_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.jdks/temurin-25.0.1"</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$JAVA_HOME</span><span class="s2">/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</span></code></pre></div>
+<p>Si instalas el JDK con SDKMAN (<code>sdk install java 25.0.1-tem</code>), no necesitas estas líneas: SDKMAN configura <code>JAVA_HOME</code> y el <code>PATH</code> por ti.</p>
+</div>
+</div>
+</div>
+<p>Los cambios solo afectan a los terminales que abras <strong>después</strong> de hacerlos. Cierra el terminal (y IntelliJ IDEA, si usas su terminal) y vuelve a abrirlo.</p>
+<p><strong>Comprueba tu configuración.</strong> Abre un terminal nuevo en un proyecto con el wrapper y ejecuta:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux / macOS</label><label for="__tabbed_3_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>java<span class="w"> </span>-version
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>./mvnw<span class="w"> </span>-v
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">java</span> <span class="n">-version</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">-v</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>La salida de <code>./mvnw -v</code> muestra la versión de Maven y el JDK que usa:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>Maven home: /Users/student/.m2/wrapper/dists/apache-maven-3.10.0/dae9a06d
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>Java version: 25.0.1, vendor: Eclipse Adoptium, runtime: /Users/student/Library/Java/JavaVirtualMachines/temurin-25.0.1/Contents/Home
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Errores típicos</p>
+<ul>
+<li><strong><code>The JAVA_HOME environment variable is not defined correctly</code></strong>: <code>JAVA_HOME</code> no está configurada, o apunta a una carpeta que no es un JDK. Comprueba que apunta a la propia carpeta del JDK, no a su subcarpeta <code>bin</code>.</li>
+<li><strong>Los cambios no funcionan</strong>: el terminal estaba abierto antes de que cambiaras las variables. Ciérralo y abre uno nuevo.</li>
+<li><strong><code>permission denied: ./mvnw</code></strong> (Linux y macOS): el script ha perdido su permiso de ejecución, por ejemplo al copiar el proyecto desde un ordenador Windows. Ejecuta <code>chmod +x mvnw</code> una vez.</li>
+<li><strong><code>mvnw : The term 'mvnw' is not recognized</code></strong> (PowerShell): PowerShell no ejecuta scripts de la carpeta actual salvo que se lo indiques. Escribe <code>.\mvnw.cmd</code>.</li>
+</ul>
+</div>
+</details>
+<h3 id="installing-maven-optional">Instalar Maven (opcional)<a class="headerlink" href="#installing-maven-optional" title="Permanent link">&para;</a></h3>
+<p>Con IntelliJ IDEA y el wrapper no necesitas instalar Maven. Pero si quieres tener la orden <code>mvn</code> en cualquier terminal (por ejemplo, para añadir el wrapper a un proyecto desde el terminal), instálalo. También necesita <code>JAVA_HOME</code>, como se explica en el apartado anterior:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Windows</label><label for="__tabbed_4_2">macOS</label><label for="__tabbed_4_3">Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Descarga el <em>Binary zip archive</em> de <a href="https://maven.apache.org/download.cgi">maven.apache.org/download.cgi</a> y descomprímelo, por ejemplo en <code>C:\Program Files\Maven\apache-maven-3.10.0</code>.</li>
+<li>Añade su subcarpeta <code>bin</code> al <strong>Path</strong> de tu usuario, como hiciste con <code>%JAVA_HOME%\bin</code>.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<p>Con <a href="https://brew.sh/">Homebrew</a>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>brew<span class="w"> </span>install<span class="w"> </span>maven
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Con SDKMAN:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sdk<span class="w"> </span>install<span class="w"> </span>maven
+</span></code></pre></div>
+<p>O con el gestor de paquetes de tu distribución (puede ser una versión más antigua):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>maven
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Compruébalo con <code>mvn -v</code> en un terminal nuevo.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

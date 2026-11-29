@@ -1,0 +1,1751 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/es/UD03/0.tools.setup.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="1.network.communication.html">
+      
+      
+        
+          <link rel="alternate" href="../../UD03/0.tools.setup.html" hreflang="en">
+        
+          <link rel="alternate" href="0.tools.setup.html" hreflang="es">
+        
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>⁠0. Herramientas para las unidades 3 y 4 - Programación de Servicios y Procesos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#0-tools-for-units-3-and-4" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="Programación de Servicios y Procesos" class="md-header__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación de Servicios y Procesos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠0. Herramientas para las unidades 3 y 4
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleccionar idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../UD03/0.tools.setup.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="0.tools.setup.html" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Programación de Servicios y Procesos" class="md-nav__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Programación de Servicios y Procesos
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAM - Service and Process Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD01. Java avanzado
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD01. Java avanzado
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Configuración inicial: preparar tu entorno de desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Programación funcional en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Gestionar colecciones con Streams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.JavaFX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.JavaFX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Primeros pasos con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Desarrollo de aplicaciones con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Construir aplicaciones JavaFX complejas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD02. Procesos e hilos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD02. Procesos e hilos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción a la programación concurrente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Gestión de procesos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Hilos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sincronización de hilos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Concurrencia moderna en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Concurrencia en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/javafx.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 2 (3/3): Hilos en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD03. Sockets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD03. Sockets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠0. Herramientas para las unidades 3 y 4
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="0.tools.setup.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠0. Herramientas para las unidades 3 y 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#01-what-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠0.1. Qué necesitas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#02-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠0.2. Instalación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#03-windows-what-is-different" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠0.3. Windows: qué cambia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠0.3. Windows: qué cambia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git-bash-a-linux-terminal-on-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git Bash: un terminal de Linux en Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#java_home-and-keytool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JAVA_HOME y keytool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El cortafuegos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#04-check-your-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠0.4. Comprueba la instalación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#05-common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠0.5. Problemas habituales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#06-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠0.6. Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Comunicación en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Sockets TCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Servidores multihilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sockets UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Criptografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Sockets seguros con TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="security.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (2/2): Criptografía y TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sockets.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (1/2): Sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="0-tools-for-units-3-and-4">⁠0. Herramientas para las unidades 3 y 4<a class="headerlink" href="#0-tools-for-units-3-and-4" title="Permanent link">&para;</a></h1>
+<p>En las unidades 3 y 4 probarás tus programas con las mismas herramientas de línea de comandos que usan los profesionales cada día: <code>nc</code> para hablar a mano con un servidor, <code>curl</code> para enviar peticiones HTTP, <code>openssl</code> y Wireshark para ver lo que hay dentro de una conexión. Linux y macOS incluyen casi todas. <strong>Windows no incluye casi ninguna</strong>, así que esta página explica cómo instalarlas y cómo comprobar que funcionan.</p>
+<p>Hazlo <strong>antes de la primera sesión de la unidad 3</strong>. Se tarda unos 30 minutos, y así no perderás tiempo de clase con instalaciones.</p>
+<h2 id="01-what-you-need">⁠0.1. Qué necesitas<a class="headerlink" href="#01-what-you-need" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Herramienta</th>
+<th style="text-align: left;">Para qué sirve</th>
+<th style="text-align: left;">Primer uso</th>
+<th style="text-align: left;">¿Necesaria?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>JDK 21+</strong> e IntelliJ IDEA</td>
+<td style="text-align: left;">Para todo. Instalados en la <a href="../UD01/1.Initial.IDE.setup.html">unidad 1</a></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>nc</code></strong> (netcat; <code>ncat</code> en Windows)</td>
+<td style="text-align: left;">Un cliente y un servidor para cualquier puerto TCP o UDP, en el terminal</td>
+<td style="text-align: left;"><a href="1.network.communication.html#14-tools-to-inspect-the-network">Unidad 3, apartado 1</a></td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>curl</code></strong></td>
+<td style="text-align: left;">Un cliente HTTP para el terminal</td>
+<td style="text-align: left;"><a href="2.tcp.sockets.html#28-a-real-text-protocol-http">Unidad 3, apartado 2</a>, toda la unidad 4</td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>keytool</code></strong></td>
+<td style="text-align: left;">Crea claves y certificados. Forma parte del JDK</td>
+<td style="text-align: left;"><a href="5.cryptography.html#57-certificates-and-public-key-infrastructure">Unidad 3, apartado 5</a></td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OpenSSL</strong></td>
+<td style="text-align: left;">Un cliente TLS para el terminal (<code>openssl s_client</code>)</td>
+<td style="text-align: left;"><a href="6.secure.sockets.html#65-checking-and-debugging-tls">Unidad 3, apartado 6</a></td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Wireshark</strong></td>
+<td style="text-align: left;">Muestra los paquetes que viajan por la red</td>
+<td style="text-align: left;"><a href="6.secure.sockets.html#65-checking-and-debugging-tls">Unidad 3, apartado 6</a>, tarea 3.T2</td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>mkcert</strong></td>
+<td style="text-align: left;">Crea certificados en los que confía tu navegador, para desarrollo</td>
+<td style="text-align: left;">Tarea 3.T2</td>
+<td style="text-align: left;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>sqlite3</code></strong> o DB Browser for SQLite</td>
+<td style="text-align: left;">Muestra el contenido de un fichero de base de datos SQLite</td>
+<td style="text-align: left;">Unidad 4, apartado 3</td>
+<td style="text-align: left;">Recomendada</td>
+</tr>
+</tbody>
+</table>
+<h2 id="02-installation">⁠0.2. Instalación<a class="headerlink" href="#02-installation" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Linux (Ubuntu, Debian)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Abre <strong>PowerShell</strong> e instala las herramientas con <code>winget</code>, el gestor de paquetes de Windows 10 y 11:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">winget</span> <span class="n">install</span> <span class="n">Insecure</span><span class="p">.</span><span class="n">Nmap</span> <span class="p">-</span><span class="n">-source</span> <span class="n">winget</span>       <span class="c"># Ncat (el nc de Windows) viene con Nmap</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">winget</span> <span class="n">install</span> <span class="n">Git</span><span class="p">.</span><span class="n">Git</span> <span class="p">-</span><span class="n">-source</span> <span class="n">winget</span>             <span class="c"># Git para Windows: Git Bash, con OpenSSL dentro</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">winget</span> <span class="n">install</span> <span class="n">FiloSottile</span><span class="p">.</span><span class="n">mkcert</span> <span class="p">-</span><span class="n">-source</span> <span class="n">winget</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">winget</span> <span class="n">install</span> <span class="n">SQLite</span><span class="p">.</span><span class="n">SQLite</span> <span class="p">-</span><span class="n">-source</span> <span class="n">winget</span>       <span class="c"># opcional: el comando sqlite3</span>
+</span></code></pre></div>
+<p>La opción <code>--source winget</code> le dice a <code>winget</code> que busque solo en su propio catálogo, no en Microsoft Store. Sin ella, un <code>winget</code> sin actualizar puede pararse con <em>The server certificate did not match any of the expected values</em>, y uno actualizado te pide que aceptes las condiciones de la Store la primera vez. El instalador de Git pide permiso de administrador: responde <strong>Sí</strong>.</p>
+<p>Después:</p>
+<ul>
+<li><strong><code>curl</code></strong> ya está instalado en Windows 10 y 11. Escribe siempre <strong><code>curl.exe</code></strong> (consulta el apartado 0.3).</li>
+<li><strong>Wireshark:</strong> descarga el instalador de <a href="https://www.wireshark.org/download.html">wireshark.org</a> y ejecútalo. En la página <em>Packet Capture</em>, deja marcada la opción <strong>Install Npcap</strong> y acepta las opciones por defecto del instalador de Npcap. Npcap siempre incluye la captura del tráfico de <em>loopback</em>, el tráfico entre un cliente y un servidor en tu propio ordenador. No marques <em>Restrict Npcap driver's access to Administrators only</em>: con esa opción, Wireshark solo muestra las interfaces cuando lo ejecutas como administrador.</li>
+<li><strong>Instala Wireshark después de Nmap.</strong> Nmap instala una versión antigua de Npcap, y Wireshark la sustituye por una nueva (la página <em>Packet Capture</em> dice <em>The currently installed Npcap ... will be uninstalled first</em>). Si instalas o reinstalas Nmap después de Wireshark, vuelve a ejecutar el instalador de Wireshark.</li>
+<li><strong>Cierra el terminal y vuelve a abrirlo</strong> después de instalar: un terminal solo encuentra los programas nuevos cuando arranca.</li>
+</ul>
+<p>Si no puedes usar <code>winget</code>, descarga los instaladores de <a href="https://nmap.org/download.html">nmap.org</a>, <a href="https://git-scm.com/downloads/win">git-scm.com</a> y la <a href="https://github.com/FiloSottile/mkcert/releases">página de versiones de mkcert</a>.</p>
+</div>
+<div class="tabbed-block">
+<p><code>nc</code>, <code>curl</code>, <code>openssl</code> y <code>sqlite3</code> ya están instalados. Instala el resto con <a href="https://brew.sh">Homebrew</a>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>brew<span class="w"> </span>install<span class="w"> </span>mkcert
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>brew<span class="w"> </span>install<span class="w"> </span>--cask<span class="w"> </span>wireshark
+</span></code></pre></div>
+<p>El instalador de Wireshark ofrece instalar <em>ChmodBPF</em>, que da permiso de captura a tu usuario: acéptalo.</p>
+</div>
+<div class="tabbed-block">
+<p><code>curl</code> y <code>openssl</code> suelen estar instalados. Instala el resto:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>netcat-openbsd<span class="w"> </span>curl<span class="w"> </span>openssl<span class="w"> </span>wireshark<span class="w"> </span>sqlite3<span class="w"> </span>mkcert<span class="w"> </span>libnss3-tools
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>wireshark<span class="w"> </span><span class="nv">$USER</span><span class="w">      </span><span class="c1"># permiso para capturar; cierra la sesión y vuelve a entrar</span>
+</span></code></pre></div>
+<p>Si tu distribución no tiene paquete de <code>mkcert</code>, descarga el binario de su <a href="https://github.com/FiloSottile/mkcert/releases">página de versiones</a>.</p>
+</div>
+</div>
+</div>
+<h2 id="03-windows-what-is-different">⁠0.3. Windows: qué cambia<a class="headerlink" href="#03-windows-what-is-different" title="Permanent link">&para;</a></h2>
+<p>Los apuntes muestran los comandos para Linux y macOS, y una pestaña de Windows cuando el comando cambia. Estas son las diferencias que causan más problemas:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">En los apuntes</th>
+<th style="text-align: left;">En Windows</th>
+<th style="text-align: left;">Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>nc</code></td>
+<td style="text-align: left;"><code>ncat</code>, con las mismas opciones, también en Git Bash</td>
+<td style="text-align: left;">Windows no tiene <code>nc</code>. Ncat es la versión del proyecto Nmap</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>curl</code></td>
+<td style="text-align: left;"><code>curl.exe</code></td>
+<td style="text-align: left;">En Windows PowerShell 5, <code>curl</code> es un alias de otro comando (<code>Invoke-WebRequest</code>) con otras opciones</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>./mvnw</code></td>
+<td style="text-align: left;"><code>.\mvnw.cmd</code>, con comillas alrededor de cada opción <code>-D</code></td>
+<td style="text-align: left;">PowerShell parte <code>-Dexec.mainClass=x</code> por el punto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>openssl ...</code></td>
+<td style="text-align: left;">El mismo comando, en <strong>Git Bash</strong></td>
+<td style="text-align: left;">OpenSSL se instala dentro de Git para Windows, y PowerShell no lo encuentra</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>export NAME=value</code></td>
+<td style="text-align: left;"><code>$env:NAME = "value"</code></td>
+<td style="text-align: left;">Variables de entorno de PowerShell</td>
+</tr>
+<tr>
+<td style="text-align: left;">Un comando en varias líneas que acaban en <code>\</code></td>
+<td style="text-align: left;">Escríbelo en una línea, o acaba las líneas con un acento grave (<code>`</code>)</td>
+<td style="text-align: left;"><code>\</code> no es la continuación de línea de PowerShell</td>
+</tr>
+</tbody>
+</table>
+<h3 id="git-bash-a-linux-terminal-on-windows">Git Bash: un terminal de Linux en Windows<a class="headerlink" href="#git-bash-a-linux-terminal-on-windows" title="Permanent link">&para;</a></h3>
+<p>Git para Windows instala <strong>Git Bash</strong>, un terminal que entiende los comandos de Linux de los apuntes: <code>curl</code> (el de verdad), <code>openssl</code>, las comillas, <code>\</code> al final de una línea, <code>export</code>. Cuando un comando de los apuntes dé errores extraños en PowerShell, pruébalo en Git Bash. Git Bash tampoco tiene <code>nc</code>: escribe también <code>ncat</code> allí.</p>
+<p>El terminal de IntelliJ IDEA abre Windows PowerShell por defecto. Para usar Git Bash dentro de IntelliJ IDEA, abre <strong>Settings → Tools → Terminal</strong> y, en <strong>Shell path</strong>, elige <code>"C:\Program Files\Git\bin\bash.exe"</code> (la lista muestra las rutas de los intérpretes, no sus nombres). Después abre una pestaña nueva en el terminal con <strong>+</strong>: las pestañas que ya estaban abiertas conservan el intérprete anterior.</p>
+<div class="admonition warning">
+<p class="admonition-title">JSON en PowerShell</p>
+<p>PowerShell cambia las comillas dobles de dentro de un texto antes de pasárselo a un programa, así que este comando de los apuntes falla con <em>invalid JSON</em>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-json</span> <span class="s1">'{"name": "Ana"}'</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">7070</span><span class="p">/</span><span class="n">contacts</span>
+</span></code></pre></div>
+<p>Usa una de estas dos soluciones:</p>
+<ul>
+<li>Ejecuta el comando en <strong>Git Bash</strong>, tal y como está en los apuntes.</li>
+<li>
+<p>Pon el JSON en un fichero y envía el fichero:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="n">-d</span> <span class="s2">"@contact.json"</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">7070</span><span class="p">/</span><span class="n">contacts</span>
+</span></code></pre></div>
+<p>Crea el fichero <code>contact.json</code> con el editor de IntelliJ IDEA, o con <code>Set-Content</code>:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">Set-Content</span> <span class="n">contact</span><span class="p">.</span><span class="n">json</span> <span class="s1">'{"name": "Ana"}'</span>
+</span></code></pre></div>
+<p>No lo crees con <code>echo ... &gt; contact.json</code>: Windows PowerShell 5 lo guarda en UTF-16, y el servidor recibe dos bytes extraños antes de la <code>{</code> y responde <em>invalid JSON</em>.</p>
+</li>
+</ul>
+<p>La opción <code>--json</code> necesita curl 7.82 o posterior (<code>curl.exe --version</code>). Con una versión anterior, usa <code>-H "Content-Type: application/json" -d</code> como en la segunda solución.</p>
+</div>
+<h3 id="java_home-and-keytool"><code>JAVA_HOME</code> y <code>keytool</code><a class="headerlink" href="#java_home-and-keytool" title="Permanent link">&para;</a></h3>
+<p><code>keytool</code>, el Maven Wrapper (<code>mvnw</code>) y <code>mkcert -install</code> necesitan encontrar tu JDK. Si el terminal dice que <code>keytool</code> o <code>java</code> no se reconoce, tu JDK no está en el <code>PATH</code>: pasa cuando IntelliJ IDEA ha descargado el JDK por ti. Configura <code>JAVA_HOME</code> como se explica en la <a href="../UD01/1.Initial.IDE.setup.html#14-the-build-tool-maven">unidad 1, apartado 1.4</a>, y entonces siempre podrás llamar a las herramientas del JDK con su ruta completa:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">&amp;</span> <span class="s2">"$env:JAVA_HOME\bin\keytool.exe"</span> <span class="n">-help</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">El terminal de IntelliJ IDEA encuentra el JDK</p>
+<p>El terminal de IntelliJ IDEA añade el JDK del proyecto al <code>PATH</code> y configura <code>JAVA_HOME</code> (opción <strong>Add project JDK to PATH</strong> en <strong>Settings → Tools → Terminal</strong>, marcada por defecto). Así que <code>java</code>, <code>keytool</code> y <code>mvnw</code> funcionan ahí aunque no hayas configurado <code>JAVA_HOME</code>, siempre que el proyecto tenga un JDK en <strong>File → Project Structure → Project → SDK</strong>. En un terminal fuera de IntelliJ IDEA, sigues necesitando <code>JAVA_HOME</code>.</p>
+</div>
+<h3 id="the-firewall">El cortafuegos<a class="headerlink" href="#the-firewall" title="Permanent link">&para;</a></h3>
+<p>La primera vez que un programa escucha en un puerto (un programa Java, <code>ncat -l</code> o el propio IntelliJ IDEA), Windows pregunta si quieres permitirlo. Para trabajar en <code>localhost</code> la respuesta da igual: las conexiones desde tu propio ordenador funcionan aunque elijas <strong>Cancelar</strong>. Para que un compañero se conecte a tu servidor, elige <strong>Permitir</strong>. Windows 11 lo permite en redes públicas y privadas; las versiones anteriores de Windows muestran dos casillas: marca solo <strong>redes privadas</strong>.</p>
+<h2 id="04-check-your-installation">⁠0.4. Comprueba la instalación<a class="headerlink" href="#04-check-your-installation" title="Permanent link">&para;</a></h2>
+<p>Ejecuta estos comandos. Cada uno debe mostrar una versión, no un error:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows (PowerShell)</label><label for="__tabbed_2_2">Linux / macOS</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">java</span> <span class="n">-version</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">ncat</span> <span class="p">-</span><span class="n">-version</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-version</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">mkcert</span> <span class="n">-version</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">&amp;</span> <span class="s2">"$env:JAVA_HOME\bin\keytool.exe"</span> <span class="n">-help</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">sqlite3</span> <span class="n">-version</span>          <span class="c"># solo si lo has instalado</span>
+</span></code></pre></div>
+<p>Y en <strong>Git Bash</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>openssl<span class="w"> </span>version
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>java<span class="w"> </span>-version
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>nc<span class="w"> </span>-h
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>curl<span class="w"> </span>--version
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>openssl<span class="w"> </span>version
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>keytool<span class="w"> </span>-help
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>mkcert<span class="w"> </span>-version
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>sqlite3<span class="w"> </span>-version
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Después comprueba que funcionan de verdad:</p>
+<ol>
+<li><strong>Una conexión TCP.</strong> Abre dos terminales. En el primero, arranca un servidor con <code>nc -l 5050</code> (<code>ncat -l 5050</code> en Windows). En el segundo, conéctate con <code>nc localhost 5050</code>. Escribe una línea en un terminal y pulsa <span class="keys"><kbd class="key-enter">Enter</kbd></span>: debe aparecer en el otro. Ciérralo con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>.</li>
+<li><strong>Una petición HTTP.</strong> <code>curl -I https://example.com</code> (<code>curl.exe</code> en Windows) debe mostrar <code>HTTP/2 200</code> o <code>HTTP/1.1 200 OK</code> y algunas cabeceras.</li>
+<li><strong>Una conexión TLS.</strong> <code>openssl s_client -connect example.com:443 -brief</code> (en Git Bash en Windows) debe mostrar la versión del protocolo, por ejemplo <code>TLSv1.3</code>. Pulsa <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> para salir.</li>
+<li><strong>Una captura.</strong> Abre Wireshark. La lista de interfaces debe incluir la de <strong>loopback</strong>: <em>Adapter for loopback traffic capture</em> en Windows, <code>lo0</code> en macOS, <code>Loopback: lo</code> en Linux. Empieza una captura en ella, repite el paso 1 y comprueba que aparecen paquetes. Para ver solo esos, escribe el filtro de visualización <code>tcp.port == 5050</code>: en Windows, <code>localhost</code> suele ser la dirección IPv6 <code>::1</code>, así que un filtro con <code>127.0.0.1</code> no muestra nada. Para la captura.</li>
+</ol>
+<p>No ejecutes todavía <code>mkcert -install</code>: lo harás en la tarea 3.T2, cuando sepas qué cambia en tu ordenador.</p>
+<h2 id="05-common-problems">⁠0.5. Problemas habituales<a class="headerlink" href="#05-common-problems" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Problema</th>
+<th style="text-align: left;">Causa</th>
+<th style="text-align: left;">Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>winget</code> se para con <em>The server certificate did not match any of the expected values</em>, o te pide que elijas un origen</td>
+<td style="text-align: left;">Falla el origen <code>msstore</code> de un <code>winget</code> antiguo</td>
+<td style="text-align: left;">Añade <code>--source winget</code> al comando, como en el apartado 0.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ncat</code> (o <code>mkcert</code>) <em>no se reconoce</em> justo después de instalarlo</td>
+<td style="text-align: left;">El terminal estaba abierto antes de la instalación</td>
+<td style="text-align: left;">Cierra el terminal (e IntelliJ IDEA, si usas su terminal: no basta con una pestaña nueva) y vuelve a abrirlo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>curl</code> pide un <code>Uri</code>, o muestra un error sobre <code>Invoke-WebRequest</code></td>
+<td style="text-align: left;">Has escrito <code>curl</code> en Windows PowerShell</td>
+<td style="text-align: left;">Escribe <code>curl.exe</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nc: invalid option -- 'C'</code>, o <code>nc -l 5050</code> falla</td>
+<td style="text-align: left;">Una versión distinta de netcat</td>
+<td style="text-align: left;">Prueba <code>nc -l -p 5050</code>; en macOS la opción para <code>\r\n</code> es <code>-c</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ncat</code> se conecta a <code>localhost</code> pero no responde nadie</td>
+<td style="text-align: left;"><code>localhost</code> se ha resuelto a IPv6 (<code>::1</code>) y el servidor solo escucha en IPv4, o al revés</td>
+<td style="text-align: left;">Usa <code>127.0.0.1</code> en lugar de <code>localhost</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Wireshark no tiene interfaz de loopback (Windows), o se llama <em>Npcap Loopback Adapter</em></td>
+<td style="text-align: left;">Nmap se instaló después de Wireshark y sustituyó Npcap por una versión antigua</td>
+<td style="text-align: left;">Vuelve a ejecutar el instalador de Wireshark y deja marcada <strong>Install Npcap</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Wireshark no muestra interfaces (Linux)</td>
+<td style="text-align: left;">Tu usuario no está en el grupo <code>wireshark</code></td>
+<td style="text-align: left;"><code>sudo usermod -aG wireshark $USER</code>, y cierra la sesión y vuelve a entrar</td>
+</tr>
+<tr>
+<td style="text-align: left;">El ordenador del instituto no te deja instalar programas</td>
+<td style="text-align: left;">Necesitas permisos de administrador para Wireshark y Npcap</td>
+<td style="text-align: left;">Díselo a tu profesor: Ncat, mkcert y Git tienen versiones portables (un <code>.zip</code> o un único <code>.exe</code>), y las capturas se pueden hacer en tu propio ordenador</td>
+</tr>
+</tbody>
+</table>
+<h2 id="06-references">⁠0.6. Referencias<a class="headerlink" href="#06-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://nmap.org/ncat/guide/index.html">Ncat Users' Guide</a></li>
+<li><a href="https://everything.curl.dev/">Everything curl</a>, el libro gratuito sobre <code>curl</code></li>
+<li><a href="https://gitforwindows.org/">Git for Windows</a></li>
+<li><a href="https://www.wireshark.org/docs/wsug_html_chunked/ChBuildInstallWinInstall.html">Wireshark User's Guide: Installing Wireshark under Windows</a></li>
+<li><a href="https://github.com/FiloSottile/mkcert">mkcert</a></li>
+<li><a href="https://learn.microsoft.com/es-es/windows/package-manager/winget/">Documentación de winget</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

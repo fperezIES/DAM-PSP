@@ -1,0 +1,763 @@
+<!doctype html><html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Presentaciones de la unidad 3 (1/2): Sockets</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-title">
+<div class="unit">Programación de Servicios y Procesos · Unidad 3 · Presentación 1/2</div>
+<h1>Sockets</h1>
+<p class="subtitle">Programas que hablan por la red: clientes y servidores con TCP y UDP, protocolos y servidores para muchos clientes a la vez.</p>
+<div class="lo">
+<div><b>RA 3 · Sockets</b>Programa mecanismos de comunicación en red empleando sockets y analizando el escenario de ejecución.</div>
+</div>
+</div>
+
+--
+
+## Hoja de ruta
+
+<div class="cols c4">
+<div class="card blue">
+<h4><span class="ms">lan</span> 1. Comunicación en red</h4>
+Cliente y servidor, IP y puertos, herramientas, modelos de comunicación.
+</div>
+<div class="card blue">
+<h4><span class="ms">cable</span> 2. Sockets TCP</h4>
+<code>Socket</code>, <code>ServerSocket</code>, protocolos de texto, delimitación, HTTP a mano.
+</div>
+<div class="card orange">
+<h4><span class="ms">groups</span> 3. Servidores multihilo</h4>
+Un hilo por cliente, grupos de hilos, hilos virtuales, datos compartidos.
+</div>
+<div class="card blue">
+<h4><span class="ms">mail</span> 4. Sockets UDP</h4>
+Datagramas, tiempos de espera y reintentos, difusión y multidifusión.
+</div>
+</div>
+
+<div class="callout">La unidad 3 tiene dos presentaciones: <a href="sockets.slides.html">1 · Sockets</a> y <a href="security.slides.html">2 · Criptografía y TLS</a>.</div>
+
+--
+
+## Cómo usar estas diapositivas
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> diapositiva siguiente / anterior
+- <kbd>↓</kbd> / <kbd>↑</kbd> dentro de una sección
+- <kbd>Esc</kbd> vista general de todas
+- <kbd>F</kbd> pantalla completa
+- <kbd>Alt</kbd> + clic para hacer zoom
+
+</div>
+<div>
+
+<div class="callout tip">Cada sección es una <b>columna</b> de diapositivas. Pulsa <kbd>Esc</kbd> para ver todas las columnas y saltar a cualquier diapositiva.</div>
+
+<div class="callout">Las diapositivas son un resumen. Los detalles, los ejercicios y sus soluciones están en los <a href="index.html">apuntes de la unidad</a>. El enlace <span class="ms">menu_book</span> de abajo abre la parte de los apuntes que resume cada diapositiva.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="1 · Comunicación en red" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #0d47a1;">1</div>
+<h2>Comunicación en red</h2>
+<p class="lead">Lo que necesitas saber antes de escribir código de red.</p>
+<div class="chips"><span>Escenarios</span><span>Cliente y servidor</span><span>Direcciones IP</span><span>Puertos</span><span>DNS</span><span>TCP y UDP</span><span>Cortafuegos y NAT</span><span>nc</span><span>Modelos de comunicación</span><span>java.net</span></div>
+<a class="notes-link" href="1.network.communication.html" style="color: #0d47a1;"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#11-why-applications-talk-over-a-network" data-ref-title="1.1 Por qué las aplicaciones se comunican por la red" -->
+
+## 1.1 Por qué se comunican las aplicaciones
+
+<div class="cols c4">
+<div class="card blue"><span class="ms big-icon">smartphone</span><b>Web y móvil</b><br>La aplicación pide datos en JSON a un servidor.</div>
+<div class="card blue"><span class="ms big-icon">database</span><b>Bases de datos</b><br>JDBC abre un socket al puerto 5432 o 3306.</div>
+<div class="card blue"><span class="ms big-icon">sports_esports</span><b>Juegos</b><br>Posiciones y acciones, muchas veces por segundo.</div>
+<div class="card blue"><span class="ms big-icon">sensors</span><b>IoT</b><br>Sensores que envían medidas a la nube.</div>
+</div>
+
+<div class="cols c3">
+<div class="callout warning"><b>Lenta:</b> milisegundos, no nanosegundos.</div>
+<div class="callout warning"><b>Poco fiable:</b> los ordenadores y las redes fallan.</div>
+<div class="callout warning"><b>Solo bytes:</b> los dos lados deben acordar un formato.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#12-client-and-server-roles" data-ref-title="1.2 Los papeles de cliente y servidor" -->
+
+## 1.2 Cliente y servidor
+
+<img class="fig" src="../../UD03/img/client-server-roles.svg" alt="Un navegador y una aplicación móvil son clientes de un servidor web; el servidor web es a la vez cliente de un servidor de bases de datos">
+
+<div class="cols">
+<div class="callout key"><b>Servidor:</b> espera en un puerto conocido, siempre en marcha, muchos clientes.</div>
+<div class="callout key"><b>Cliente:</b> empieza la conversación, conoce la dirección del servidor.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#layers-where-your-program-works" data-ref-title="1.3 Capas: dónde trabaja tu programa" -->
+
+## 1.3 Capas de red
+
+<img class="fig" src="../../UD03/img/network-layers.svg" alt="Tres modelos de red uno al lado del otro: las 7 capas de OSI, las 4 capas de TCP/IP y las 5 capas que se usan en la práctica; la API de sockets separa tu programa, en la capa de aplicación, del sistema operativo y la tarjeta de red">
+
+<div class="callout key">Siempre trabajas en la <b>capa de aplicación</b>. El <b>socket</b> entrega tus bytes a TCP o UDP; el sistema operativo y la tarjeta de red hacen el resto.</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#ip-addresses" data-ref-title="1.3 Direcciones IP" -->
+
+## Direcciones IP y puertos
+
+<img class="fig medium" src="../../UD03/img/ip-and-port.svg" alt="La dirección IP encuentra el ordenador y el puerto encuentra el programa; una conexión se identifica por la dirección y el puerto del cliente y la dirección y el puerto del servidor">
+
+<div class="cols c3 small">
+<div class="card grey"><h4><code>localhost</code></h4><code>127.0.0.1</code> · <code>::1</code>: este ordenador. Los datos nunca salen de él.</div>
+<div class="card grey"><h4>Privadas</h4><code>192.168.x.x</code>, <code>10.x.x.x</code>: solo dentro de la red local.</div>
+<div class="card grey"><h4>Puertos</h4>Servidores: fijos (80, 443, 5432). Clientes: efímeros, los elige el SO.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#tcp-and-udp" data-ref-title="1.3 TCP y UDP" -->
+
+## TCP y UDP
+
+| | TCP | UDP |
+| :--- | :--- | :--- |
+| Conexión | <span class="ok">Sí</span>, como una llamada | <span class="bad">No</span>, como cartas |
+| Fiabilidad | Completo y en orden, o un error | Perdidos, duplicados, desordenados |
+| Datos | Un **flujo** de bytes | **Datagramas** independientes |
+| Lo usan | Web, correo, bases de datos, SSH | DNS, juegos, videollamadas, métricas |
+
+<div class="callout">Los programas no envían paquetes IP: usan uno de estos dos <b>protocolos de transporte</b> del sistema operativo, a través de un <b>socket</b>.</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#where-can-a-client-reach-your-server" data-ref-title="1.3 ¿Desde dónde puede llegar un cliente a tu servidor?" -->
+
+## ¿Desde dónde llega un cliente a tu servidor?
+
+<img class="fig" src="../../UD03/img/server-reachability.svg" alt="Un cliente en el mismo ordenador llega al servidor a través de localhost; un cliente en la misma red local necesita que el cortafuegos permita el puerto; a un cliente en Internet lo bloquea el router salvo que se configure la redirección de puertos">
+
+<div class="callout warning">¿Funciona con <code>localhost</code> pero no desde otro ordenador? Casi siempre es la <b>red</b> (cortafuegos, aislamiento de la wifi, IP equivocada), no tu código.</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#14-tools-to-inspect-the-network" data-ref-title="1.4 Herramientas para inspeccionar la red" -->
+
+## 1.4 Herramientas para inspeccionar la red
+
+<div class="cols">
+<div>
+
+```bash
+ip -brief address      # Linux: mis IP
+ipconfig               # Windows
+nslookup www.boe.es    # DNS
+sudo ss -tlnp          # Linux: quién escucha
+lsof -iTCP -sTCP:LISTEN -n -P   # macOS
+nc -zv localhost 8080  # ¿está abierto el puerto?
+```
+
+</div>
+<div>
+
+#### <span class="ms">terminal</span> `nc`: el cliente universal
+
+```bash
+nc -l 5050             # terminal 1: servidor
+nc localhost 5050      # terminal 2: cliente
+```
+
+<div class="callout tip">Un chat TCP sin código. En Windows, instala <b>Ncat</b> (con Nmap) y usa <code>ncat</code>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#15-communication-models" data-ref-title="1.5 Modelos de comunicación" -->
+
+## 1.5 Modelos de comunicación
+
+<img class="fig medium" src="../../UD03/img/communication-models.svg" alt="Tres modelos de comunicación: cliente-servidor, en el que muchos clientes hablan con un servidor; entre iguales, en el que cada nodo habla con los demás; y publicación-suscripción, en el que los publicadores envían mensajes a un intermediario que los entrega a los suscriptores de cada tema">
+
+<div class="cols">
+<div class="card blue"><h4><span class="ms">swap_horiz</span> Petición-respuesta</h4>El cliente pregunta, el servidor responde. La web.</div>
+<div class="card blue"><h4><span class="ms">notifications_active</span> Push</h4>Cualquier lado envía en cualquier momento. Un chat. Sin él: <b>sondeo</b>.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="1.network.communication.html#16-networking-in-java" data-ref-title="1.6 La red en Java" -->
+
+## 1.6 La red en Java
+
+<img class="fig short" src="../../UD03/img/java-network-libraries.svg" alt="Librerías de red de Java por niveles: librerías de protocolos de aplicación como HttpClient, los drivers JDBC y Jakarta Mail; sockets seguros en javax.net.ssl; sockets TCP y UDP en java.net; y la implementación de TCP y UDP del sistema operativo">
+
+<div class="cols middle">
+<div>
+
+```java
+var all = InetAddress.getAllByName("www.boe.es");
+for (InetAddress a : all) {
+    System.out.println(a.getHostAddress());
+}
+```
+
+</div>
+<div class="callout small">Todas las librerías (JDBC, <code>HttpClient</code>...) están construidas sobre sockets. Conocerlos te ayuda a <b>depurar</b> y a escribir protocolos sin librería.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="2 · Sockets TCP" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #0d47a1;">2</div>
+<h2>Sockets TCP</h2>
+<p class="lead">Una conexión fiable entre dos programas, y un protocolo para entenderse.</p>
+<div class="chips"><span>Socket y ServerSocket</span><span>accept()</span><span>Flujos y UTF-8</span><span>Sin serialización</span><span>Delimitación</span><span>Protocolos de aplicación</span><span>Tiempos de espera</span><span>Excepciones</span><span>HTTP</span></div>
+<a class="notes-link" href="2.tcp.sockets.html" style="color: #0d47a1;"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#the-life-of-a-tcp-connection" data-ref-title="2.1 La vida de una conexión TCP" -->
+
+## 2.1 La vida de una conexión TCP
+
+<img class="fig tall" src="../../UD03/img/tcp-socket-lifecycle.svg" alt="La vida de una conexión TCP: el servidor crea un ServerSocket, que se asocia a un puerto y escucha, y llama a accept, que se bloquea; el cliente crea un Socket, que se conecta; accept devuelve un Socket nuevo; los dos lados intercambian datos por sus flujos de entrada y salida y al final cierran sus sockets">
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#22-a-first-tcp-server" data-ref-title="2.2 Un primer servidor TCP" -->
+
+## 2.2 Un servidor de eco
+
+```java [1|3|4-7|9-11]
+try (ServerSocket server = new ServerSocket(5050)) {
+    while (true) {
+        try (Socket client = server.accept();
+             BufferedReader in = new BufferedReader(new InputStreamReader(
+                     client.getInputStream(), StandardCharsets.UTF_8));
+             PrintWriter out = new PrintWriter(
+                     client.getOutputStream(), true, StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = in.readLine()) != null) {   // null: el cliente ha cerrado
+                out.println("ECHO " + line);
+            }
+        }
+    }
+}
+```
+
+<div class="callout tip">Prueba el servidor con <code>nc localhost 5050</code> <b>antes</b> de escribir el cliente.</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#23-a-first-tcp-client" data-ref-title="2.3 Un primer cliente TCP" -->
+
+## 2.3 El cliente
+
+<div class="cols">
+<div>
+
+```java
+try (Socket socket = new Socket("localhost", 5050);
+     /* in, out: como en el servidor */) {
+    out.println("hello");          // petición
+    String reply = in.readLine();  // respuesta
+    System.out.println(reply);     // ECHO hello
+}
+```
+
+</div>
+<div>
+
+<div class="callout danger"><b>Sin autoflush, no hay datos.</b> <code>println()</code> se queda en un búfer: cliente y servidor se esperan para siempre.</div>
+
+<div class="callout warning"><b>Siempre UTF-8.</b> Sin juego de caracteres, <code>¿qué?</code> puede llegar como <code>Â¿quÃ©?</code> a otro ordenador.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#24-bytes-text-and-streams" data-ref-title="2.4 Bytes, texto y flujos" -->
+
+## 2.4 No envíes objetos Java
+
+<div class="cols c3">
+<div class="card red"><span class="ms big-icon">code_off</span><b>Solo Java</b><br>Un cliente en Python o JavaScript no puede leer <code>ObjectOutputStream</code>.</div>
+<div class="card red"><span class="ms big-icon">sync_problem</span><b>Mismas clases</b><br>Añade un campo en el servidor y los clientes antiguos fallan.</div>
+<div class="card red"><span class="ms big-icon">gpp_bad</span><b>Peligroso</b><br>Deserializar datos de la red ha causado graves agujeros de seguridad.</div>
+</div>
+
+<div class="callout key">Los protocolos reales usan <b>texto</b> (líneas, JSON) o un <b>formato binario documentado byte a byte</b>.</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#25-where-does-a-message-end" data-ref-title="2.5 ¿Dónde acaba un mensaje?" -->
+
+## 2.5 ¿Dónde acaba un mensaje?
+
+<img class="fig" src="../../UD03/img/tcp-stream-framing.svg" alt="El cliente escribe dos mensajes, SET city Alicante y GET city, cada uno acabado en un salto de línea; TCP entrega los bytes en trozos que no coinciden con los mensajes; readLine junta los trozos y los separa en cada salto de línea, así que el servidor recibe los dos mensajes originales">
+
+<div class="cols c3 small">
+<div class="card grey"><h4>Delimitador</h4><code>\n</code> al final. SMTP, Redis, cabeceras HTTP.</div>
+<div class="card grey"><h4>Prefijo de longitud</h4>Primero la longitud. <code>Content-Length</code>, HTTP/2.</div>
+<div class="card grey"><h4>Cierre</h4>Fin del flujo = fin del mensaje. HTTP/1.0.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#26-designing-an-application-protocol" data-ref-title="2.6 Diseñar un protocolo de aplicación" -->
+
+## 2.6 Un protocolo de aplicación: MiniKV
+
+<div class="cols">
+<div>
+
+```text
+S: HELLO MiniKV 1.0
+C: SET city Alicante
+S: OK
+C: GET city
+S: VALUE Alicante
+C: GET country
+S: NOT_FOUND
+C: SET name
+S: ERROR usage: SET <key> <value>
+C: QUIT
+S: BYE
+```
+
+</div>
+<div>
+
+<ul>
+<li class="fragment"><b>Quién habla primero:</b> un saludo con nombre y versión.</li>
+<li class="fragment"><b>Peticiones:</b> comando y argumentos.</li>
+<li class="fragment"><b>Respuestas:</b> éxito o error, claros.</li>
+<li class="fragment"><b>Final:</b> un comando, o cerrar.</li>
+</ul>
+
+<div class="callout tip">Separa la lógica del protocolo (<code>process(line)</code>) de los sockets: más fácil de leer y de probar.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#27-timeouts-errors-and-closing" data-ref-title="2.7 Tiempos de espera, errores y cierre" -->
+
+## 2.7 Tiempos de espera y errores
+
+```java
+Socket socket = new Socket();
+socket.connect(new InetSocketAddress("localhost", 6060), 3000);  // conexión: 3 s
+socket.setSoTimeout(5000);                                        // cada lectura: 5 s
+```
+
+| Excepción | Causa habitual |
+| :--- | :--- |
+| `ConnectException: Connection refused` | Nadie escucha en ese puerto |
+| `SocketTimeoutException: Connect timed out` | Ordenador apagado, o el cortafuegos descarta paquetes |
+| `SocketTimeoutException: Read timed out` | Conectado, pero sin datos a tiempo |
+| `SocketException: Connection reset` | El otro lado ha muerto |
+| `BindException: Address already in use` | El puerto está ocupado |
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#28-a-real-text-protocol-http" data-ref-title="2.8 Un protocolo de texto real: HTTP" -->
+
+## 2.8 HTTP es un protocolo de texto sobre TCP
+
+<img class="fig tall" src="../../UD03/img/http-request-response.svg" alt="Anatomía de un intercambio HTTP: la petición tiene una línea de petición con el método, la ruta y la versión, cabeceras como Host, y una línea vacía; la respuesta tiene una línea de estado con la versión, el código y el motivo, cabeceras como Content-Type y Content-Length, una línea vacía y el cuerpo con el HTML">
+
+--
+
+<!-- .slide: data-ref="2.tcp.sockets.html#a-web-server-in-30-lines" data-ref-title="2.8 Un servidor web en 30 líneas" -->
+
+## Un servidor web en 30 líneas
+
+```java
+byte[] body = "<h1>Hello from Java! ¡Hola!</h1>".getBytes(UTF_8);
+String head = "HTTP/1.1 200 OK\r\n"
+        + "Content-Type: text/html; charset=utf-8\r\n"
+        + "Content-Length: " + body.length + "\r\n"     // BYTES
+        + "Connection: close\r\n"
+        + "\r\n";
+OutputStream out = client.getOutputStream();
+out.write(head.getBytes(US_ASCII));
+out.write(body);
+```
+
+<div class="cols">
+<div class="callout warning"><code>\r\n</code> al final de cada línea, y lee la petición <b>solo hasta la línea vacía</b>.</div>
+<div class="callout tip">Abre <code>http://localhost:8080</code>: el navegador también pide <code>/favicon.ico</code>.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="3 · Servidores multihilo" data-background-gradient="linear-gradient(135deg, #fb8c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #e65100;">3</div>
+<h2>Servidores multihilo</h2>
+<p class="lead">Cientos de clientes a la vez: los hilos de la unidad 2, ahora en un servidor.</p>
+<div class="chips"><span>Un hilo por cliente</span><span>ConcurrentHashMap</span><span>compute()</span><span>Grupos de hilos</span><span>Hilos virtuales</span><span>Chat y difusión</span><span>Shutdown hook</span><span>Pruebas de carga</span></div>
+<a class="notes-link" href="3.multithreaded.servers.html" style="color: #e65100;"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#31-one-client-at-a-time" data-ref-title="3.1 Un cliente cada vez" -->
+
+## 3.1 Cómo atiende un servidor a sus clientes
+
+<img class="fig tall" src="../../UD03/img/server-thread-models.svg" alt="Tres formas de atender a los clientes: un servidor secuencial atiende a un cliente mientras los demás esperan en la cola; un servidor con un hilo por cliente los atiende a todos a la vez; un servidor con un grupo de dos hilos atiende a dos clientes y el tercero espera hasta que quede libre un hilo">
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#32-one-thread-per-client" data-ref-title="3.2 Un hilo por cliente" -->
+
+## 3.2 Un hilo por cliente
+
+```java
+Thread.Builder threads = Thread.ofPlatform().name("client-", 0);
+while (true) {
+    Socket client = server.accept();         // hilo principal: solo acepta
+    threads.start(() -> handle(client));      // un hilo nuevo habla con él
+}
+```
+
+<div class="callout danger">Todos los hilos usan el <b>mismo</b> <code>Map</code>. Un <code>HashMap</code> no es seguro para hilos: usa <code>ConcurrentHashMap</code>.</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#thread-safe-data-concurrenthashmap" data-ref-title="3.2 Datos seguros para hilos: ConcurrentHashMap" -->
+
+## Una condición de carrera en `INCR`
+
+<img class="fig short" src="../../UD03/img/kv-lost-update.svg" alt="Condición de carrera en INCR: dos hilos de clientes leen el valor 41 a la vez, los dos calculan 42 y los dos escriben 42, así que se pierde un incremento">
+
+<div class="cols">
+<div>
+
+```java
+data.compute(key, (k, old) -> String.valueOf(
+        Long.parseLong(old == null ? "0" : old) + 1));
+```
+
+</div>
+<div class="bars">
+<div class="bar-row"><span>get() + put()</span><div class="bar red" style="width: 82%;">8234</div></div>
+<div class="bar-row"><span>compute()</span><div class="bar green" style="width: 100%;">10 000</div></div>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#33-thread-pools-and-virtual-threads" data-ref-title="3.3 Grupos de hilos e hilos virtuales" -->
+
+## 3.3 Grupos de hilos e hilos virtuales
+
+```java
+try (ServerSocket server = new ServerSocket(PORT);
+     ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
+    while (true) {
+        Socket client = server.accept();
+        pool.submit(() -> handle(client));      // handle() no cambia
+    }
+}
+```
+
+<p class="small">100 clientes que esperan 10 ms después de cada una de sus 100 peticiones:</p>
+
+<div class="bars">
+<div class="bar-row"><span>Hilo por cliente</span><div class="bar orange" style="width: 11%;">1602 ms</div></div>
+<div class="bar-row"><span>Grupo fijo de 10</span><div class="bar red" style="width: 100%;">14 456 ms</div></div>
+<div class="bar-row"><span>Hilos virtuales</span><div class="bar green" style="width: 12%;">1670 ms</div></div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#34-sending-to-all-clients-a-chat-server" data-ref-title="3.4 Enviar a todos los clientes: un servidor de chat" -->
+
+## 3.4 Un chat: enviar a todos los clientes
+
+<img class="fig medium" src="../../UD03/img/chat-broadcast.svg" alt="Servidor de chat: a cada cliente lo atiende su propio hilo; los hilos comparten un conjunto con los escritores de todos los clientes; cuando Ana envía un mensaje, su hilo lo escribe en cada escritor del conjunto, así que Ben y Carla lo reciben">
+
+<div class="cols">
+<div class="callout tip"><code>ConcurrentHashMap.newKeySet()</code> guarda los escritores. El cliente necesita <b>dos hilos</b>: teclado y socket.</div>
+<div class="callout warning">Un cliente que no lee <b>bloquea</b> al emisor. Los servidores reales dan a cada cliente su propia cola.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#35-stopping-a-server-in-an-orderly-way" data-ref-title="3.5 Parar un servidor de forma ordenada" -->
+
+## 3.5 Parada ordenada
+
+<div class="steps orange">
+<div><b>1. Cierra el ServerSocket</b><code>accept()</code> lanza una excepción: no más clientes.</div>
+<div><b>2. Cierra los clientes</b>Su <code>readLine()</code> termina.</div>
+<div><b>3. Espera</b><code>close()</code> del ejecutor espera a las tareas.</div>
+<div><b>4. Libera recursos</b>Guarda datos, escribe la última línea del registro.</div>
+</div>
+
+```java
+Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+    server.stop();               // Ctrl+C o SIGTERM ejecutan esto
+    mainThread.join(5000);       // la JVM termina cuando termina el gancho
+}));
+```
+
+<div class="callout">Docker, systemd y Kubernetes envían <code>SIGTERM</code> y esperan unos segundos: ese es el tiempo para pararse en orden.</div>
+
+--
+
+<!-- .slide: data-ref="3.multithreaded.servers.html#36-testing-a-server-with-many-clients" data-ref-title="3.6 Probar un servidor con muchos clientes" -->
+
+## 3.6 Pruebas de carga
+
+<div class="cols">
+<div>
+
+```java
+try (ExecutorService pool =
+        Executors.newVirtualThreadPerTaskExecutor()) {
+    for (int i = 0; i < 100; i++) {
+        pool.submit(() -> {
+            // conectar, 100 × INCR counter, QUIT
+        });
+    }
+}
+// Expected: 10000, VALUE 10000
+```
+
+</div>
+<div>
+
+<div class="callout tip">Las condiciones de carrera solo aparecen con <b>muchos clientes</b> a la vez. Un <code>nc</code> no es una prueba.</div>
+
+```bash
+jps -l
+jcmd <pid> Thread.print
+```
+
+<p class="small">Herramientas profesionales: JMeter, k6, oha, wrk.</p>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="4 · Sockets UDP" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #0d47a1;">4</div>
+<h2>Sockets UDP</h2>
+<p class="lead">Mensajes rápidos sin conexión y sin garantías.</p>
+<div class="chips"><span>Datagramas</span><span>Cuándo usar UDP</span><span>DatagramSocket</span><span>DatagramPacket</span><span>Métricas</span><span>Tiempos de espera y reintentos</span><span>DNS</span><span>Difusión</span><span>Multidifusión</span></div>
+<a class="notes-link" href="4.udp.sockets.html" style="color: #0d47a1;"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#41-datagrams" data-ref-title="4.1 Datagramas" -->
+
+## 4.1 Datagramas
+
+<img class="fig" src="../../UD03/img/tcp-vs-udp.svg" alt="TCP frente a UDP: con TCP el cliente y el servidor primero se conectan y después intercambian un flujo de bytes que llega completo y en orden; con UDP el cliente envía los datagramas independientes 1, 2, 3 y 4, y el servidor puede recibir 1, 3 y 2, en otro orden, mientras el datagrama 4 se pierde">
+
+<div class="callout warning">En <code>localhost</code> no se pierde nada, así que todo parece funcionar. En wifi, perder el 1 % es normal: <b>diseña contando con las pérdidas</b>.</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#42-when-to-use-udp" data-ref-title="4.2 Cuándo usar UDP" -->
+
+## 4.2 Cuándo usar UDP
+
+<div class="cols c3">
+<div class="card blue"><span class="ms big-icon">dns</span><b>DNS</b><br>Una pregunta corta, una respuesta corta. Si se pierde, se repite.</div>
+<div class="card blue"><span class="ms big-icon">videocam</span><b>Vídeo y voz</b><br>Un fotograma tardío no sirve: se salta.</div>
+<div class="card blue"><span class="ms big-icon">sports_esports</span><b>Juegos</b><br>La siguiente posición sustituye a la perdida.</div>
+<div class="card blue"><span class="ms big-icon">monitoring</span><b>Métricas</b><br>La aplicación nunca espera al recolector.</div>
+<div class="card blue"><span class="ms big-icon">travel_explore</span><b>Descubrimiento</b><br>«¿Hay alguna impresora por aquí?»</div>
+<div class="card blue"><span class="ms big-icon">bolt</span><b>HTTP/3</b><br>QUIC construye su propia fiabilidad sobre UDP.</div>
+</div>
+
+<div class="callout key">¿Añadiendo confirmaciones, reenvíos y orden? Estás reconstruyendo TCP: <b>usa TCP</b>.</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#43-datagramsocket-and-datagrampacket" data-ref-title="4.3 DatagramSocket y DatagramPacket" -->
+
+## 4.3 `DatagramSocket` y `DatagramPacket`
+
+<img class="fig xshort" src="../../UD03/img/udp-metrics.svg" alt="Tres aplicaciones envían métricas como pequeños datagramas UDP a un recolector en el puerto 8125, sin esperar respuesta; el recolector las suma y muestra un resumen cada 5 segundos; un datagrama se pierde y nadie lo espera">
+
+<div class="cols">
+<div>
+
+```java
+// Cliente: enviar y olvidarse
+byte[] data = "page.views:1|c".getBytes(UTF_8);
+socket.send(new DatagramPacket(
+        data, data.length, collector, 8125));
+```
+
+</div>
+<div>
+
+```java
+// Servidor: recibir un datagrama
+var p = new DatagramPacket(buf, buf.length);
+socket.receive(p);
+String text = new String(p.getData(),
+        p.getOffset(), p.getLength(), UTF_8);
+```
+
+</div>
+</div>
+
+<div class="callout warning small">Usa <code>getLength()</code>, no el búfer entero. Crea un paquete nuevo para cada <code>receive()</code>.</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#44-requests-and-responses-over-udp" data-ref-title="4.4 Peticiones y respuestas sobre UDP" -->
+
+## 4.4 Peticiones y respuestas sobre UDP
+
+<div class="cols c3">
+<div class="card grey"><h4><span class="ms">timer</span> Tiempo de espera</h4><code>setSoTimeout(500)</code>: nunca esperes para siempre.</div>
+<div class="card grey"><h4><span class="ms">replay</span> Reintento</h4>Vuelve a enviar, hasta N veces. Mejor con <b>espera exponencial</b>.</div>
+<div class="card grey"><h4><span class="ms">tag</span> Identificador</h4><code>PING 7</code> → <code>PONG 7</code>: ignora las respuestas tardías.</div>
+</div>
+
+```text
+PING 3: timeout (attempt 1)
+PING 3: 0.95 ms (attempt 2)
+PING 4: timeout (attempt 1)
+PING 4: timeout (attempt 2)
+PING 4: 0.94 ms (attempt 3)
+```
+
+<div class="callout tip">Una consulta DNS real es un datagrama binario al puerto UDP 53 (ejercicio opcional 2). Algunas redes la bloquean.</div>
+
+--
+
+<!-- .slide: data-ref="4.udp.sockets.html#45-broadcast-and-multicast" data-ref-title="4.5 Difusión y multidifusión" -->
+
+## 4.5 Difusión y multidifusión
+
+<img class="fig medium" src="../../UD03/img/unicast-broadcast-multicast.svg" alt="Unicast envía un datagrama a un ordenador; broadcast lo envía a todos los ordenadores de la red local; multicast lo envía solo a los ordenadores que se han unido a un grupo, y los routers solo lo reenvían si están configurados para ello">
+
+<div class="callout danger"><b>Dependen de la red:</b> solo la red local, los routers no las reenvían, la wifi y las máquinas virtuales suelen bloquearlas, la interfaz correcta, el cortafuegos. Se usan para el <b>descubrimiento</b> (DHCP, mDNS), y después unicast.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Resumen" data-background-gradient="linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Resumen</h2>
+<p class="lead">Las ideas que te tienes que llevar.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Volver a los apuntes</a>
+</div>
+
+--
+
+## Ideas clave
+
+<div class="cols c3">
+<div class="card blue"><h4><span class="ms">lan</span> La red</h4>La IP encuentra el ordenador, el puerto el programa. Comprueba la red antes que tu código.</div>
+<div class="card blue"><h4><span class="ms">cable</span> TCP</h4>Un flujo de bytes: necesitas delimitar. Siempre UTF-8, vaciado y tiempos de espera.</div>
+<div class="card blue"><h4><span class="ms">description</span> Protocolos</h4>Texto o binario documentado, nunca serialización de Java. HTTP es solo texto sobre TCP.</div>
+<div class="card orange"><h4><span class="ms">groups</span> Muchos clientes</h4>Un hilo (virtual) por cliente. Datos compartidos con operaciones atómicas.</div>
+<div class="card orange"><h4><span class="ms">power_settings_new</span> Parada</h4>Cierra el socket del servidor y los clientes, y espera a los hilos.</div>
+<div class="card blue"><h4><span class="ms">mail</span> UDP</h4>Rápido, sin garantías: tiempos de espera, reintentos e identificadores. La multidifusión necesita la red.</div>
+</div></textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../../reveal/dist/reveal.js"></script>
+<script src="../../reveal/plugin/zoom/zoom.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    center: false,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    hash: true,
+    // Left/right arrows go through every slide, including the vertical ones
+    navigationMode: 'linear',
+    // Esc (or O) opens the overview of all the slides
+    overview: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes]
+  });
+
+  // The footer shows the title of the current section (data-section of the first slide of each stack)
+  // and a link to the part of the notes that the slide summarizes (data-ref and data-ref-title of the slide)
+  function updateFooter(event) {
+    const slide = event.currentSlide;
+    const stack = slide.parentElement.closest('section') || slide;
+    const first = stack.querySelector('section[data-section]') || stack;
+    document.querySelector('.deck-section').textContent = first.dataset.section || '';
+    const link = document.querySelector('.deck-ref');
+    link.href = slide.dataset.ref || 'index.html';
+    document.querySelector('.deck-ref-title').textContent = slide.dataset.refTitle || 'Apuntes de la unidad';
+  }
+  Reveal.on('ready', updateFooter);
+  Reveal.on('slidechanged', updateFooter);
+</script>
+</body>
+</html>

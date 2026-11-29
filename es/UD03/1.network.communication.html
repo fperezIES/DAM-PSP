@@ -1,0 +1,2319 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/es/UD03/1.network.communication.html">
+      
+      
+        <link rel="prev" href="0.tools.setup.html">
+      
+      
+        <link rel="next" href="2.tcp.sockets.html">
+      
+      
+        
+          <link rel="alternate" href="../../UD03/1.network.communication.html" hreflang="en">
+        
+          <link rel="alternate" href="1.network.communication.html" hreflang="es">
+        
+      
+      
+      <link rel="icon" href="../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>⁠1. Comunicación en red - Programación de Servicios y Procesos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-network-communication" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="Programación de Servicios y Procesos" class="md-header__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación de Servicios y Procesos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠1. Comunicación en red
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleccionar idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../UD03/1.network.communication.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="1.network.communication.html" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Programación de Servicios y Procesos" class="md-nav__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    Programación de Servicios y Procesos
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAM - Service and Process Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD01. Java avanzado
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD01. Java avanzado
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Configuración inicial: preparar tu entorno de desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Programación funcional en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Gestionar colecciones con Streams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.JavaFX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.JavaFX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Primeros pasos con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Desarrollo de aplicaciones con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Construir aplicaciones JavaFX complejas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD02. Procesos e hilos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD02. Procesos e hilos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción a la programación concurrente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Gestión de procesos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Hilos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sincronización de hilos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Concurrencia moderna en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Concurrencia en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD02/javafx.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 2 (3/3): Hilos en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD03. Sockets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD03. Sockets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠0. Herramientas para las unidades 3 y 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Comunicación en red
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="1.network.communication.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Comunicación en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-why-applications-talk-over-a-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.1. Por qué las aplicaciones se comunican por la red
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-client-and-server-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.2. Los papeles de cliente y servidor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-network-basics-for-programmers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.3. Conceptos de red para programadores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.3. Conceptos de red para programadores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layers-where-your-program-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capas: dónde trabaja tu programa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-each-layer-adds-a-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulación: cada capa añade una cabecera
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ip-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Direcciones IP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-names-instead-of-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS: nombres en lugar de números
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Puertos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp-and-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP y UDP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-can-a-client-reach-your-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Desde dónde puede llegar un cliente a tu servidor?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-tools-to-inspect-the-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.4. Herramientas para inspeccionar la red
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.4. Herramientas para inspeccionar la red">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nc-the-universal-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nc, el cliente universal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-communication-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.5. Modelos de comunicación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.5. Modelos de comunicación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cliente-servidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#peer-to-peer-p2p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entre iguales (P2P)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publish-subscribe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publicación-suscripción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request-response-and-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Petición-respuesta y push
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-networking-in-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.6. La red en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.6. La red en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#names-and-addresses-inetaddress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nombres y direcciones: InetAddress
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.7. Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Sockets TCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Servidores multihilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sockets UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Criptografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Sockets seguros con TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="security.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (2/2): Criptografía y TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sockets.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (1/2): Sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1-network-communication">⁠1. Comunicación en red<a class="headerlink" href="#1-network-communication" title="Permanent link">&para;</a></h1>
+<p>Casi todas las aplicaciones que usas hablan con otras aplicaciones a través de una red. La aplicación móvil de un banco le pide a un servidor tu saldo. Un servidor web le pide a una base de datos los productos de una tienda. Un videojuego envía la posición de tu personaje a los demás jugadores.</p>
+<p>En esta unidad aprenderás a programar esa comunicación en Java con <strong>sockets</strong>, la herramienta básica que ofrece el sistema operativo para enviar y recibir datos por una red. Esta primera página presenta los conceptos que necesitas antes de escribir código: los papeles de cliente y servidor, las direcciones IP y los puertos, las herramientas para inspeccionar la red y los modelos de comunicación más habituales.</p>
+<h2 id="11-why-applications-talk-over-a-network">⁠1.1. Por qué las aplicaciones se comunican por la red<a class="headerlink" href="#11-why-applications-talk-over-a-network" title="Permanent link">&para;</a></h2>
+<p>Dos aplicaciones necesitan una red cuando <strong>se ejecutan en ordenadores distintos</strong> y tienen que intercambiar datos. Estos son algunos escenarios habituales:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Escenario</th>
+<th style="text-align: left;">Quién habla con quién</th>
+<th style="text-align: left;">Qué intercambian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Aplicaciones web y móviles</strong></td>
+<td style="text-align: left;">El navegador o la aplicación habla con un servidor en un centro de datos.</td>
+<td style="text-align: left;">Páginas, imágenes, datos en formato JSON.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bases de datos</strong></td>
+<td style="text-align: left;">Una aplicación Java habla con un servidor de bases de datos (PostgreSQL, MySQL...).</td>
+<td style="text-align: left;">Consultas SQL y sus resultados.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Juegos en línea</strong></td>
+<td style="text-align: left;">El juego de cada jugador habla con un servidor de juego.</td>
+<td style="text-align: left;">Posiciones, acciones, mensajes de chat.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Internet de las cosas (IoT)</strong></td>
+<td style="text-align: left;">Un sensor (un termostato, un contador inteligente) habla con un servidor en la nube.</td>
+<td style="text-align: left;">Medidas cada pocos segundos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Microservicios</strong></td>
+<td style="text-align: left;">Los servicios de una aplicación grande hablan entre sí. Una tienda puede tener un servicio para los usuarios, otro para los pedidos y otro para los pagos.</td>
+<td style="text-align: left;">Peticiones y eventos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Infraestructura</strong></td>
+<td style="text-align: left;">Cualquier dispositivo habla con servidores DNS, servidores de hora, impresoras...</td>
+<td style="text-align: left;">Nombres y direcciones, la hora actual, documentos para imprimir.</td>
+</tr>
+</tbody>
+</table>
+<p>Comunicarse por la red es más difícil que llamar a un método dentro del mismo programa:</p>
+<ul>
+<li><strong>La red es lenta</strong> comparada con la memoria: un mensaje puede tardar desde menos de un milisegundo (en el mismo edificio) hasta cientos de milisegundos (a otro continente).</li>
+<li><strong>La red falla</strong>: el otro ordenador puede estar apagado, la wifi puede caerse, un mensaje se puede perder.</li>
+<li><strong>Los dos programas tienen que ponerse de acuerdo en un formato</strong>: el receptor solo recibe bytes, y tiene que saber cómo leerlos.</li>
+</ul>
+<p>Por eso solo deberías usar la red cuando las aplicaciones se ejecuten de verdad en máquinas distintas, o cuando quieras que sean independientes (por ejemplo, para que otros programas, escritos en otros lenguajes, puedan usar tu servicio).</p>
+<div class="admonition note">
+<p class="admonition-title">El mismo ordenador también es una red</p>
+<p>Dos programas en el mismo ordenador también pueden comunicarse con sockets, usando la dirección especial <code>localhost</code>. Lo harás continuamente en esta unidad: el cliente y el servidor se ejecutan en tu ordenador, pero hablan exactamente igual que si estuvieran lejos.</p>
+</div>
+<h2 id="12-client-and-server-roles">⁠1.2. Los papeles de cliente y servidor<a class="headerlink" href="#12-client-and-server-roles" title="Permanent link">&para;</a></h2>
+<p>La mayoría de las aplicaciones de red siguen el modelo <strong>cliente-servidor</strong>. Cada programa tiene uno de estos dos papeles:</p>
+<ul>
+<li><strong>Servidor:</strong> arranca primero y <strong>espera</strong> peticiones en una dirección conocida. Normalmente está siempre en marcha, no tiene interfaz de usuario y atiende a <strong>muchos clientes</strong>. Ejemplos: un servidor web, un servidor de bases de datos, un servidor de juego.</li>
+<li><strong>Cliente:</strong> <strong>empieza la conversación</strong>. Conoce la dirección del servidor, le envía una petición y espera la respuesta. Normalmente tiene interfaz de usuario y atiende a un usuario. Ejemplos: un navegador, una aplicación móvil, <code>curl</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Cliente</th>
+<th style="text-align: left;">Servidor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Empieza la comunicación</strong></td>
+<td style="text-align: left;">Sí, es <strong>activo</strong>.</td>
+<td style="text-align: left;">No, es <strong>pasivo</strong>: espera.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tiene que conocer la dirección del otro lado</strong></td>
+<td style="text-align: left;">Sí.</td>
+<td style="text-align: left;">No, conoce la dirección de cada cliente cuando el cliente se conecta.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tiempo de vida</strong></td>
+<td style="text-align: left;">Se ejecuta mientras el usuario lo necesita.</td>
+<td style="text-align: left;">Se ejecuta todo el tiempo (es un <strong>servicio</strong>, consulta la unidad 2).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Número de interlocutores</strong></td>
+<td style="text-align: left;">Normalmente un servidor.</td>
+<td style="text-align: left;">Muchos clientes a la vez.</td>
+</tr>
+</tbody>
+</table>
+<p>El papel es de <strong>una conversación</strong>, no del programa. El mismo programa puede ser servidor en una conversación y cliente en otra. Por ejemplo, un servidor web es servidor para los navegadores, pero es <strong>cliente de la base de datos</strong>:</p>
+<p><img alt="Un navegador y una aplicación móvil son clientes de un servidor web; el servidor web es a la vez cliente de un servidor de bases de datos" src="../../UD03/img/client-server-roles.svg" /></p>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 1: ¿Quién es el cliente?</p>
+<p>Para cada escenario, di qué programa es el cliente y cuál es el servidor. Si un programa tiene los dos papeles, explica por qué.</p>
+<ol>
+<li>Abres Spotify en el móvil y pones una canción.</li>
+<li>Una aplicación Java guarda un cliente nuevo en una base de datos PostgreSQL.</li>
+<li>Un termostato inteligente envía la temperatura a un servicio en la nube cada minuto, y el servicio en la nube la guarda en una base de datos.</li>
+<li>Imprimes un documento desde tu portátil en la impresora del aula.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 1</summary>
+<ol>
+<li>La aplicación de Spotify es el cliente. Los servidores de Spotify son los servidores: esperan las peticiones de millones de aplicaciones.</li>
+<li>La aplicación Java es el cliente. El servidor PostgreSQL es el servidor.</li>
+<li>El termostato es cliente del servicio en la nube. El servicio en la nube es servidor para el termostato y <strong>cliente</strong> de la base de datos: tiene los dos papeles.</li>
+<li>El portátil es el cliente. La impresora ejecuta un pequeño servidor que espera trabajos de impresión.</li>
+</ol>
+</details>
+<h2 id="13-network-basics-for-programmers">⁠1.3. Conceptos de red para programadores<a class="headerlink" href="#13-network-basics-for-programmers" title="Permanent link">&para;</a></h2>
+<p>No necesitas ser administrador de redes para programar sockets, pero sí entender cómo encuentra un mensaje su destino. Primero verás cómo divide una red el trabajo en capas, y en qué capa trabajan tus programas. Después verás los dos números que encuentran el destino: la <strong>dirección IP</strong> encuentra el ordenador, y el <strong>puerto</strong> encuentra el programa dentro de ese ordenador.</p>
+<h3 id="layers-where-your-program-works">Capas: dónde trabaja tu programa<a class="headerlink" href="#layers-where-your-program-works" title="Permanent link">&para;</a></h3>
+<p>Enviar un mensaje a otro ordenador implica muchos problemas: convertir bits en señales eléctricas o de radio, llegar al siguiente dispositivo, encontrar el camino a través de muchas redes, entregar los datos al programa correcto y ponerse de acuerdo en qué significan los datos. Ningún programa los resuelve todos. El trabajo se divide en <strong>capas</strong>: cada capa resuelve un problema, usa los servicios de la capa de abajo y ofrece sus propios servicios a la capa de arriba. Una capa no necesita saber cómo funcionan las demás.</p>
+<p>Es como enviar un paquete: tú decides qué va en la caja y escribes la dirección. La empresa de mensajería se encarga de los almacenes, los camiones y las carreteras, y tú no necesitas conocer la ruta.</p>
+<p>En los libros y en Internet encontrarás tres formas de dibujar estas capas:</p>
+<p><img alt="Tres modelos de red uno al lado del otro: las 7 capas del modelo OSI, las 4 capas del modelo TCP/IP y las 5 capas que se usan en la práctica, con ejemplos de protocolos y la unidad de datos de cada capa; una línea discontinua entre aplicación y transporte marca la API de sockets, con tu programa encima y el sistema operativo y la tarjeta de red debajo" src="../../UD03/img/network-layers.svg" /></p>
+<ul>
+<li><strong>Modelo OSI</strong> (<em>Open Systems Interconnection</em>): definido por la <strong>ISO</strong> (Organización Internacional de Normalización) en los años 80, con 7 capas. Sus propios protocolos apenas se usan hoy, pero sus números son el vocabulario común del sector: «capa 7» significa aplicación, «capa 4» transporte y «capa 3» red.</li>
+<li><strong>Modelo TCP/IP</strong>: el modelo de los protocolos reales de Internet, con 4 capas. Junta las tres capas superiores de OSI en una capa de aplicación, y las dos inferiores en acceso a la red.</li>
+<li><strong>En la práctica</strong>: la mayoría de los libros y cursos usan una mezcla de los dos, con 5 capas: las capas de TCP/IP, con el acceso a la red dividido en enlace y física. Este es el modelo que se usa en este curso.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Capa</th>
+<th style="text-align: left;">Qué hace</th>
+<th style="text-align: left;">Ejemplos</th>
+<th style="text-align: left;">Quién lo hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Aplicación</strong></td>
+<td style="text-align: left;">Define los mensajes que intercambian dos programas y qué significan.</td>
+<td style="text-align: left;">HTTP, DNS, SMTP, SSH, tus propios protocolos</td>
+<td style="text-align: left;"><strong>Tu programa</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Transporte</strong></td>
+<td style="text-align: left;">Entrega los datos al programa correcto del ordenador (puertos). TCP, además, hace que la entrega sea fiable.</td>
+<td style="text-align: left;">TCP, UDP</td>
+<td style="text-align: left;">Sistema operativo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Red</strong></td>
+<td style="text-align: left;">Lleva paquetes de un ordenador a otro, a través de muchas redes y routers.</td>
+<td style="text-align: left;">IP (IPv4, IPv6)</td>
+<td style="text-align: left;">Sistema operativo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Enlace</strong></td>
+<td style="text-align: left;">Envía datos al siguiente dispositivo de la misma red local.</td>
+<td style="text-align: left;">Ethernet, wifi (direcciones MAC)</td>
+<td style="text-align: left;">Tarjeta de red y su controlador</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Física</strong></td>
+<td style="text-align: left;">Convierte los bits en señales: electricidad, luz u ondas de radio.</td>
+<td style="text-align: left;">Cables, fibra, radio</td>
+<td style="text-align: left;">Hardware</td>
+</tr>
+</tbody>
+</table>
+<p>En este curso <strong>siempre trabajas en la capa de aplicación</strong>. El <strong>socket</strong> es la puerta entre tu programa y la capa de transporte: el sistema operativo lo ofrece para que los programas puedan usar TCP y UDP. Cuando tu código Java escribe una línea en un socket, le da unos bytes a TCP, y el sistema operativo y la tarjeta de red hacen el resto. Nunca construyes tú paquetes IP ni tramas wifi. En el apartado 2 diseñarás tu propio <a href="2.tcp.sockets.html#26-designing-an-application-protocol">protocolo de aplicación</a>: los mensajes de la capa superior.</p>
+<div class="admonition note">
+<p class="admonition-title">¿Dónde están presentación y sesión?</p>
+<p>Entre aplicación y transporte, OSI tiene dos capas más: <strong>presentación</strong> (el formato de los datos: codificación del texto, compresión, cifrado) y <strong>sesión</strong> (empezar, mantener y terminar un diálogo). Internet no las tiene como capas separadas: cada protocolo de aplicación hace ese trabajo cuando lo necesita. Cuando diseñas un protocolo, decides, por ejemplo, que los mensajes son líneas de texto en UTF-8 (presentación) y que el comando <code>QUIT</code> termina la conversación (sesión).</p>
+</div>
+<h3 id="encapsulation-each-layer-adds-a-header">Encapsulación: cada capa añade una cabecera<a class="headerlink" href="#encapsulation-each-layer-adds-a-header" title="Permanent link">&para;</a></h3>
+<p>Cuando tu programa envía un mensaje, el mensaje baja por las capas de tu ordenador. Cada capa añade una <strong>cabecera</strong> delante de los datos que recibe: la información de control que necesita la misma capa del otro ordenador. Esto se llama <strong>encapsulación</strong>:</p>
+<ol>
+<li>Tu programa escribe el mensaje, por ejemplo <code>GET / HTTP/1.1</code>.</li>
+<li>TCP añade una cabecera con los <strong>puertos</strong> de origen y destino. Ahora es un <strong>segmento</strong>.</li>
+<li>IP añade una cabecera con las <strong>direcciones IP</strong> de origen y destino. Ahora es un <strong>paquete</strong> (también llamado datagrama IP).</li>
+<li>Ethernet o wifi añade una cabecera con las <strong>direcciones MAC</strong> del siguiente dispositivo. Ahora es una <strong>trama</strong>, y viaja como bits por el cable o por el aire.</li>
+</ol>
+<p>El receptor hace lo contrario: cada capa lee y quita su propia cabecera y pasa el resto hacia arriba, hasta que el servidor recibe exactamente los bytes que escribió el cliente. Los routers entre los dos ordenadores solo necesitan las cabeceras hasta la capa de red: no necesitan entender tu mensaje.</p>
+<div class="admonition tip">
+<p class="admonition-title">Ve las capas con Wireshark</p>
+<p>Wireshark, que usarás en el <a href="6.secure.sockets.html#wireshark">apartado 6</a>, muestra cada paquete capturado como un árbol con una línea por capa: la trama, IP, TCP y, al final, los datos de tu aplicación.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 2 (opcional): Capas</p>
+<p>Responde a estas preguntas:</p>
+<ol>
+<li>¿En qué capa del modelo de cinco capas está cada uno? HTTP, UDP, IP, DNS, wifi, una dirección MAC, un número de puerto y el protocolo que usa un juego multijugador para enviar las posiciones de los jugadores.</li>
+<li>Un cliente de chat en Java envía la línea <code>Hello</code> por un socket TCP a un servidor en otro ordenador. ¿Qué parte del trabajo hace tu código? ¿Qué parte hace el sistema operativo?</li>
+<li>Un compañero dice: «Nuestro balanceador de carga trabaja en la capa 7, así que puede enviar las peticiones de <code>/api</code> a un servidor y el resto a otro». ¿De qué modelo viene ese número y qué capa es? ¿Por qué no puede hacerlo un balanceador que trabaja en la capa 4?</li>
+<li>Cuando un mensaje pasa por un router, ¿qué cabeceras lee el router? ¿Necesita entender HTTP?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 2 (opcional)</summary>
+<ol>
+<li><strong>Aplicación:</strong> HTTP, DNS y el protocolo del juego. <strong>Transporte:</strong> UDP y el número de puerto (los puertos están en la cabecera TCP o UDP). <strong>Red:</strong> IP. <strong>Enlace:</strong> wifi y la dirección MAC. La wifi también define la capa física: las señales de radio.</li>
+<li>Tu código trabaja en la capa de aplicación: decide el mensaje (<code>Hello</code>) y su formato (una línea de texto), y abre el socket con la dirección y el puerto del servidor. El sistema operativo hace el resto: TCP divide los datos en segmentos, los numera y reenvía los perdidos; IP añade las direcciones y envía los paquetes hacia el servidor; la tarjeta de red los convierte en tramas y señales.</li>
+<li>Del modelo OSI: la capa 7 es la capa de aplicación. La ruta <code>/api</code> está dentro del mensaje HTTP, que son datos de la aplicación. Un balanceador de capa 4 solo lee direcciones IP y puertos: ve conexiones TCP, pero no lo que viaja dentro de ellas.</li>
+<li>Las cabeceras de la capa de enlace (para recibir la trama) y de la capa de red (la dirección IP de destino, para elegir la ruta). No necesita entender HTTP: reenvía cualquier protocolo de la misma forma. Por eso puedes inventar tu propio protocolo de aplicación y usarlo a través de Internet sin cambiar ningún router.</li>
+</ol>
+</details>
+<h3 id="ip-addresses">Direcciones IP<a class="headerlink" href="#ip-addresses" title="Permanent link">&para;</a></h3>
+<p>Una <strong>dirección IP</strong> identifica una interfaz de red de un ordenador (una tarjeta wifi, una tarjeta Ethernet...). Un ordenador con varias interfaces tiene varias direcciones. Hay dos versiones:</p>
+<ul>
+<li><strong>IPv4:</strong> cuatro números del 0 al 255, por ejemplo <code>192.168.1.20</code>. Solo hay unos 4300 millones, y se agotaron hace años.</li>
+<li><strong>IPv6:</strong> ocho grupos de dígitos hexadecimales, por ejemplo <code>2001:db8::1</code>. Hay suficientes para todos los dispositivos del mundo, y la mayoría de las redes ya usan las dos versiones.</li>
+</ul>
+<p>Algunas direcciones tienen un significado especial:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dirección</th>
+<th style="text-align: left;">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>127.0.0.1</code> (IPv4), <code>::1</code> (IPv6)</td>
+<td style="text-align: left;"><strong>Loopback</strong>: el propio ordenador. El nombre <code>localhost</code> apunta a ella. Los datos nunca salen del ordenador.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>10.x.x.x</code>, de <code>172.16.x.x</code> a <code>172.31.x.x</code>, <code>192.168.x.x</code></td>
+<td style="text-align: left;">Direcciones <strong>privadas</strong>, usadas dentro de casas, institutos y empresas. No se puede llegar a ellas desde Internet.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0.0.0.0</code></td>
+<td style="text-align: left;">En un servidor, significa «escucha en <strong>todas</strong> las interfaces de este ordenador».</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cualquier otra, como <code>142.250.184.4</code></td>
+<td style="text-align: left;">Dirección <strong>pública</strong>, a la que se puede llegar desde Internet.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title"><code>localhost</code> siempre es <em>este</em> ordenador</p>
+<p>Si un cliente en tu móvil se conecta a <code>localhost</code>, se conecta al propio móvil, no a tu portátil. Para llegar a otro ordenador necesitas su dirección IP o su nombre.</p>
+</div>
+<h3 id="dns-names-instead-of-numbers">DNS: nombres en lugar de números<a class="headerlink" href="#dns-names-instead-of-numbers" title="Permanent link">&para;</a></h3>
+<p>Las personas recuerdan nombres como <code>www.boe.es</code>, no números. El <strong>DNS</strong> (<em>Domain Name System</em>, sistema de nombres de dominio) es un servicio distribuido que traduce nombres a direcciones IP. Antes de que un cliente se conecte a <code>www.boe.es</code>, el sistema operativo le pide su dirección a un servidor DNS. En Java, esto ocurre automáticamente cuando usas un nombre en lugar de una dirección.</p>
+<h3 id="ports">Puertos<a class="headerlink" href="#ports" title="Permanent link">&para;</a></h3>
+<p>Un ordenador ejecuta muchos programas de red a la vez. Cuando llega un mensaje, el sistema operativo tiene que saber para qué programa es. El <strong>puerto</strong> resuelve esto: es un número del 0 al 65535 que identifica un programa dentro de un ordenador.</p>
+<ul>
+<li>
+<p>Un servidor <strong>escucha</strong> en un puerto fijo que conocen los clientes. Los servicios estándar usan puertos bien conocidos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Puerto</th>
+<th style="text-align: left;">Servicio</th>
+<th style="text-align: left;">Puerto</th>
+<th style="text-align: left;">Servicio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">22</td>
+<td style="text-align: left;">SSH (terminal remoto)</td>
+<td style="text-align: left;">443</td>
+<td style="text-align: left;">HTTPS (web segura)</td>
+</tr>
+<tr>
+<td style="text-align: left;">25, 587</td>
+<td style="text-align: left;">SMTP (envío de correo)</td>
+<td style="text-align: left;">1883</td>
+<td style="text-align: left;">MQTT (mensajes IoT)</td>
+</tr>
+<tr>
+<td style="text-align: left;">53</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: left;">3306</td>
+<td style="text-align: left;">MySQL</td>
+</tr>
+<tr>
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">HTTP (web)</td>
+<td style="text-align: left;">5432</td>
+<td style="text-align: left;">PostgreSQL</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Un cliente no necesita un puerto fijo. El sistema operativo le da un puerto temporal libre, llamado <strong>puerto efímero</strong> (normalmente por encima de 32768), cuando se conecta.</p>
+</li>
+</ul>
+<p>El par <em>dirección IP + puerto</em> identifica un extremo de una comunicación, y se llama <strong>dirección de socket</strong>. Una conexión se identifica por sus dos extremos: dirección y puerto del cliente, y dirección y puerto del servidor. Así es como un servidor en el puerto 443 puede hablar con miles de clientes a la vez sin mezclarlos: cada conexión tiene un extremo de cliente distinto.</p>
+<p><img alt="La dirección IP encuentra el ordenador y el puerto encuentra el programa; una conexión se identifica por la dirección y el puerto del cliente y la dirección y el puerto del servidor" src="../../UD03/img/ip-and-port.svg" /></p>
+<div class="admonition tip">
+<p class="admonition-title">Puertos para tus programas</p>
+<p>En Linux, los puertos por debajo de 1024 necesitan privilegios de administrador. En este curso usamos puertos por encima de 1024, como <code>5050</code> u <code>8080</code>. Si otro programa ya usa un puerto, tu servidor fallará con <code>java.net.BindException: Address already in use</code>. Elige otro puerto o para el otro programa. En macOS, los puertos <code>5000</code> y <code>7000</code> los usa el receptor AirPlay, así que evítalos.</p>
+</div>
+<h3 id="tcp-and-udp">TCP y UDP<a class="headerlink" href="#tcp-and-udp" title="Permanent link">&para;</a></h3>
+<p>Los programas no envían paquetes IP directamente. Usan uno de los dos <strong>protocolos de transporte</strong> del sistema operativo:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">TCP</th>
+<th style="text-align: left;">UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Conexión</strong></td>
+<td style="text-align: left;">Sí: cliente y servidor se conectan primero, como en una llamada de teléfono.</td>
+<td style="text-align: left;">No: cada mensaje viaja solo, como una carta.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fiabilidad</strong></td>
+<td style="text-align: left;">Los datos llegan completos y en orden, o recibes un error.</td>
+<td style="text-align: left;">Los mensajes se pueden perder, duplicar o llegar desordenados.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unidad de datos</strong></td>
+<td style="text-align: left;">Un <strong>flujo de bytes</strong> continuo.</td>
+<td style="text-align: left;">Mensajes independientes llamados <strong>datagramas</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Velocidad</strong></td>
+<td style="text-align: left;">Más lento: confirma y reenvía datos.</td>
+<td style="text-align: left;">Más rápido: sin confirmaciones.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Lo usan</strong></td>
+<td style="text-align: left;">Web, correo, bases de datos, SSH, transferencia de ficheros.</td>
+<td style="text-align: left;">DNS, juegos en línea, videollamadas, sensores.</td>
+</tr>
+</tbody>
+</table>
+<p>Estudiarás TCP en los apartados 2 y 3 de esta unidad, y UDP en el apartado 4.</p>
+<h3 id="where-can-a-client-reach-your-server">¿Desde dónde puede llegar un cliente a tu servidor?<a class="headerlink" href="#where-can-a-client-reach-your-server" title="Permanent link">&para;</a></h3>
+<p>Cuando arrancas un servidor, no todos los clientes pueden llegar a él. Depende de dónde esté el cliente:</p>
+<p><img alt="Un cliente en el mismo ordenador llega al servidor a través de localhost; un cliente en la misma red local necesita que el cortafuegos permita el puerto; a un cliente en Internet lo bloquea el router salvo que se configure la redirección de puertos" src="../../UD03/img/server-reachability.svg" /></p>
+<ol>
+<li><strong>Mismo ordenador:</strong> un cliente siempre llega al servidor con <code>localhost</code>. Así es como lo probarás todo.</li>
+<li><strong>Misma red local</strong> (por ejemplo, dos ordenadores del aula): el cliente usa la dirección IP privada del servidor. Solo funciona si:<ul>
+<li>el servidor escucha en todas las interfaces, no solo en <code>127.0.0.1</code> (los servidores Java lo hacen por defecto),</li>
+<li>el <strong>cortafuegos</strong> del servidor permite las conexiones entrantes al puerto. La primera vez que un programa Java escucha en un puerto, Windows y macOS te preguntan si quieres permitirlo,</li>
+<li>la red no aísla los dispositivos. Muchas redes wifi públicas y de institutos bloquean el tráfico entre dispositivos (<strong>aislamiento de clientes</strong>). Una red por cable normalmente funciona.</li>
+</ul>
+</li>
+<li><strong>Internet:</strong> el router de una casa o de un instituto usa <strong>NAT</strong> (<em>Network Address Translation</em>, traducción de direcciones de red): todos los dispositivos comparten una dirección pública, y el router no deja entrar conexiones desde Internet. Para hacer público un servidor necesitas configurar la <strong>redirección de puertos</strong> (<em>port forwarding</em>) en el router, o ejecutar el servidor en la nube. No lo haremos en este curso.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Antes de culpar a tu código</p>
+<p>Si un cliente funciona con <code>localhost</code> pero no desde otro ordenador, el problema casi siempre es la configuración de la red (cortafuegos, aislamiento de la wifi, IP equivocada), no tu código Java. Compruébalo con las herramientas del siguiente apartado.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 3: Direcciones y puertos</p>
+<p>Responde a estas preguntas:</p>
+<ol>
+<li>Tu servidor se ejecuta en tu portátil en <code>192.168.1.35</code>, puerto <code>5050</code>. Un compañero intenta conectarse a esa dirección desde su casa. ¿Funcionará? ¿Por qué?</li>
+<li>Un cliente en tu portátil se conecta a <code>127.0.0.1:5050</code>, pero ningún programa escucha en ese puerto. ¿Qué crees que pasa?</li>
+<li>Tres navegadores en el mismo ordenador se conectan a un servidor web en el puerto 443. ¿Cómo sabe el servidor qué respuesta va a cada navegador?</li>
+<li>¿Por qué un servidor web usa un puerto fijo y un navegador no lo necesita?</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 3</summary>
+<ol>
+<li>No. <code>192.168.1.35</code> es una dirección privada: solo es válida dentro de tu red local, y el router de tu red no deja entrar conexiones desde Internet (NAT).</li>
+<li>El sistema operativo rechaza la conexión, y el cliente recibe un error (en Java, <code>java.net.ConnectException: Connection refused</code>).</li>
+<li>Cada navegador se conecta desde un puerto efímero distinto. Los cuatro valores (dirección del cliente, puerto del cliente, dirección del servidor, puerto del servidor) son distintos para cada conexión, así que el servidor puede distinguirlas.</li>
+<li>Los clientes tienen que saber dónde encontrar el servidor, así que su puerto tiene que ser fijo y conocido de antemano. El servidor conoce la dirección y el puerto de cada cliente cuando el cliente se conecta, así que el cliente puede usar cualquier puerto libre.</li>
+</ol>
+</details>
+<h2 id="14-tools-to-inspect-the-network">⁠1.4. Herramientas para inspeccionar la red<a class="headerlink" href="#14-tools-to-inspect-the-network" title="Permanent link">&para;</a></h2>
+<p>Cuando un programa de red falla, el primer paso es comprobar la propia red: ¿se resuelve el nombre? ¿Está escuchando el servidor? ¿Se puede llegar al puerto? Estos comandos responden a esas preguntas sin escribir código. Si te falta alguna herramienta, el <a href="0.tools.setup.html">apartado 0</a> explica cómo instalar todas las herramientas de la unidad y cómo comprobarlas.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Direcciones IP de tu ordenador</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ip<span class="w"> </span>-brief<span class="w"> </span>address
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># ¿Se puede llegar al otro ordenador? (Ctrl+C para parar)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>ping<span class="w"> </span><span class="m">192</span>.168.1.35
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Resolver un nombre con DNS</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>nslookup<span class="w"> </span>www.boe.es
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Programas que escuchan en puertos TCP (-p muestra el programa, necesita sudo)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># ¿Está abierto un puerto TCP? (-z solo comprueba, -v muestra el resultado)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>nc<span class="w"> </span>-zv<span class="w"> </span>localhost<span class="w"> </span><span class="m">8080</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c1"># Abrir el puerto 5050 en el cortafuegos (Ubuntu con ufw)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">5050</span>/tcp
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Dirección IP de la interfaz wifi</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ipconfig<span class="w"> </span>getifaddr<span class="w"> </span>en0
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># ¿Se puede llegar al otro ordenador? (Ctrl+C para parar)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>ping<span class="w"> </span><span class="m">192</span>.168.1.35
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Resolver un nombre con DNS</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>nslookup<span class="w"> </span>www.boe.es
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c1"># Programas que escuchan en puertos TCP</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>lsof<span class="w"> </span>-iTCP<span class="w"> </span>-sTCP:LISTEN<span class="w"> </span>-n<span class="w"> </span>-P
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># ¿Está abierto un puerto TCP? (-z solo comprueba, -v muestra el resultado)</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>nc<span class="w"> </span>-zv<span class="w"> </span>localhost<span class="w"> </span><span class="m">8080</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c"># Direcciones IP de tu ordenador</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">ipconfig</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c"># ¿Se puede llegar al otro ordenador?</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">ping</span> <span class="n">192</span><span class="p">.</span><span class="n">168</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">35</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c"># Resolver un nombre con DNS</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">Resolve-DnsName</span> <span class="n">www</span><span class="p">.</span><span class="n">boe</span><span class="p">.</span><span class="n">es</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c"># Programas que escuchan en puertos TCP (OwningProcess es el PID)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">Get-NetTCPConnection</span> <span class="n">-State</span> <span class="n">Listen</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c"># ¿Está abierto un puerto TCP?</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">Test-NetConnection</span> <span class="n">localhost</span> <span class="n">-Port</span> <span class="n">8080</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><code>ping</code> no prueba puertos</p>
+<p><code>ping</code> solo te dice que el otro ordenador responde. Muchos cortafuegos bloquean <code>ping</code>, así que no recibir respuesta no siempre significa que el ordenador esté apagado. Y un ordenador que responde a <code>ping</code> puede seguir bloqueando tu puerto. Para probar un puerto, usa <code>nc -zv</code> o <code>Test-NetConnection</code>.</p>
+</div>
+<h3 id="nc-the-universal-client"><code>nc</code>, el cliente universal<a class="headerlink" href="#nc-the-universal-client" title="Permanent link">&para;</a></h3>
+<p><strong>Netcat</strong> (<code>nc</code>) abre una conexión TCP y la conecta con tu terminal: lo que escribes se envía, y lo que llega se muestra. También puede hacer de servidor. Lo usarás para probar tus servidores antes de escribir un cliente en Java.</p>
+<ul>
+<li><strong>Linux y macOS:</strong> ya está instalado.</li>
+<li><strong>Windows:</strong> instala <strong>Ncat</strong>, que viene con <a href="https://nmap.org/download.html">Nmap</a>, y usa el comando <code>ncat</code> en lugar de <code>nc</code>, con las mismas opciones (<a href="0.tools.setup.html#02-installation">apartado 0</a>).</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Un chat con dos terminales</p>
+<p>Abre dos terminales. En el primero, arranca un servidor que escuche en el puerto 5050:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>nc<span class="w"> </span>-l<span class="w"> </span><span class="m">5050</span>
+</span></code></pre></div>
+<p>En el segundo, conéctate a él como cliente:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>nc<span class="w"> </span>localhost<span class="w"> </span><span class="m">5050</span>
+</span></code></pre></div>
+<p>Escribe una línea en cualquiera de los terminales y pulsa <span class="keys"><kbd class="key-enter">Enter</kbd></span>: aparece en el otro. Tienes una conexión TCP entre dos procesos, y no has escrito nada de código. Pulsa <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> para cerrarla.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Versiones distintas de <code>nc</code></p>
+<p>Algunas distribuciones de Linux instalan una versión antigua de netcat que necesita <code>nc -l -p 5050</code> para escuchar. Si <code>nc -l 5050</code> falla, prueba de esa forma.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 4: Explora tu red</p>
+<ol>
+<li>Busca las direcciones IP de tu ordenador. ¿Cuáles son de loopback, cuáles son privadas y cuáles (si hay alguna) son públicas?</li>
+<li>Resuelve el nombre <code>www.boe.es</code>. ¿Cuántas direcciones obtienes? ¿Hay direcciones IPv6?</li>
+<li>Muestra los programas que escuchan en puertos TCP en tu ordenador. Elige dos y averigua qué son.</li>
+<li>Arranca el chat con <code>nc</code> del ejemplo. Mientras está en marcha, vuelve a mostrar los puertos que escuchan y busca el puerto 5050. Después busca la conexión entre los dos terminales: ¿qué puerto efímero usa el cliente?</li>
+<li><em>(Opcional, con un compañero en la misma red)</em> Arranca <code>nc -l 5050</code> en un ordenador y conéctate desde el otro con su dirección IP. Si no funciona, averigua por qué con las herramientas de este apartado.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 4</summary>
+<p>Los resultados exactos dependen de tu ordenador. Estos son los habituales:</p>
+<ol>
+<li><code>127.0.0.1</code> (y <code>::1</code>) es loopback. Una dirección como <code>192.168.x.x</code> o <code>10.x.x.x</code> es privada: es la dirección de tu ordenador en la red local. Rara vez verás una dirección pública, porque la tiene el router.</li>
+<li>Los sitios grandes suelen devolver varias direcciones IPv4 e IPv6. Un nombre puede tener varias direcciones para repartir la carga entre servidores.</li>
+<li>Verás programas como el IDE, una base de datos, Docker o servicios del sistema. La salida de <code>ss -p</code>, <code>lsof</code> o <code>Get-NetTCPConnection</code> da el programa o su PID; busca el PID con las herramientas de la unidad 2.</li>
+<li>El puerto 5050 aparece en estado <code>LISTEN</code>. La conexión aparece como dos líneas en estado <code>ESTABLISHED</code> (una por cada extremo): <code>127.0.0.1:5050</code> y <code>127.0.0.1:&lt;puerto efímero&gt;</code>.</li>
+<li>Las causas habituales son el cortafuegos del ordenador que escucha, una red con aislamiento de clientes, o usar <code>localhost</code> en lugar de la IP del otro ordenador.</li>
+</ol>
+</details>
+<h2 id="15-communication-models">⁠1.5. Modelos de comunicación<a class="headerlink" href="#15-communication-models" title="Permanent link">&para;</a></h2>
+<p>Cliente-servidor no es la única forma de organizar la comunicación de una aplicación distribuida. Estos son los <strong>modelos de comunicación</strong> más habituales:</p>
+<p><img alt="Tres modelos de comunicación: cliente-servidor, en el que muchos clientes hablan con un servidor; entre iguales, en el que cada nodo habla con los demás; y publicación-suscripción, en el que los publicadores envían mensajes a un intermediario que los entrega a los suscriptores de cada tema" src="../../UD03/img/communication-models.svg" /></p>
+<h3 id="client-server">Cliente-servidor<a class="headerlink" href="#client-server" title="Permanent link">&para;</a></h3>
+<p>Muchos clientes hablan con un servidor central. Es el modelo más usado: web, correo, bases de datos, juegos.</p>
+<ul>
+<li><strong>Ventajas:</strong> los datos y las reglas están en un único sitio, así que es fácil controlarlos, actualizarlos y protegerlos.</li>
+<li><strong>Inconvenientes:</strong> el servidor es un <strong>punto único de fallo</strong> (si se para, nadie puede trabajar) y tiene que crecer cuando crece el número de clientes.</li>
+</ul>
+<p>Las aplicaciones grandes usan <strong>varios niveles</strong>: el navegador habla con un servidor web, que habla con una base de datos. Cada servidor es cliente del nivel siguiente.</p>
+<h3 id="peer-to-peer-p2p">Entre iguales (P2P)<a class="headerlink" href="#peer-to-peer-p2p" title="Permanent link">&para;</a></h3>
+<p>Todos los programas (llamados <strong>pares</strong> o <strong>nodos</strong>) son iguales: cada uno es cliente y servidor a la vez, y hablan directamente entre sí. Ejemplos: compartir ficheros con BitTorrent, o las videollamadas con WebRTC, en las que el vídeo va directamente entre los navegadores.</p>
+<ul>
+<li><strong>Ventajas:</strong> no hay un servidor central que pagar o que pueda fallar. Cuantos más pares, más recursos.</li>
+<li><strong>Inconvenientes:</strong> es difícil encontrar a los demás pares (normalmente necesitan un servidor para encontrarse) y controlar los datos. El NAT hace difícil conectar dos dispositivos que están los dos detrás de un router.</li>
+</ul>
+<h3 id="publish-subscribe">Publicación-suscripción<a class="headerlink" href="#publish-subscribe" title="Permanent link">&para;</a></h3>
+<p>Los programas no hablan directamente entre sí. Un <strong>publicador</strong> envía un mensaje sobre un <strong>tema</strong> (<em>topic</em>) a un servidor llamado <strong>intermediario</strong> (<em>broker</em>). El intermediario lo entrega a todos los <strong>suscriptores</strong> de ese tema. El publicador no sabe quién recibe sus mensajes.</p>
+<p>Ejemplos: sensores IoT que publican medidas con <strong>MQTT</strong>, o los servicios de una empresa que publican eventos (como «pedido nuevo») con <strong>Apache Kafka</strong>.</p>
+<ul>
+<li><strong>Ventajas:</strong> publicadores y suscriptores son independientes. Puedes añadir un suscriptor nuevo sin cambiar el publicador. Los mensajes pueden esperar en el intermediario si un suscriptor no está conectado.</li>
+<li><strong>Inconvenientes:</strong> un componente más (el intermediario) que instalar y mantener, y es más difícil seguir lo que pasa con un mensaje.</li>
+</ul>
+<h3 id="request-response-and-push">Petición-respuesta y <em>push</em><a class="headerlink" href="#request-response-and-push" title="Permanent link">&para;</a></h3>
+<p>Dentro de cualquier modelo, los mensajes pueden seguir dos patrones:</p>
+<ul>
+<li><strong>Petición-respuesta:</strong> el cliente pregunta y el servidor responde, una respuesta por petición. Así funciona la web. El servidor no puede enviar nada si el cliente no pregunta antes.</li>
+<li><strong><em>Push</em> (envío continuo, <em>streaming</em>):</strong> una vez abierta la conexión, cualquiera de los dos lados puede enviar mensajes en cualquier momento. Un chat o un visor de cotizaciones de bolsa funciona así: el servidor envía cada mensaje nuevo en cuanto llega. Con petición-respuesta, el cliente tendría que preguntar una y otra vez («¿hay algún mensaje nuevo?»), lo que se llama <strong>sondeo</strong> (<em>polling</em>).</li>
+</ul>
+<p>Los sockets permiten los dos patrones. Programarás petición-respuesta en los siguientes apartados, y <em>push</em> en el chat del apartado 3.</p>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 5: Elige un modelo</p>
+<p>¿Qué modelo de comunicación elegirías para cada aplicación? Justifica tu respuesta.</p>
+<ol>
+<li>Una aplicación de gestión de un instituto en la que los profesores ponen las notas de sus alumnos.</li>
+<li>Una aplicación que comparte ficheros de vídeo grandes entre los ordenadores de un estudio de cine sin servidor central.</li>
+<li>Una fábrica con 500 máquinas que envían su temperatura cada segundo. Tres aplicaciones distintas usan esas medidas: un panel de control, un sistema de alarmas y un servicio de estadísticas.</li>
+<li>Un chat de grupo.</li>
+</ol>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 5</summary>
+<ol>
+<li><strong>Cliente-servidor.</strong> Las notas tienen que guardarse en un único sitio, controladas y protegidas. Solo los usuarios autorizados pueden cambiarlas.</li>
+<li><strong>Entre iguales.</strong> Cada ordenador envía partes de los ficheros a los demás, así que no hay un servidor central que se convierta en un cuello de botella.</li>
+<li><strong>Publicación-suscripción</strong> (por ejemplo, con MQTT). Las máquinas publican en un tema y cada aplicación se suscribe. Más adelante se puede añadir una cuarta aplicación sin tocar las máquinas.</li>
+<li><strong>Cliente-servidor con <em>push</em>.</strong> El servidor mantiene una conexión con cada cliente y envía cada mensaje nuevo a todos los miembros del grupo. Solo con petición-respuesta, los clientes necesitarían sondeo.</li>
+</ol>
+</details>
+<h2 id="16-networking-in-java">⁠1.6. La red en Java<a class="headerlink" href="#16-networking-in-java" title="Permanent link">&para;</a></h2>
+<p>Java incluye todas las clases que necesitas para programar comunicaciones en red. Están organizadas en niveles: cuanto más alto es el nivel, menos código escribes y más hace la librería por ti.</p>
+<p><img alt="Librerías de red de Java por niveles: librerías de protocolos de aplicación como HttpClient, los drivers JDBC y Jakarta Mail; sockets seguros en javax.net.ssl; sockets TCP y UDP en java.net; y la implementación de TCP y UDP del sistema operativo" src="../../UD03/img/java-network-libraries.svg" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paquete</th>
+<th style="text-align: left;">Clases principales</th>
+<th style="text-align: left;">Qué hacen</th>
+<th style="text-align: left;">Dónde en este curso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>java.net</code></td>
+<td style="text-align: left;"><code>InetAddress</code></td>
+<td style="text-align: left;">Representa una dirección IP y resuelve nombres con DNS.</td>
+<td style="text-align: left;">Este apartado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>java.net</code></td>
+<td style="text-align: left;"><code>Socket</code>, <code>ServerSocket</code></td>
+<td style="text-align: left;">Cliente y servidor TCP.</td>
+<td style="text-align: left;">Apartados 2 y 3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>java.net</code></td>
+<td style="text-align: left;"><code>DatagramSocket</code>, <code>DatagramPacket</code></td>
+<td style="text-align: left;">Datagramas UDP.</td>
+<td style="text-align: left;">Apartado 4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>javax.net.ssl</code></td>
+<td style="text-align: left;"><code>SSLSocket</code>, <code>SSLServerSocket</code></td>
+<td style="text-align: left;">Sockets cifrados con TLS.</td>
+<td style="text-align: left;">Apartado 6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>java.net.http</code></td>
+<td style="text-align: left;"><code>HttpClient</code></td>
+<td style="text-align: left;">Cliente del protocolo HTTP.</td>
+<td style="text-align: left;">Unidad 4</td>
+</tr>
+</tbody>
+</table>
+<p>En un proyecto profesional, normalmente trabajarás en el nivel más alto. Por ejemplo, cuando te conectas a una base de datos con JDBC, solo escribes una URL como <code>jdbc:postgresql://db.example.com:5432/shop</code>, y el driver abre un socket TCP al puerto 5432 de ese ordenador. Pero todas las librerías están construidas sobre sockets, así que conocerlos te ayuda a entender lo que pasa, a elegir la herramienta adecuada y a encontrar errores. Y cuando no hay ninguna librería para tu problema, como el protocolo propio de un juego o de un dispositivo, los sockets son la herramienta que necesitas.</p>
+<h3 id="names-and-addresses-inetaddress">Nombres y direcciones: <code>InetAddress</code><a class="headerlink" href="#names-and-addresses-inetaddress" title="Permanent link">&para;</a></h3>
+<p>La clase <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetAddress.html"><code>InetAddress</code></a> representa una dirección IP. No tiene constructor público: obtienes objetos con métodos estáticos que preguntan al DNS cuando hace falta.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Método</th>
+<th style="text-align: left;">Qué devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>InetAddress.getByName(String host)</code></td>
+<td style="text-align: left;">La dirección de un nombre (<code>"www.boe.es"</code>) o de una dirección en texto (<code>"192.168.1.35"</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>InetAddress.getAllByName(String host)</code></td>
+<td style="text-align: left;">Todas las direcciones de un nombre, en un array.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>InetAddress.getLoopbackAddress()</code></td>
+<td style="text-align: left;">La dirección de loopback (<code>127.0.0.1</code> o <code>::1</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>InetAddress.getLocalHost()</code></td>
+<td style="text-align: left;">La dirección de este ordenador en la red (depende de la configuración).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>getHostAddress()</code></td>
+<td style="text-align: left;">La dirección como texto, por ejemplo <code>"192.168.1.35"</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>getHostName()</code></td>
+<td style="text-align: left;">El nombre del ordenador (puede preguntárselo al DNS).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>isLoopbackAddress()</code>, <code>isSiteLocalAddress()</code></td>
+<td style="text-align: left;">Si es una dirección de loopback o privada.</td>
+</tr>
+</tbody>
+</table>
+<p>Si el nombre no existe o no hay DNS disponible, estos métodos lanzan una <code>UnknownHostException</code>.</p>
+<div class="language-java highlight"><span class="filename">LookupExample.java</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.InetAddress</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.UnknownHostException</span><span class="p">;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LookupExample</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">InetAddress</span><span class="w"> </span><span class="n">address</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">InetAddress</span><span class="p">.</span><span class="na">getAllByName</span><span class="p">(</span><span class="s">"www.boe.es"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="na">getHostAddress</span><span class="p">());</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">UnknownHostException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Cannot resolve the name: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Java e IPv6</p>
+<p>Java representa las direcciones IPv4 con la subclase <code>Inet4Address</code> y las IPv6 con <code>Inet6Address</code>. Puedes comprobar el tipo de una dirección con <code>instanceof</code>. En general, tu código no tiene que preocuparse: los sockets aceptan las dos.</p>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Ejercicio 6 (opcional): Herramienta de consulta DNS</p>
+<p>Escribe un programa <code>DnsLookup</code> que reciba uno o más nombres como argumentos de la línea de comandos. Para cada nombre, muestra:</p>
+<ul>
+<li>todas sus direcciones, cada una con su tipo (<code>IPv4</code> o <code>IPv6</code>),</li>
+<li>si cada dirección es de loopback o privada,</li>
+<li>el tiempo que ha tardado la resolución, en milisegundos.</li>
+</ul>
+<p>Si un nombre no se puede resolver, el programa muestra un mensaje de error para ese nombre y sigue con el siguiente.</p>
+<p>Pruébalo con <code>localhost</code>, <code>www.boe.es</code>, <code>www.google.com</code> y un nombre que no exista. Después pasa el mismo nombre dos veces en una ejecución (<code>java DnsLookup.java www.wikipedia.org www.wikipedia.org</code>): ¿es más rápida la segunda resolución? ¿Por qué?</p>
+</div>
+<details class="success">
+<summary>Solución: Ejercicio 6 (opcional)</summary>
+<div class="language-java highlight"><span class="filename">DnsLookup.java</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.Inet4Address</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.InetAddress</span><span class="p">;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.net.UnknownHostException</span><span class="p">;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">DnsLookup</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">args</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Usage: java DnsLookup &lt;name&gt; [&lt;name&gt;...]"</span><span class="p">);</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">            </span><span class="kt">long</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">();</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">                </span><span class="n">InetAddress</span><span class="o">[]</span><span class="w"> </span><span class="n">addresses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InetAddress</span><span class="p">.</span><span class="na">getAllByName</span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">                </span><span class="kt">long</span><span class="w"> </span><span class="n">millis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">nanoTime</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1_000_000</span><span class="p">;</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%s (%d ms)%n"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">millis</span><span class="p">);</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">InetAddress</span><span class="w"> </span><span class="n">address</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">addresses</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">                    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"  %-40s %s%s%n"</span><span class="p">,</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="w">                            </span><span class="n">address</span><span class="p">.</span><span class="na">getHostAddress</span><span class="p">(),</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">                            </span><span class="n">address</span><span class="w"> </span><span class="k">instanceof</span><span class="w"> </span><span class="n">Inet4Address</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"IPv4"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">"IPv6"</span><span class="p">,</span>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="w">                            </span><span class="n">describe</span><span class="p">(</span><span class="n">address</span><span class="p">));</span>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">UnknownHostException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%s: cannot resolve the name%n"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a>
+</span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">InetAddress</span><span class="w"> </span><span class="n">address</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-32"><a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="na">isLoopbackAddress</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-33"><a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">" loopback"</span><span class="p">;</span>
+</span><span id="__span-6-34"><a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-6-35"><a id="__codelineno-6-35" name="__codelineno-6-35" href="#__codelineno-6-35"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">address</span><span class="p">.</span><span class="na">isSiteLocalAddress</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-36"><a id="__codelineno-6-36" name="__codelineno-6-36" href="#__codelineno-6-36"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">" private"</span><span class="p">;</span>
+</span><span id="__span-6-37"><a id="__codelineno-6-37" name="__codelineno-6-37" href="#__codelineno-6-37"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+</span><span id="__span-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-6-40"><a id="__codelineno-6-40" name="__codelineno-6-40" href="#__codelineno-6-40"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Ejecútalo desde la carpeta del fichero (Java 11 o posterior puede ejecutar directamente un único fichero fuente):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>java<span class="w"> </span>DnsLookup.java<span class="w"> </span>localhost<span class="w"> </span>www.boe.es<span class="w"> </span>www.google.com<span class="w"> </span>no.such.name.invalid
+</span></code></pre></div>
+<p>La segunda resolución del mismo nombre tarda 0 o 1 ms, porque la respuesta se guarda en una <strong>caché</strong>: la JVM recuerda las respuestas recientes durante un tiempo (30 segundos por defecto), así que no vuelve a preguntar al servidor DNS. El sistema operativo también tiene su propia caché, así que incluso la primera resolución es rápida si has ejecutado el programa hace un momento.</p>
+</details>
+<h2 id="17-references">⁠1.7. Referencias<a class="headerlink" href="#17-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://docs.oracle.com/javase/tutorial/networking/sockets/index.html">Oracle Java Tutorials: All About Sockets</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetAddress.html">Java API: <code>InetAddress</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/package-summary.html">Java API: paquete <code>java.net</code></a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work">MDN: How does the Internet work?</a></li>
+<li><a href="https://www.cloudflare.com/learning/dns/what-is-dns/">Cloudflare Learning: What is DNS?</a></li>
+<li><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml">IANA: Service names and port numbers</a></li>
+<li><a href="https://nmap.org/ncat/">Nmap: Ncat para Windows</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

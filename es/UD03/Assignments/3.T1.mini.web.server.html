@@ -1,0 +1,1804 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.com/DAM-PSP/es/UD03/Assignments/3.T1.mini.web.server.html">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../UD03/Assignments/3.T1.mini.web.server.html" hreflang="en">
+        
+          <link rel="alternate" href="3.T1.mini.web.server.html" hreflang="es">
+        
+      
+      
+      <link rel="icon" href="../../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>⁠Tarea 3.T1: Mini servidor web - Programación de Servicios y Procesos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#assignment-3t1-mini-web-server" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Programación de Servicios y Procesos" class="md-header__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación de Servicios y Procesos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠Tarea 3.T1: Mini servidor web
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleccionar idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../UD03/Assignments/3.T1.mini.web.server.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="3.T1.mini.web.server.html" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Programación de Servicios y Procesos" class="md-nav__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    Programación de Servicios y Procesos
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAM - Service and Process Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD01. Java avanzado
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD01. Java avanzado
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Configuración inicial: preparar tu entorno de desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Programación funcional en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Gestionar colecciones con Streams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.JavaFX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.JavaFX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Primeros pasos con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Desarrollo de aplicaciones con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Construir aplicaciones JavaFX complejas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD02. Procesos e hilos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD02. Procesos e hilos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción a la programación concurrente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Gestión de procesos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Hilos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sincronización de hilos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Concurrencia moderna en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Concurrencia en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/javafx.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 2 (3/3): Hilos en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD03. Sockets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD03. Sockets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠0. Herramientas para las unidades 3 y 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Comunicación en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Sockets TCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Servidores multihilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sockets UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Criptografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Sockets seguros con TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (2/2): Criptografía y TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sockets.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (1/2): Sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="assignment-3t1-mini-web-server">⁠Tarea 3.T1: Mini servidor web<a class="headerlink" href="#assignment-3t1-mini-web-server" title="Permanent link">&para;</a></h1>
+<p>Cada vez que abres una página web, tu navegador abre una conexión TCP con un servidor web, envía unas pocas líneas de texto y recibe una respuesta. En esta tarea escribirás tú ese servidor, con <code>ServerSocket</code> y <code>Socket</code>: un servidor web de verdad que puede usar cualquier navegador, sin ninguna librería.</p>
+<p>También escribirás <strong>MiniCurl</strong>, un pequeño cliente HTTP como <code>curl</code>, y harás que el servidor atienda a muchos clientes a la vez, muestre sus propias estadísticas y resista un ataque clásico.</p>
+<p>Esta tarea se basa en los apuntes <a href="../2.tcp.sockets.html">2. Sockets TCP</a> y <a href="../3.multithreaded.servers.html">3. Servidores multihilo</a>. Las herramientas de <a href="../1.network.communication.html">1. Comunicación en red</a> te ayudarán a depurarla. Los niveles 1 y 2 solo necesitan el apartado 2, así que puedes empezarlos ya; los niveles 3 y 4 necesitan el apartado 3.</p>
+<p><img alt="Estructura del mini servidor web: el hilo principal acepta las conexiones del navegador y de MiniCurl y entrega cada una a un hilo del ejecutor; cada hilo lee la petición, decide la respuesta con StaticFiles o ServerStats, la escribe y muestra una línea en el registro de accesos" src="../../../UD03/img/mini-web-server.svg" /></p>
+<h2 id="1-learning-goals">⁠1. Objetivos de aprendizaje<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
+<p>Cuando termines esta tarea serás capaz de:</p>
+<ul>
+<li>Programar un servidor TCP con <code>ServerSocket</code> que hable un protocolo estándar (HTTP), y comprobarlo con clientes reales: un navegador, <code>curl</code> y <code>nc</code>.</li>
+<li>Programar un cliente TCP con <code>Socket</code> que envíe una petición y lea una respuesta con cabeceras de texto y un cuerpo binario.</li>
+<li>Leer y escribir mensajes con la delimitación correcta: líneas que acaban en <code>\r\n</code>, una línea vacía después de las cabeceras y un cuerpo de <code>Content-Length</code> <strong>bytes</strong>.</li>
+<li>Atender a muchos clientes a la vez con un ejecutor (un grupo de hilos o hilos virtuales), y proteger el servidor de los clientes lentos con tiempos de espera.</li>
+<li>Compartir datos entre los hilos de un servidor de forma segura, con variables atómicas y colecciones concurrentes.</li>
+<li>Parar un servidor de forma ordenada.</li>
+<li>Reconocer y evitar un ataque de <strong>recorrido de directorios</strong> (<em>path traversal</em>).</li>
+</ul>
+<h2 id="2-starting-point">⁠2. Punto de partida<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
+<h3 id="21-download-and-run-the-project">⁠2.1. Descarga y ejecuta el proyecto<a class="headerlink" href="#21-download-and-run-the-project" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Descarga el <a href="../../../UD03/Assignments/assets/mini-web-server/mini-web-server-skeleton.zip">proyecto de partida</a> y descomprímelo.</li>
+<li>En IntelliJ IDEA, elige <strong>File → Open</strong>, selecciona el fichero <strong><code>pom.xml</code></strong> de dentro de la carpeta <code>mini-web-server</code> y elige <strong>Open as Project</strong>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Requisitos</p>
+<p>El proyecto usa Java 21 o posterior, y no necesita ninguna librería externa. Todo funciona en tu propio ordenador, con <code>localhost</code>: no necesitas acceso a Internet, salvo para una prueba opcional de MiniCurl.</p>
+</div>
+<p>Todos los comandos de esta tarea se ejecutan desde la carpeta <code>mini-web-server</code>, porque el servidor busca allí la carpeta <code>www</code>. Ejecuta las clases con Maven, desde IntelliJ IDEA o desde un terminal (<a href="../../UD01/1.Initial.IDE.setup.html#14-the-build-tool-maven">apartado 1.4 de la unidad 1</a>):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">IntelliJ IDEA</label><label for="__tabbed_1_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Abre la ventana <strong>Maven</strong> (el icono <strong>m</strong> de la derecha) y haz clic en <strong>Execute Maven Goal</strong> (o pulsa <span class="keys"><kbd class="key-control">Ctrl</kbd></span> dos veces). Escribe cada comando y pulsa <span class="keys"><kbd class="key-enter">Enter</kbd></span>. Cada comando abre su propia pestaña en la ventana <strong>Run</strong>, así que el servidor sigue en marcha mientras ejecutas las otras clases:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn compile exec:java -Dexec.arguments=8080,www,virtual
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.ServerCheck
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=-i,http://localhost:8080/
+</span></code></pre></div>
+<p>El primer comando arranca el servidor (puerto, carpeta y modo: <code>single</code>, <code>pool</code> o <code>virtual</code>). Páralo con el cuadrado rojo de su pestaña. También puedes ejecutar una clase con la flecha verde, con los argumentos en <strong>Run → Edit Configurations… → Program arguments</strong> y el <strong>Working directory</strong> en la carpeta <code>mini-web-server</code>.</p>
+</div>
+<div class="tabbed-block">
+<p>Usa el Maven Wrapper del proyecto. Necesita que <code>JAVA_HOME</code> esté configurada. En la carpeta <code>mini-web-server</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># El servidor: puerto, carpeta y modo (single, pool o virtual)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>./mvnw<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.arguments<span class="o">=</span><span class="m">8080</span>,www,virtual
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Cualquier otra clase, en un segundo terminal</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.ServerCheck
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>-i,http://localhost:8080/
+</span></code></pre></div>
+<p>En <strong>PowerShell</strong> (el terminal por defecto en Windows y en IntelliJ IDEA), escribe <code>.\mvnw.cmd</code> en lugar de <code>./mvnw</code>, y pon comillas alrededor de cada opción <code>-D</code>, o PowerShell la parte por el punto:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">-q</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">"-Dexec.mainClass=psp.web.MiniCurl"</span> <span class="s2">"-Dexec.arguments=-i,http://localhost:8080/"</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Los argumentos del programa van en <code>-Dexec.arguments</code>, separados por comas y sin espacios. Cuando esta tarea diga <em>ejecuta <code>SilentClients</code> con los argumentos <code>3 30</code></em>, escribe <code>-Dexec.arguments=3,30</code> (con la flecha verde, escribe <code>3 30</code> en <strong>Program arguments</strong>). El resto de la tarea muestra los comandos en estas dos pestañas. El comando es el mismo en las dos: solo cambia el principio.</p>
+<h3 id="22-the-sample-website">⁠2.2. La web de ejemplo<a class="headerlink" href="#22-the-sample-website" title="Permanent link">&para;</a></h3>
+<p>La carpeta <code>www</code> contiene una pequeña web para probar tu servidor:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fichero</th>
+<th style="text-align: left;">Qué prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>index.html</code></td>
+<td style="text-align: left;">La página de inicio, con enlaces a todas las demás. <code>/</code> tiene que devolver este fichero.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>about.html</code></td>
+<td style="text-align: left;">Texto con tildes, <code>ñ</code>, <code>€</code> y emojis: caracteres de más de un byte.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gallery.html</code></td>
+<td style="text-align: left;">Una página con 12 imágenes (<code>img/photo-01.png</code>...). El navegador las pide a la vez.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>blog/index.html</code></td>
+<td style="text-align: left;">Una carpeta: <code>/blog/</code> tiene que devolver su <code>index.html</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>style.css</code>, <code>img/logo.svg</code>, <code>data.json</code>, <code>notes.txt</code></td>
+<td style="text-align: left;">Otros tipos de contenido.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-files-of-the-project">⁠2.3. Ficheros del proyecto<a class="headerlink" href="#23-files-of-the-project" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fichero</th>
+<th style="text-align: left;">Contenido</th>
+<th style="text-align: left;">¿Lo cambias?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>HttpIO.java</code></td>
+<td style="text-align: left;"><code>readLine(in)</code> lee una línea de texto de un flujo de bytes. <code>reason(404)</code> devuelve <code>"Not Found"</code>.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>HttpException.java</code></td>
+<td style="text-align: left;">Un error con un estado HTTP: <code>throw new HttpException(404, "...")</code>.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MimeTypes.java</code></td>
+<td style="text-align: left;">El <code>Content-Type</code> de un fichero, a partir de su extensión.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Html.java</code></td>
+<td style="text-align: left;"><code>escape()</code>, <code>page()</code> y <code>errorPage()</code>: pequeñas páginas HTML.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>AccessLog.java</code></td>
+<td style="text-align: left;">Muestra una línea por petición, con la hora y el nombre del hilo.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>HttpRequest.java</code></td>
+<td style="text-align: left;">Una petición: método, destino, versión y cabeceras.</td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>HttpResponse.java</code></td>
+<td style="text-align: left;">Una respuesta: estado, cabeceras y cuerpo.</td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>StaticFiles.java</code></td>
+<td style="text-align: left;">Busca el fichero de <code>www</code> que corresponde a un destino.</td>
+<td style="text-align: left;"><strong>Sí</strong> (niveles 1 y 4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WebServer.java</code></td>
+<td style="text-align: left;">El servidor.</td>
+<td style="text-align: left;"><strong>Sí</strong> (niveles 1, 3 y 4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MiniCurl.java</code></td>
+<td style="text-align: left;">El cliente HTTP.</td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 2)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ServerStats.java</code></td>
+<td style="text-align: left;">Las estadísticas del servidor, para <code>/status</code>.</td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ServerCheck.java</code></td>
+<td style="text-align: left;">Prueba un servidor en marcha y muestra <code>PASS</code> o <code>FAIL</code> para cada comprobación.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LoadTester.java</code></td>
+<td style="text-align: left;">Simula muchos usuarios que cargan la galería a la vez.</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SilentClients.java</code></td>
+<td style="text-align: left;">Abre conexiones que nunca envían una petición.</td>
+<td style="text-align: left;">No</td>
+</tr>
+</tbody>
+</table>
+<p>Cada <code>TODO</code> del código tiene el mismo número que los pasos de abajo.</p>
+<div class="admonition warning">
+<p class="admonition-title">¿Por qué no <code>BufferedReader</code>?</p>
+<p>En los apuntes leías las peticiones con un <code>BufferedReader</code>. Aquí el servidor y MiniCurl usan <code>HttpIO.readLine()</code> sobre un <code>BufferedInputStream</code>, porque un mensaje HTTP mezcla texto (las cabeceras) y bytes (el cuerpo, que puede ser una imagen). Un <code>BufferedReader</code> lee por adelantado y lo convierte todo en caracteres, así que se quedaría con parte del cuerpo en su búfer y estropearía los datos binarios.</p>
+</div>
+<h2 id="3-tasks">⁠3. Tareas<a class="headerlink" href="#3-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="31-level-1-a-web-server-for-one-client-at-a-time">⁠3.1. Nivel 1: Un servidor web para un cliente cada vez<a class="headerlink" href="#31-level-1-a-web-server-for-one-client-at-a-time" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong><code>HttpRequest.read()</code>, línea de petición</strong> (TODO 1.1). Lee la primera línea. Si es <code>null</code>, el cliente ha cerrado la conexión sin enviar nada: devuelve <code>null</code>. Si no, tiene que tener tres partes, como <code>GET /index.html HTTP/1.1</code>; si no las tiene, lanza una <code>HttpException</code> con el estado 400.</p>
+</li>
+<li>
+<p><strong><code>HttpRequest.read()</code>, cabeceras</strong> (TODO 1.2). Lee líneas hasta la línea vacía. Parte cada una por el primer <code>:</code> y guarda el nombre y el valor, sin espacios alrededor, en un <code>TreeMap</code> con <code>String.CASE_INSENSITIVE_ORDER</code> (los nombres de las cabeceras no distinguen mayúsculas de minúsculas: <code>host</code> y <code>Host</code> son la misma). Protege el servidor: una línea sin <code>:</code>, o más de 100 cabeceras, es un error 400.</p>
+</li>
+<li>
+<p><strong><code>HttpResponse.writeTo()</code></strong> (TODO 1.3). Escribe la línea de estado, las cabeceras del mapa, <code>Content-Length</code>, <code>Server</code> y <code>Connection: close</code>, una línea vacía y el cuerpo. Repasa el <a href="../2.tcp.sockets.html#28-a-real-text-protocol-http">apartado 2.8 de los apuntes</a>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>HTTP/1.1 200 OK
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Content-Type: text/html; charset=utf-8
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Content-Length: 989
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Server: MiniWebServer/1.0
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>Connection: close
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>&lt;!doctype html&gt;...
+</span></code></pre></div>
+</li>
+<li>
+<p><strong><code>StaticFiles.resolve()</code></strong> (TODO 1.4). Convierte el destino en un fichero de <code>www</code>:</p>
+<ul>
+<li>Quita la consulta (<em>query</em>): <code>/style.css?v=2</code> es <code>/style.css</code>.</li>
+<li><code>root.resolve(path.substring(1))</code>: <code>/img/logo.svg</code> es <code>www/img/logo.svg</code>.</li>
+<li>Una carpeta es su <code>index.html</code>: <code>/</code> es <code>www/index.html</code>, y <code>/blog/</code> es <code>www/blog/index.html</code>.</li>
+<li>Un fichero que no existe es un error 404.</li>
+</ul>
+</li>
+<li>
+<p><strong><code>WebServer</code></strong> (TODO 1.5):</p>
+<ul>
+<li><code>start()</code>: crea el <code>ServerSocket</code> y acepta clientes en un bucle. En este nivel, llama a <code>handle(client)</code> directamente: el servidor atiende a un cliente cada vez.</li>
+<li><code>handle()</code>: envuelve los flujos del socket en un <code>BufferedInputStream</code> y un <code>BufferedOutputStream</code>, lee la petición, obtén la respuesta con <code>respond()</code>, escríbela y muestra la línea del registro de accesos. Una <code>HttpException</code> se convierte en una respuesta de error con <code>HttpResponse.error()</code>.</li>
+<li><code>respond()</code>: un método que no sea <code>GET</code> recibe un error 405 con la cabecera <code>Allow: GET</code>. Un <code>GET</code> devuelve el fichero de <code>StaticFiles</code> con <code>HttpResponse.file()</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Comprobación:</strong> arranca el servidor y abre <a href="http://localhost:8080/">http://localhost:8080/</a> en tu navegador. Visita todas las páginas del menú, salvo <em>Status</em>. Después ejecuta <code>ServerCheck</code>: tienen que pasar todas las comprobaciones del nivel 1.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>== Level 1: static files
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  PASS GET / is index.html
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  PASS text with accents (Content-Length in bytes)
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  PASS CSS file
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  PASS binary file (PNG)
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  PASS folder -&gt; its index.html
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  PASS query is ignored
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  PASS missing file -&gt; 404
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>  PASS POST -&gt; 405 with Allow: GET
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>  PASS malformed request line -&gt; 400
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>  PASS Connection: close
+</span></code></pre></div>
+<p>Mira también la consola del servidor. El navegador pide ficheros que no esperabas, como <code>/favicon.ico</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>16:02:11.417 [main      ] 127.0.0.1 "GET / HTTP/1.1" 200 1,281 B 3 ms
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>16:02:11.452 [main      ] 127.0.0.1 "GET /style.css HTTP/1.1" 200 884 B 1 ms
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>16:02:11.455 [main      ] 127.0.0.1 "GET /img/logo.svg HTTP/1.1" 200 385 B 0 ms
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>16:02:11.502 [main      ] 127.0.0.1 "GET /favicon.ico HTTP/1.1" 404 481 B 1 ms
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Habla a mano con tu servidor</p>
+<p>Pruébalo también con <code>nc</code> (<code>ncat</code> en Windows), como en el <a href="../2.tcp.sockets.html#28-a-real-text-protocol-http">apartado 2.8</a>: <code>nc -c localhost 8080</code> en macOS, <code>nc -C localhost 8080</code> en Linux, <code>ncat -C localhost 8080</code> en Windows. Escribe <code>GET /notes.txt HTTP/1.1</code>, <code>Host: localhost</code> y una línea vacía. Prueba también algunas peticiones incorrectas.</p>
+</div>
+<h3 id="32-level-2-minicurl">⁠3.2. Nivel 2: MiniCurl<a class="headerlink" href="#32-level-2-minicurl" title="Permanent link">&para;</a></h3>
+<p>Ahora el otro lado: un cliente que funciona como <code>curl</code>, hecho con un <code>Socket</code>. Recibe una URL y dos opciones: <code>-i</code> muestra la línea de estado y las cabeceras, y <code>-o file</code> guarda el cuerpo en un fichero.</p>
+<ol>
+<li><strong>La URL</strong> (TODO 2.1). Usa los métodos de <code>URI</code>: <code>getScheme()</code> tiene que ser <code>http</code>; <code>getHost()</code>; <code>getPort()</code> (devuelve <code>-1</code> si la URL no tiene puerto: entonces es el 80); <code>getRawPath()</code> y <code>getRawQuery()</code>.</li>
+<li><strong>Conéctate</strong> (TODO 2.2) con un tiempo de espera de conexión de 5 segundos y uno de lectura de 10 segundos. Repasa el <a href="../2.tcp.sockets.html#27-timeouts-errors-and-closing">apartado 2.7</a>.</li>
+<li><strong>La petición</strong> (TODO 2.3): <code>GET &lt;path&gt; HTTP/1.0</code> y las cabeceras <code>Host</code>, <code>User-Agent</code> y <code>Accept</code>.</li>
+<li><strong>La cabecera de la respuesta</strong> (TODO 2.4): la línea de estado y las cabeceras, hasta la línea vacía. Obtén el código de estado y <code>Content-Length</code>.</li>
+<li><strong>El cuerpo</strong> (TODO 2.5): copia exactamente <code>Content-Length</code> bytes, o hasta el final del flujo si falta la cabecera. El método <code>copy()</code> ya está escrito.</li>
+<li><strong>El resumen</strong> (TODO 2.6): muestra <code>200 OK, 989 bytes in 12 ms</code> en <code>System.err</code>, para que no se mezcle con el cuerpo cuando rediriges la salida a un fichero. Devuelve el código de salida.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">¿Por qué HTTP/1.0?</p>
+<p>Con HTTP/1.1, muchos servidores envían el cuerpo en trozos de tamaño variable (<em>chunked transfer encoding</em>) cuando no conocen su longitud de antemano. Con HTTP/1.0 tienen que enviarlo de una vez y cerrar la conexión al final, lo que es mucho más fácil de leer.</p>
+</div>
+<p><strong>Comprobación:</strong> con tu servidor en marcha:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">IntelliJ IDEA</label><label for="__tabbed_2_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=-i,http://localhost:8080/notes.txt
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=-o,photo.png,http://localhost:8080/img/photo-03.png
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=http://localhost:8080/no-such-page
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>-i,http://localhost:8080/notes.txt
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>-o,photo.png,http://localhost:8080/img/photo-03.png
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>http://localhost:8080/no-such-page
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>HTTP/1.1 200 OK
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Content-Type: text/plain; charset=utf-8
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Content-Length: 125
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Server: MiniWebServer/1.0
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Connection: close
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>This is a plain text file.
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>The server must send it with Content-Type: text/plain; charset=utf-8
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>Ñandú, pingüino, acción.
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>200 OK, 125 bytes in 4 ms
+</span></code></pre></div>
+<p>El fichero <code>photo.png</code> tiene que ser <strong>idéntico</strong> a <code>www/img/photo-03.png</code>: ábrelo, y compara los dos ficheros con <code>cmp photo.png www/img/photo-03.png</code> (Linux, macOS) o <code>fc.exe /b photo.png www\img\photo-03.png</code> (Windows). Si los ficheros son iguales, <code>cmp</code> no muestra nada y <code>fc.exe</code> muestra <em>FC: no se encontraron diferencias</em>. En PowerShell, escribe <code>fc.exe</code>, no <code>fc</code>: <code>fc</code> es un alias de otro comando (<code>Format-Custom</code>). El tercer comando tiene que terminar con el código de salida 1.</p>
+<p>Si tienes acceso a Internet, prueba también un servidor real: <code>-Dexec.arguments=-i,http://example.com/</code>. Y para tu servidor y comprueba que MiniCurl muestra un error claro, no una traza de la pila.</p>
+<h3 id="33-level-3-many-clients-at-the-same-time">⁠3.3. Nivel 3: Muchos clientes a la vez<a class="headerlink" href="#33-level-3-many-clients-at-the-same-time" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Modos</strong> (TODO 3.1). Escribe <code>createExecutor(mode)</code>: <code>single</code> (un hilo), <code>pool</code> (un grupo fijo de 4 hilos) y <code>virtual</code> (un hilo virtual por conexión). En <code>start()</code>, entrega cada conexión al ejecutor en lugar de llamar directamente a <code>handle()</code>. Repasa el <a href="../3.multithreaded.servers.html#33-thread-pools-and-virtual-threads">apartado 3.3</a>.</li>
+<li><strong>Tiempo de espera</strong> (TODO 3.2). Un cliente que se conecta y no envía nada no debe quedarse con un hilo para siempre. Configura un tiempo de espera de lectura de <code>READ_TIMEOUT_MS</code> (5 segundos). Si vence, cierra la conexión sin respuesta y sin mensaje de error: los navegadores abren conexiones por adelantado que a veces no usan, así que esto es normal.</li>
+<li><strong>Datos compartidos</strong> (sin <code>TODO</code>: solo revisas tu código). Ahora varios hilos ejecutan <code>handle()</code> a la vez. Comprueba que las clases que has escrito no comparten datos que cambian: <code>StaticFiles</code> solo lee su <code>root</code>, y cada petición tiene sus propios objetos <code>HttpRequest</code> y <code>HttpResponse</code>.</li>
+<li><strong>Parada ordenada</strong> (TODO 3.4). Sigue el <a href="../3.multithreaded.servers.html#35-stopping-a-server-in-an-orderly-way">apartado 3.5</a>: guarda los sockets abiertos en <code>openSockets</code>, escribe <code>stop()</code> y registra un <em>shutdown hook</em> en <code>main()</code>. Cuando pulses <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> (en IntelliJ IDEA, haz clic una vez en el cuadrado rojo de la pestaña del servidor), el servidor tiene que cerrar todas las conexiones, mostrar <code>Server stopped after N requests</code> y terminar, aunque haya un cliente conectado.</li>
+</ol>
+<p><strong>Comprobación:</strong> <code>ServerCheck</code> tiene que pasar las comprobaciones del nivel 3 con los modos <code>pool</code> y <code>virtual</code>. Con el modo <code>single</code>, falla la comprobación <em>a silent client does not block the others</em>: verás por qué en los experimentos.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>== Level 3: many clients
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  PASS 20 requests at the same time
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  PASS a silent client does not block the others
+</span></code></pre></div>
+<h3 id="34-level-4-status-page-and-security">⁠3.4. Nivel 4: Página de estado y seguridad<a class="headerlink" href="#34-level-4-status-page-and-security" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Estadísticas</strong> (TODO 4.1). Escribe <code>ServerStats</code>: el número de respuestas, los bytes enviados, las conexiones activas, el número máximo de conexiones activas y el número de respuestas de cada código de estado. Todos los hilos las actualizan a la vez: usa <code>AtomicLong</code>, <code>AtomicInteger</code> y un <code>ConcurrentHashMap</code> (repasa el <a href="../3.multithreaded.servers.html#32-one-thread-per-client">apartado 3.2</a>). El máximo es un caso de «comprobar y después actuar»: usa <code>accumulateAndGet()</code>. Actualiza las estadísticas en <code>handle()</code>.</p>
+</li>
+<li>
+<p><strong>Página de estado</strong> (TODO 4.2). <code>GET /status</code> devuelve una página hecha por <code>stats.toHtml()</code> con todas las estadísticas en una tabla. Es una página <strong>dinámica</strong>: se genera para cada petición, no es un fichero.</p>
+</li>
+<li>
+<p><strong>Recorrido de directorios</strong> (TODO 4.3). Antes de cambiar <code>StaticFiles</code>, prueba este ataque contra tu servidor:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>curl<span class="w"> </span>--path-as-is<span class="w"> </span>http://localhost:8080/../pom.xml
+</span></code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">IntelliJ IDEA</label><label for="__tabbed_3_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.MiniCurl -Dexec.arguments=http://localhost:8080/%2e%2e/pom.xml
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.MiniCurl<span class="w"> </span>-Dexec.arguments<span class="o">=</span>http://localhost:8080/%2e%2e/pom.xml
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Si el primer comando muestra el contenido de <code>pom.xml</code>, tu servidor da a cualquiera ficheros de <strong>fuera</strong> de <code>www</code>. Con más <code>../</code>, un atacante podría leer cualquier fichero del ordenador: contraseñas, claves, código fuente. Este ataque se llama <strong>recorrido de directorios</strong> (<em>path traversal</em>), y sigue siendo una de las vulnerabilidades más habituales de las aplicaciones web. El segundo comando todavía no funciona, porque tu servidor no decodifica las secuencias <code>%</code>. Pero tiene que decodificarlas (los navegadores envían un espacio como <code>%20</code>), y en cuanto lo haga, <code>%2e%2e</code> se convierte en <code>..</code>.</p>
+<p>Protege <code>resolve()</code>:
+* Decodifica las secuencias <code>%</code>, porque <code>%2e%2e</code> es <code>..</code> y <code>%2f</code> es <code>/</code>.
+* Rechaza las rutas con el carácter <code>\0</code> (400).
+* Aplica <code>normalize()</code> a la ruta resuelta y comprueba que <strong>empieza por</strong> la raíz. Si no, es un error 403.
+* Un enlace simbólico dentro de <code>www</code> podría apuntar fuera: comprueba también <code>file.toRealPath()</code>.</p>
+</li>
+</ol>
+<p><strong>Comprobación:</strong> pasan todas las comprobaciones de <code>ServerCheck</code> con el modo <code>virtual</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>== Level 4: status page and security
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  PASS /status shows the requests
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  PASS path traversal with .. -&gt; 400, 403 or 404
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  PASS path traversal with %2e%2e -&gt; 400, 403 or 404
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>  PASS path traversal with %2f -&gt; 400, 403 or 404
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>  PASS absolute path -&gt; 400, 403 or 404
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>  PASS character \0 in the path -&gt; 400
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>18 passed, 0 failed
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Texto del cliente dentro de una página</p>
+<p>La página 404 muestra la ruta que ha pedido el cliente. Si construyes una página HTML con texto que viene del cliente (la ruta, una cabecera), usa siempre <code>Html.escape()</code>. Si no, un enlace como <code>/&lt;script&gt;...&lt;/script&gt;</code> ejecutaría JavaScript en el navegador de quien lo abra (XSS, como en el <a href="../2.tcp.sockets.html#28-a-real-text-protocol-http">ejercicio 4 del apartado 2</a>). <code>Html.errorPage()</code> ya lo hace.</p>
+</div>
+<h3 id="35-level-5-optional-improvements">⁠3.5. Nivel 5 (opcional): Mejoras<a class="headerlink" href="#35-level-5-optional-improvements" title="Permanent link">&para;</a></h3>
+<p>Elige una o más:</p>
+<ol>
+<li><strong><code>HEAD</code>.</strong> El método <code>HEAD</code> es como <code>GET</code>, pero la respuesta no tiene cuerpo (las cabeceras son las mismas, incluida <code>Content-Length</code>). <code>curl -I</code> lo usa. Acéptalo y añádelo a la cabecera <code>Allow</code>.</li>
+<li><strong>Listado de directorios.</strong> Si una carpeta no tiene <code>index.html</code>, devuelve una página con enlaces a sus ficheros y subcarpetas, como hacen muchos servidores. Escapa los nombres con <code>Html.escape()</code>, y no muestres los ficheros ocultos (los que empiezan por <code>.</code>).</li>
+<li><strong>Redirecciones en MiniCurl.</strong> Añade la opción <code>-L</code>: si el estado es 301, 302, 307 o 308, MiniCurl vuelve a pedir la URL de la cabecera <code>Location</code>, hasta 5 veces. Lo necesitarás en la 3.T2.</li>
+</ol>
+<h2 id="4-experiments">⁠4. Experimentos<a class="headerlink" href="#4-experiments" title="Permanent link">&para;</a></h2>
+<p>Haz estos experimentos con el programa terminado (nivel 4). Necesitas los resultados para la documentación.</p>
+<ol>
+<li>
+<p><strong>¿Qué hace un navegador?</strong> Abre las herramientas para desarrolladores del navegador (<span class="keys"><kbd class="key-f12">F12</kbd></span>), pestaña <em>Network</em>/<em>Red</em>, y carga <code>/gallery.html</code> con el servidor en modo <code>virtual</code>. Haz una captura de pantalla de la lista de peticiones con la cronología (<em>Waterfall</em>/<em>Cascada</em>). ¿Cuántas peticiones hay? ¿Cuál tiene el estado 404, y por qué? Ahora abre <code>/status</code>: ¿cuántas conexiones ha habido abiertas a la vez, como máximo?</p>
+</li>
+<li>
+<p><strong>El peligro de un cliente lento.</strong> <code>LoadTester</code> simula 20 usuarios que cargan la galería (260 peticiones), después de abrir algunas conexiones <strong>silenciosas</strong> que nunca envían una petición. El segundo argumento es el número de conexiones silenciosas. Rellena esta tabla con el tiempo total, en cada modo:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">IntelliJ IDEA</label><label for="__tabbed_4_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.web.LoadTester -Dexec.arguments=20,0
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.web.LoadTester<span class="w"> </span>-Dexec.arguments<span class="o">=</span><span class="m">20</span>,0
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Conexiones silenciosas</th>
+<th style="text-align: right;"><code>single</code></th>
+<th style="text-align: right;"><code>pool</code> (4 hilos)</th>
+<th style="text-align: right;"><code>virtual</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Explica los resultados usando <code>READ_TIMEOUT_MS</code>. ¿Qué pasaría sin el tiempo de espera de lectura?</p>
+</li>
+<li>
+<p><strong>Un cliente lento y un navegador.</strong> Arranca el servidor en modo <code>single</code> y ejecuta <code>SilentClients</code> con los argumentos <code>1 20</code>. Mientras se ejecuta, carga una página en tu navegador. ¿Qué pasa? Repítelo con el modo <code>virtual</code>.</p>
+</li>
+<li>
+<p><strong>Ataca tu propio servidor.</strong> Guarda la salida del ataque de recorrido de directorios del nivel 4 <strong>antes</strong> y <strong>después</strong> de tu protección, y las líneas del registro de accesos del servidor.</p>
+</li>
+<li>
+<p><strong>Parada.</strong> Con el servidor en modo <code>virtual</code>, ejecuta <code>SilentClients</code> con los argumentos <code>3 30</code> y, mientras se ejecuta, para el servidor con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> (o con el botón de parada de IntelliJ IDEA). Guarda la salida del servidor y de <code>SilentClients</code>. ¿Ha esperado el servidor 30 segundos?</p>
+</li>
+<li>
+<p><em>(Opcional, con un compañero en la misma red)</em> Abre tu servidor desde otro ordenador, con tu dirección IP. Recuerda los requisitos del <a href="../1.network.communication.html#13-network-basics-for-programmers">apartado 1.3</a>: el cortafuegos tiene que permitir el puerto 8080, y la red no debe aislar los dispositivos. Si no funciona, explica por qué.</p>
+</li>
+</ol>
+<h2 id="5-documentation">⁠5. Documentación<a class="headerlink" href="#5-documentation" title="Permanent link">&para;</a></h2>
+<p>Añade un fichero <code>README.md</code> en la raíz del proyecto con:</p>
+<ol>
+<li>Tu nombre, el sistema operativo y la versión de Java.</li>
+<li>La salida completa de <code>ServerCheck</code> con el modo <code>virtual</code>.</li>
+<li>Las salidas de MiniCurl del nivel 2 (y con <code>http://example.com/</code>, si has podido probarlo).</li>
+<li>Los resultados de los experimentos: la captura del experimento 1, la tabla del experimento 2 y las salidas de los experimentos 3, 4 y 5.</li>
+<li>Respuestas cortas a estas preguntas:<ol>
+<li>¿Por qué <code>Content-Length</code> tiene que contar bytes y no caracteres? ¿Qué ha pasado (o qué pasaría) con <code>about.html</code> si usaras <code>String.length()</code>?</li>
+<li>¿Por qué MiniCurl no usa un <code>BufferedReader</code> para leer la respuesta? ¿Qué pasaría con una imagen?</li>
+<li>En el experimento 2, ¿por qué el modo <code>single</code> es tan lento con conexiones silenciosas? ¿Por qué el modo <code>pool</code> funciona bien con 2 conexiones silenciosas pero no con 8? ¿Por qué el modo <code>virtual</code> no tiene el problema?</li>
+<li>Explica el ataque de recorrido de directorios y cómo lo detiene tu código. ¿Por qué tienes que comprobar la ruta <strong>después</strong> de decodificarla y normalizarla? ¿Por qué también hace falta <code>toRealPath()</code>?</li>
+<li>¿Qué datos comparten los hilos de tu servidor? ¿Cómo los has hecho seguros? ¿Qué podría pasar si <code>ServerStats</code> usara atributos <code>long</code> e <code>int</code> normales?</li>
+<li>Un servidor web real, como Nginx, hace mucho más que el tuyo. Nombra tres cosas que hace y tu servidor no (busca información sobre <em>keep-alive</em>, compresión, caché o HTTPS).</li>
+</ol>
+</li>
+</ol>
+<h2 id="6-submission-and-evaluation">⁠6. Entrega y evaluación<a class="headerlink" href="#6-submission-and-evaluation" title="Permanent link">&para;</a></h2>
+<p>Entrega un fichero <code>.zip</code> con la carpeta del proyecto, <strong>sin</strong> la carpeta <code>target</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: left;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Nivel 1:</strong> el servidor lee la petición y las cabeceras, encuentra los ficheros y escribe respuestas correctas (línea de estado, cabeceras, línea vacía, cuerpo de <code>Content-Length</code> bytes). Errores 400, 404 y 405.</td>
+<td style="text-align: left;">25 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 2:</strong> MiniCurl envía una petición correcta, separa la cabecera y el cuerpo, guarda los ficheros binarios sin estropearlos y gestiona los errores de red.</td>
+<td style="text-align: left;">15 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 3:</strong> funcionan los tres modos; el tiempo de espera de lectura protege el servidor de los clientes silenciosos; el servidor se para de forma ordenada.</td>
+<td style="text-align: left;">20 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 4:</strong> estadísticas seguras para hilos en <code>/status</code>; el servidor rechaza todos los intentos de recorrido de directorios.</td>
+<td style="text-align: left;">15 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Experimentos y documentación:</strong> README con las salidas, la tabla, la captura y las respuestas.</td>
+<td style="text-align: left;">15 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Calidad del código:</strong> nombres claros, sin código repetido, recursos cerrados con try-with-resources, sin bloques <code>catch</code> vacíos (salvo los documentados).</td>
+<td style="text-align: left;">10 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 5 opcional</strong></td>
+<td style="text-align: left;">hasta +10 %</td>
+</tr>
+</tbody>
+</table>
+<p><code>ServerCheck</code> tiene que mostrar <code>PASS</code> en todas las comprobaciones de los niveles que hayas hecho. Un servidor que sirve ficheros de fuera de <code>www</code> no puede tener más de un 50 % en el nivel 4.</p>
+<h2 id="7-references">⁠7. Referencias<a class="headerlink" href="#7-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../2.tcp.sockets.html">2. Sockets TCP</a> y <a href="../3.multithreaded.servers.html">3. Servidores multihilo</a> (apuntes de la unidad)</li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html">Java API: <code>ServerSocket</code></a> y <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html"><code>Socket</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/URI.html">Java API: <code>URI</code></a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html">Java API: <code>Path.normalize()</code> y <code>Path.startsWith()</code></a></li>
+<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview">MDN: Generalidades del protocolo HTTP</a></li>
+<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status">MDN: Códigos de estado de respuesta HTTP</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9112">RFC 9112: HTTP/1.1</a></li>
+<li><a href="https://owasp.org/www-community/attacks/Path_Traversal">OWASP: Path Traversal</a></li>
+<li><a href="https://developer.chrome.com/docs/devtools/network/reference">Chrome DevTools: Network features reference</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,396 @@
+<!doctype html><html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Presentaciones de la unidad 2 (3/3): Hilos en JavaFX</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #455a64 0%, #263238 100%)" -->
+
+<div class="box-title">
+<div class="unit">Programación de Servicios y Procesos · Unidad 2 · Presentación 3/3</div>
+<h1>Hilos en JavaFX</h1>
+<p class="subtitle">Tareas largas en una aplicación gráfica sin congelar la ventana.</p>
+<div class="lo">
+<div><b>RA 2 · Hilos</b>Desarrolla aplicaciones compuestas por varios hilos, usando las librerías específicas del lenguaje.</div>
+</div>
+</div>
+
+--
+
+## Hoja de ruta
+
+<div class="cols">
+<div class="card grey">
+<h4><span class="ms">desktop_windows</span> 6. Concurrencia en JavaFX</h4>
+El hilo de aplicación FX y sus dos reglas, <code>Platform.runLater()</code>, <code>Task</code>, <code>Service</code> y <code>ScheduledService</code>.
+</div>
+<div class="card orange">
+<h4><span class="ms">history_edu</span> Necesitas</h4>
+Hilos, interrupciones e hilos daemon (apartado 3), y ejecutores, <code>CompletableFuture</code> e hilos virtuales (apartado 5).
+</div>
+</div>
+
+<div class="callout">La unidad 2 tiene tres presentaciones: <a href="processes.slides.html">1 · Procesos</a>, <a href="threads.slides.html">2 · Hilos</a> y <a href="javafx.slides.html">3 · Hilos en JavaFX</a>.</div>
+
+--
+
+## Cómo usar estas diapositivas
+
+<div class="cols middle">
+<div>
+
+- <kbd>→</kbd> / <kbd>←</kbd> diapositiva siguiente / anterior
+- <kbd>↓</kbd> / <kbd>↑</kbd> dentro de una sección
+- <kbd>Esc</kbd> vista general de todas
+- <kbd>F</kbd> pantalla completa
+- <kbd>Alt</kbd> + clic para hacer zoom
+
+</div>
+<div>
+
+<div class="callout tip">Cada sección es una <b>columna</b> de diapositivas. Pulsa <kbd>Esc</kbd> para ver todas las columnas y saltar a cualquier diapositiva.</div>
+
+<div class="callout">Las diapositivas son un resumen. Los detalles, los ejercicios y sus soluciones están en los <a href="index.html">apuntes de la unidad</a>. El enlace <span class="ms">menu_book</span> de abajo abre la parte de los apuntes que resume cada diapositiva.</div>
+
+</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="6 · Concurrencia en JavaFX" data-background-gradient="linear-gradient(135deg, #455a64 0%, #263238 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #263238;">6</div>
+<h2>Concurrencia en JavaFX</h2>
+<p class="lead">Tareas largas sin congelar la ventana.</p>
+<div class="chips"><span>El hilo de aplicación FX</span><span>Las dos reglas</span><span>Platform.runLater()</span><span>Task</span><span>Enlaces</span><span>Service</span><span>ScheduledService</span><span>Ejecutores e hilos virtuales</span></div>
+<a class="notes-link" href="6.concurrency.javafx.html" style="color: #263238;"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#61-the-javafx-application-thread" data-ref-title="6.1 El hilo de aplicación de JavaFX" -->
+
+## 6.1 El hilo de aplicación de JavaFX
+
+<img class="fig" src="../../UD02/img/fx-event-loop.svg" alt="El usuario y Platform.runLater() ponen eventos en la cola de eventos. El hilo FX coge el siguiente evento, ejecuta su manejador, dibuja la ventana y coge el siguiente evento">
+
+Un solo hilo ejecuta `start()`, **todos los manejadores de eventos** y **dibuja la ventana** (~60 pulsos por segundo).
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#rule-1-never-block-the-fx-thread" data-ref-title="6.1 Regla 1: nunca bloquees el hilo FX" -->
+
+## Las dos reglas
+
+<div class="cols">
+<div class="card red">
+<span class="ms big-icon">ac_unit</span>
+<h4>Regla 1: nunca bloquees el hilo FX</h4>
+
+Un manejador lento **congela** la ventana: no se redibuja, no hay clics, *"No responde"*.
+
+```java
+button.setOnAction(e -> {
+    copyBigFile();   // 5 s congelada
+});
+```
+
+</div>
+<div class="card red">
+<span class="ms big-icon">front_hand</span>
+<h4>Regla 2: solo el hilo FX cambia la interfaz</h4>
+
+Desde otro hilo: `IllegalStateException: Not on FX application thread`... o errores aleatorios que solo aparecen **a veces**.
+
+```java
+new Thread(() ->
+    label.setText("Done")   // MAL
+).start();
+```
+
+</div>
+</div>
+
+<div class="callout key">Trabajo lento en <b>otro hilo</b>. Cambios de la interfaz en el <b>hilo FX</b>.</div>
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#62-platformrunlater" data-ref-title="6.2 Platform.runLater()" -->
+
+## 6.2 `Platform.runLater()`
+
+```java
+Thread worker = new Thread(() -> {
+    for (int i = 1; i <= 10; i++) {
+        pause(500);                                          // hilo trabajador
+        int percent = i * 10;
+        Platform.runLater(() -> status.setText(percent + "%"));  // hilo FX
+    }
+});
+worker.setDaemon(true);
+worker.start();
+```
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#62-platformrunlater" data-ref-title="6.2 Platform.runLater()" -->
+
+## 6.2 `runLater()`: el hilo FX queda libre
+
+<img class="fig medium" src="../../UD02/img/fx-frozen-vs-runlater.svg" alt="Arriba, la copia se ejecuta en el manejador y bloquea el hilo FX durante 5 segundos. Abajo, un hilo trabajador hace la copia y cada medio segundo envía al hilo FX un setText() corto con runLater(), así que el hilo FX queda libre el resto del tiempo">
+
+<div class="callout warning">Cada <code>runLater()</code> es trabajo para el hilo FX. Código largo dentro, o miles de llamadas por segundo, pueden <b>saturar el hilo FX</b>, y la ventana se vuelve a congelar.</div>
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#62-platformrunlater" data-ref-title="6.2 Platform.runLater()" -->
+
+## `runLater()`: lo que hiciste en 2.T1
+
+```java
+process.onExit().thenAccept(p ->
+        Platform.runLater(() -> item.markFinished(p.exitValue())));
+```
+
+<div class="cols">
+<div class="callout"><code>onExit()</code> ejecuta su acción en un hilo interno de la JVM, no en el hilo FX. <code>runLater()</code> envía el cambio al hilo FX.</div>
+<div class="callout warning">Mantén <b>corto</b> el código dentro de <code>runLater()</code>, y no lo llames miles de veces por segundo: la cola de eventos se llena.</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#writing-a-task" data-ref-title="6.3 Escribir una Task" -->
+
+## 6.3 La clase `Task`
+
+<div class="cols wide-left">
+<div>
+
+```java
+public class PrimeTask extends Task<Long> {
+    @Override
+    protected Long call() {            // hilo en segundo plano
+        long count = 0;
+        for (long n = 0; n < limit; n++) {
+            if (isPrime(n)) count++;
+            if (n % 100_000 == 0) {
+                if (isCancelled()) return null;
+                updateProgress(n, limit);
+                updateMessage("Checked " + n);
+            }
+        }
+        return count;
+    }
+}
+```
+
+</div>
+<div class="small">
+
+| Método seguro para hilos | Cambia |
+| :--- | :--- |
+| `updateProgress(workDone, total)` | `progress` |
+| `updateMessage(s)` | `message` |
+| `updateTitle(s)` | `title` |
+| `updateValue(v)` | `value` |
+| `isCancelled()` | — |
+
+<div class="callout tip">Los métodos <code>update...()</code> juntan las actualizaciones rápidas: nunca inundan la cola de eventos.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#using-a-task-from-the-interface" data-ref-title="6.3 Usar una Task desde la interfaz" -->
+
+## Conectar una `Task` con la interfaz
+
+<img class="fig short" src="../../UD02/img/task-threads.svg" alt="En el hilo en segundo plano, call() llama a updateProgress() y updateMessage() y devuelve el resultado. Las propiedades de la tarea cambian en el hilo FX, donde la barra de progreso y la etiqueta están enlazadas a ellas y onSucceeded muestra el resultado">
+
+```java
+progressBar.progressProperty().bind(task.progressProperty());     // enlaces
+startButton.disableProperty().bind(task.runningProperty());
+task.setOnSucceeded(e -> result.setText("Primes: " + task.getValue()));   // hilo FX
+task.setOnFailed(e -> result.setText("Error: " + task.getException().getMessage()));
+new Thread(task).start();
+```
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#states-of-a-task" data-ref-title="6.3 Estados de una Task" -->
+
+## Estados y cancelación de una `Task`
+
+<img class="fig short" src="../../UD02/img/task-states.svg" alt="Una Task nueva está en READY, después pasa a SCHEDULED y RUNNING. Termina en SUCCEEDED si call() vuelve, en FAILED si call() lanza una excepción o en CANCELLED si se llama a cancel() antes de que termine">
+
+<div class="cols small">
+<div>
+
+- `cancel()` → `CANCELLED` + **interrumpe** el hilo.
+- Cooperativa: comprueba `isCancelled()` en el bucle y al capturar `InterruptedException`.
+
+</div>
+<div>
+
+- Una excepción en `call()` → `FAILED`, no tumba la aplicación.
+- Una tarea se ejecuta **una sola vez**: crea una nueva.
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#service" data-ref-title="6.4 Service" -->
+
+## 6.4 `Service` y `ScheduledService`
+
+<img class="fig short" src="../../UD02/img/service-tasks.svg" alt="Cada vez que arranca, el Service llama a createTask(): la Task 1 terminó bien, la Task 2 la canceló restart() y la Task 3 se está ejecutando. La barra de progreso se enlaza una vez al servicio">
+
+<div class="cols">
+<div>
+
+```java
+Service<Long> service = new Service<>() {
+    protected Task<Long> createTask() {
+        return new PrimeTask(limit());
+    }
+};
+startButton.setOnAction(e -> service.restart());
+```
+
+</div>
+<div class="small">
+
+<div class="callout"><b>Service</b>: reutilizable, crea una <code>Task</code> nueva cada vez. Enlaza los controles <b>una vez</b>. Hilos daemon por defecto.</div>
+<div class="callout"><b>ScheduledService</b>: ejecuta la tarea periódicamente con <code>setPeriod(Duration.seconds(2))</code>. Manejadores en el hilo FX.</div>
+<div class="callout warning"><code>javafx.util.Duration</code>, no <code>java.time.Duration</code>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#65-executors-completablefuture-and-virtual-threads-in-javafx" data-ref-title="6.5 Ejecutores, CompletableFuture e hilos virtuales en JavaFX" -->
+
+## 6.5 Herramientas del apartado 5 en JavaFX
+
+```java
+// Ejecutor con hilos daemon
+ExecutorService executor = Executors.newFixedThreadPool(2,
+        Thread.ofPlatform().daemon().name("worker-", 1).factory());
+executor.execute(task);
+
+// CompletableFuture: Platform::runLater es un ejecutor para el hilo FX
+CompletableFuture
+    .supplyAsync(() -> downloadWeather("Alicante"), executor)              // segundo plano
+    .thenAcceptAsync(text -> weatherLabel.setText(text), Platform::runLater);  // FX
+
+// Hilo virtual (siempre daemon), bueno para tareas que esperan
+Thread.ofVirtual().name("download").start(task);
+```
+
+--
+
+<!-- .slide: data-ref="6.concurrency.javafx.html#66-common-errors" data-ref-title="6.6 Errores habituales" -->
+
+## 6.6 Errores habituales
+
+| Síntoma | Solución |
+| :--- | :--- |
+| <span class="ms">ac_unit</span> La ventana se congela | Llevar el trabajo a una `Task` |
+| <span class="ms">error</span> `Not on FX application thread` | `update...()`, `onSucceeded` o `runLater()` |
+| <span class="ms">power_settings_new</span> Ventana cerrada, programa en marcha | Hilos daemon, o cerrar los ejecutores en `stop()` |
+| <span class="ms">replay</span> El segundo arranque no hace nada | Crear una `Task` nueva, o usar un `Service` |
+| <span class="ms">stop_circle</span> Cancelar no detiene la tarea | Comprobar `isCancelled()` |
+| <span class="ms">slow_motion_video</span> La ventana va lenta | Menos `runLater()`; usar `update...()` |
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Resumen" data-background-gradient="linear-gradient(135deg, #455a64 0%, #263238 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Resumen</h2>
+<p class="lead">Las ideas que te tienes que llevar.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Volver a los apuntes</a>
+</div>
+
+--
+
+## Ideas clave
+
+<div class="cols c3">
+<div class="card red"><h4><span class="ms">ac_unit</span> Regla 1</h4>Nunca bloquees el hilo FX: el trabajo lento, en otro hilo.</div>
+<div class="card red"><h4><span class="ms">front_hand</span> Regla 2</h4>Solo el hilo FX cambia la interfaz.</div>
+<div class="card blue"><h4><span class="ms">schedule_send</span> runLater()</h4>Envía un cambio corto al hilo FX. Que sea corto y no demasiado frecuente.</div>
+<div class="card green"><h4><span class="ms">task_alt</span> Task</h4><code>call()</code> en segundo plano; <code>update...()</code>, enlaces y <code>onSucceeded</code> en el hilo FX.</div>
+<div class="card green"><h4><span class="ms">replay</span> Service</h4>Un trabajador reutilizable. <code>ScheduledService</code> lo repite periódicamente.</div>
+<div class="card grey"><h4><span class="ms">power_settings_new</span> Cierre</h4>Hilos daemon, o cerrar los ejecutores en <code>stop()</code>.</div>
+</div></textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../../reveal/dist/reveal.js"></script>
+<script src="../../reveal/plugin/zoom/zoom.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    center: false,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    hash: true,
+    // Left/right arrows go through every slide, including the vertical ones
+    navigationMode: 'linear',
+    // Esc (or O) opens the overview of all the slides
+    overview: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes]
+  });
+
+  // The footer shows the title of the current section (data-section of the first slide of each stack)
+  // and a link to the part of the notes that the slide summarizes (data-ref and data-ref-title of the slide)
+  function updateFooter(event) {
+    const slide = event.currentSlide;
+    const stack = slide.parentElement.closest('section') || slide;
+    const first = stack.querySelector('section[data-section]') || stack;
+    document.querySelector('.deck-section').textContent = first.dataset.section || '';
+    const link = document.querySelector('.deck-ref');
+    link.href = slide.dataset.ref || 'index.html';
+    document.querySelector('.deck-ref-title').textContent = slide.dataset.refTitle || 'Apuntes de la unidad';
+  }
+  Reveal.on('ready', updateFooter);
+  Reveal.on('slidechanged', updateFooter);
+</script>
+</body>
+</html>
