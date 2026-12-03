@@ -1574,6 +1574,12 @@
 <p class="admonition-title">El terminal de IntelliJ IDEA encuentra el JDK</p>
 <p>El terminal de IntelliJ IDEA añade el JDK del proyecto al <code>PATH</code> y configura <code>JAVA_HOME</code> (opción <strong>Add project JDK to PATH</strong> en <strong>Settings → Tools → Terminal</strong>, marcada por defecto). Así que <code>java</code>, <code>keytool</code> y <code>mvnw</code> funcionan ahí aunque no hayas configurado <code>JAVA_HOME</code>, siempre que el proyecto tenga un JDK en <strong>File → Project Structure → Project → SDK</strong>. En un terminal fuera de IntelliJ IDEA, sigues necesitando <code>JAVA_HOME</code>.</p>
 </div>
+<div class="admonition warning">
+<p class="admonition-title"><code>keytool</code> en español no muestra los certificados</p>
+<p>Con JDK 25 y el ordenador en español, los comandos de <code>keytool</code> que muestran un certificado (<code>-printcert</code>, <code>-list -v</code>, <code>-importcert</code> sin <code>-noprompt</code>) fallan. <code>-printcert -sslserver</code> solo imprime <code>Certificate #0</code> y una línea de <code>=</code>, una vez por cada certificado de la cadena; los demás se paran con <code>java.util.MissingFormatArgumentException: Format specifier '%2$s'</code>. El error está en la traducción al español del JDK, no en tu certificado. Añade <code>"-J-Duser.language=en"</code> para ejecutar <code>keytool</code> en inglés (las comillas hacen falta en PowerShell):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>keytool<span class="w"> </span><span class="s2">"-J-Duser.language=en"</span><span class="w"> </span>-printcert<span class="w"> </span>-sslserver<span class="w"> </span>www.boe.es:443
+</span></code></pre></div>
+</div>
 <h3 id="the-firewall">El cortafuegos<a class="headerlink" href="#the-firewall" title="Permanent link">&para;</a></h3>
 <p>La primera vez que un programa escucha en un puerto (un programa Java, <code>ncat -l</code> o el propio IntelliJ IDEA), Windows pregunta si quieres permitirlo. Para trabajar en <code>localhost</code> la respuesta da igual: las conexiones desde tu propio ordenador funcionan aunque elijas <strong>Cancelar</strong>. Para que un compañero se conecte a tu servidor, elige <strong>Permitir</strong>. Windows 11 lo permite en redes públicas y privadas; las versiones anteriores de Windows muestran dos casillas: marca solo <strong>redes privadas</strong>.</p>
 <h2 id="04-check-your-installation">⁠0.4. Comprueba la instalación<a class="headerlink" href="#04-check-your-installation" title="Permanent link">&para;</a></h2>
@@ -1581,25 +1587,25 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows (PowerShell)</label><label for="__tabbed_2_2">Linux / macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">java</span> <span class="n">-version</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">ncat</span> <span class="p">-</span><span class="n">-version</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-version</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">mkcert</span> <span class="n">-version</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">&amp;</span> <span class="s2">"$env:JAVA_HOME\bin\keytool.exe"</span> <span class="n">-help</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">sqlite3</span> <span class="n">-version</span>          <span class="c"># solo si lo has instalado</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">java</span> <span class="n">-version</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">ncat</span> <span class="p">-</span><span class="n">-version</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-version</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">mkcert</span> <span class="n">-version</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">&amp;</span> <span class="s2">"$env:JAVA_HOME\bin\keytool.exe"</span> <span class="n">-help</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">sqlite3</span> <span class="n">-version</span>          <span class="c"># solo si lo has instalado</span>
 </span></code></pre></div>
 <p>Y en <strong>Git Bash</strong>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>openssl<span class="w"> </span>version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>openssl<span class="w"> </span>version
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>java<span class="w"> </span>-version
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>nc<span class="w"> </span>-h
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>curl<span class="w"> </span>--version
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>openssl<span class="w"> </span>version
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>keytool<span class="w"> </span>-help
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>mkcert<span class="w"> </span>-version
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>sqlite3<span class="w"> </span>-version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>java<span class="w"> </span>-version
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>nc<span class="w"> </span>-h
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>curl<span class="w"> </span>--version
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>openssl<span class="w"> </span>version
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>keytool<span class="w"> </span>-help
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>mkcert<span class="w"> </span>-version
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>sqlite3<span class="w"> </span>-version
 </span></code></pre></div>
 </div>
 </div>

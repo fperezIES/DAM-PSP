@@ -1896,6 +1896,10 @@
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>...
 </span></code></pre></div>
 <p>The output includes the whole chain (<code>Certificate #0</code>, <code>#1</code>...). In a browser, click on the icon at the left of the address to see the same information.</p>
+<div class="admonition warning">
+<p class="admonition-title">Only <code>Certificate #0</code> and no details?</p>
+<p>With JDK 25 and the computer in Spanish, <code>keytool</code> fails and only prints the headers. Run it in English: <code>keytool "-J-Duser.language=en" -printcert -sslserver www.boe.es:443</code>. More details in <a href="0.tools.setup.html#java_home-and-keytool">Tools for Units 3 and 4, <code>JAVA_HOME</code> and <code>keytool</code></a>.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Self-signed certificates</p>
 <p>A <strong>self-signed</strong> certificate is signed with its own private key, not by a CA. It is useful for development and tests, but no client trusts it automatically: you must add it to the trust store of each client by hand. You will create one in file 6.</p>

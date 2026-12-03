@@ -1492,7 +1492,7 @@
 <li><code>-keyalg EC -groupname secp256r1</code> creates an elliptic curve key, the most common type in modern certificates. <code>-keyalg RSA -keysize 3072</code> would also be valid.</li>
 <li><code>-ext "SAN=dns:localhost,ip:127.0.0.1"</code> adds the <strong>Subject Alternative Name</strong>: the names and addresses that the certificate is valid for. Clients check the name in the SAN, not in the <code>CN</code>. If you want to connect from another computer with the IP of the server, add it here (<code>ip:192.168.1.35</code>).</li>
 <li><code>server.crt</code> is in <strong>PEM</strong> format (<code>-rfc</code>): Base64 text between <code>-----BEGIN CERTIFICATE-----</code> and <code>-----END CERTIFICATE-----</code>. It is not secret: you can send it to the clients.</li>
-<li>You can inspect any keystore with <code>keytool -list -v -keystore server.p12 -storepass changeit</code>.</li>
+<li>You can inspect any keystore with <code>keytool -list -v -keystore server.p12 -storepass changeit</code>. If your computer is in Spanish and it fails with <code>MissingFormatArgumentException</code>, add <code>"-J-Duser.language=en"</code> after <code>keytool</code> (<a href="0.tools.setup.html#java_home-and-keytool">why</a>).</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Passwords and keystores out of the repository</p>

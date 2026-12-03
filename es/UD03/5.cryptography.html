@@ -1986,6 +1986,10 @@
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>...
 </span></code></pre></div>
 <p>La salida incluye la cadena entera (<code>Certificate #0</code>, <code>#1</code>...). En un navegador, haz clic en el icono que hay a la izquierda de la dirección para ver la misma información.</p>
+<div class="admonition warning">
+<p class="admonition-title">¿Solo sale <code>Certificate #0</code> y ningún detalle?</p>
+<p>Con JDK 25 y el ordenador en español, <code>keytool</code> falla y solo imprime las cabeceras. Ejecútalo en inglés: <code>keytool "-J-Duser.language=en" -printcert -sslserver www.boe.es:443</code>. Más detalles en <a href="0.tools.setup.html#java_home-and-keytool">Herramientas para las unidades 3 y 4, <code>JAVA_HOME</code> y <code>keytool</code></a>.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Certificados autofirmados</p>
 <p>Un certificado <strong>autofirmado</strong> (<em>self-signed</em>) está firmado con su propia clave privada, no por una CA. Es útil para desarrollo y pruebas, pero ningún cliente confía en él automáticamente: tienes que añadirlo a mano al almacén de confianza de cada cliente. Crearás uno en el apartado 6.</p>
