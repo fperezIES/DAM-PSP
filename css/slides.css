@@ -194,7 +194,7 @@
 .reveal section.title .lo div {
   flex: 1;
   padding: 14px 18px;
-  font-size: 0.62em;
+  font-size: 0.72em;
   line-height: 1.4;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.14);
@@ -245,7 +245,7 @@
 
 .reveal section.divider .chips span {
   padding: 6px 16px;
-  font-size: 0.6em;
+  font-size: 0.72em;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.4);
@@ -255,7 +255,7 @@
   display: inline-block;
   margin-top: 34px;
   padding: 8px 18px;
-  font-size: 0.6em;
+  font-size: 0.72em;
   border-radius: 6px;
   color: var(--blue-dark);
   background: #ffffff;
@@ -278,8 +278,19 @@
 
 .reveal .cols > * { min-width: 0; }
 
-/* Cards in the same row share the height of the tallest one */
-.reveal .cols:not(.middle) > .card { align-self: stretch; }
+/* Cards and callouts in the same row share the height of the tallest one, and all the rows
+   of cards measure the same. "equal" forces it in any row. Not called "stretch": Reveal uses
+   that class and fixes the height of the element. */
+.reveal .cols:not(.middle) > :is(.card, .callout) { align-self: stretch; }
+.reveal .cols:not(.middle):has(> .card) { grid-auto-rows: 1fr; }
+.reveal .cols.equal { align-items: stretch; }
+
+/* Consecutive blocks (rows of columns, loose cards, code...): never glued together.
+   Only between direct children of the slide or of .vfill, not inside a row */
+.reveal :is(.slides section, .vfill) > :is(.cols, .card, .callout, .steps, .bars, table, pre)
+  + :is(.cols, .card, .callout, .steps, .bars, table, pre) {
+  margin-top: 16px;
+}
 
 .reveal .card {
   padding: 14px 18px;
@@ -450,7 +461,7 @@
   height: auto;
   max-height: 470px;
   object-fit: contain;
-  margin: 6px auto 0;
+  margin: 6px auto 16px;
 }
 
 .reveal img.fig.tall { max-height: 540px; }
@@ -458,8 +469,38 @@
 .reveal img.fig.short { max-height: 330px; }
 .reveal img.fig.xshort { max-height: 250px; }
 
-/* Space between a figure and the row of cards or code below it */
-.reveal img.fig + .cols { margin-top: 16px; }
+/* Figure that fills all the free height: <div class="vfill"> with the figure (class="fig grow")
+   and, below it, the cards or the text. The figure grows until it fills what the others leave.
+   The height assumes a one-line title; with two lines, adjust it with style="height: ...". */
+.reveal .vfill {
+  display: flex;
+  flex-direction: column;
+  height: 572px;
+}
+
+.reveal .vfill > * { flex: none; }
+
+.reveal .vfill > .grow {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+  width: 100%;
+  object-fit: contain;
+  margin: 0 0 16px;
+}
+
+/* Explanation below a figure, at a readable size */
+.reveal .caption {
+  margin: -8px 0 12px;
+  font-size: 0.72em;
+  text-align: center;
+  color: var(--text-2);
+}
+
+/* Text-only slide with little content: bigger text (the title does not change) */
+.reveal .slides section.grande { font-size: 1.15em; }
+.reveal .slides section.grande h2 { font-size: calc(var(--r-main-font-size) * 1.45); }
+.reveal .slides section.grande table:not(pre table) { font-size: 0.82em; }
 
 /* ---------- Tables ---------- */
 
@@ -589,3 +630,6 @@
   border-bottom-width: 3px;
   background: #ffffff;
 }
+
+/* A vfill that ends with code: shorter, so that the code does not reach the navigation arrows */
+.reveal .vfill:has(> pre:last-child) { height: 540px; }
