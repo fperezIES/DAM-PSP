@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://fperezies.github.io/DAM-PSP/UD04/3.rest.services.html">
       
       
+        <link rel="prev" href="2.http.clients.html">
+      
+      
+        <link rel="next" href="4.concurrency.availability.html">
       
       
         
@@ -1115,6 +1119,512 @@
     
   
     ⁠6. Secure Sockets with TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD04. Network services
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD04. Network services
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.network.services.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Network Services and Standard Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.http.clients.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. HTTP Clients in Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Developing REST Services
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="3.rest.services.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Developing REST Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-from-sockets-to-a-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.1. From Sockets to a Library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-a-first-service-with-javalin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.2. A First Service with Javalin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-routes-and-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.3. Routes and Handlers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠3.3. Routes and Handlers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Context
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handlers-as-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handlers as methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-json-in-and-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.4. JSON In and Out
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-organizing-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.5. Organizing the Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-validation-and-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.6. Validation and Errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠3.6. Validation and Errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#never-trust-the-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Never trust the client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exceptions-of-javalin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions of Javalin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-format-for-all-the-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One format for all the errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-storing-data-with-sqlite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.7. Storing Data with SQLite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#38-testing-the-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.8. Testing the Service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠3.8. Testing the Service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#by-hand-with-curl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By hand, with curl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-a-graphical-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With a graphical client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automatically-with-httpclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatically, with HttpClient
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-web-page-as-a-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A web page as a client
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#39-the-same-service-in-spring-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.9. The Same Service in Spring Boot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠3.10. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.concurrency.availability.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Concurrent Clients and Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.secure.services.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Secure Services
   
 
     

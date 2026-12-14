@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://fperezies.github.io/DAM-PSP/UD04/4.concurrency.availability.html">
       
       
+        <link rel="prev" href="3.rest.services.html">
+      
+      
+        <link rel="next" href="5.secure.services.html">
       
       
         
@@ -1115,6 +1119,507 @@
     
   
     ⁠6. Secure Sockets with TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD04. Network services
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD04. Network services
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="1.network.services.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Network Services and Standard Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.http.clients.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. HTTP Clients in Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.rest.services.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Developing REST Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Concurrent Clients and Availability
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="4.concurrency.availability.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Concurrent Clients and Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-every-request-in-its-own-thread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.1. Every Request in Its Own Thread
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-shared-data-in-a-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.2. Shared Data in a Service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-the-database-is-shared-too" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.3. The Database Is Shared Too
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠4.3. The Database Is Shared Too">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unique-values-a-unique-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unique values: a UNIQUE index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#counters-an-atomic-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Counters: an atomic UPDATE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sqlite-and-concurrent-writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQLite and concurrent writes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-protecting-the-service-limits-and-timeouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.4. Protecting the Service: Limits and Timeouts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-availability-and-health-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.5. Availability and Health Checks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠4.5. Availability and Health Checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#health-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-monitoring-logs-and-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.6. Monitoring: Logs and Metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠4.6. Monitoring: Logs and Metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-life-of-a-request-in-javalin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The life of a request in Javalin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-log-and-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access log and metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-load-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.7. Load Testing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠4.7. Load Testing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#percentiles-not-the-average" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Percentiles, not the average
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-run-a-load-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to run a load test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-stopping-the-service-in-an-orderly-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.8. Stopping the Service in an Orderly Way
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49-more-than-one-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.9. More Than One Server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠4.10. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.secure.services.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Secure Services
   
 
     

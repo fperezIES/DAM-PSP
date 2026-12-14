@@ -11,6 +11,10 @@
         <link rel="canonical" href="https://fperezies.github.io/DAM-PSP/UD04/1.network.services.html">
       
       
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="2.http.clients.html">
       
       
         
@@ -1115,6 +1119,479 @@
     
   
     ⁠6. Secure Sockets with TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD04. Network services
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD04. Network services
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Network Services and Standard Protocols
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="1.network.services.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Network Services and Standard Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-what-is-a-network-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.1. What Is a Network Service?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-standard-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.2. Standard Protocols
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-why-use-a-standard-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.3. Why Use a Standard Protocol?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-http-for-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.4. HTTP for Services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.4. HTTP for Services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Headers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#versions-of-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions of HTTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-rest-services-built-on-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.5. REST: Services Built on Resources
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.5. REST: Services Built on Resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#designing-the-uris" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Designing the URIs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-example-the-api-of-a-booking-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An example: the API of a booking service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#errors-with-a-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errors with a body
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-json-the-format-of-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.6. JSON: the Format of the Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-libraries-for-network-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.7. Libraries for Network Services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-tools-to-test-a-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.8. Tools to Test a Service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⁠1.8. Tools to Test a Service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#curl-for-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curl for services
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⁠1.9. References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="2.http.clients.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. HTTP Clients in Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="3.rest.services.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Developing REST Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="4.concurrency.availability.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Concurrent Clients and Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="5.secure.services.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Secure Services
   
 
     
