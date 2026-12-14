@@ -1,0 +1,1847 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/DAM-PSP/es/UD04/Assignments/4.T1.room.booking.service.html">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../UD04/Assignments/4.T1.room.booking.service.html" hreflang="en">
+        
+          <link rel="alternate" href="4.T1.room.booking.service.html" hreflang="es">
+        
+      
+      
+      <link rel="icon" href="../../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>⁠Tarea 4.T1: Servicio de reserva de aulas - Programación de Servicios y Procesos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#assignment-4t1-room-booking-service" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Programación de Servicios y Procesos" class="md-header__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación de Servicios y Procesos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠Tarea 4.T1: Servicio de reserva de aulas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleccionar idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../UD04/Assignments/4.T1.room.booking.service.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="4.T1.room.booking.service.html" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Programación de Servicios y Procesos" class="md-nav__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    Programación de Servicios y Procesos
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAM - Service and Process Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD01. Java avanzado
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD01. Java avanzado
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Configuración inicial: preparar tu entorno de desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Programación funcional en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Gestionar colecciones con Streams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.JavaFX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.JavaFX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Primeros pasos con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Desarrollo de aplicaciones con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Construir aplicaciones JavaFX complejas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD02. Procesos e hilos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD02. Procesos e hilos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción a la programación concurrente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Gestión de procesos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Hilos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sincronización de hilos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Concurrencia moderna en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Concurrencia en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/javafx.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 2 (3/3): Hilos en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD03. Sockets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD03. Sockets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠0. Herramientas para las unidades 3 y 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Comunicación en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Sockets TCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Servidores multihilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sockets UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Criptografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Sockets seguros con TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/security.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (2/2): Criptografía y TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/sockets.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (1/2): Sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="assignment-4t1-room-booking-service">⁠Tarea 4.T1: Servicio de reserva de aulas<a class="headerlink" href="#assignment-4t1-room-booking-service" title="Permanent link">&para;</a></h1>
+<p>El instituto quiere una aplicación para reservar sus aulas, laboratorios y salas de reuniones: se acabaron las hojas de papel en la puerta de la sala de profesores. Antes de que nadie escriba la página web o la aplicación móvil, hace falta el <strong>servicio</strong> que usarán todas.</p>
+<p>En esta tarea desarrollarás ese servicio: una API REST con Javalin que guarda las reservas en SQLite. Harás que funcione bien cuando muchos profesores reservan a la vez, medirás su rendimiento, comprobarás su disponibilidad y escribirás un cliente de línea de comandos para él.</p>
+<p>Esta tarea se basa en los apuntes <a href="../1.network.services.html">1. Servicios en red</a>, <a href="../2.http.clients.html">2. Clientes HTTP</a>, <a href="../3.rest.services.html">3. Servicios REST</a> y <a href="../4.concurrency.availability.html">4. Clientes concurrentes y disponibilidad</a>. Los niveles 1 y 2 solo necesitan el fichero 3 y el nivel 4 necesita el fichero 2, así que puedes empezarlos ya; el nivel 3 necesita el fichero 4.</p>
+<p><img alt="Estructura del servicio de reserva de aulas: clientes como curl, BookingClient, ApiCheck, LoadTest y UptimeMonitor envían peticiones HTTP con JSON a BookingApp en el puerto 8080; Javalin atiende cada petición en un hilo virtual y llama a los controladores, que usan los repositorios y el fichero SQLite bookings.db; ErrorHandlers convierte las excepciones en errores JSON, y ServiceStats cuenta las peticiones para /status" src="../../../UD04/img/room-booking.svg" /></p>
+<h2 id="1-learning-goals">⁠1. Objetivos de aprendizaje<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
+<p>Cuando termines esta tarea serás capaz de:</p>
+<ul>
+<li>Desarrollar un servicio REST con un protocolo estándar (HTTP) y un formato estándar (JSON), usando una librería (Javalin).</li>
+<li>Diseñar las rutas, los códigos de estado y el formato de error de una API.</li>
+<li>Validar los datos de los clientes y responder con errores claros.</li>
+<li>Guardar los datos en una base de datos con JDBC y <code>PreparedStatement</code>.</li>
+<li>Hacer que el servicio funcione bien con muchos clientes a la vez, en memoria y en la base de datos.</li>
+<li>Comprobar la disponibilidad del servicio con comprobaciones de salud y monitorización, y medir su rendimiento con una prueba de carga.</li>
+<li>Usar un programa cliente (<code>curl</code> y tu propio cliente con <code>HttpClient</code>) para comprobar que el servicio funciona.</li>
+</ul>
+<h2 id="2-starting-point">⁠2. Punto de partida<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
+<h3 id="21-download-and-run-the-project">⁠2.1. Descarga y ejecuta el proyecto<a class="headerlink" href="#21-download-and-run-the-project" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Descarga el <a href="../../../UD04/Assignments/assets/room-booking/room-booking-skeleton.zip">proyecto de inicio</a> y descomprímelo.</li>
+<li>En IntelliJ IDEA, elige <strong>File → Open</strong>, selecciona el fichero <strong><code>pom.xml</code></strong> de la carpeta <code>room-booking</code> y elige <strong>Open as Project</strong>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Requisitos</p>
+<p>Java 21 o posterior. Maven descarga Javalin, Jackson y el driver de SQLite la primera vez, así que necesitas acceso a Internet para compilar el proyecto una vez. El servicio se ejecuta en tu ordenador, en <code>localhost:8080</code>.</p>
+</div>
+<p>Todas las órdenes se ejecutan desde la carpeta <code>room-booking</code>, porque el servicio crea allí su fichero de base de datos. Ejecuta las clases con Maven, desde IntelliJ IDEA o desde un terminal (<a href="../../UD01/1.Initial.IDE.setup.html#14-the-build-tool-maven">apartado 1.4 de la unidad 1</a>):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">IntelliJ IDEA</label><label for="__tabbed_1_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Abre la ventana <strong>Maven</strong> (el icono <strong>m</strong> de la derecha) y pulsa <strong>Execute Maven Goal</strong> (o pulsa <span class="keys"><kbd class="key-control">Ctrl</kbd></span> dos veces). Escribe cada orden y pulsa <span class="keys"><kbd class="key-enter">Enter</kbd></span>. Cada orden abre su propia pestaña en la ventana <strong>Run</strong>, así que el servicio sigue en marcha mientras ejecutas las demás clases:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn compile exec:java
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>mvn -q compile exec:java -Dexec.mainClass=psp.booking.ApiCheck
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>mvn -q compile exec:java -Dexec.mainClass=psp.booking.BookingClient -Dexec.arguments=rooms
+</span></code></pre></div>
+<p>La primera orden arranca el servicio (no tiene <code>-q</code>, así que ves los mensajes de Javalin). Páralo con el cuadrado rojo de su pestaña.</p>
+</div>
+<div class="tabbed-block">
+<p>Usa el Maven Wrapper del proyecto. Necesita <code>JAVA_HOME</code> configurado. En la carpeta <code>room-booking</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># El servicio: puerto y fichero de base de datos (8080 y bookings.db por defecto)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>./mvnw<span class="w"> </span>compile<span class="w"> </span>exec:java
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Cualquier otra clase, en un segundo terminal</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.booking.ApiCheck
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.booking.BookingClient<span class="w"> </span>-Dexec.arguments<span class="o">=</span>rooms
+</span></code></pre></div>
+<p>En <strong>PowerShell</strong> (el terminal por defecto en Windows y en IntelliJ IDEA), escribe <code>.\mvnw.cmd</code> en lugar de <code>./mvnw</code> y pon comillas alrededor de cada opción <code>-D</code>, o PowerShell la parte por el punto:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">.\</span><span class="n">mvnw</span><span class="p">.</span><span class="n">cmd</span> <span class="n">-q</span> <span class="n">compile</span> <span class="n">exec</span><span class="p">:</span><span class="n">java</span> <span class="s2">"-Dexec.mainClass=psp.booking.BookingClient"</span> <span class="s2">"-Dexec.arguments=rooms"</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Los argumentos del programa van en <code>-Dexec.arguments</code>, separados por comas y sin espacios después de las comas. Cuando esta tarea diga <em>ejecuta <code>LoadTest</code> con los argumentos <code>50 20</code></em>, escribe <code>-Dexec.arguments=50,20</code>.</p>
+<h3 id="22-the-api">⁠2.2. La API<a class="headerlink" href="#22-the-api" title="Permanent link">&para;</a></h3>
+<p>El servicio gestiona dos recursos. Las aulas ya están en la base de datos; las reservas las crean los clientes.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Método y URI</th>
+<th style="text-align: left;">Qué hace</th>
+<th style="text-align: left;">Éxito</th>
+<th style="text-align: left;">Errores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET /rooms</code></td>
+<td style="text-align: left;">Lista las aulas. Filtros: <code>?minCapacity=25</code>, <code>?computers=true</code></td>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;"><code>400</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /rooms/{id}</code></td>
+<td style="text-align: left;">Lee un aula</td>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;"><code>400</code>, <code>404</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /bookings</code></td>
+<td style="text-align: left;">Lista las reservas, ordenadas por fecha, franja y aula. Filtros: <code>?roomId=3</code>, <code>?date=2026-12-01</code></td>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;"><code>400</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /bookings/{id}</code></td>
+<td style="text-align: left;">Lee una reserva</td>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;"><code>400</code>, <code>404</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /bookings</code></td>
+<td style="text-align: left;">Crea una reserva</td>
+<td style="text-align: left;"><code>201</code> y <code>Location</code></td>
+<td style="text-align: left;"><code>400</code>, <code>409</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DELETE /bookings/{id}</code></td>
+<td style="text-align: left;">Cancela una reserva</td>
+<td style="text-align: left;"><code>204</code></td>
+<td style="text-align: left;"><code>400</code>, <code>404</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /health</code></td>
+<td style="text-align: left;">Comprobación de salud (nivel 3)</td>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;"><code>503</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /status</code></td>
+<td style="text-align: left;">Estadísticas del servicio (nivel 3)</td>
+<td style="text-align: left;"><code>200</code></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>Un aula, en JSON:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Computer lab B201"</span><span class="p">,</span><span class="w"> </span><span class="nt">"capacity"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="nt">"computers"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+</span></code></pre></div>
+<p>El cuerpo de <code>POST /bookings</code> y la reserva que devuelve el servicio:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span><span class="nt">"roomId"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"slot"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"bookedBy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ana García"</span><span class="p">,</span><span class="w"> </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Exam of 2DAM"</span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nt">"roomId"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"slot"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"bookedBy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ana García"</span><span class="p">,</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w"> </span><span class="nt">"purpose"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Exam of 2DAM"</span><span class="p">,</span><span class="w"> </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-20T10:15:30Z"</span><span class="p">}</span>
+</span></code></pre></div>
+<p>La jornada escolar tiene <strong>6 franjas</strong> (de la 1 a la 6). Un aula solo puede tener una reserva en cada franja de cada día.</p>
+<p>Todos los errores tienen el mismo formato, hecho con el record <code>ApiError</code>:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Invalid booking"</span><span class="p">,</span><span class="w"> </span><span class="nt">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"slot must be between 1 and 6"</span><span class="p">,</span><span class="w"> </span><span class="s2">"bookedBy is required"</span><span class="p">]}</span>
+</span></code></pre></div>
+<h3 id="23-files-of-the-project">⁠2.3. Ficheros del proyecto<a class="headerlink" href="#23-files-of-the-project" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fichero</th>
+<th style="text-align: left;">Contenido</th>
+<th style="text-align: left;">¿Lo cambias?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pom.xml</code></td>
+<td style="text-align: left;">Dependencias: Javalin, Jackson, SQLite JDBC, slf4j</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>resources/schema.sql</code></td>
+<td style="text-align: left;">Las tablas y las 6 aulas. <code>Database.init()</code> lo ejecuta al arrancar el servicio</td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Room</code>, <code>Booking</code>, <code>BookingRequest</code>, <code>ApiError</code></td>
+<td style="text-align: left;">Records: el JSON de la API</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>InvalidDataException</code>, <code>SlotTakenException</code>, <code>DataAccessException</code></td>
+<td style="text-align: left;">Excepciones del servicio</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Database</code></td>
+<td style="text-align: left;">Abre conexiones a SQLite y crea las tablas</td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>AccessLog</code></td>
+<td style="text-align: left;">Escribe una línea por petición</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>RoomRepository</code>, <code>RoomController</code></td>
+<td style="text-align: left;">Las aulas</td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>BookingRepository</code>, <code>BookingController</code></td>
+<td style="text-align: left;">Las reservas</td>
+<td style="text-align: left;"><strong>Sí</strong> (niveles 2 y 3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ErrorHandlers</code></td>
+<td style="text-align: left;">Excepciones → errores JSON. Los primeros manejadores se dan hechos</td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 2)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ServiceStats</code></td>
+<td style="text-align: left;">Estadísticas para <code>/status</code></td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>BookingApp</code></td>
+<td style="text-align: left;">Crea el servicio: configuración y rutas</td>
+<td style="text-align: left;"><strong>Sí</strong> (niveles 1, 2 y 3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>BookingClient</code></td>
+<td style="text-align: left;">Cliente de línea de comandos</td>
+<td style="text-align: left;"><strong>Sí</strong> (nivel 4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ApiCheck</code></td>
+<td style="text-align: left;">Prueba un servicio en marcha y escribe <code>PASS</code> o <code>FAIL</code> para cada comprobación</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LoadTest</code></td>
+<td style="text-align: left;">Simula muchos usuarios a la vez</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>UptimeMonitor</code></td>
+<td style="text-align: left;">Comprueba <code>/health</code> cada medio segundo</td>
+<td style="text-align: left;">No</td>
+</tr>
+</tbody>
+</table>
+<p>Cada <code>TODO</code> del código tiene el mismo número que los pasos de más abajo. El esqueleto compila y arranca, pero los métodos con un <code>TODO</code> lanzan <code>UnsupportedOperationException</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Javalin 7: los ejemplos de versiones anteriores no compilan</p>
+<p>El proyecto usa Javalin 7. La mayoría de los ejemplos de Internet, y las respuestas de muchos asistentes de IA, están escritos para Javalin 5 o 6. Si el código que encuentras no compila, probablemente es uno de estos cambios:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Javalin 6 y anteriores</th>
+<th style="text-align: left;">Javalin 7 (este proyecto)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>app.get("/rooms", handler)</code>, después de <code>Javalin.create()</code></td>
+<td style="text-align: left;"><code>config.routes.get("/rooms", handler)</code>, dentro de <code>Javalin.create(config -&gt; ...)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>app.before(...)</code>, <code>app.after(...)</code>, <code>app.exception(...)</code></td>
+<td style="text-align: left;"><code>config.routes.before(...)</code>, <code>config.routes.after(...)</code>, <code>config.routes.exception(...)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>config.useVirtualThreads = true</code></td>
+<td style="text-align: left;"><code>config.concurrency.useVirtualThreads = true</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ctx.pathParamAsClass("id", Long.class).get()</code></td>
+<td style="text-align: left;"><code>ctx.pathParamAsClass("id", Long.class).required().get()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Usa como referencia los apuntes del <a href="../3.rest.services.html">fichero 3</a> y del <a href="../4.concurrency.availability.html">fichero 4</a>: todo su código es para Javalin 7. La <a href="https://javalin.io/migration-guide-javalin-6-to-7">guía de migración</a> tiene la lista completa de cambios.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Mira dentro de la base de datos</p>
+<p>El servicio crea <code>bookings.db</code> en la carpeta del proyecto. Puedes abrirlo con la ventana <strong>Database</strong> de IntelliJ IDEA (Ultimate), con <a href="https://sqlitebrowser.org">DB Browser for SQLite</a> o con <code>sqlite3 bookings.db</code> si lo tienes instalado. Para empezar de nuevo con una base de datos vacía, para el servicio y borra <code>bookings.db</code>, <code>bookings.db-wal</code> y <code>bookings.db-shm</code>.</p>
+</div>
+<h2 id="3-tasks">⁠3. Tareas<a class="headerlink" href="#3-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="31-level-1-the-rooms">⁠3.1. Nivel 1: Las aulas<a class="headerlink" href="#31-level-1-the-rooms" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong><code>RoomRepository</code></strong> (TODO 1.1). Escribe <code>findAll()</code> y <code>findById()</code> con JDBC, como en el <a href="../3.rest.services.html#37-storing-data-with-sqlite">apartado 3.7 de los apuntes</a>: una <code>PreparedStatement</code> con <code>?</code> para cada valor, try-with-resources para la conexión, la sentencia y el <code>ResultSet</code>, y <code>toRoom()</code> para cada fila. Envuelve <code>SQLException</code> en <code>DataAccessException</code>.</p>
+<p>Para el filtro de ordenadores basta con una consulta: <code>... WHERE capacity &gt;= ? AND (? = 0 OR computers = 1) ORDER BY id</code>. Con <code>setBoolean(2, onlyComputers)</code>, <code>false</code> es <code>0</code> y la segunda condición siempre es verdadera.</p>
+</li>
+<li>
+<p><strong><code>RoomController</code> y las rutas</strong> (TODO 1.2):</p>
+<ul>
+<li><code>list()</code>: lee los filtros con <code>queryParamAsClass()</code> (<a href="../3.rest.services.html#33-routes-and-handlers">apartado 3.3</a>). <code>minCapacity</code> es <code>0</code> por defecto y tiene que ser <code>0</code> o más: usa <code>.check(n -&gt; n &gt;= 0, "must be 0 or more")</code>. <code>computers</code> es <code>false</code> por defecto.</li>
+<li><code>get()</code>: lee el id con <code>pathParamAsClass()</code>. Si el aula no existe, lanza <code>NotFoundResponse</code> con un mensaje claro.</li>
+<li>En <code>BookingApp.create()</code>, añade las dos rutas con referencias a métodos: <code>config.routes.get("/rooms", rooms::list)</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Comprobación:</strong> arranca el servicio y abre <a href="http://localhost:8080/rooms">http://localhost:8080/rooms</a> en tu navegador. Prueba <code>curl -i "http://localhost:8080/rooms?minCapacity=25&amp;computers=true"</code>, <code>/rooms/99</code> y <code>/rooms/abc</code>: los errores tienen que ser JSON (los manejadores que se dan hechos en <code>ErrorHandlers</code> ya lo hacen). Después ejecuta <code>ApiCheck</code>: tienen que pasar las comprobaciones del nivel 1.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>== Level 1: rooms
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  PASS GET /rooms -&gt; 200 with JSON
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  PASS GET /rooms returns the 6 rooms
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  ...
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  PASS GET /no-such-route -&gt; 404 with JSON error
+</span></code></pre></div>
+<h3 id="32-level-2-the-bookings">⁠3.2. Nivel 2: Las reservas<a class="headerlink" href="#32-level-2-the-bookings" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong><code>BookingRepository</code></strong> (TODO 2.1):</p>
+<ul>
+<li><code>create()</code>: si el aula ya tiene una reserva en esa franja de ese día, lanza <code>SlotTakenException</code>. Si no, haz el <code>INSERT</code> de la reserva y devuélvela con su id nuevo (usa <code>RETURNING id</code>, como en los apuntes).</li>
+<li><code>findById()</code>, <code>find()</code> y <code>delete()</code>. En <code>find()</code>, un filtro <code>null</code> significa «cualquier valor»: <code>WHERE (? IS NULL OR room_id = ?) AND (? IS NULL OR date = ?)</code>, con <code>setObject()</code> para el <code>Long</code> que puede ser <code>null</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Listar y leer</strong> (TODO 2.2). <code>list()</code> y <code>get()</code> de <code>BookingController</code>, y las rutas de <code>/bookings</code> en <code>BookingApp</code>. Un filtro <code>date</code> que no es una fecha válida es un error <code>400</code>.</p>
+</li>
+<li>
+<p><strong>Crear</strong> (TODO 2.3). <code>create()</code> lee el cuerpo con <code>bodyAsClass()</code>, lo valida, crea la reserva y responde <code>201</code> con la reserva y la cabecera <code>Location: /bookings/{id}</code>. <code>validate()</code> reúne <strong>todos</strong> los problemas en una lista y, si hay alguno, lanza <code>InvalidDataException("Invalid booking", problems)</code>. Las reglas:</p>
+<ul>
+<li><code>roomId</code> es obligatorio, y el aula tiene que existir.</li>
+<li><code>date</code> es obligatorio, tiene que tener el formato <code>AAAA-MM-DD</code> (usa <code>parseDate()</code>) y no puede ser una fecha pasada.</li>
+<li><code>slot</code> es obligatorio, de 1 a 6.</li>
+<li><code>bookedBy</code> es obligatorio, no puede estar en blanco y tiene como mucho 60 caracteres.</li>
+<li><code>purpose</code> es opcional, con como mucho 200 caracteres.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cancelar</strong> (TODO 2.4). <code>delete()</code> responde <code>204</code> sin cuerpo, o <code>404</code>.</p>
+</li>
+<li>
+<p><strong>Errores</strong> (TODO 2.5). En <code>ErrorHandlers</code>, añade los manejadores de <code>JacksonException</code> (cuerpo JSON no válido: <code>400</code>), <code>InvalidDataException</code> (<code>400</code>, con sus problemas en <code>details</code>) y <code>SlotTakenException</code> (<code>409</code>). Repasa el <a href="../3.rest.services.html#36-validation-and-errors">apartado 3.6</a>.</p>
+</li>
+</ol>
+<p><strong>Comprobación:</strong> crea, lista y cancela reservas con <code>curl</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>curl<span class="w"> </span>-i<span class="w"> </span>--json<span class="w"> </span><span class="s1">'{"roomId": 3, "date": "2027-01-15", "slot": 2, "bookedBy": "Ana García", "purpose": "Exam"}'</span><span class="w"> </span>http://localhost:8080/bookings
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/bookings?date=2027-01-15"</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>curl<span class="w"> </span>--json<span class="w"> </span><span class="s1">'{"roomId": 99, "date": "2027-13-01", "slot": 9}'</span><span class="w"> </span>http://localhost:8080/bookings
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>curl<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>http://localhost:8080/bookings/1
+</span></code></pre></div>
+<p>En Windows, escribe <code>curl.exe</code> y pon el JSON en un fichero (<code>-d "@booking.json" -H "Content-Type: application/json"</code>), o usa <em>Git Bash</em>. Después ejecuta <code>ApiCheck</code>: tienen que pasar todas las comprobaciones de los niveles 1 y 2. Algunas comprobaciones del nivel 3 fallarán: es el siguiente nivel.</p>
+<h3 id="33-level-3-many-clients-and-availability">⁠3.3. Nivel 3: Muchos clientes y disponibilidad<a class="headerlink" href="#33-level-3-many-clients-and-availability" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Reservas dobles</strong> (TODO 3.1). Ejecuta <code>ApiCheck</code> varias veces y fíjate en la comprobación <em>50 POST of the same slot at the same time</em>. Con el código del nivel 2 falla: varios profesores reciben <code>201</code> para la misma aula, el mismo día y la misma franja. Apunta los resultados en tu README y explica por qué pasa (<a href="../4.concurrency.availability.html#43-the-database-is-shared-too">apartado 4.3</a>). Después corrígelo:</p>
+<ul>
+<li>En <code>schema.sql</code>, añade un índice <code>UNIQUE</code> sobre <code>(room_id, date, slot)</code>.</li>
+<li>En <code>create()</code>, haz que la comprobación y la inserción sean <strong>una</strong> sola sentencia atómica: <code>INSERT ... ON CONFLICT DO NOTHING RETURNING id</code>. Si no se devuelve ninguna fila, la franja estaba ocupada: lanza <code>SlotTakenException</code>. La comprobación separada del nivel 2 ya no hace falta.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Borra la base de datos antigua</p>
+<p>Si tu base de datos ya tiene reservas repetidas, <code>CREATE UNIQUE INDEX</code> falla y el servicio no arranca. Para el servicio y borra <code>bookings.db</code>, <code>bookings.db-wal</code> y <code>bookings.db-shm</code>. En un servicio real, escribirías una <em>migración</em> que quitara primero los duplicados.</p>
+</div>
+</li>
+<li>
+<p><strong>SQLite con muchas conexiones</strong> (TODO 3.2). En <code>Database</code>, pon <code>PRAGMA busy_timeout = 5000</code> en cada conexión y <code>PRAGMA journal_mode = WAL</code> una vez en <code>init()</code>. Explica en el README qué hace cada uno.</p>
+</li>
+<li>
+<p><strong>Estadísticas, salud y estado</strong> (TODO 3.3):</p>
+<ul>
+<li><code>ServiceStats</code>: el número de peticiones, las peticiones activas y el máximo de peticiones activas a la vez, el tiempo medio en milisegundos y el número de respuestas de cada código de estado. Muchos hilos los actualizan a la vez: usa <code>AtomicLong</code>, <code>AtomicInteger</code>, <code>LongAdder</code> y un <code>ConcurrentHashMap</code> (repasa el <a href="../4.concurrency.availability.html#46-monitoring-logs-and-metrics">ejercicio 3 del fichero 4</a>). <code>report()</code> devuelve el record <code>Report</code> con una copia de los contadores.</li>
+<li>En <code>BookingApp</code>, llama a <code>stats.begin()</code> en un manejador <code>before</code>, y a <code>stats.end()</code> en el registrador de peticiones, junto a <code>AccessLog.print()</code>.</li>
+<li><code>GET /health</code> responde <code>200</code> con <code>{"status": "UP", "database": "UP"}</code> si <code>db.isUp()</code>, o <code>503</code> con <code>DOWN</code>. Usa el record <code>Health</code>.</li>
+<li><code>GET /status</code> responde <code>stats.report()</code>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Hilos virtuales</strong> (TODO 3.4). Atiende cada petición en un hilo virtual (<a href="../4.concurrency.availability.html#41-every-request-in-its-own-thread">apartado 4.1</a>).</p>
+</li>
+<li>
+<p><strong>Parada ordenada</strong> (TODO 3.5). Pon en Jetty un tiempo de espera de parada de 5 segundos y registra un gancho de apagado que llame a <code>app.stop()</code>. Escribe <code>Service stopped after N requests</code> con <code>config.events.serverStopped()</code> (<a href="../4.concurrency.availability.html#48-stopping-the-service-in-an-orderly-way">apartado 4.8</a>).</p>
+</li>
+</ol>
+<p><strong>Comprobación:</strong> todas las comprobaciones de <code>ApiCheck</code> pasan, cada vez que lo ejecutas:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>== Level 3: many clients and availability
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  PASS GET /health -&gt; 200 {"status":"UP"...}
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  PASS GET /status -&gt; requests and statusCodes
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  PASS 100 GET /rooms at the same time -&gt; all 200
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  PASS 50 POST of the same slot at the same time -&gt; one 201 and 49 409
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>  PASS ... and the slot has only one booking
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>35 passed, 0 failed
+</span></code></pre></div>
+<p>Después ejecuta <code>LoadTest</code> con los argumentos <code>50 20</code>: tiene que acabar con <code>PASS no unexpected errors</code> y <code>PASS no slot was booked twice</code>.</p>
+<h3 id="34-level-4-a-client-for-the-service">⁠3.4. Nivel 4: Un cliente para el servicio<a class="headerlink" href="#34-level-4-a-client-for-the-service" title="Permanent link">&para;</a></h3>
+<p><code>BookingClient</code> es un programa de línea de comandos para los profesores. Escríbelo con <code>HttpClient</code> y Jackson, como en el <a href="../2.http.clients.html">fichero 2</a>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>rooms                                   list the rooms
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>bookings [date]                         list the bookings (of one day)
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>book roomId date slot name [purpose]    book a slot
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>cancel id                               cancel a booking
+</span></code></pre></div>
+<ol>
+<li><strong>El cliente</strong> (TODO 4.1). Un <code>HttpClient</code> para todo el programa, con un tiempo de espera de conexión de 3 segundos.</li>
+<li><strong><code>send()</code></strong> (TODO 4.2). Construye la petición con un tiempo de espera de 5 segundos, la cabecera <code>Accept: application/json</code> y, si hay cuerpo, <code>Content-Type: application/json</code>. Si el estado es 400 o más, lanza una <code>ApiException</code> con el <code>ApiError</code> de la respuesta. Si no, devuelve el cuerpo.</li>
+<li><strong>Las operaciones</strong> (TODO 4.3). <code>rooms()</code>, <code>bookings()</code>, <code>book()</code> y <code>cancel()</code>, cada una con <code>send()</code> y Jackson. Reutiliza los records del servicio (<code>Room</code>, <code>Booking</code>, <code>BookingRequest</code>): el cliente y el servicio comparten el formato. Para una lista, usa un <code>TypeReference</code>.</li>
+<li><strong>Los errores del servicio</strong> (TODO 4.4). <code>toError()</code> convierte el cuerpo de un error en un <code>ApiError</code>. Si el cuerpo no es un <code>ApiError</code> (por ejemplo, una página HTML de un proxy), devuelve uno genérico con el código de estado.</li>
+<li><strong>Errores de red</strong> (TODO 4.5). En <code>main()</code>, un mensaje claro y el código de salida 2 cuando el servicio no está en marcha (<code>ConnectException</code>), cuando no responde a tiempo (<code>HttpTimeoutException</code>) o con cualquier otra <code>IOException</code>. Nunca una traza de la pila.</li>
+</ol>
+<p>La dirección del servicio se lee de la variable de entorno <code>BOOKING_URL</code> (por defecto, <code>http://localhost:8080</code>). Códigos de salida: 0 si todo va bien, 1 si el servicio ha respondido con un error, 2 si ha habido un error de red.</p>
+<p><strong>Comprobación:</strong></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">IntelliJ IDEA</label><label for="__tabbed_2_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.booking.BookingClient -Dexec.arguments=rooms
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>mvn -q compile exec:java -Dexec.mainClass=psp.booking.BookingClient -Dexec.arguments=book,3,2027-02-01,2,Ana,Exam
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>mvn -q compile exec:java -Dexec.mainClass=psp.booking.BookingClient -Dexec.arguments=bookings,2027-02-01
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.booking.BookingClient<span class="w"> </span>-Dexec.arguments<span class="o">=</span>rooms
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.booking.BookingClient<span class="w"> </span>-Dexec.arguments<span class="o">=</span>book,3,2027-02-01,2,Ana,Exam
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.booking.BookingClient<span class="w"> </span>-Dexec.arguments<span class="o">=</span>bookings,2027-02-01
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>ID   NAME                 CAPACITY  COMPUTERS
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>1    Classroom A101             30  no
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>...
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>Booked: id 553, room 3, 2027-02-01, slot 2
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>ID    DATE       SLOT ROOM  BOOKED BY            PURPOSE
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>553   2027-02-01    2    3  Ana                  Exam
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>1 bookings
+</span></code></pre></div>
+<p><code>-Dexec.arguments</code> no puede contener espacios en <strong>Execute Maven Goal</strong>. Para reservar con un nombre completo como <code>Ana García</code>, usa una configuración de ejecución de <code>BookingClient</code> y escribe los argumentos en <strong>Program arguments</strong>, entre comillas: <code>book 3 2027-02-01 2 "Ana García" "Exam of 2DAM"</code>.</p>
+<p>Prueba también una franja ocupada (<code>Error 409 ...</code>, código de salida 1), datos no válidos (<code>Error 400 Invalid booking</code> y la lista de problemas) y el cliente con el servicio parado (<code>Cannot connect to http://localhost:8080. Is the service running?</code>, código de salida 2).</p>
+<h3 id="35-level-5-optional-improvements">⁠3.5. Nivel 5 (opcional): Mejoras<a class="headerlink" href="#35-level-5-optional-improvements" title="Permanent link">&para;</a></h3>
+<p>Elige una o más:</p>
+<ol>
+<li><strong>Páginas.</strong> <code>GET /bookings?page=2&amp;size=20</code>, con un tamaño máximo de 100. Devuelve la lista y añade las cabeceras <code>X-Total-Count</code> y <code>Link</code> (busca <em>pagination with Link headers</em>).</li>
+<li><strong>Cambiar una reserva.</strong> <code>PATCH /bookings/{id}</code> cambia el <code>purpose</code>, o mueve la reserva a otra franja (con la misma protección contra las reservas dobles).</li>
+<li><strong>Normas del instituto.</strong> No hay reservas en sábado ni en domingo, ni con más de 90 días de antelación. Cada persona puede tener como mucho 10 reservas futuras (cuidado: es otro <em>comprobar y actuar</em>).</li>
+<li><strong>Una página web.</strong> Sirve una página en <code>public/</code> (<a href="../3.rest.services.html#38-testing-the-service">apartado 3.8</a>) que muestre las reservas de un día en una tabla, con las aulas en las columnas y las franjas en las filas, usando <code>fetch()</code>.</li>
+</ol>
+<h2 id="4-experiments">⁠4. Experimentos<a class="headerlink" href="#4-experiments" title="Permanent link">&para;</a></h2>
+<p>Haz estos experimentos y guarda los resultados para la documentación.</p>
+<ol>
+<li>
+<p><strong>Reservas dobles.</strong> Los resultados de <code>ApiCheck</code> (comprobación <em>50 POST of the same slot</em>) con el código del nivel 2, al menos tres veces, y con el código del nivel 3.</p>
+</li>
+<li>
+<p><strong>Prueba de carga.</strong> Ejecuta <code>LoadTest</code> con 10, 50 y 200 usuarios (20 peticiones cada uno, argumentos <code>10,20</code>, <code>50,20</code> y <code>200,20</code>) y rellena esta tabla:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Usuarios</th>
+<th style="text-align: right;">Peticiones/s</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p95</th>
+<th style="text-align: right;">p99</th>
+<th style="text-align: center;">Errores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">50</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">200</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p>Mientras se ejecuta la prueba con 200 usuarios, abre <a href="http://localhost:8080/status">http://localhost:8080/status</a>: ¿cuál es el máximo de peticiones activas? Explica los resultados: ¿qué crece con el número de usuarios, y por qué (<a href="../4.concurrency.availability.html#47-load-testing">apartado 4.7</a>)?</p>
+</li>
+<li>
+<p><strong>Disponibilidad.</strong> Ejecuta <code>UptimeMonitor</code> con el argumento <code>60</code>. Mientras se ejecuta, para el servicio, espera unos segundos y vuelve a arrancarlo. Guarda la salida del monitor. ¿Qué disponibilidad mide? Si esto pasara una vez al día, ¿cuántos «nueves» tendría tu servicio (<a href="../4.concurrency.availability.html#45-availability-and-health-checks">apartado 4.5</a>)?</p>
+</li>
+<li>
+<p><strong>Parada ordenada.</strong> Arranca <code>LoadTest</code> con <code>200,50</code> y, mientras se ejecuta, para el servicio con <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> (o el cuadrado rojo). Guarda las últimas líneas del servicio y de <code>LoadTest</code>. ¿Qué errores ve <code>LoadTest</code>? ¿Serían distintos sin el tiempo de espera de parada?</p>
+</li>
+<li>
+<p><strong>Mira dentro de la base de datos.</strong> Muestra la tabla <code>bookings</code> y los índices con <code>sqlite3 bookings.db ".schema"</code> (o una captura de pantalla de la herramienta que uses).</p>
+</li>
+</ol>
+<h2 id="5-documentation">⁠5. Documentación<a class="headerlink" href="#5-documentation" title="Permanent link">&para;</a></h2>
+<p>Añade un fichero <code>README.md</code> en la raíz del proyecto con:</p>
+<ol>
+<li>Tu nombre, el sistema operativo y la versión de Java.</li>
+<li>La salida completa de <code>ApiCheck</code>.</li>
+<li>Las salidas de <code>curl</code> del nivel 2 y de <code>BookingClient</code> del nivel 4, incluidos los errores.</li>
+<li>Los resultados de los experimentos.</li>
+<li>Respuestas breves a estas preguntas:<ol>
+<li>¿Por qué HTTP con JSON es mejor opción para este servicio que un protocolo propio sobre TCP, como MiniKV? Da tres motivos.</li>
+<li>¿Por qué <code>POST /bookings</code> responde <code>201</code> y no <code>200</code>? ¿Para qué sirve la cabecera <code>Location</code>? ¿Por qué una franja ocupada responde <code>409</code> y unos datos no válidos, <code>400</code>?</li>
+<li>Explica la reserva doble del experimento 1: ¿qué hilos hacen qué, y en qué orden? ¿Por qué la corrige el índice <code>UNIQUE</code>? Un método <code>synchronized</code> en Java también la corregiría con una copia del servicio: ¿por qué fallaría con dos copias del servicio en dos ordenadores?</li>
+<li>¿Qué objetos de tu servicio comparten los hilos de peticiones? ¿Cómo has hecho seguro cada uno?</li>
+<li>¿Qué diferencia hay entre <code>/health</code> y <code>/status</code>? ¿Quién usaría cada uno en un despliegue real?</li>
+<li>¿Por qué <code>BookingClient</code> reutiliza los records del servicio? ¿Qué pasaría si el servicio cambiara el nombre del campo <code>bookedBy</code>?</li>
+</ol>
+</li>
+</ol>
+<h2 id="6-submission-and-evaluation">⁠6. Entrega y evaluación<a class="headerlink" href="#6-submission-and-evaluation" title="Permanent link">&para;</a></h2>
+<p>Entrega un fichero <code>.zip</code> con la carpeta del proyecto, <strong>sin</strong> la carpeta <code>target</code> y sin los ficheros <code>.db</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: left;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Nivel 1:</strong> aulas con JDBC, filtros, <code>404</code> y <code>400</code> en JSON.</td>
+<td style="text-align: left;">15 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 2:</strong> CRUD completo de reservas, <code>201</code> con <code>Location</code>, <code>204</code>, validación completa con todos los problemas, errores JSON coherentes.</td>
+<td style="text-align: left;">25 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 3:</strong> sin reservas dobles con clientes concurrentes; estadísticas seguras para hilos; <code>/health</code> y <code>/status</code>; hilos virtuales; parada ordenada.</td>
+<td style="text-align: left;">20 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 4:</strong> <code>BookingClient</code> con tiempos de espera, JSON con records, errores claros del servicio y de la red, códigos de salida.</td>
+<td style="text-align: left;">15 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Experimentos y documentación:</strong> README con las salidas, las tablas y las respuestas.</td>
+<td style="text-align: left;">15 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Calidad del código:</strong> nombres claros, sin código repetido, recursos cerrados con try-with-resources, siempre <code>PreparedStatement</code>, sin bloques <code>catch</code> vacíos.</td>
+<td style="text-align: left;">10 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 5 opcional</strong></td>
+<td style="text-align: left;">hasta +10 %</td>
+</tr>
+</tbody>
+</table>
+<p><code>ApiCheck</code> tiene que mostrar <code>PASS</code> en todas las comprobaciones de los niveles que hayas hecho. Un servicio con SQL construido juntando textos del cliente no puede tener más de un 50 % en los niveles 1 y 2.</p>
+<h2 id="7-references">⁠7. Referencias<a class="headerlink" href="#7-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../3.rest.services.html">3. Servicios REST</a> y <a href="../4.concurrency.availability.html">4. Clientes concurrentes y disponibilidad</a> (apuntes de la unidad)</li>
+<li><a href="https://javalin.io/documentation">Documentación de Javalin</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/package-summary.html">API de Java: <code>java.sql</code></a> y <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/package-summary.html"><code>java.net.http</code></a></li>
+<li><a href="https://www.sqlite.org/lang_upsert.html">SQLite: UPSERT (<code>ON CONFLICT</code>)</a> y <a href="https://www.sqlite.org/lang_returning.html"><code>RETURNING</code></a></li>
+<li><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status">MDN: Códigos de estado de respuesta HTTP</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

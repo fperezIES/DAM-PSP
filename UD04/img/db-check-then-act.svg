@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Check-then-act in a database. Left, check then insert: request A checks with SELECT that the phone 600 111 222 is free; request B checks it too and it is still free; A inserts its contact and gets 201; B inserts its contact and also gets 201; the table ends with two contacts with the same phone. Right, a UNIQUE index on the phone and one atomic INSERT with ON CONFLICT DO NOTHING: A inserts one row and gets 201; B inserts no row and gets 409 Conflict; the table has only one contact with that phone.">
+<defs>
+  <g id="dcA"><rect x="0" y="0" width="34" height="22" rx="11" fill="#fb8c00"/><text x="17" y="15" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text></g>
+  <g id="dcB"><rect x="0" y="0" width="34" height="22" rx="11" fill="#fb8c00"/><text x="17" y="15" font-size="12" font-weight="bold" text-anchor="middle" fill="#ffffff">B</text></g>
+  <g id="dcOk"><rect x="0" y="0" width="44" height="22" rx="11" fill="#e8f5e9" stroke="#43a047"/></g>
+  <g id="dcBad"><rect x="0" y="0" width="44" height="22" rx="11" fill="#ffcdd2" stroke="#e53935"/></g>
+  <g id="dcCyl">
+    <path d="M 0 8 a 18 7 0 0 0 36 0 a 18 7 0 0 0 -36 0 v 26 a 18 7 0 0 0 36 0 v -26" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="400" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Two requests create a contact with the same phone at the same time</text>
+
+<!-- ===== Left: check then act ===== -->
+<rect x="20" y="48" width="420" height="335" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 20 58 Q 20 48 30 48 L 430 48 Q 440 48 440 58 L 440 76 L 20 76 Z" fill="#455a64"/>
+<text x="32" y="67" font-size="13" font-weight="bold" fill="#ffffff">Check in Java, then INSERT</text>
+<g font-size="12" fill="#263238">
+  <text x="36" y="104">1</text><use href="#dcA" x="50" y="89"/>
+  <text x="96" y="104" font-family="Consolas, Menlo, monospace">SELECT ... phone = ?</text>
+  <text x="330" y="104" fill="#2e7d32">free</text>
+  <text x="36" y="139">2</text><use href="#dcB" x="50" y="124"/>
+  <text x="96" y="139" font-family="Consolas, Menlo, monospace">SELECT ... phone = ?</text>
+  <text x="330" y="139" fill="#2e7d32">still free</text>
+  <text x="36" y="174">3</text><use href="#dcA" x="50" y="159"/>
+  <text x="96" y="174" font-family="Consolas, Menlo, monospace">INSERT Ana</text>
+  <use href="#dcOk" x="330" y="160"/><text x="352" y="175" font-weight="bold" text-anchor="middle" fill="#2e7d32">201</text>
+  <text x="36" y="209">4</text><use href="#dcB" x="50" y="194"/>
+  <text x="96" y="209" font-family="Consolas, Menlo, monospace">INSERT Ben</text>
+  <use href="#dcOk" x="330" y="195"/><text x="352" y="210" font-weight="bold" text-anchor="middle" fill="#2e7d32">201</text>
+</g>
+<!-- table -->
+<use href="#dcCyl" x="40" y="250"/>
+<rect x="96" y="240" width="320" height="26" fill="#455a64"/>
+<g font-size="12" font-weight="bold" fill="#ffffff"><text x="106" y="258">id</text><text x="146" y="258">name</text><text x="240" y="258">phone</text></g>
+<rect x="96" y="266" width="320" height="26" fill="#ffcdd2" stroke="#e53935"/>
+<rect x="96" y="292" width="320" height="26" fill="#ffcdd2" stroke="#e53935"/>
+<g font-size="12" fill="#263238" font-family="Consolas, Menlo, monospace">
+  <text x="106" y="284">7</text><text x="146" y="284">Ana</text><text x="240" y="284">600 111 222</text>
+  <text x="106" y="310">8</text><text x="146" y="310">Ben</text><text x="240" y="310">600 111 222</text>
+</g>
+<text x="230" y="350" font-size="14" font-weight="bold" text-anchor="middle" fill="#e53935">The phone is duplicated</text>
+<text x="230" y="370" font-size="12" text-anchor="middle" fill="#546e7a">B checked before A inserted</text>
+
+<!-- ===== Right: unique index ===== -->
+<rect x="460" y="48" width="420" height="335" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+<path d="M 460 58 Q 460 48 470 48 L 870 48 Q 880 48 880 58 L 880 76 L 460 76 Z" fill="#455a64"/>
+<text x="472" y="67" font-size="13" font-weight="bold" fill="#ffffff">UNIQUE index: one atomic INSERT</text>
+<rect x="476" y="88" width="388" height="40" rx="6" fill="#ffffff" stroke="#90a4ae"/>
+<text x="486" y="104" font-size="11" fill="#263238" font-family="Consolas, Menlo, monospace">INSERT ... ON CONFLICT (phone) DO NOTHING</text>
+<text x="486" y="120" font-size="11" fill="#263238" font-family="Consolas, Menlo, monospace">RETURNING id</text>
+<g font-size="12" fill="#263238">
+  <text x="476" y="164">1</text><use href="#dcA" x="490" y="149"/>
+  <text x="536" y="164">INSERT Ana: 1 row</text>
+  <use href="#dcOk" x="770" y="150"/><text x="792" y="165" font-weight="bold" text-anchor="middle" fill="#2e7d32">201</text>
+  <text x="476" y="199">2</text><use href="#dcB" x="490" y="184"/>
+  <text x="536" y="199">INSERT Ben: no row</text>
+  <use href="#dcBad" x="770" y="185"/><text x="792" y="200" font-weight="bold" text-anchor="middle" fill="#c62828">409</text>
+  <text x="820" y="200" fill="#546e7a">Conflict</text>
+</g>
+<use href="#dcCyl" x="480" y="250"/>
+<rect x="536" y="240" width="320" height="26" fill="#455a64"/>
+<g font-size="12" font-weight="bold" fill="#ffffff"><text x="546" y="258">id</text><text x="586" y="258">name</text><text x="680" y="258">phone (UNIQUE)</text></g>
+<rect x="536" y="266" width="320" height="26" fill="#e8f5e9" stroke="#43a047"/>
+<g font-size="12" fill="#263238" font-family="Consolas, Menlo, monospace">
+  <text x="546" y="284">7</text><text x="586" y="284">Ana</text><text x="680" y="284">600 111 222</text>
+</g>
+<text x="670" y="350" font-size="14" font-weight="bold" text-anchor="middle" fill="#2e7d32">One contact per phone</text>
+<text x="670" y="370" font-size="12" text-anchor="middle" fill="#546e7a">the database checks and inserts in one step</text>
+</svg>

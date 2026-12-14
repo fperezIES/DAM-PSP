@@ -1,0 +1,1616 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fperezies.github.io/DAM-PSP/es/UD04/Assignments/4.T2.secure.booking.service.html">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../UD04/Assignments/4.T2.secure.booking.service.html" hreflang="en">
+        
+          <link rel="alternate" href="4.T2.secure.booking.service.html" hreflang="es">
+        
+      
+      
+      <link rel="icon" href="../../../img/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>⁠Tarea 4.T2: Proteger el servicio de reservas - Programación de Servicios y Procesos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#assignment-4t2-securing-the-booking-service" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Programación de Servicios y Procesos" class="md-header__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación de Servicios y Procesos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ⁠Tarea 4.T2: Proteger el servicio de reservas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Dark Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="light-blue"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleccionar idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../UD04/Assignments/4.T2.secure.booking.service.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="4.T2.secure.booking.service.html" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Programación de Servicios y Procesos" class="md-nav__button md-logo" aria-label="Programación de Servicios y Procesos" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    Programación de Servicios y Procesos
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAM - Service and Process Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD01. Java avanzado
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD01. Java avanzado
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/1.Initial.IDE.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Configuración inicial: preparar tu entorno de desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/2.Functional.Programming.Lambdas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Programación funcional en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/3.Streams.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Gestionar colecciones con Streams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD01/4.JavaFX/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.JavaFX
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.JavaFX
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/1.JavaFX.introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Primeros pasos con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/2.JavaFx.development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Desarrollo de aplicaciones con JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD01/4.JavaFX/3.JavaFx.advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Construir aplicaciones JavaFX complejas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD02/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD02. Procesos e hilos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD02. Procesos e hilos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/1.introduction.to.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Introducción a la programación concurrente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/2.process.management.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Gestión de procesos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/3.threads.in.java.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Hilos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/4.thread.synchronization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sincronización de hilos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/5.modern.concurrency.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Concurrencia moderna en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/6.concurrency.javafx.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Concurrencia en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD02/javafx.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 2 (3/3): Hilos en JavaFX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../UD03/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD03. Sockets
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UD03. Sockets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/0.tools.setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠0. Herramientas para las unidades 3 y 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/1.network.communication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠1. Comunicación en red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/2.tcp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠2. Sockets TCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/3.multithreaded.servers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠3. Servidores multihilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/4.udp.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠4. Sockets UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/5.cryptography.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠5. Criptografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/6.secure.sockets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ⁠6. Sockets seguros con TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/security.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (2/2): Criptografía y TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UD03/sockets.slides.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentaciones de la unidad 3 (1/2): Sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="assignment-4t2-securing-the-booking-service">⁠Tarea 4.T2: Proteger el servicio de reservas<a class="headerlink" href="#assignment-4t2-securing-the-booking-service" title="Permanent link">&para;</a></h1>
+<p>El servicio de reservas de la <a href="4.T1.room.booking.service.html">tarea 4.T1</a> funciona, pero cualquiera puede usarlo: cualquiera puede reservar un aula en nombre de otro profesor, o cancelar las reservas de otros, con un simple <code>curl</code>. Antes de que el instituto lo use, el servicio necesita usuarios, contraseñas, permisos y protección para sus datos.</p>
+<p>En esta tarea añadirás a tu servicio <strong>autenticación</strong> (usuarios con contraseñas y tokens), <strong>autorización</strong> (roles y reglas sobre quién puede hacer qué) y <strong>cifrado de los datos guardados</strong>. Al final, una copia robada de la base de datos no revelará ninguna contraseña ni ninguna nota privada.</p>
+<p>Esta tarea se basa en los apuntes <a href="../5.secure.services.html">5. Servicios seguros</a>.</p>
+<p><img alt="El servicio de reservas seguro: el cliente inicia sesión con POST /login y recibe un token; en las peticiones siguientes envía Authorization: Bearer y el token; el gestor de acceso responde 401 sin un token válido y 403 si el rol no está permitido; los manejadores toman el propietario del token y protegen las notas privadas; FieldCipher cifra las notas con la clave BOOKING_KEY antes de guardarlas en bookings.db, donde las contraseñas son solo hashes PBKDF2" src="../../../UD04/img/secure-booking.svg" /></p>
+<h2 id="1-learning-goals">⁠1. Objetivos de aprendizaje<a class="headerlink" href="#1-learning-goals" title="Permanent link">&para;</a></h2>
+<p>Cuando termines esta tarea serás capaz de:</p>
+<ul>
+<li>Guardar contraseñas de forma segura, con una función hash lenta y una sal aleatoria.</li>
+<li>Autenticar a los clientes de un servicio con un inicio de sesión y tokens que caducan y se pueden revocar.</li>
+<li>Definir una política de acceso con roles y comprobarla en cada petición: <code>401</code> y <code>403</code>.</li>
+<li>Comprobar el propietario de cada objeto, y tomar la identidad del usuario del token, nunca de los datos del cliente.</li>
+<li>Cifrar los datos sensibles antes de guardarlos, con la clave fuera del código y de la base de datos.</li>
+<li>Aplicar la programación segura: validación, errores genéricos, sin contraseñas por defecto, sin secretos en las respuestas.</li>
+</ul>
+<h2 id="2-starting-point">⁠2. Punto de partida<a class="headerlink" href="#2-starting-point" title="Permanent link">&para;</a></h2>
+<p>Continúa con tu proyecto de la <strong>4.T1</strong> (los niveles 1 a 3 tienen que funcionar). Si no pudiste terminarlo, pide a tu profesor la solución de la 4.T1 y parte de ella. Ejecuta las órdenes de Maven como en la 4.T1.</p>
+<p>Descarga estos tres ficheros y añádelos a <code>src/main/java/psp/booking</code>:</p>
+<ul>
+<li><a href="../../../UD04/Assignments/assets/secure-booking/Secrets.java"><code>Secrets.java</code></a>: lee un secreto (una clave, una contraseña) de una variable de entorno o, si no está definida, de una propiedad del sistema con el mismo nombre.</li>
+<li><a href="../../../UD04/Assignments/assets/secure-booking/NewKey.java"><code>NewKey.java</code></a>: escribe una clave AES-256 aleatoria nueva.</li>
+<li><a href="../../../UD04/Assignments/assets/secure-booking/SecurityCheck.java"><code>SecurityCheck.java</code></a>: comprueba la seguridad de tu servicio en marcha y lee el fichero de la base de datos como lo haría un atacante que lo hubiera robado.</li>
+</ul>
+<p><code>ApiCheck</code> y <code>LoadTest</code> de la 4.T1 dejarán de funcionar, porque el servicio exigirá tokens. Puedes borrarlos. <code>UptimeMonitor</code> sigue funcionando: <code>/health</code> sigue siendo pública.</p>
+<div class="admonition warning">
+<p class="admonition-title">Empieza con una base de datos nueva</p>
+<p>Las tablas cambian en esta tarea. Para el servicio y borra <code>bookings.db</code>, <code>bookings.db-wal</code> y <code>bookings.db-shm</code> cada vez que cambies <code>schema.sql</code>.</p>
+</div>
+<h3 id="21-secrets">⁠2.1. Secretos<a class="headerlink" href="#21-secrets" title="Permanent link">&para;</a></h3>
+<p>El servicio necesita dos secretos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Secreto</th>
+<th style="text-align: left;">Qué es</th>
+<th style="text-align: left;">Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>BOOKING_KEY</code></td>
+<td style="text-align: left;">La clave AES-256 de las notas privadas, en Base64. Crea una con <code>NewKey</code></td>
+<td style="text-align: left;">Siempre</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ADMIN_PASSWORD</code></td>
+<td style="text-align: left;">La contraseña del primer administrador, <code>admin</code> (al menos 15 caracteres)</td>
+<td style="text-align: left;">Cuando la base de datos no tiene ningún administrador. <code>SecurityCheck</code> también la necesita</td>
+</tr>
+</tbody>
+</table>
+<p>Crea tu clave una vez y guárdala: si la pierdes, no podrás leer las notas que hayas guardado con ella.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">IntelliJ IDEA</label><label for="__tabbed_1_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Ejecuta <code>NewKey</code> y copia la clave que escribe:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.booking.NewKey
+</span></code></pre></div>
+<p>En <strong>Execute Maven Goal</strong>, una opción <code>-D</code> en la línea de órdenes se convierte en una propiedad del sistema del programa (Maven y el programa comparten la JVM):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mvn compile exec:java -DBOOKING_KEY=VNDwouujt11bMpn9DIkyBSZqAzo8SWD+vD9kOwcIdcU= -DADMIN_PASSWORD=my-admin-password-2026
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>mvn -q compile exec:java -Dexec.mainClass=psp.booking.SecurityCheck -DADMIN_PASSWORD=my-admin-password-2026
+</span></code></pre></div>
+<p>Para no escribirlas cada vez, crea una configuración de ejecución de Maven y ponlas en <strong>Runner → Environment variables</strong>.</p>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">BOOKING_KEY</span><span class="o">=</span><span class="k">$(</span>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.booking.NewKey<span class="k">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ADMIN_PASSWORD</span><span class="o">=</span>my-admin-password-2026
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>./mvnw<span class="w"> </span>compile<span class="w"> </span>exec:java
+</span></code></pre></div>
+<p>En PowerShell: <code>$env:BOOKING_KEY = "VNDwouu..."</code> y <code>$env:ADMIN_PASSWORD = "..."</code>. Las variables solo existen en ese terminal: ejecuta <code>SecurityCheck</code> en otro terminal con las mismas variables.</p>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Los secretos, fuera del repositorio</p>
+<p>No escribas nunca una clave o una contraseña en el código, en el <code>pom.xml</code> o en el README, y no las entregues nunca. Un servicio real las lee de variables de entorno que define el servidor, o de un gestor de secretos (<a href="../5.secure.services.html#56-encrypting-stored-data">apartado 5.6 de los apuntes</a>). Pasarlas con <code>-D</code> es solo una comodidad para el desarrollo: se quedan en el historial de órdenes.</p>
+</div>
+<h2 id="3-tasks">⁠3. Tareas<a class="headerlink" href="#3-tasks" title="Permanent link">&para;</a></h2>
+<h3 id="31-level-1-users-and-passwords">⁠3.1. Nivel 1: Usuarios y contraseñas<a class="headerlink" href="#31-level-1-users-and-passwords" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong><code>PasswordHasher</code></strong> (TODO 1.1). Escribe la clase del <a href="../5.secure.services.html#53-storing-passwords">apartado 5.3</a>: <code>hash(char[])</code> y <code>verify(char[], String)</code>, con PBKDF2-HMAC-SHA256, 600 000 iteraciones y una sal aleatoria de 16 bytes para cada contraseña, guardada como <code>pbkdf2-sha256$iteraciones$sal$hash</code>.</p>
+</li>
+<li>
+<p><strong>La tabla <code>users</code></strong> (TODO 1.2). En <code>schema.sql</code>:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">id</span><span class="w">            </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTOINCREMENT</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">username</span><span class="w">      </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">UNIQUE</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">full_name</span><span class="w">     </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="n">password_hash</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="k">role</span><span class="w">          </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="k">role</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'USER'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ADMIN'</span><span class="p">))</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">);</span>
+</span></code></pre></div>
+<p>Añade la tabla <strong>antes</strong> de <code>bookings</code>, y cambia la columna <code>booked_by</code> de <code>bookings</code> para que haga referencia a los usuarios: <code>booked_by TEXT NOT NULL REFERENCES users(username)</code>.</p>
+</li>
+<li>
+<p><strong><code>Role</code> y <code>UserRepository</code></strong> (TODO 1.3). <code>Role</code> es el enum del <a href="../5.secure.services.html#55-roles-and-access-policies">apartado 5.5</a>, con <code>ANYONE</code>, <code>USER</code> y <code>ADMIN</code>. <code>UserRepository</code> tiene <code>findByUsername()</code>, <code>findAll()</code>, <code>hasAdmin()</code> y <code>create(username, fullName, char[] password, role)</code>, que guarda el hash y devuelve vacío si el nombre de usuario ya existe (<code>ON CONFLICT (username) DO NOTHING RETURNING id</code>). Usa dos records: uno con todo lo que se guarda y otro para la API <strong>sin</strong> el hash:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">StoredUser</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">username</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">fullName</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">passwordHash</span><span class="p">,</span><span class="w"> </span><span class="n">Role</span><span class="w"> </span><span class="n">role</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">UserView</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">username</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">fullName</span><span class="p">,</span><span class="w"> </span><span class="n">Role</span><span class="w"> </span><span class="n">role</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+</li>
+<li>
+<p><strong><code>UserController</code></strong> (TODO 1.4). <code>POST /users</code> crea un usuario con el cuerpo <code>{"username": "ana", "fullName": "Ana García", "password": "...", "role": "USER"}</code> y responde <code>201</code> con el <code>UserView</code>. Valida: nombre de usuario de 3 a 20 letras minúsculas, cifras o <code>_</code>, que empiece por una letra; <code>fullName</code> obligatorio, con como mucho 60 caracteres; contraseña de 15 a 128 caracteres (el mínimo que recomienda el <a href="../5.secure.services.html#53-storing-passwords">apartado 5.3</a> cuando la contraseña es el único factor); rol <code>USER</code> o <code>ADMIN</code>. Un nombre de usuario que ya existe es un <code>409</code>. <code>GET /users</code> lista los usuarios.</p>
+</li>
+<li>
+<p><strong>El primer administrador</strong> (TODO 1.5). En <code>BookingApp.main()</code>, si no hay ningún administrador, crea el usuario <code>admin</code> con la contraseña del secreto <code>ADMIN_PASSWORD</code> (usa <code>Secrets.require()</code>). Si no está definido, el servicio no debe arrancar. <strong>Nunca</strong> una contraseña por defecto como <code>admin/admin</code>.</p>
+</li>
+</ol>
+<h3 id="32-level-2-login-and-tokens">⁠3.2. Nivel 2: Inicio de sesión y tokens<a class="headerlink" href="#32-level-2-login-and-tokens" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong><code>TokenService</code></strong> (TODO 2.1). La clase del <a href="../5.secure.services.html#54-tokens">apartado 5.4</a>: <code>create(username, role)</code> devuelve un token de 32 bytes aleatorios (<code>SecureRandom</code>) en Base64 seguro para URL, que caduca a las 8 horas; <code>find(token)</code> devuelve la sesión si el token existe y no ha caducado; <code>revoke(token)</code> lo borra.</p>
+</li>
+<li>
+<p><strong><code>AuthController</code></strong> (TODO 2.2):</p>
+<ul>
+<li><code>POST /login</code> con <code>{"username": "...", "password": "..."}</code> responde <code>200</code> con <code>{"token": "...", "username": "ana", "role": "USER", "expiresAt": "2026-11-20T18:15:30Z"}</code>.</li>
+<li>Una contraseña incorrecta y un usuario que no existe responden <strong>el mismo</strong> <code>401</code> con el mismo mensaje. Comprueba la contraseña contra un hash falso cuando el usuario no existe, para que los dos casos tarden lo mismo.</li>
+<li>Borra la contraseña de la memoria cuando la hayas comprobado (<code>Arrays.fill(password, '\0')</code>).</li>
+<li><code>POST /logout</code> revoca el token de la petición y responde <code>204</code>.</li>
+<li><code>GET /me</code> devuelve el <code>UserView</code> del usuario del token (en <code>UserController</code>).</li>
+</ul>
+</li>
+</ol>
+<h3 id="33-level-3-roles-and-access-policies">⁠3.3. Nivel 3: Roles y políticas de acceso<a class="headerlink" href="#33-level-3-roles-and-access-policies" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>El gestor de acceso</strong> (TODO 3.1). Un manejador <code>beforeMatched</code> que compruebe cada petición, como en el <a href="../5.secure.services.html#55-roles-and-access-policies">apartado 5.5</a>: las rutas públicas pasan; las demás necesitan la cabecera <code>Authorization: Bearer &lt;token&gt;</code> con un token válido (<code>401</code> con la cabecera <code>WWW-Authenticate: Bearer</code> si no) y un rol permitido en la ruta (<code>403</code> si no). Un <code>ADMIN</code> puede usar las rutas de <code>USER</code>. Una ruta sin roles no es accesible. Guarda la sesión en un atributo del <code>Context</code> para los manejadores. Después da a cada ruta sus roles:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Rutas</th>
+<th style="text-align: left;">Roles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET /health</code>, <code>POST /login</code>, <code>GET /rooms</code>, <code>GET /rooms/{id}</code></td>
+<td style="text-align: left;"><code>ANYONE</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /logout</code>, <code>GET /me</code>, todas las rutas de <code>/bookings</code></td>
+<td style="text-align: left;"><code>USER</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /users</code>, <code>POST /users</code>, <code>GET /status</code></td>
+<td style="text-align: left;"><code>ADMIN</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>El propietario de una reserva</strong> (TODO 3.2). Quita <code>bookedBy</code> de <code>BookingRequest</code>: el propietario de una reserva nueva es el usuario del token, nunca un campo del cuerpo. Añade un campo opcional <code>notes</code> (notas privadas, como mucho 500 caracteres) a <code>BookingRequest</code> y a <code>Booking</code>, y una columna <code>notes TEXT</code> a la tabla <code>bookings</code>.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">BookingRequest</span><span class="p">(</span><span class="n">Long</span><span class="w"> </span><span class="n">roomId</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">date</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">purpose</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">notes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Las reglas de las reservas</strong> (TODO 3.3):</p>
+<ul>
+<li>Todos los usuarios pueden ver todas las reservas (para saber qué aulas están libres), pero las <code>notes</code> de una reserva solo se muestran a su propietario y a los administradores. Para los demás, <code>notes</code> es <code>null</code>.</li>
+<li>Solo el propietario y los administradores pueden cancelar una reserva. Los demás reciben <code>403</code> (aquí lo correcto es <code>403</code>, y no <code>404</code>: la reserva no es secreta, todo el mundo puede verla en la lista).</li>
+</ul>
+</li>
+</ol>
+<p><strong>Comprobación:</strong> <code>SecurityCheck</code> crea dos usuarios (con nombres aleatorios), inicia sesión con ellos y prueba lo que cada uno puede y no puede hacer. Tienen que pasar todas las comprobaciones de los niveles 1, 2 y 3, salvo las que leen las notas en la base de datos (nivel 4).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">IntelliJ IDEA</label><label for="__tabbed_2_2">Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>mvn -q compile exec:java -Dexec.mainClass=psp.booking.SecurityCheck -DADMIN_PASSWORD=my-admin-password-2026
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./mvnw<span class="w"> </span>-q<span class="w"> </span>compile<span class="w"> </span>exec:java<span class="w"> </span>-Dexec.mainClass<span class="o">=</span>psp.booking.SecurityCheck
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>== Level 1: users and passwords
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  PASS POST /users without token -&gt; 401
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  PASS POST /login of admin -&gt; 200 with a token
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  ...
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  PASS the same password gives different hashes (salt)
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>== Level 2: login and tokens
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>  PASS wrong password -&gt; 401
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>  PASS unknown user -&gt; 401 with the same message
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>  ...
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>== Level 3: roles and access policies
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>  ...
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>  PASS another USER cancels it -&gt; 403
+</span></code></pre></div>
+<p>Prueba también con <code>curl</code>, como lo haría un atacante: inicia sesión, usa el token, intenta cancelar la reserva de otro usuario, intenta <code>GET /users</code> con el token de un profesor.</p>
+<h3 id="34-level-4-encrypted-notes">⁠3.4. Nivel 4: Notas cifradas<a class="headerlink" href="#34-level-4-encrypted-notes" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong><code>FieldCipher</code></strong> (TODO 4.1). La clase del <a href="../5.secure.services.html#56-encrypting-stored-data">apartado 5.6</a>: AES-256-GCM, un IV aleatorio de 12 bytes para cada valor, un contexto como AAD, y Base64 de IV + texto cifrado + etiqueta. Añade un método <code>fromSecret(String name)</code> que lea la clave con <code>Secrets.require()</code>.</p>
+</li>
+<li>
+<p><strong>Cifra las notas</strong> (TODO 4.2). <code>BookingRepository</code> recibe un <code>FieldCipher</code> en su constructor. Cifra las notas justo antes del <code>INSERT</code> y las descifra justo después del <code>SELECT</code>, con el propietario de la reserva como contexto. Una reserva sin notas guarda <code>NULL</code>. El resto del servicio solo ve texto normal. En <code>main()</code>, crea el cifrador con <code>FieldCipher.fromSecret("BOOKING_KEY")</code>: sin la clave, el servicio no debe arrancar.</p>
+</li>
+</ol>
+<p><strong>Comprobación:</strong> pasan todas las comprobaciones de <code>SecurityCheck</code>. Mira la base de datos como un atacante:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sqlite3<span class="w"> </span>bookings.db<span class="w"> </span><span class="s2">"SELECT username, password_hash, role FROM users"</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>sqlite3<span class="w"> </span>bookings.db<span class="w"> </span><span class="s2">"SELECT id, booked_by, purpose, notes FROM bookings"</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>admin|pbkdf2-sha256$600000$yz0F/708Q...|ADMIN
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>...
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>1|ana_cfc8|Exam|jovWY6Xhs7RdjP05BZEP4WZEmqOmiPHup4/gkp0OysOxgEVL3HgCYldp1qyTZ0M=
+</span></code></pre></div>
+<p>Después arranca el servicio con <strong>otra</strong> clave y pide esa reserva: ¿qué pasa? ¿Por qué?</p>
+<h3 id="35-level-5-optional-more-protections">⁠3.5. Nivel 5 (opcional): Más protecciones<a class="headerlink" href="#35-level-5-optional-more-protections" title="Permanent link">&para;</a></h3>
+<p>Elige una o más:</p>
+<ol>
+<li><strong>HTTPS.</strong> Añade el plugin <code>javalin-ssl</code> (<a href="../5.secure.services.html#57-https-for-the-service">apartado 5.7</a>) y usa el almacén de claves de la tarea 3.T2 o de <code>mkcert</code>: HTTPS en el puerto 8443, y el puerto 8080 redirige a él. Lee la ruta y la contraseña del almacén de claves de los secretos <code>KEYSTORE</code> y <code>KEYSTORE_PASSWORD</code>. Muéstralo con <code>curl -v</code>.</li>
+<li><strong>Limitación de peticiones en el inicio de sesión.</strong> Como mucho 10 intentos por minuto desde cada dirección IP (<code>RateLimitPlugin</code>, <a href="../4.concurrency.availability.html#44-protecting-the-service-limits-and-timeouts">apartado 4.4</a>). Muestra el <code>429</code> con un bucle de <code>curl</code>. <code>SecurityCheck</code> inicia sesión 7 veces: espera un minuto entre dos ejecuciones.</li>
+<li><strong>El cliente con inicio de sesión.</strong> Añade la orden <code>login username</code> a <code>BookingClient</code>: pide la contraseña con <code>System.console().readPassword()</code> (no se muestra en la pantalla) y escribe el token, que las demás órdenes envían en la cabecera <code>Authorization</code> (léelo del secreto <code>BOOKING_TOKEN</code>).</li>
+<li><strong>Cambiar tu contraseña.</strong> <code>PUT /me/password</code> con <code>{"oldPassword": "...", "newPassword": "..."}</code>: comprueba la antigua, guarda el hash de la nueva y revoca todos los tokens de ese usuario.</li>
+</ol>
+<h2 id="4-experiments">⁠4. Experimentos<a class="headerlink" href="#4-experiments" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Lo que ve el atacante.</strong> Guarda la salida de las dos órdenes <code>sqlite3</code> del nivel 4 (o una captura de pantalla de las tablas).</li>
+<li><strong>Velocidad del hash.</strong> Mide cuánto tarda <code>PasswordHasher.hash()</code> en tu ordenador (la media de 10 llamadas), y cuánto tarda un inicio de sesión en el registro de accesos. Calcula cuánto tardaría un atacante con tu ordenador en probar los 10 millones de contraseñas más habituales contra un usuario (<a href="../5.secure.services.html#53-storing-passwords">ejercicio 2 del fichero 5</a>).</li>
+<li><strong>Ataques con <code>curl</code>.</strong> Prueba estos ataques y guarda las órdenes y las respuestas:<ul>
+<li>Reservar en nombre de otro usuario (envía <code>"bookedBy"</code> en el cuerpo).</li>
+<li>Cancelar la reserva de otro usuario.</li>
+<li>Usar un token inventado, y un token después del cierre de sesión.</li>
+<li>Iniciar sesión con el nombre de usuario <code>admin' --</code> y cualquier contraseña.</li>
+<li>Crear un administrador con el token de un profesor.</li>
+</ul>
+</li>
+<li><strong>Otra clave.</strong> Arranca el servicio con otra <code>BOOKING_KEY</code> y pide una reserva con notas. Guarda la respuesta y el error del registro del servicio.</li>
+</ol>
+<h2 id="5-documentation">⁠5. Documentación<a class="headerlink" href="#5-documentation" title="Permanent link">&para;</a></h2>
+<p>Añade un apartado <strong>4.T2</strong> al <code>README.md</code> de tu proyecto con:</p>
+<ol>
+<li>La salida completa de <code>SecurityCheck</code>.</li>
+<li>Los resultados de los experimentos.</li>
+<li>Una tabla con las rutas, los roles que pueden usarlas y el código de estado en cada uno de los demás casos (como en el <a href="../5.secure.services.html#55-roles-and-access-policies">ejercicio 3 del fichero 5</a>).</li>
+<li>Respuestas breves a estas preguntas:<ol>
+<li>¿Por qué la contraseña se guarda como un hash PBKDF2, y no cifrada con AES como las notas? ¿Por qué cada usuario tiene una sal distinta?</li>
+<li>¿Por qué una contraseña incorrecta y un usuario desconocido responden el mismo mensaje? ¿Por qué el inicio de sesión comprueba un hash falso cuando el usuario no existe?</li>
+<li>¿Qué diferencia hay entre <code>401</code> y <code>403</code>? Da un ejemplo de cada uno en tu servicio.</li>
+<li>¿Por qué el propietario de una reserva se toma del token y no del cuerpo? ¿Qué riesgo del OWASP API Security Top 10 evita?</li>
+<li>¿Contra qué protege el cifrado de las notas, y contra qué no protege? ¿Dónde debería estar la clave en un despliegue real?</li>
+<li>Tus tokens se pierden cuando el servicio se reinicia. ¿Es un problema de seguridad o de usabilidad? ¿Qué cambiarías para ejecutar dos copias del servicio detrás de un balanceador de carga?</li>
+</ol>
+</li>
+</ol>
+<h2 id="6-submission-and-evaluation">⁠6. Entrega y evaluación<a class="headerlink" href="#6-submission-and-evaluation" title="Permanent link">&para;</a></h2>
+<p>Entrega un fichero <code>.zip</code> con la carpeta del proyecto, <strong>sin</strong> la carpeta <code>target</code>, sin los ficheros <code>.db</code> y <strong>sin</strong> ninguna clave ni contraseña.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: left;">Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Nivel 1:</strong> hashes PBKDF2 con sal; usuarios sin secretos en las respuestas; validación; primer administrador a partir de un secreto.</td>
+<td style="text-align: left;">20 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 2:</strong> inicio de sesión con tokens aleatorios que caducan; el mismo error para cada fallo; cierre de sesión; <code>/me</code>.</td>
+<td style="text-align: left;">20 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 3:</strong> gestor de acceso con <code>401</code> y <code>403</code>; roles en todas las rutas; propietario tomado del token; notas y cancelaciones solo para el propietario y los administradores.</td>
+<td style="text-align: left;">25 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 4:</strong> notas cifradas con AES-GCM, IV aleatorio y el propietario como AAD; clave a partir de un secreto.</td>
+<td style="text-align: left;">15 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Experimentos y documentación:</strong> README con las salidas, la tabla y las respuestas.</td>
+<td style="text-align: left;">10 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Calidad del código:</strong> nombres claros, sin código repetido, siempre <code>PreparedStatement</code>, sin secretos en el código ni en los registros.</td>
+<td style="text-align: left;">10 %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Nivel 5 opcional</strong></td>
+<td style="text-align: left;">hasta +10 %</td>
+</tr>
+</tbody>
+</table>
+<p>Una entrega con una contraseña, una clave o un token escritos en el código o en el README no puede tener más de un 50 %. Un servicio que guarda las contraseñas en claro no puede tener más de un 50 % en el nivel 1.</p>
+<h2 id="7-references">⁠7. Referencias<a class="headerlink" href="#7-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../5.secure.services.html">5. Servicios seguros</a> (apuntes de la unidad)</li>
+<li><a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/">OWASP API Security Top 10 (2023)</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP: Password Storage Cheat Sheet</a> y <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">Authorization Cheat Sheet</a></li>
+<li><a href="https://javalin.io/documentation#access-management">Documentación de Javalin: Access management</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/SecretKeyFactory.html">API de Java: <code>SecretKeyFactory</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/javax/crypto/Cipher.html"><code>Cipher</code></a> y <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html"><code>SecureRandom</code></a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025-2026 Francisco Pérez
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.tracking", "toc.integrate", "toc.follow", "navigation.indexes", "content.code.annotate", "announce.dismiss", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../../js/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

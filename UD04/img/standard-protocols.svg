@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Map of standard application protocols in five groups. Email: SMTP on port 25 or 587 and IMAP on port 993. Remote access: SSH and SFTP on port 22. Devices: MQTT on port 1883. Web and services: HTTP and HTTPS on ports 80 and 443, WebSocket and gRPC. Names: DNS on port 53. Email, remote access, devices and web work over TCP; HTTP/3 works over QUIC, which works over UDP; DNS works mainly over UDP. All of them work over IP.">
+<defs>
+  <marker id="spArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#546e7a"/></marker>
+  <g id="spCard">
+    <rect x="0" y="0" width="164" height="195" rx="10" fill="#eceff1" stroke="#90a4ae"/>
+    <path d="M 0 10 Q 0 0 10 0 L 154 0 Q 164 0 164 10 L 164 30 L 0 30 Z" fill="#455a64"/>
+  </g>
+  <g id="spChip">
+    <rect x="0" y="0" width="140" height="26" rx="13" fill="#ffffff" stroke="#1e88e5" stroke-width="1.5"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="430" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">Standard application protocols</text>
+
+<!-- ===== Card 1: Email ===== -->
+<use href="#spCard" x="20" y="50"/>
+<text x="32" y="70" font-size="14" font-weight="bold" fill="#ffffff">Email</text>
+<rect x="84" y="94" width="40" height="28" rx="3" fill="#ffffff" stroke="#1e88e5" stroke-width="2"/>
+<path d="M 84 96 L 104 112 L 124 96" fill="none" stroke="#1e88e5" stroke-width="2" stroke-linejoin="round"/>
+<use href="#spChip" x="32" y="148"/>
+<text x="46" y="166" font-size="13" font-weight="bold" fill="#263238">SMTP</text>
+<text x="160" y="166" font-size="12" text-anchor="end" fill="#546e7a" font-family="Consolas, Menlo, monospace">25, 587</text>
+<use href="#spChip" x="32" y="182"/>
+<text x="46" y="200" font-size="13" font-weight="bold" fill="#263238">IMAP</text>
+<text x="160" y="200" font-size="12" text-anchor="end" fill="#546e7a" font-family="Consolas, Menlo, monospace">993</text>
+<text x="102" y="232" font-size="12" text-anchor="middle" fill="#546e7a">send and read mail</text>
+
+<!-- ===== Card 2: Remote access ===== -->
+<use href="#spCard" x="194" y="50"/>
+<text x="206" y="70" font-size="14" font-weight="bold" fill="#ffffff">Remote access</text>
+<rect x="256" y="92" width="40" height="32" rx="4" fill="#263238"/>
+<text x="262" y="113" font-size="13" font-weight="bold" fill="#69f0ae" font-family="Consolas, Menlo, monospace">&gt;_</text>
+<use href="#spChip" x="206" y="148"/>
+<text x="220" y="166" font-size="13" font-weight="bold" fill="#263238">SSH</text>
+<text x="334" y="166" font-size="12" text-anchor="end" fill="#546e7a" font-family="Consolas, Menlo, monospace">22</text>
+<use href="#spChip" x="206" y="182"/>
+<text x="220" y="200" font-size="13" font-weight="bold" fill="#263238">SFTP</text>
+<text x="334" y="200" font-size="12" text-anchor="end" fill="#546e7a" font-family="Consolas, Menlo, monospace">22</text>
+<text x="276" y="232" font-size="12" text-anchor="middle" fill="#546e7a">servers and files</text>
+
+<!-- ===== Card 3: Devices ===== -->
+<use href="#spCard" x="368" y="50"/>
+<text x="380" y="70" font-size="14" font-weight="bold" fill="#ffffff">Devices (IoT)</text>
+<rect x="444" y="88" width="12" height="28" rx="6" fill="#ffffff" stroke="#546e7a" stroke-width="2"/>
+<circle cx="450" cy="122" r="8" fill="#e53935" stroke="#546e7a" stroke-width="2"/>
+<rect x="447" y="100" width="6" height="20" fill="#e53935"/>
+<path d="M 466 100 q 8 8 0 16 M 472 94 q 14 14 0 28" fill="none" stroke="#1e88e5" stroke-width="2" stroke-linecap="round"/>
+<use href="#spChip" x="380" y="148"/>
+<text x="394" y="166" font-size="13" font-weight="bold" fill="#263238">MQTT</text>
+<text x="508" y="166" font-size="12" text-anchor="end" fill="#546e7a" font-family="Consolas, Menlo, monospace">1883</text>
+<text x="450" y="200" font-size="12" text-anchor="middle" fill="#546e7a">small messages</text>
+<text x="450" y="216" font-size="12" text-anchor="middle" fill="#546e7a">from sensors</text>
+
+<!-- ===== Card 4: Web and services ===== -->
+<use href="#spCard" x="542" y="50"/>
+<text x="554" y="70" font-size="14" font-weight="bold" fill="#ffffff">Web and services</text>
+<circle cx="624" cy="106" r="17" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<ellipse cx="624" cy="106" rx="7" ry="17" fill="none" stroke="#1e88e5" stroke-width="1.5"/>
+<line x1="607" y1="106" x2="641" y2="106" stroke="#1e88e5" stroke-width="1.5"/>
+<path d="M 610 97 Q 624 101 638 97 M 610 115 Q 624 111 638 115" fill="none" stroke="#1e88e5" stroke-width="1.5"/>
+<use href="#spChip" x="554" y="136"/>
+<text x="568" y="154" font-size="13" font-weight="bold" fill="#263238">HTTP(S)</text>
+<text x="682" y="154" font-size="12" text-anchor="end" fill="#546e7a" font-family="Consolas, Menlo, monospace">80, 443</text>
+<use href="#spChip" x="554" y="167"/>
+<text x="568" y="185" font-size="13" font-weight="bold" fill="#263238">WebSocket</text>
+<text x="682" y="185" font-size="12" text-anchor="end" fill="#546e7a" font-family="Consolas, Menlo, monospace">443</text>
+<use href="#spChip" x="554" y="198"/>
+<text x="568" y="216" font-size="13" font-weight="bold" fill="#263238">gRPC</text>
+<text x="682" y="216" font-size="12" text-anchor="end" fill="#546e7a" font-family="Consolas, Menlo, monospace">HTTP/2</text>
+<text x="624" y="238" font-size="12" text-anchor="middle" fill="#546e7a">pages and APIs</text>
+
+<!-- ===== Card 5: Names ===== -->
+<use href="#spCard" x="716" y="50"/>
+<text x="728" y="70" font-size="14" font-weight="bold" fill="#ffffff">Names</text>
+<line x1="798" y1="88" x2="798" y2="128" stroke="#546e7a" stroke-width="3" stroke-linecap="round"/>
+<path d="M 776 92 L 812 92 L 820 99 L 812 106 L 776 106 Z" fill="#e8f5e9" stroke="#43a047" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 820 110 L 784 110 L 776 117 L 784 124 L 820 124 Z" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2" stroke-linejoin="round"/>
+<use href="#spChip" x="728" y="148"/>
+<text x="742" y="166" font-size="13" font-weight="bold" fill="#263238">DNS</text>
+<text x="856" y="166" font-size="12" text-anchor="end" fill="#546e7a" font-family="Consolas, Menlo, monospace">53</text>
+<text x="798" y="200" font-size="12" text-anchor="middle" fill="#546e7a" font-family="Consolas, Menlo, monospace">boe.es</text>
+<text x="798" y="216" font-size="12" text-anchor="middle" fill="#546e7a" font-family="Consolas, Menlo, monospace">→ 185.x.x.x</text>
+
+<!-- ===== Arrows to the transport ===== -->
+<g stroke="#546e7a" stroke-width="2" marker-end="url(#spArr)">
+  <line x1="102" y1="247" x2="102" y2="287"/>
+  <line x1="276" y1="247" x2="276" y2="287"/>
+  <line x1="450" y1="247" x2="450" y2="287"/>
+  <line x1="590" y1="247" x2="590" y2="287"/>
+  <line x1="690" y1="247" x2="690" y2="287"/>
+  <line x1="830" y1="247" x2="830" y2="333"/>
+</g>
+<text x="682" y="270" font-size="11" text-anchor="end" fill="#546e7a">HTTP/3</text>
+
+<!-- ===== Transport ===== -->
+<rect x="20" y="290" width="610" height="40" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+<text x="36" y="315" font-size="14" font-weight="bold" fill="#1565c0">TCP</text>
+<text x="74" y="315" font-size="13" fill="#263238">reliable byte stream, with connections</text>
+<rect x="645" y="290" width="115" height="40" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+<text x="660" y="315" font-size="14" font-weight="bold" fill="#2e7d32">QUIC</text>
+<rect x="645" y="336" width="235" height="34" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+<text x="660" y="358" font-size="14" font-weight="bold" fill="#2e7d32">UDP</text>
+<text x="698" y="358" font-size="13" fill="#263238">datagrams</text>
+<rect x="20" y="336" width="610" height="34" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-dasharray="4 3"/>
+<text x="325" y="358" font-size="12" text-anchor="middle" fill="#546e7a">transport layer (Unit 3): the application protocols travel inside it</text>
+
+<!-- ===== IP ===== -->
+<rect x="20" y="380" width="860" height="34" rx="8" fill="#eceff1" stroke="#90a4ae" stroke-width="1.5"/>
+<text x="36" y="402" font-size="14" font-weight="bold" fill="#455a64">IP</text>
+<text x="66" y="402" font-size="13" fill="#263238">addresses and routing between networks</text>
+</svg>

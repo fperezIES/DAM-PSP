@@ -1,0 +1,564 @@
+<!doctype html><html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Presentaciones de la unidad 4 (2/3): Servicios REST, concurrencia y disponibilidad</title>
+<link rel="icon" href="../../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="../../reveal/dist/reveal.css">
+<link rel="stylesheet" href="../../reveal/dist/theme/white.css">
+<link rel="stylesheet" href="../../css/slides.css">
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+    <section data-markdown
+             data-separator="^\n---\n"
+             data-separator-vertical="^\n--\n"
+             data-separator-notes="^Note:"
+             data-charset="utf-8">
+<textarea data-template><!-- .slide: class="title" data-state="title" data-background-gradient="linear-gradient(135deg, #43a047 0%, #1b5e20 100%)" -->
+
+<div class="box-title">
+<div class="unit">Programación de Servicios y Procesos · Unidad 4 · Presentación 2/3</div>
+<h1>Servicios REST, concurrencia y disponibilidad</h1>
+<p class="subtitle">Crea un servicio REST (transferencia de estado representacional) con Javalin y SQLite, haz que funcione bien con muchos clientes y comprueba que sigue funcionando.</p>
+<div class="lo">
+<div><b>Resultado de aprendizaje 4 · Servicios en red (c–h)</b>Librerías, desarrollo y prueba de servicios, clientes simultáneos, disponibilidad, depuración y documentación.</div>
+</div>
+</div>
+
+--
+
+<!-- .slide: class="grande" -->
+
+## Hoja de ruta
+
+<div class="cols">
+<div class="card green">
+<h4><span class="ms">api</span> 3. Servicios REST</h4>
+Javalin: rutas y manejadores, JSON, capas, validación y errores, SQLite, pruebas.
+</div>
+<div class="card orange">
+<h4><span class="ms">groups</span> 4. Clientes concurrentes y disponibilidad</h4>
+Hilos, datos compartidos, la base de datos, límites, salud, métricas, pruebas de carga, parada.
+</div>
+</div>
+
+<div class="callout">La unidad 4 tiene tres presentaciones: <a href="http.slides.html">1 · Clientes HTTP</a>, <a href="services.slides.html">2 · Servicios REST</a> y <a href="security.slides.html">3 · Servicios seguros</a>.</div>
+
+--
+
+<!-- .slide: class="grande" -->
+
+## Cómo usar estas diapositivas
+
+- <kbd>→</kbd> / <kbd>←</kbd> diapositiva siguiente / anterior · <kbd>↓</kbd> / <kbd>↑</kbd> dentro de una sección
+- <kbd>Esc</kbd> vista general de todas · <kbd>F</kbd> pantalla completa · <kbd>Alt</kbd> + clic para hacer zoom
+
+<div class="callout tip">Cada sección es una <b>columna</b> de diapositivas. Pulsa <kbd>Esc</kbd> para ver todas las columnas y saltar a cualquier diapositiva.</div>
+
+<div class="callout">Las diapositivas son un resumen. Los detalles, los ejercicios y sus soluciones están en los <a href="index.html">apuntes de la unidad</a>. El enlace <span class="ms">menu_book</span> de abajo abre la parte de los apuntes que resume cada diapositiva.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="3 · Servicios REST" data-background-gradient="linear-gradient(135deg, #43a047 0%, #1b5e20 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #1b5e20;">3</div>
+<h2>Desarrollo de servicios REST</h2>
+<p class="lead">El otro lado: escribir el servicio.</p>
+<div class="chips"><span>HttpServer del JDK</span><span>Javalin 7</span><span>Rutas</span><span>Context</span><span>JSON</span><span>Capas</span><span>Validación</span><span>Errores</span><span>SQLite</span><span>Pruebas</span></div>
+<a class="notes-link" href="3.rest.services.html" style="color: #1b5e20;"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#31-from-sockets-to-a-library" data-ref-title="3.1 De los sockets a una librería" -->
+
+## 3.1 De los sockets a una librería
+
+<div class="cols">
+<div>
+
+```java
+HttpServer server = HttpServer.create(
+        new InetSocketAddress(7070), 0);
+server.createContext("/hello", ex -> {
+    byte[] body = json.getBytes(UTF_8);
+    ex.getResponseHeaders()
+      .add("Content-Type", "application/json");
+    ex.sendResponseHeaders(200, body.length);
+    try (OutputStream out = ex.getResponseBody()) {
+        out.write(body);
+    }
+});
+```
+
+</div>
+<div>
+
+<div class="card grey"><h4><span class="ms">construction</span> El servidor del JDK</h4>Sin sockets ni análisis del texto... pero rutas, métodos y JSON a mano. Para pruebas y herramientas pequeñas.</div>
+
+<div class="callout"><b>Librería:</b> código al que llamas. <b>Framework:</b> código que llama a <b>tus</b> manejadores.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="3.rest.services.html#32-a-first-service-with-javalin" data-ref-title="3.2 Un primer servicio con Javalin" -->
+
+## 3.2 Un primer servicio con Javalin
+
+```java
+Javalin app = Javalin.create(config -> {
+    config.routes.get("/hello", ctx -> ctx.result("Hello, world"));
+    config.routes.get("/hello/{name}",
+            ctx -> ctx.result("Hello, " + ctx.pathParam("name")));
+});
+app.start(7070);
+```
+
+<div class="callout key">Dependencias: <code>io.javalin:javalin</code> (con Jetty), <code>jackson-databind</code>, <code>slf4j-simple</code>.</div>
+
+<div class="callout warning"><b>Javalin 7:</b> rutas dentro de <code>config.routes</code>. El antiguo <code>app.get(...)</code> de muchos ejemplos no compila.</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="3.rest.services.html#33-routes-and-handlers" data-ref-title="3.3 Rutas y manejadores" -->
+
+## 3.3 Rutas: un método y una ruta por manejador
+
+```java
+var r = config.routes;     // c: el controlador
+r.get("/contacts", c::list);
+r.post("/contacts", c::create);
+r.get("/contacts/{id}", c::get);
+r.put("/contacts/{id}", c::update);
+r.delete("/contacts/{id}", c::delete);
+config.http.prefer405over404 = true;
+```
+
+<div class="callout">Método incorrecto en una ruta que existe: <code>405 Method Not Allowed</code> en lugar de <code>404</code>.</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="3.rest.services.html#33-routes-and-handlers" data-ref-title="3.3 Rutas y manejadores" -->
+
+## El `Context`: lee la petición, escribe la respuesta
+
+| `ctx.` | |
+| :--- | :--- |
+| `pathParamAsClass("id", Long.class)` | `400` si no es un número |
+| `queryParam("name")` | o `null` |
+| `bodyAsClass(NewContact.class)` | JSON → objeto |
+| `status(201)` | por defecto, `200` |
+| `header("Location", url)` | añade una cabecera |
+| `json(object)` | objeto → JSON |
+
+--
+
+<!-- .slide: class="grande" data-ref="3.rest.services.html#34-json-in-and-out" data-ref-title="3.4 JSON de entrada y de salida" -->
+
+## 3.4 JSON de entrada y de salida
+
+```java
+NewContact data = ctx.bodyAsClass(NewContact.class);     // sin id
+Contact contact = repository.create(data);               // con id
+ctx.status(HttpStatus.CREATED)
+        .header("Location", "/contacts/" + contact.id())
+        .json(contact);
+```
+
+```txt
+HTTP/1.1 201 Created
+Location: /contacts/1
+{"id":1,"name":"Ana García","phone":"600 111 222","email":"ana@example.com"}
+```
+
+<div class="callout warning"><b>Asignación masiva:</b> records distintos para lo que recibes y lo que devuelves. El cliente no debe elegir el <code>id</code> ni el <code>role</code>.</div>
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#35-organizing-the-code" data-ref-title="3.5 Organizar el código" -->
+
+## 3.5 Capas: HTTP en el controlador, datos en el repositorio
+
+<div class="vfill">
+<img class="fig grow" src="../../UD04/img/service-layers.svg" alt="Capas del servicio de contactos: Javalin recibe la petición HTTP y llama a un manejador de ContactController, que lee el JSON, lo valida y decide el código de estado; el controlador llama a la interfaz ContactRepository, que tiene dos implementaciones, una con un mapa en memoria y otra con una base de datos SQLite; el controlador nunca sabe cuál usa">
+</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="3.rest.services.html#36-validation-and-errors" data-ref-title="3.6 Validación y errores" -->
+
+## 3.6 No te fíes nunca del cliente
+
+- <span class="ms">rule</span> Valida formato, campos obligatorios, límites, patrones y reglas del negocio
+- <span class="ms">list</span> Informa de **todos** los problemas a la vez
+- <span class="ms">error</span> `throw new NotFoundResponse(...)`, `BadRequestResponse`, `ConflictResponse`
+
+<div class="callout danger">No envíes nunca la <b>traza de la pila</b> al cliente.</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="3.rest.services.html#36-validation-and-errors" data-ref-title="3.6 Validación y errores" -->
+
+## Un formato JSON para todos los errores
+
+```java
+var r = config.routes;
+r.exception(HttpResponseException.class, (e, ctx) -> ctx.status(e.getStatus())
+        .json(new ApiError(e.getStatus(), e.getMessage())));
+r.exception(JacksonException.class, (e, ctx) -> ctx.status(400).json(...));
+r.exception(Exception.class, (e, ctx) -> {
+    e.printStackTrace();           // registro del servidor
+    ctx.status(500).json(new ApiError(500, "Internal server error"));
+});
+```
+
+--
+
+<!-- .slide: data-ref="3.rest.services.html#37-storing-data-with-sqlite" data-ref-title="3.7 Guardar los datos en SQLite" -->
+
+## 3.7 SQLite: una base de datos entera en un fichero
+
+```java
+// URL: jdbc:sqlite:contacts.db (sin servidor)
+String sql = "INSERT INTO contacts (name, phone, email) VALUES (?, ?, ?)"
+        + " RETURNING id";
+try (Connection c = connect();
+     PreparedStatement ps = c.prepareStatement(sql)) {
+    ps.setString(1, data.name());
+    ps.setString(2, data.phone());
+    ps.setString(3, data.email());
+    try (ResultSet rs = ps.executeQuery()) {
+        rs.next();
+        return new Contact(rs.getLong("id"), ...);
+    }
+}
+```
+
+<div class="cols">
+<div class="callout danger">Nunca <code>"... name = '" + name + "'"</code>: inyección SQL. Siempre <code>?</code></div>
+<div class="callout tip">El mismo JDBC (Java Database Connectivity) con PostgreSQL o MySQL.</div>
+</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="3.rest.services.html#38-testing-the-service" data-ref-title="3.8 Probar el servicio" -->
+
+## 3.8 Probar el servicio
+
+<div class="cols c3">
+<div class="card grey"><h4><span class="ms">terminal</span> A mano</h4>Un script con <code>curl</code>: cada operación y cada <b>error</b>.</div>
+<div class="card grey"><h4><span class="ms">web</span> Clientes gráficos</h4>Postman, Bruno, ficheros <code>.http</code> de IntelliJ IDEA.</div>
+<div class="card green"><h4><span class="ms">check_circle</span> Automáticas</h4><code>HttpClient</code> que escribe <code>PASS</code>/<code>FAIL</code> (JUnit en las empresas).</div>
+</div>
+
+<div class="cols">
+<div class="callout">Un navegador es otro cliente: <code>config.staticFiles.add("public", Location.EXTERNAL)</code> y <code>fetch("/contacts")</code>.</div>
+<div class="callout tip">Una página de otro origen necesita <b>CORS</b> (Cross-Origin Resource Sharing). <code>curl</code> y las apps lo ignoran.</div>
+</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="4 · Concurrencia y disponibilidad" data-background-gradient="linear-gradient(135deg, #fb8c00 0%, #e65100 100%)" -->
+
+<div class="box-divider">
+<div class="num" style="color: #e65100;">4</div>
+<h2>Clientes concurrentes y disponibilidad</h2>
+<p class="lead">Correcto con muchos clientes, y siempre en marcha.</p>
+<div class="chips"><span>Hilos virtuales</span><span>Datos compartidos</span><span>UNIQUE</span><span>UPDATE atómico</span><span>SQLite con muchos escritores</span><span>Límites</span><span>/health</span><span>Métricas</span><span>Percentiles</span><span>Parada</span></div>
+<a class="notes-link" href="4.concurrency.availability.html" style="color: #e65100;"><span class="ms">menu_book</span> Abrir los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#41-every-request-in-its-own-thread" data-ref-title="4.1 Cada petición en su propio hilo" -->
+
+## 4.1 Cada petición en su propio hilo
+
+<div class="cols">
+<div>
+
+```java
+Javalin.create(config -> {
+    config.concurrency.useVirtualThreads = true;
+});
+```
+
+<div class="callout">Por defecto: un grupo de hasta <b>250</b> hilos de plataforma.</div>
+
+</div>
+<div>
+
+<div class="bars">
+<div class="bar-row"><span>Grupo, 500</span><div class="bar red" style="width: 60%;">3,1 s</div></div>
+<div class="bar-row"><span>Virtuales, 500</span><div class="bar green" style="width: 27%;">1,4 s</div></div>
+<div class="bar-row"><span>Grupo, 1000</span><div class="bar red" style="width: 100%;">5,1 s</div></div>
+<div class="bar-row"><span>Virtuales, 1000</span><div class="bar green" style="width: 24%;">1,2 s</div></div>
+</div>
+<p class="caption">Peticiones de 1 s a la vez.</p>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#42-shared-data-in-a-service" data-ref-title="4.2 Datos compartidos en un servicio" -->
+
+## 4.2 Datos compartidos en un servicio
+
+<div class="cols">
+<div>
+
+```java
+private static int visits = 0;
+config.routes.get("/visit", ctx -> {
+    visits++;            // leer, sumar, escribir
+});
+```
+
+<div class="callout danger">3 × 1000 peticiones → <b>2829</b> en lugar de 3000.</div>
+
+```java
+static final AtomicLong visits =
+        new AtomicLong();
+visits.incrementAndGet();
+```
+
+</div>
+<div>
+
+- <span class="ms">person_off</span> Manejadores **sin estado**: solo referencias `final`
+- <span class="ms">lock</span> Records: inmutables
+- <span class="ms">exposure_plus_1</span> `AtomicLong`, `LongAdder`, `ConcurrentHashMap` con `merge()`, `compute()`
+- <span class="ms">block</span> Nunca `HashMap`, `ArrayList` o `int` compartidos
+
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#43-the-database-is-shared-too" data-ref-title="4.3 La base de datos también se comparte" -->
+
+## 4.3 La base de datos también se comparte
+
+<div class="vfill">
+<img class="fig grow" src="../../UD04/img/db-check-then-act.svg" alt="Comprobar y actuar en una base de datos: dos hilos de peticiones comprueban a la vez que el teléfono 600 111 222 está libre, los dos ven que lo está y los dos insertan un contacto, así que el teléfono queda repetido; con un índice UNIQUE, la base de datos acepta el primer INSERT y rechaza el segundo, y el servicio responde 201 a un cliente y 409 Conflict al otro">
+</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="4.concurrency.availability.html#counters-an-atomic-update" data-ref-title="4.3 Contadores: un UPDATE atómico" -->
+
+## Cambios atómicos en SQL
+
+<div class="cols">
+<div>
+
+```sql
+-- Una por franja
+CREATE UNIQUE INDEX one_per_slot
+    ON bookings(room_id, date, slot);
+INSERT ... ON CONFLICT DO NOTHING
+    RETURNING id;    -- ninguna fila: 409
+
+-- Contadores: la condición en el WHERE
+UPDATE events SET free_seats = free_seats - 1
+ WHERE id = ? AND free_seats > 0;
+```
+
+</div>
+<div>
+
+<div class="callout danger">SELECT + UPDATE en Java: 300 compradores, 100 plazas → <b>298</b> entradas y aún 25 libres.</div>
+
+<div class="card blue" style="margin-top: 16px;"><h4><span class="ms">database</span> SQLite</h4>Un escritor cada vez:<br><code>PRAGMA busy_timeout = 5000</code><br><code>PRAGMA journal_mode = WAL</code> (registro de escritura anticipada)</div>
+
+<div class="callout tip" style="margin-top: 16px;">Varias sentencias: una <b>transacción</b>.</div>
+
+</div>
+</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="4.concurrency.availability.html#44-protecting-the-service-limits-and-timeouts" data-ref-title="4.4 Proteger el servicio: límites y tiempos de espera" -->
+
+## 4.4 Límites y tiempos de espera
+
+| Problema | Protección |
+| :--- | :--- |
+| Cuerpo enorme | `config.http.maxRequestSize` → `413` |
+| Cliente callado | Tiempo de inactividad de Jetty (30 s) |
+| Miles de peticiones | `RateLimitPlugin` → `429` |
+| Servicio lento al que llamas | Tiempos de espera de `HttpClient` → `503` |
+| Consulta lenta | `setQueryTimeout()` |
+| Un millón de resultados | Páginas: `?page=2&size=50` |
+
+<div class="callout warning">Cada protección con un estado claro (y <code>Retry-After</code>): no una conexión cortada.</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#45-availability-and-health-checks" data-ref-title="4.5 Disponibilidad y comprobaciones de salud" -->
+
+## 4.5 Disponibilidad y comprobaciones de salud
+
+<div class="vfill">
+<img class="fig grow" src="../../UD04/img/availability-health-checks.svg" alt="Un monitor llama a GET /health de dos copias del servicio cada pocos segundos y avisa al equipo cuando una falla; un balanceador de carga envía las peticiones de los clientes solo a las copias que responden 200, así que cuando la copia B responde 503 porque no llega a su base de datos, los clientes siguen trabajando con la copia A">
+<div class="cols c4">
+<div class="card grey"><b>99 %</b><br>3,65 días/año</div>
+<div class="card grey"><b>99,9 %</b><br>8,8 horas/año</div>
+<div class="card green"><b>99,99 %</b><br>52,6 min/año</div>
+<div class="card green"><b>99,999 %</b><br>5,3 min/año</div>
+</div>
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#46-monitoring-logs-and-metrics" data-ref-title="4.6 Monitorización: registros y métricas" -->
+
+## 4.6 Registros y métricas
+
+<div class="vfill">
+<img class="fig grow" src="../../UD04/img/javalin-request-lifecycle.svg" alt="Vida de una petición en Javalin: los manejadores before se ejecutan en todas las peticiones; después el enrutador busca el punto de acceso y se ejecutan los manejadores beforeMatched, donde se comprueban los roles; después el manejador del punto de acceso; si alguno de ellos lanza una excepción, el manejador de excepciones escribe la respuesta de error; los manejadores after se ejecutan al final, y el registrador de peticiones se ejecuta cuando se ha enviado la respuesta, con el tiempo que ha tardado">
+
+```java
+config.routes.before(ctx -> stats.begin());
+config.requestLogger.http((ctx, millis) -> {
+    stats.record(ctx.status().getCode(), millis);       // métricas
+    AccessLog.print(ctx, millis);                       // registro
+});
+```
+
+</div>
+
+--
+
+<!-- .slide: data-ref="4.concurrency.availability.html#47-load-testing" data-ref-title="4.7 Pruebas de carga" -->
+
+## 4.7 Pruebas de carga: mira los percentiles
+
+<div class="vfill">
+<img class="fig grow" src="../../UD04/img/latency-percentiles.svg" alt="Distribución de las latencias de 2000 peticiones: la mayoría tarda entre 2 y 10 milisegundos, y unas pocas tardan más de 150 milisegundos; la mediana p50 es 7,3 ms, p95 es 23,7 ms y p99 es 176,3 ms, mientras que la media, 13 ms, no describe a ningún usuario real">
+<div class="cols">
+<div class="callout"><b>Rendimiento</b> (peticiones/s) y <b>latencia</b> (p50, p95, p99), y los errores.</div>
+<div class="callout tip">Herramientas profesionales: <b>oha</b>, <b>k6</b>, <b>JMeter</b>.</div>
+</div>
+</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="4.concurrency.availability.html#48-stopping-the-service-in-an-orderly-way" data-ref-title="4.8 Parar el servicio de forma ordenada" -->
+
+## 4.8 Parada ordenada: no se corta ninguna petición
+
+<div class="steps">
+<div><b>1</b>No admite peticiones nuevas</div>
+<div><b>2</b>Acaba las que están en curso</div>
+<div><b>3</b>Cierra los recursos</div>
+</div>
+
+```java
+Javalin app = Javalin.create(config -> {
+    config.jetty.modifyServer(server -> server.setStopTimeout(5_000));
+    config.events.serverStopped(() -> System.out.println("Stopped"));
+});
+Runtime.getRuntime().addShutdownHook(new Thread(app::stop));
+```
+
+<div class="callout danger">El tiempo de espera de parada de Jetty es <b>0</b> por defecto: las peticiones en curso se cortan.</div>
+
+--
+
+<!-- .slide: class="grande" data-ref="4.concurrency.availability.html#49-more-than-one-server" data-ref-title="4.9 Más de un servidor" -->
+
+## 4.9 Más de un servidor
+
+<div class="cols c3">
+<div class="card orange"><h4><span class="ms">content_copy</span> Escalado horizontal</h4>Varias copias detrás de un balanceador de carga.</div>
+<div class="card blue"><h4><span class="ms">database</span> Base de datos compartida</h4>PostgreSQL o MySQL, no un mapa ni un fichero local.</div>
+<div class="card green"><h4><span class="ms">token</span> Sin estado</h4>El cliente envía su token en cada petición: cualquier copia puede atenderla.</div>
+</div>
+
+<div class="callout key">Diseña cada servicio para que <b>pudiera</b> ejecutarse en varias copias.</div>
+
+---
+
+<!-- .slide: class="divider" data-state="divider" data-section="Resumen" data-background-gradient="linear-gradient(135deg, #43a047 0%, #1b5e20 100%)" -->
+
+<div class="box-divider">
+<div class="num"><span class="ms" style="font-size: 1em; vertical-align: 0;">flag</span></div>
+<h2>Resumen</h2>
+<p class="lead">Las ideas que te tienes que llevar.</p>
+<a class="notes-link" href="index.html"><span class="ms">menu_book</span> Volver a los apuntes</a>
+</div>
+
+--
+
+<!-- .slide: class="grande" -->
+
+## Ideas clave
+
+<div class="cols c3">
+<div class="card green"><h4><span class="ms">api</span> Javalin</h4>Rutas en <code>config.routes</code>, manejadores con un <code>Context</code>, JSON con Jackson.</div>
+<div class="card green"><h4><span class="ms">layers</span> Capas</h4>Controlador (HTTP) y repositorio (datos), con una interfaz.</div>
+<div class="card green"><h4><span class="ms">error</span> Errores</h4>Valídalo todo, un formato JSON, nunca una traza de la pila.</div>
+<div class="card orange"><h4><span class="ms">bolt</span> Muchos clientes</h4>Hilos virtuales; datos compartidos seguros para hilos, también en la base de datos.</div>
+<div class="card orange"><h4><span class="ms">monitor_heart</span> Disponibilidad</h4><code>/health</code>, registros y métricas, percentiles en las pruebas de carga.</div>
+<div class="card orange"><h4><span class="ms">power_settings_new</span> Parada</h4>Tiempo de espera de parada + gancho de apagado: no se corta ninguna petición.</div>
+</div></textarea>
+    </section>
+  </div>
+  <div class="deck-footer"><span class="deck-section"></span><a class="deck-ref" href="index.html"><span class="ms">menu_book</span> <span class="deck-ref-title">Apuntes de la unidad</span></a></div>
+</div>
+
+<script src="../../reveal/dist/reveal.js"></script>
+<script src="../../reveal/plugin/zoom/zoom.js"></script>
+<script src="../../reveal/plugin/markdown/markdown.js"></script>
+<script src="../../reveal/plugin/highlight/highlight.js"></script>
+<script src="../../reveal/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    center: false,
+    controls: true,
+    controlsTutorial: false,
+    progress: true,
+    hash: true,
+    // Left/right arrows go through every slide, including the vertical ones
+    navigationMode: 'linear',
+    // Esc (or O) opens the overview of all the slides
+    overview: true,
+    slideNumber: 'c/t',
+    showSlideNumber: 'all',
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    plugins: [RevealZoom, RevealMarkdown, RevealHighlight, RevealNotes]
+  });
+
+  // The footer shows the title of the current section (data-section of the first slide of each stack)
+  // and a link to the part of the notes that the slide summarizes (data-ref and data-ref-title of the slide)
+  function updateFooter(event) {
+    const slide = event.currentSlide;
+    const stack = slide.parentElement.closest('section') || slide;
+    const first = stack.querySelector('section[data-section]') || stack;
+    document.querySelector('.deck-section').textContent = first.dataset.section || '';
+    const link = document.querySelector('.deck-ref');
+    link.href = slide.dataset.ref || 'index.html';
+    document.querySelector('.deck-ref-title').textContent = slide.dataset.refTitle || 'Apuntes de la unidad';
+  }
+  Reveal.on('ready', updateFooter);
+  Reveal.on('slidechanged', updateFooter);
+</script>
+</body>
+</html>

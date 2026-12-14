@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Life of a request in Javalin. The before handlers run for every request, for example to count it. Then the router looks for the endpoint: if there is none, the request is a 404. For a matched route, the beforeMatched handlers run, where authentication and roles are checked, and then the endpoint handler does the work. If any of them throws an exception, the exception handler writes the error response. The after handlers run at the end, and the request logger runs when the response has been sent, with the time in milliseconds, for the access log and the metrics.">
+<defs>
+  <marker id="lcArr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#546e7a"/></marker>
+  <marker id="lcArrR" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#e53935"/></marker>
+  <g id="lcThread">
+    <rect x="0" y="0" width="98" height="24" rx="12" fill="#fb8c00"/>
+    <path d="M 10 12 q 3 -6 6 0 t 6 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="900" height="330" rx="10" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="20" y="30" font-size="16" font-weight="bold" fill="#263238">The life of a request in Javalin</text>
+
+<use href="#lcThread" x="20" y="98"/>
+<text x="30" y="115" font-size="12" font-weight="bold" fill="#ffffff" dx="16">request</text>
+<text x="69" y="142" font-size="11" text-anchor="middle" fill="#546e7a">its own thread</text>
+
+<!-- boxes -->
+<g font-size="13" font-weight="bold" text-anchor="middle" fill="#263238" font-family="Consolas, Menlo, monospace">
+  <rect x="140" y="88" width="110" height="44" rx="8" fill="#eceff1" stroke="#90a4ae"/><text x="195" y="115">before</text>
+  <rect x="270" y="88" width="80" height="44" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-dasharray="5 3"/><text x="310" y="115" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="12">router</text>
+  <rect x="370" y="88" width="130" height="44" rx="8" fill="#eceff1" stroke="#90a4ae"/><text x="435" y="115">beforeMatched</text>
+  <rect x="520" y="88" width="110" height="44" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/><text x="575" y="115">endpoint</text>
+  <rect x="650" y="88" width="90" height="44" rx="8" fill="#eceff1" stroke="#90a4ae"/><text x="695" y="115">after</text>
+  <rect x="760" y="88" width="120" height="44" rx="8" fill="#e8f5e9" stroke="#43a047"/><text x="820" y="115" font-size="12">requestLogger</text>
+</g>
+<g stroke="#546e7a" stroke-width="2" marker-end="url(#lcArr)">
+  <line x1="120" y1="110" x2="137" y2="110"/>
+  <line x1="251" y1="110" x2="267" y2="110"/>
+  <line x1="351" y1="110" x2="367" y2="110"/>
+  <line x1="501" y1="110" x2="517" y2="110"/>
+  <line x1="631" y1="110" x2="647" y2="110"/>
+  <line x1="741" y1="110" x2="757" y2="110"/>
+</g>
+
+<!-- captions -->
+<g font-size="11" text-anchor="middle" fill="#546e7a">
+  <text x="195" y="152">every request:</text><text x="195" y="166">count it, start time</text>
+  <text x="435" y="152">matched routes:</text><text x="435" y="166">authentication, roles</text>
+  <text x="575" y="152">the work of</text><text x="575" y="166">the service</text>
+  <text x="695" y="152">common</text><text x="695" y="166">headers</text>
+  <text x="820" y="152">response sent:</text><text x="820" y="166">access log, metrics</text>
+</g>
+<text x="820" y="74" font-size="11" text-anchor="middle" fill="#2e7d32" font-family="Consolas, Menlo, monospace">(ctx, ms) -&gt; ...</text>
+
+<!-- exception path -->
+<rect x="370" y="225" width="260" height="70" rx="10" fill="#ffebee" stroke="#e53935" stroke-width="1.5"/>
+<text x="500" y="250" font-size="13" font-weight="bold" text-anchor="middle" fill="#c62828" font-family="Consolas, Menlo, monospace">exception handler</text>
+<text x="500" y="270" font-size="12" text-anchor="middle" fill="#263238">writes the error response:</text>
+<text x="500" y="286" font-size="12" text-anchor="middle" fill="#263238" font-family="Consolas, Menlo, monospace">400, 401, 403, 404, 409, 500</text>
+<g stroke="#e53935" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#lcArrR)">
+  <path d="M 310 134 L 310 200 L 400 222"/>
+  <path d="M 435 172 L 435 222"/>
+  <path d="M 575 172 L 575 222"/>
+  <path d="M 632 255 L 695 255 L 695 172"/>
+</g>
+<text x="300" y="196" font-size="11" text-anchor="end" fill="#c62828">no route: 404</text>
+<text x="452" y="200" font-size="11" fill="#c62828">throw</text>
+<text x="592" y="200" font-size="11" fill="#c62828">throw</text>
+</svg>
