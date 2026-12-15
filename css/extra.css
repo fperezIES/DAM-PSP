@@ -131,3 +131,13 @@ h1, h2, h3, h4, h5, h6 {
 .md-typeset .tabbed-content {
     padding: 0 0.8rem;
 }
+
+/* Botones de las presentaciones en el index.md de cada unidad */
+.slides-buttons p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.slides-buttons .md-button {
+  margin: 0;
+}
