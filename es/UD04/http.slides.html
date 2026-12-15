@@ -149,14 +149,10 @@ Protocolos estándar, HTTP para servicios, REST, JSON, librerías y herramientas
 
 ## Códigos de estado
 
-<div class="cols">
 <div class="card green"><h4><span class="ms">check_circle</span> 2xx Éxito</h4><code>200 OK</code> · <code>201 Created</code> · <code>204 No Content</code></div>
 <div class="card grey"><h4><span class="ms">alt_route</span> 3xx Redirección</h4><code>301 Moved Permanently</code> · <code>304 Not Modified</code></div>
-</div>
-<div class="cols">
 <div class="card orange"><h4><span class="ms">person_alert</span> 4xx Culpa del cliente</h4><code>400</code> · <code>401</code> · <code>403</code> · <code>404</code> · <code>405</code> · <code>409</code> · <code>429</code><br><span class="muted">Cambia la petición: repetirla no sirve.</span></div>
 <div class="card red"><h4><span class="ms">dns</span> 5xx Culpa del servidor</h4><code>500</code> · <code>502</code> · <code>503</code> · <code>504</code><br><span class="muted">No es culpa tuya: inténtalo más tarde.</span></div>
-</div>
 
 --
 
@@ -190,11 +186,16 @@ Protocolos estándar, HTTP para servicios, REST, JSON, librerías y herramientas
 
 ## Errores: lo dice el código de estado
 
-```json
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
 {"status": 400,
  "message": "Invalid booking",
  "details": ["slot must be between 1 and 6"]}
 ```
+
+<div class="callout">El cliente decide con el código de la <b>línea de estado</b>. El <code>status</code> del cuerpo es solo una copia.</div>
 
 <div class="callout danger">Nunca <code>200</code> con <code>{"ok": false}</code>: usa los códigos de estado.</div>
 

@@ -149,14 +149,10 @@ Standard protocols, HTTP for services, REST, JSON, libraries and tools.
 
 ## Status codes
 
-<div class="cols">
 <div class="card green"><h4><span class="ms">check_circle</span> 2xx Success</h4><code>200 OK</code> · <code>201 Created</code> · <code>204 No Content</code></div>
 <div class="card grey"><h4><span class="ms">alt_route</span> 3xx Redirection</h4><code>301 Moved Permanently</code> · <code>304 Not Modified</code></div>
-</div>
-<div class="cols">
 <div class="card orange"><h4><span class="ms">person_alert</span> 4xx The client's fault</h4><code>400</code> · <code>401</code> · <code>403</code> · <code>404</code> · <code>405</code> · <code>409</code> · <code>429</code><br><span class="muted">Change the request: repeating it is useless.</span></div>
 <div class="card red"><h4><span class="ms">dns</span> 5xx The server's fault</h4><code>500</code> · <code>502</code> · <code>503</code> · <code>504</code><br><span class="muted">Not your fault: try again later.</span></div>
-</div>
 
 --
 
@@ -190,11 +186,16 @@ Standard protocols, HTTP for services, REST, JSON, libraries and tools.
 
 ## Errors: the status code says it
 
-```json
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
 {"status": 400,
  "message": "Invalid booking",
  "details": ["slot must be between 1 and 6"]}
 ```
+
+<div class="callout">The client decides with the code of the <b>status line</b>. The <code>status</code> of the body is only a copy.</div>
 
 <div class="callout danger">Never <code>200</code> with <code>{"ok": false}</code>: use the status codes.</div>
 
