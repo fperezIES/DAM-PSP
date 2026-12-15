@@ -1654,11 +1654,12 @@
 <p>The examples of Unit 3 were single files that you could run with <code>java File.java</code>. From now on, the examples need libraries (Jackson, Javalin, the SQLite driver), so they need a <strong>Maven project</strong>. Download the <a href="assets/ud04-starter.zip">Unit 4 starter project</a>: its <code>pom.xml</code> already has every dependency of the examples and exercises of files 2 to 5.</p>
 <ol>
 <li>Unzip it and, in IntelliJ IDEA, choose <strong>File → Open</strong>, select its <strong><code>pom.xml</code></strong> and choose <strong>Open as Project</strong>. Maven downloads the libraries the first time, so you need Internet access.</li>
-<li>Create each class of the notes in <code>src/main/java</code>, with the name of the title of its code block (<code>WeatherNow.java</code>). The classes of the notes have no package. Two are already there: <code>WeatherNow</code> (this file) and <code>HelloJavalin</code> (file 3).</li>
+<li>Create each class of the notes in <code>src/main/java</code>, with the name of the title of its code block (<code>WeatherNow.java</code>). The classes of the notes have no package. Two are already there: <code>WeatherNow</code> (this file) and <code>HelloJavalin</code> (file 3). The rest are missing on purpose: you learn more if you write them.</li>
 <li>Run a class with the green arrow next to its <code>main()</code>, or with Maven (<a href="../UD01/1.Initial.IDE.setup.html#14-the-build-tool-maven">section 1.4 of Unit 1</a>): <code>mvn compile exec:java -Dexec.mainClass=WeatherNow</code> in <strong>Execute Maven Goal</strong>, or <code>./mvnw compile exec:java -Dexec.mainClass=WeatherNow</code> in a terminal (in PowerShell, <code>.\mvnw.cmd</code> and quotes around the <code>-D</code> option).</li>
 <li>The JavaFX examples of <a href="#28-http-clients-in-javafx">section 2.8</a> run with <code>mvn compile javafx:run -Djavafx.mainClass=WeatherApp</code>.</li>
 </ol>
 <p>When the notes say <em>add this dependency to the <code>pom.xml</code></em>, the starter project already has it: read the block to know what each library is for. This project is only for the notes; each assignment has its own project.</p>
+<p>If you get stuck, or you only want to run an example, the <a href="assets/ud04-examples.zip">Unit 4 examples</a> are the same project with the classes of the notes already written (not the solutions of the exercises). Its <code>README.txt</code> says which section each class belongs to.</p>
 </div>
 <h2 id="21-the-httpclient-api">⁠2.1. The <code>HttpClient</code> API<a class="headerlink" href="#21-the-httpclient-api" title="Permanent link">&para;</a></h2>
 <p>The package <code>java.net.http</code> (Java 11 and later) has three main classes:</p>
