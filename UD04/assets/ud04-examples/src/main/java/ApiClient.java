@@ -38,11 +38,11 @@ public class ApiClient {
         this.baseUrl = baseUrl;
     }
 
-    public <T> T get(String path, Class<T> type) throws IOException, InterruptedException {
+    public <T> T get(String path, Class<T> type) throws IOException, InterruptedException {   // (1)
         return json.readValue(send(request(path).GET()), type);
     }
 
-    public <T> T get(String path, TypeReference<T> type) throws IOException, InterruptedException {
+    public <T> T get(String path, TypeReference<T> type) throws IOException, InterruptedException {   // (2)
         return json.readValue(send(request(path).GET()), type);
     }
 
