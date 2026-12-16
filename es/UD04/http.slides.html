@@ -309,6 +309,7 @@ curl -i -X DELETE \
 ```java
 HttpClient client = HttpClient.newHttpClient();          // uno por programa
 HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+        .GET()                                           // opcional: GET es el verbo por defecto
         .header("Accept", "application/json").build();
 HttpResponse<String> response =
         client.send(request, HttpResponse.BodyHandlers.ofString());
