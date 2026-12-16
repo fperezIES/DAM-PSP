@@ -17,6 +17,15 @@ import java.util.Locale;
 
 public class WeatherApp extends Application {
 
+    // Not in the notes. Run this main() to start the window from IntelliJ IDEA (or use "mvn javafx:run").
+    // It is in a class that does not extend Application: if the main class extends Application, Java
+    // asks for JavaFX as modules and stops with "JavaFX runtime components are missing".
+    public static class Launcher {
+        public static void main(String[] args) {
+            Application.launch(WeatherApp.class, args);
+        }
+    }
+
     // The records of the answers (WeatherJson and the solution of Exercise 1). ApiClient ignores the unknown fields
     record Place(String name, String country, double latitude, double longitude) {
     }

@@ -24,6 +24,10 @@ next to its `main()`, or with Maven:
 ./mvnw compile javafx:run -Djavafx.mainClass=WeatherApp     # the JavaFX example
 ```
 
+To start `WeatherApp` with the green arrow, use the `main()` of its inner class `WeatherApp.Launcher`.
+`WeatherApp` itself has no `main()`: a class that extends `Application` and runs from the classpath stops
+with "JavaFX runtime components are missing" (in Spanish, Java shows a wrong message about `main()`).
+
 The clients of file 2 need Internet access. `ContactsSmokeTest` and `LatencyTest` need `ContactsApp`
 running in another window (port 7070).
 
@@ -39,7 +43,7 @@ running in another window (port 7070).
 | `ParallelWeather` | Five requests at the same time with `sendAsync()` | 2.6 |
 | `VirtualWeather` | The same with virtual threads | 2.6 |
 | `ApiClient` | A reusable client (no `main()`) | 2.7 |
-| `WeatherApp` | A JavaFX client | 2.8 |
+| `WeatherApp` | A JavaFX client (run `WeatherApp.Launcher`) | 2.8 |
 | `JdkServer` | A service with the server of the JDK | 3.1 |
 | `HelloJavalin` | First service with Javalin | 3.2 |
 | `Contact`, `NewContact` | Records of the contacts service | 3.4 |
