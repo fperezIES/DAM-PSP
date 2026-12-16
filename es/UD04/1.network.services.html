@@ -2428,6 +2428,25 @@
 <p class="admonition-title"><code>curl</code> en Windows PowerShell</p>
 <p>En el antiguo Windows PowerShell 5, <code>curl</code> es un alias de <code>Invoke-WebRequest</code>, otra orden con otras opciones. Escribe <code>curl.exe</code> para usar el <code>curl</code> de verdad. En PowerShell, las comillas dobles dentro de un texto JSON también dan problemas: pon el JSON en un fichero y envíalo con <code>-d "@booking.json"</code>, o usa el terminal <em>Git Bash</em>.</p>
 </div>
+<div class="admonition tip">
+<p class="admonition-title">Un cliente gráfico: Postman, Bruno o el cliente HTTP de IntelliJ IDEA</p>
+<p>Si prefieres ventanas a la línea de órdenes, un cliente gráfico hace lo mismo que <code>curl</code>. Eliges el método, escribes la URL, añades las cabeceras y el cuerpo en un formulario, y ves el estado, las cabeceras y el JSON con colores. Puedes guardar las peticiones en <strong>colecciones</strong> y repetirlas con un clic. Puedes hacer el ejercicio 4 y probar tus propios servicios con cualquiera de ellos:</p>
+<ul>
+<li><a href="https://www.postman.com/downloads/"><strong>Postman</strong></a>: el más conocido. Te pide crear una cuenta para guardar tus colecciones en su nube.</li>
+<li><a href="https://www.usebruno.com"><strong>Bruno</strong></a>: de código abierto y sin cuenta. Guarda cada colección como ficheros de texto en una carpeta de tu proyecto, así que puedes añadirla a Git.</li>
+<li>El <strong>cliente HTTP de IntelliJ IDEA</strong> (Ultimate, gratis con la licencia educativa): escribes las peticiones en un fichero <code>.http</code> y ejecutas cada una con la flecha verde que aparece a su lado. La extensión <a href="https://marketplace.visualstudio.com/items?itemName=humao.rest-client">REST Client</a> de VS Code usa el mismo formato.</li>
+</ul>
+<div class="language-http highlight"><span class="filename">todos.http</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="err">### Leer una tarea</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="err">GET https://jsonplaceholder.typicode.com/todos/1</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="err">### Crear una tarea</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="err">POST https://jsonplaceholder.typicode.com/todos</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="err">Content-Type: application/json</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="err">{"title": "Study PSP", "completed": false, "userId": 1}</span>
+</span></code></pre></div>
+<p>Además, evitan los problemas con las comillas en PowerShell. Aprende <code>curl</code> de todas formas: está instalado en todos los servidores, y lo puedes usar en scripts y en las instrucciones de una tarea.</p>
+</div>
 <div class="admonition question">
 <p class="admonition-title">Ejercicio 4: Explora una API pública con <code>curl</code></p>
 <p>Usa <code>curl -i</code> con las API de Open-Meteo y JSONPlaceholder y responde:</p>
@@ -2444,13 +2463,13 @@
 <ol>
 <li>
 <p>La previsión:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>curl<span class="w"> </span>-i<span class="w"> </span><span class="s2">"https://api.open-meteo.com/v1/forecast?latitude=38.40&amp;longitude=-0.53&amp;daily=temperature_2m_max,temperature_2m_min&amp;forecast_days=3&amp;timezone=Europe/Madrid"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span>-i<span class="w"> </span><span class="s2">"https://api.open-meteo.com/v1/forecast?latitude=38.40&amp;longitude=-0.53&amp;daily=temperature_2m_max,temperature_2m_min&amp;forecast_days=3&amp;timezone=Europe/Madrid"</span>
 </span></code></pre></div>
 <p>La máxima de mañana es el segundo valor de <code>daily.temperature_2m_max</code> (el primero es hoy). El <code>Content-Type</code> es <code>application/json; charset=utf-8</code>.</p>
 </li>
 <li>
 <p>La respuesta tiene un array <code>results</code> con un objeto: <code>"latitude": 38.34517, "longitude": -0.48149</code>. Después:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span><span class="s2">"https://api.open-meteo.com/v1/forecast?latitude=38.34517&amp;longitude=-0.48149&amp;current=temperature_2m"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>curl<span class="w"> </span><span class="s2">"https://api.open-meteo.com/v1/forecast?latitude=38.34517&amp;longitude=-0.48149&amp;current=temperature_2m"</span>
 </span></code></pre></div>
 <p>Así se combinan los servicios: la salida de uno es la entrada del siguiente.</p>
 </li>
@@ -2462,7 +2481,7 @@
 </li>
 <li>
 <p>La petición:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>curl<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>--json<span class="w"> </span><span class="s1">'{"id": 1, "title": "Study PSP", "completed": true, "userId": 1}'</span><span class="w"> </span>https://jsonplaceholder.typicode.com/todos/1
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span>--json<span class="w"> </span><span class="s1">'{"id": 1, "title": "Study PSP", "completed": true, "userId": 1}'</span><span class="w"> </span>https://jsonplaceholder.typicode.com/todos/1
 </span></code></pre></div>
 <p>Responde <code>200 OK</code> con el mismo objeto que has enviado. Recuerda que JSONPlaceholder no guarda nada: si vuelves a pedir <code>/todos/1</code>, recibes el título original.</p>
 </li>
